@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-11-28T22:14:36+00:00",
- "errors": [
-  "Nebraska Wesleyan at Grinnell feed: IncompleteRead(48801 bytes read, 173911 more expected)"
- ],
+ "fetched_at": "2026-11-28T22:19:51+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
