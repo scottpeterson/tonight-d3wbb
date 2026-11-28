@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-11-28T16:49:32+00:00",
- "errors": [
-  "Mt. St. Vincent at SUNY Old Westbury feed: IncompleteRead(48801 bytes read, 107752 more expected)"
- ],
+ "fetched_at": "2026-11-28T16:54:49+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
