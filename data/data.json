@@ -1,6 +1,12 @@
 {
- "fetched_at": "2026-11-28T21:16:54+00:00",
- "errors": [],
+ "fetched_at": "2026-11-28T21:22:04+00:00",
+ "errors": [
+  "St. Benedict at Bethany Lutheran feed: Remote end closed connection without response",
+  "Redlands at Linfield feed: IncompleteRead(16033 bytes read, 213581 more expected)",
+  "Wartburg at Luther feed: Remote end closed connection without response",
+  "WashU at Trine feed: IncompleteRead(16035 bytes read, 7472 more expected)",
+  "Carthage at UW-River Falls feed: IncompleteRead(16034 bytes read, 209114 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
