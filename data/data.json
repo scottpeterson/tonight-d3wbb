@@ -1,6 +1,9 @@
 {
- "fetched_at": "2026-11-28T17:14:40+00:00",
- "errors": [],
+ "fetched_at": "2026-11-28T17:23:58+00:00",
+ "errors": [
+  "Merchant Marine at Mt. St. Mary feed: IncompleteRead(16034 bytes read, 85504 more expected)",
+  "Mt. St. Vincent at SUNY Old Westbury feed: Remote end closed connection without response"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
