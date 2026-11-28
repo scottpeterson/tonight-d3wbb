@@ -1,6 +1,10 @@
 {
- "fetched_at": "2026-11-28T22:39:02+00:00",
- "errors": [],
+ "fetched_at": "2026-11-28T22:40:11+00:00",
+ "errors": [
+  "Carleton at Caltech feed: Remote end closed connection without response",
+  "Nebraska Wesleyan at Grinnell feed: IncompleteRead(16033 bytes read, 253808 more expected)",
+  "McMurry at Southwestern feed: Remote end closed connection without response"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
