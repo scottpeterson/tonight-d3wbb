@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-11-29T06:57:39+00:00",
- "errors": [],
+ "fetched_at": "2026-11-29T07:00:59+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -934,7 +936,5 @@
   "2027-02-27": 4,
   "2026-10-27": 1
  },
- "notes": [
-  "Sewanee at Warren Wilson 2026-11-28: neither schedule page lists a game that day, left out"
- ]
+ "notes": []
 }
