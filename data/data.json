@@ -1,10 +1,6 @@
 {
- "fetched_at": "2026-11-29T20:08:19+00:00",
- "errors": [
-  "Hiram at Alma feed: IncompleteRead(97953 bytes read, 102872 more expected)",
-  "Sewanee at Warren Wilson feed: Remote end closed connection without response",
-  "Berea at Wilmington feed: Remote end closed connection without response"
- ],
+ "fetched_at": "2026-11-29T20:17:22+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
