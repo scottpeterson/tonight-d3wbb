@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-01T00:00:31+00:00",
- "errors": [
-  "Huntingdon schedule: HTTP Error 405: Not Allowed"
- ],
+ "fetched_at": "2026-12-01T00:05:15+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
