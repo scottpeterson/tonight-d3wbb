@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-01T00:30:20+00:00",
- "errors": [],
+ "fetched_at": "2026-12-01T00:35:40+00:00",
+ "errors": [
+  "Emory at Oglethorpe feed: Remote end closed connection without response"
+ ],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
