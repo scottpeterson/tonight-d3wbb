@@ -49,6 +49,17 @@ def link(href, text, cls=""):
     return f'<a href="{esc(href)}" target="_blank" rel="noopener"{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>{esc(text)}</a>'
 
 
+STAR_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" '
+            'stroke-linejoin="round" vector-effect="non-scaling-stroke" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>')
+
+
+def chevron(path):
+    """A line chevron for a round step button. CSS sizes it to 55% of the circle."""
+    return ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + path +
+            '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"'
+            ' stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>')
+
+
 def table(headers, rows, lead_cols=1, caption=None, sortable=True, text_cols=()):
     """A table whose first `lead_cols` columns and any `text_cols` (indexes of
     text columns such as dates or opponents) are left-aligned. Every other
@@ -131,10 +142,10 @@ th.num,td.num{text-align:right}td.lead{font-weight:600}
 footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line);font-size:var(--fs-sm);color:var(--muted)}
 .toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--s2);margin:var(--s2) 0 var(--s3);padding:var(--s2) 0;background:var(--bg);box-shadow:0 1px 0 var(--line)}
 .toolbar button{height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 var(--s3);font-size:var(--fs-md);white-space:nowrap}
-.toolbar button:disabled{color:var(--faint);cursor:default}.toolbar .step{padding:0;width:var(--pill)}.toolbar .label{font-weight:600;white-space:nowrap;text-align:center;min-width:5.6em}
+.toolbar button:disabled{color:var(--faint);cursor:default}.toolbar .step{padding:0;width:var(--pill);display:inline-flex;align-items:center;justify-content:center}.toolbar .step svg{width:min(calc(var(--pill) * .55),calc(var(--pill) - 18px));height:min(calc(var(--pill) * .55),calc(var(--pill) - 18px))}.toolbar .label{font-weight:600;white-space:nowrap;text-align:center;min-width:5.6em}
 .toolbar input{flex:0 1 220px;min-width:0;width:100%;height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 var(--s3);font:inherit}.toolbar input::placeholder{color:var(--muted)}
 .relrow{display:flex;flex-wrap:wrap;gap:var(--s2);width:100%}.relrow select{-webkit-appearance:none;appearance:none;flex:0 1 300px;text-overflow:ellipsis;min-width:0;height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface) var(--chev) no-repeat right var(--s4) center/12px 8px;color:var(--ink);border-radius:999px;padding:0 calc(var(--s4) + 12px + var(--s3)) 0 var(--s4);font:inherit;font-size:var(--fs-md)}.relrow select:disabled{color:var(--faint)}.relrow button{height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 var(--s4);font:inherit;font-size:var(--fs-md);white-space:nowrap}.relrow button:disabled{color:var(--faint);cursor:default}
-.toolbar .mine{margin-left:auto}.toolbar .mine[aria-pressed="true"],.toolbar .flt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.toolbar .mine{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:.35em}.toolbar .mine svg{width:1.1em;height:1.1em;flex:none}.toolbar .mine[aria-pressed="true"] svg path{fill:currentColor}.toolbar .mine[aria-pressed="true"],.toolbar .flt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .sortbar{margin:var(--s3) 0;align-items:flex-start}.sortbar .caption{width:100%}.sortbar .caption{display:flex;justify-content:space-between;gap:var(--s3)}.sortbar .checked{font-size:var(--fs-caption);color:var(--muted)}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));grid-auto-rows:1fr;gap:var(--s3);padding-bottom:var(--s1)}
 .gc{display:grid;grid-template-columns:36px minmax(0,1fr) 32px;grid-template-rows:auto auto 1fr;grid-template-areas:"ix teams teams" ". side star" ". meta meta";gap:0 var(--s1);align-items:start;padding:var(--s2) var(--s2) var(--s1) var(--s2);background:var(--surface);border:1px solid transparent;border-radius:12px;box-shadow:0 0 0 1px var(--edge),var(--lift);font-size:var(--fs-small);line-height:1.25}
@@ -165,7 +176,7 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .empty{color:var(--muted);padding:var(--s3) var(--s4);margin:0}
 dl.terms{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:var(--s2) var(--s4);margin:0}dl.terms dt{font-weight:600}dl.terms dd{margin:0;color:var(--muted)}dl.terms dd p{margin:0 0 var(--s2)}dl.terms ul{margin:0 0 var(--s2);padding-left:1.2em}dl.terms li{margin:0 0 var(--s1)}dl.terms dd>:last-child{margin-bottom:0}dl.terms b{font-weight:600;color:var(--ink)}dl.terms .sym{display:inline-block;width:1.7em}dl.terms ul.legend{list-style:none;padding-left:0}
 @media (max-width:600px){:root{--pill:44px;--control-h:44px}.seg button{min-height:44px}.toolbar .step{flex:none;min-width:44px}.star{width:44px;height:44px;margin:-10px -10px -10px 0}}
-@media (max-width:640px){.board{grid-auto-rows:auto;gap:var(--s2)}main{padding:var(--s2) var(--s4) 48px}h1{font-size:var(--fs-h3)}.controls{width:100%}th,td{padding:var(--s2)}.toolbar .mine span,.toolbar .flt span{display:none}.toolbar{flex-wrap:wrap}.toolbar input{flex:1 1 120px;min-width:120px;order:1;padding:0 var(--s3)}.toolbar .label{flex:none}.toolbar button{padding:0 var(--s2)}.toolbar .step{padding:0}.toolbar .mine{margin-left:auto;flex:none;width:var(--pill);padding:0}.toolbar .flt{flex:none;width:var(--pill);padding:0;order:2}.toolbar button,.toolbar input,.settings summary{font-size:var(--fs-sm)}dl.terms{grid-template-columns:1fr}dl.terms dd{margin-bottom:var(--s2)}}
+@media (max-width:640px){.board{grid-auto-rows:auto;gap:var(--s2)}main{padding:var(--s2) var(--s4) 48px}h1{font-size:var(--fs-h3)}.controls{width:100%}th,td{padding:var(--s2)}.toolbar .mine span,.toolbar .flt span{display:none}.toolbar{flex-wrap:wrap}.toolbar input{flex:1 1 120px;min-width:120px;order:1;padding:0 var(--s3)}.toolbar .label{flex:none}.toolbar button{padding:0 var(--s2)}.toolbar .step{padding:0}.toolbar .mine{margin-left:auto;flex:none;width:var(--pill);padding:0}.toolbar .mine svg{width:calc(var(--pill) * .5);height:calc(var(--pill) * .5)}.toolbar .flt{flex:none;width:var(--pill);padding:0;order:2}.toolbar button,.toolbar input,.settings summary{font-size:var(--fs-sm)}dl.terms{grid-template-columns:1fr}dl.terms dd{margin-bottom:var(--s2)}}
 @media (max-width:380px){.seg button{padding:var(--s2)}}
 @media (max-width:350px){.seg button{font-size:var(--fs-sm)}}
 """
@@ -424,12 +435,12 @@ def sections():
             "logos": sorted(p.stem for p in (OUT.parent / "logos").glob("*.webp")),
             "results": season_results(), "conf": DATA.get("conferences", {}), "quality": DATA.get("quality", {})}
     toolbar = ('<div class="toolbar" role="group" aria-label="Night and filters">'
-               '<button type="button" class="step" id="prev" aria-label="Previous night">&#8249;</button>'
+               f'<button type="button" class="step" id="prev" aria-label="Previous night">{chevron("M15 5l-7 7 7 7")}</button>'
                '<span class="label" id="nightlabel"></span>'
-               '<button type="button" class="step" id="next" aria-label="Next night">&#8250;</button>'
+               f'<button type="button" class="step" id="next" aria-label="Next night">{chevron("M9 5l7 7-7 7")}</button>'
                '<button type="button" id="tonight">Tonight</button>'
                '<input type="search" id="find" placeholder="Team" aria-label="Find a team" autocomplete="off">'
-               '<button type="button" class="mine" id="mine" aria-pressed="false" aria-label="Show only My Watchlist">\u2605<span> My Watchlist</span></button>'
+               '<button type="button" class="mine" id="mine" aria-pressed="false" aria-label="Show only My Watchlist">' + STAR_SVG + '<span>My Watchlist</span></button>'
                '<button type="button" class="flt" id="ripplef" aria-pressed="false" aria-label="Show only ripple games">\U0001F30A<span> Ripple</span></button></div>')
     def rank_bar(list_id):
         # Both lists share one rank cut; the two button rows stay in step.
