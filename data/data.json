@@ -1,9 +1,6 @@
 {
- "fetched_at": "2026-12-02T17:02:34+00:00",
- "errors": [
-  "Huntingdon schedule: HTTP Error 405: Not Allowed",
-  "Misericordia schedule: HTTP Error 525: <none>"
- ],
+ "fetched_at": "2026-12-02T17:56:32+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
