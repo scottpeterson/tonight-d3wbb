@@ -1,12 +1,11 @@
 {
- "fetched_at": "2026-12-02T23:35:25+00:00",
+ "fetched_at": "2026-12-02T23:45:20+00:00",
  "errors": [
-  "Batten at Averett feed: IncompleteRead(32417 bytes read, 227941 more expected)",
-  "Cedar Crest at Cairn feed: Remote end closed connection without response",
-  "St. Vincent at Chatham feed: IncompleteRead(32417 bytes read, 101557 more expected)",
-  "Western Connecticut St. at Eastern Connecticut St. feed: IncompleteRead(48801 bytes read, 226028 more expected)",
-  "Westminster (PA) at Geneva feed: IncompleteRead(48801 bytes read, 155732 more expected)",
-  "Gettysburg at Johns Hopkins feed: IncompleteRead(48801 bytes read, 113142 more expected)",
+  "Batten at Averett feed: Remote end closed connection without response",
+  "Waynesburg at Bethany feed: IncompleteRead(16033 bytes read, 213983 more expected)",
+  "Western Connecticut St. at Eastern Connecticut St. feed: IncompleteRead(16033 bytes read, 281362 more expected)",
+  "Westminster (PA) at Geneva feed: Remote end closed connection without response",
+  "Southwestern at Howard Payne feed: Remote end closed connection without response",
   "Catholic at Juniata feed: not well-formed (invalid token): line 1, column 0"
  ],
  "stale": {},
