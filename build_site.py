@@ -96,12 +96,20 @@ def opinion_box(title, note, paragraphs):
 CSS = r"""
 /* Brand layer: IBM Plex type, type scale, control size.
    Source: ~/.claude/skills/design/assets/brand.css (version 2026-11-08). Rules: references/brand.md. */
-:root{color-scheme:light;--edge:rgba(37,39,59,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23616873' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#f4f3ef;--surface:#ffffff;--surface2:#ecebe5;--line:#d8d5cb;--ink:#1e2229;--muted:#616873;--faint:#616873;--ctl-line:#80868f;--link:#1f4e79;--pos:#2e8b57;--neg:#c0504d;--live:#d6323c;--warn:#9a5b00;--accent:ACCENT_LIGHT;--on-accent:#fff;--chip:#e9e7df;--gray:#ebeae5;--logo-edge:drop-shadow(0 0 .5px rgba(0,0,0,.5));--lift:0 1px 2px rgba(30,34,41,.1),0 3px 8px rgba(30,34,41,.08);
+/* Color meanings (the Colors entry under Method and definitions shows the same list to readers):
+   --pos and --pos-ink: good for a team (winning or leading score, Undefeated badge)
+   --neg and --neg-ink: bad for a team (Winless badge)
+   --live: a game in progress
+   --warn: a result nobody expected (upset, upset alert)
+   --accent: a top-25 rank badge and the selected button
+   --muted and --faint: information with no judgment (no tournament stakes, decided, stats on Presto or StatBroadcast)
+   A new tag or badge takes one of these meanings and a word, symbol, or shape beside the color. */
+:root{color-scheme:light;--edge:rgba(37,39,59,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23616873' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#f4f3ef;--surface:#ffffff;--surface2:#ecebe5;--line:#d8d5cb;--ink:#1e2229;--muted:#616873;--faint:#616873;--ctl-line:#80868f;--link:#1f4e79;--pos:#2e8b57;--neg:#c0504d;--pos-ink:#1e6b41;--neg-ink:#a33a36;--live:#d6323c;--warn:#9a5b00;--accent:ACCENT_LIGHT;--on-accent:#fff;--chip:#e9e7df;--gray:#ebeae5;--logo-edge:drop-shadow(0 0 .5px rgba(0,0,0,.5));--lift:0 1px 2px rgba(30,34,41,.1),0 3px 8px rgba(30,34,41,.08);
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--pill:36px;--fs-sm:.875rem;--fs-md:1rem;--fs-base:1rem;
 --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 --fs-caption:.75rem;--fs-small:.875rem;--fs-body:1rem;--fs-h3:1.25rem;--fs-h2:1.5rem;--fs-h1:2rem;--control-h:36px;--control-gap:8px}
-:root[data-theme="dark"]{color-scheme:dark;--edge:rgba(255,255,255,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a7adb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#15181d;--surface:#1d2128;--surface2:#252a32;--line:#363c46;--ink:#e7e9ec;--muted:#a7adb7;--faint:#969da8;--ctl-line:#6f7682;--link:#8ab8e6;--pos:#5fc08a;--neg:#e2807c;--live:#ff6b6b;--warn:#e8b04b;--accent:ACCENT_DARK;--on-accent:#15181d;--chip:#2e343d;--gray:#252a32;--logo-edge:drop-shadow(0 0 .6px rgba(255,255,255,.85)) drop-shadow(0 0 .6px rgba(255,255,255,.55));--lift:0 1px 2px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.35)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--edge:rgba(255,255,255,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a7adb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#15181d;--surface:#1d2128;--surface2:#252a32;--line:#363c46;--ink:#e7e9ec;--muted:#a7adb7;--faint:#969da8;--ctl-line:#6f7682;--link:#8ab8e6;--pos:#5fc08a;--neg:#e2807c;--live:#ff6b6b;--warn:#e8b04b;--accent:ACCENT_DARK;--on-accent:#15181d;--chip:#2e343d;--gray:#252a32;--logo-edge:drop-shadow(0 0 .6px rgba(255,255,255,.85)) drop-shadow(0 0 .6px rgba(255,255,255,.55));--lift:0 1px 2px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--edge:rgba(255,255,255,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a7adb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#15181d;--surface:#1d2128;--surface2:#252a32;--line:#363c46;--ink:#e7e9ec;--muted:#a7adb7;--faint:#969da8;--ctl-line:#6f7682;--link:#8ab8e6;--pos:#5fc08a;--neg:#e2807c;--pos-ink:#8fdcae;--neg-ink:#f2a5a1;--live:#ff6b6b;--warn:#e8b04b;--accent:ACCENT_DARK;--on-accent:#15181d;--chip:#2e343d;--gray:#252a32;--logo-edge:drop-shadow(0 0 .6px rgba(255,255,255,.85)) drop-shadow(0 0 .6px rgba(255,255,255,.55));--lift:0 1px 2px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--edge:rgba(255,255,255,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a7adb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#15181d;--surface:#1d2128;--surface2:#252a32;--line:#363c46;--ink:#e7e9ec;--muted:#a7adb7;--faint:#969da8;--ctl-line:#6f7682;--link:#8ab8e6;--pos:#5fc08a;--neg:#e2807c;--pos-ink:#8fdcae;--neg-ink:#f2a5a1;--live:#ff6b6b;--warn:#e8b04b;--accent:ACCENT_DARK;--on-accent:#15181d;--chip:#2e343d;--gray:#252a32;--logo-edge:drop-shadow(0 0 .6px rgba(255,255,255,.85)) drop-shadow(0 0 .6px rgba(255,255,255,.55));--lift:0 1px 2px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-sans)}
 code,kbd,samp,pre{font-family:var(--font-mono);font-weight:400}:not(pre)>code{font-size:.875em}
@@ -153,7 +161,8 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .teams{grid-area:teams;display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}a.teams:hover .team{text-decoration:underline}
 .ln{display:flex;align-items:center;gap:var(--s1);min-height:22px}.at{flex:0 0 16px;color:var(--muted);font-size:var(--fs-caption)}
 .lg{flex:0 0 20px;width:20px;height:20px;object-fit:contain;filter:var(--logo-edge)}.lg.none{display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:5px;color:var(--muted);font-size:var(--fs-caption);font-weight:600;filter:none}
-.team{font-weight:600;min-width:0;overflow-wrap:anywhere}.rk{flex:none;color:var(--muted);font-size:var(--fs-caption)}.rk.top{background:var(--accent);color:var(--on-accent);border-radius:4px;padding:0 4px;font-weight:600}
+.team{font-weight:600;min-width:0;overflow-wrap:anywhere}.rk{flex:none;color:var(--muted);font-size:var(--fs-caption)}.rk.top{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:4px;padding:0 4px;font-weight:600}
+.wl.up{border-color:transparent;background:color-mix(in srgb,var(--pos) 16%,var(--surface));color:var(--pos-ink)}.wl.down{border-color:transparent;background:color-mix(in srgb,var(--neg) 16%,var(--surface));color:var(--neg-ink)}.rk.mid{border:1px solid var(--ctl-line);border-radius:4px;padding:0 3px}
 .dv,.wl{flex:none;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:var(--fs-caption);font-weight:600;color:var(--muted);line-height:1.35}
 .pts{margin-left:auto;padding-left:var(--s2);font-variant-numeric:tabular-nums;font-weight:600;font-size:var(--fs-h2);line-height:1}
 .gc.final .team{font-weight:400;color:var(--muted)}.gc.final .pts{font-weight:400;color:var(--muted)}.gc.final .team.win{font-weight:600;color:var(--ink)}.gc.final .pts.win{font-weight:600;color:var(--pos)}
@@ -483,7 +492,7 @@ HOW = f"""<dl class="terms">
 <dt>This page</dt><dd><p>{esc(SITE["intro"])}</p></dd>
 <dt>Reading a card</dt><dd>
 <p>The left column shows the interest score and its bar.</p>
-<p>A number before a team is its season efficiency rank among Division III teams. A filled badge marks the top 25. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
+<p>A number before a team is its season efficiency rank among Division III teams. A filled badge marks the top 25. An outlined badge marks ranks 26 to 100. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
 <p>An <b>Undefeated</b> badge marks a team with zero losses to Division III teams before the game's date. A <b>Winless</b> badge marks a team with zero wins against them. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
 <p>The line under the teams shows the status, the favorite's win probability, and the Game Leverage (Lev).</p>
 <ul>
@@ -491,6 +500,17 @@ HOW = f"""<dl class="terms">
 <li><b>During the game</b>, the line counts as one game of evidence and the score so far as the part of a game played. A heavy favorite that leads by one after a quarter sits near 97% rather than the 99% the line alone gives.</li>
 </ul>
 <p><span class="sym" aria-hidden="true">★</span>Click the star to add a game to My Watchlist at the top of the page. The game also stays in its usual group, starred in both places. This browser remembers your stars.</p>
+</dd>
+<dt>Colors</dt><dd>
+<p>Each color has one meaning. A word, symbol, or shape always goes with it.</p>
+<ul>
+<li>A <b>green</b> score or <span class="wl up">Undefeated</span> badge means good news for that team.</li>
+<li>A <b>soft red</b> <span class="wl down">Winless</span> badge means the opposite.</li>
+<li>A <b>bright red</b> 🔴 dot means the game is in progress.</li>
+<li>An <b>amber</b> upset tag means a result nobody expected.</li>
+<li>A <b>blue</b> rank badge, such as <span class="rk top">#5</span>, means a top-25 team. A blue button is the selected one.</li>
+<li><b>Gray</b> text, such as the tag for no tournament stakes, is information with no judgment.</li>
+</ul>
 </dd>
 <dt>Order</dt><dd>
 <p>Games group as live, not started, and final. A game whose score the page read from a box score during play counts as live for two hours after that read.</p>
@@ -1163,12 +1183,13 @@ async function tick(){
 }
 
 // ---------- render
-function rank(r){return r?'<span class="rk'+(r<=25?' top':'')+'">#'+r+'</span>':'';}
+// Rank tiers: top 25 filled, 26 to 100 outlined, the rest plain. The shape carries the tier, not only the color.
+function rank(r){return r?'<span class="rk'+(r<=25?' top':r<=100?' mid':'')+'">#'+r+'</span>':'';}
 // A Division I or II opponent gets its division badge where a D3 team shows its season rank.
 function sideTag(g,side){return g.division&&g[side]!==g.d3?'<span class="dv">D'+g.division+'</span>':rank(g[side+'_rank']);}
 // A team with no losses, or no wins, against Division III teams before the game's date (stamp_records() in fetch_data.py).
 function wlTag(g,side){const r=g[side+'_wl'];if(!r||(g.division&&g[side]!==g.d3))return '';
-  return r[1]===0&&r[0]>0?'<span class="wl">Undefeated</span>':r[0]===0&&r[1]>0?'<span class="wl">Winless</span>':'';}
+  return r[1]===0&&r[0]>0?'<span class="wl up">Undefeated</span>':r[0]===0&&r[1]>0?'<span class="wl down">Winless</span>':'';}
 // tools/make_logos.py writes the files, and its slug() must match this.
 function logoSlug(n){return String(n||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 function logo(n){const f=logoSlug(n);return LOGOS.has(f)?'<img class="lg" src="logos/'+f+'.webp" alt="" width="20" height="20" loading="lazy" decoding="async">':'<span class="lg none" aria-hidden="true">'+esc(String(n||'?')[0])+'</span>';}
