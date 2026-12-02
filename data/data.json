@@ -1,7 +1,8 @@
 {
- "fetched_at": "2026-12-02T00:10:16+00:00",
+ "fetched_at": "2026-12-02T00:17:12+00:00",
  "errors": [
-  "Asbury at Maryville feed: HTTP Error 404: Not Found"
+  "Asbury at Maryville feed: HTTP Error 404: Not Found",
+  "Connecticut College at Wheaton (MA) feed: HTTP Error 500: Internal Server Error"
  ],
  "stale": {},
  "conferences": {
