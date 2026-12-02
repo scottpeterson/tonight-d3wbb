@@ -173,7 +173,9 @@ def test_division_one_game_shows_a_badge_and_no_model_cells():
     assert "exhibition" in tags and "upset" not in tags and "not an NPI game" not in tags
     assert run(f"sideTag({g},'home')") == '<span class="dv">D1</span>'
     assert run(f"sideTag({g},'away')") == '<span class="rk top">#9</span>'
-    assert run("rank(26)") == '<span class="rk">#26</span>'
+    assert run("rank(26)") == '<span class="rk mid">#26</span>'   # 26 to 100: outlined
+    assert run("rank(100)") == '<span class="rk mid">#100</span>'
+    assert run("rank(101)") == '<span class="rk">#101</span>'     # past 100: plain
     assert run(f"winCell({g},{{wp:0.3}})") == "-"
     # No upset term: a D3 team leading a D1 team does not raise interest past an even game.
     assert run(f"interest({g},{{progress:0.5,wp:0.2}})") < run(f"interest({g},{{progress:0.5,wp:0.5}})")
