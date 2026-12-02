@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-02T22:41:20+00:00",
+ "fetched_at": "2026-12-02T22:46:35+00:00",
  "errors": [
+  "Farmingdale St. at Brooklyn feed: IncompleteRead(16034 bytes read, 169994 more expected)",
+  "Western Connecticut St. at Eastern Connecticut St. feed: IncompleteRead(16034 bytes read, 156921 more expected)",
   "Catholic at Juniata feed: not well-formed (invalid token): line 1, column 0"
  ],
  "stale": {},
