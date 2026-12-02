@@ -97,8 +97,8 @@ CSS = r"""
 /* Brand layer: IBM Plex type, type scale, control size.
    Source: ~/.claude/skills/design/assets/brand.css (version 2026-11-08). Rules: references/brand.md. */
 /* Color meanings (the Colors entry under Method and definitions shows the same list to readers):
-   --pos and --pos-ink: good for a team (winning or leading score, Undefeated badge)
-   --neg and --neg-ink: bad for a team (Winless badge)
+   --pos and --pos-ink: good for a team (winning or leading score, undefeated record badge)
+   --neg and --neg-ink: bad for a team (winless record badge)
    --live: a game in progress
    --warn: a result nobody expected (upset, upset alert)
    --accent: a top-25 rank badge and the selected button
@@ -161,10 +161,10 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .teams{grid-area:teams;display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}a.teams:hover .team{text-decoration:underline}
 .ln{display:flex;align-items:center;gap:var(--s1);min-height:22px}.at{flex:0 0 16px;color:var(--muted);font-size:var(--fs-caption)}
 .lg{flex:0 0 20px;width:20px;height:20px;object-fit:contain;filter:var(--logo-edge)}.lg.none{display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:5px;color:var(--muted);font-size:var(--fs-caption);font-weight:600;filter:none}
-.team{font-weight:600;min-width:0;overflow-wrap:anywhere}.rk{flex:none;color:var(--muted);font-size:var(--fs-caption)}.rk.top{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:4px;padding:0 4px;font-weight:600}
+.nm{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s1)}.team{font-weight:600;min-width:0;overflow-wrap:break-word}.rk{flex:none;color:var(--muted);font-size:var(--fs-caption)}.rk.top{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:4px;padding:0 4px;font-weight:600}
 .wl.up{border-color:transparent;background:color-mix(in srgb,var(--pos) 16%,var(--surface));color:var(--pos-ink)}.wl.down{border-color:transparent;background:color-mix(in srgb,var(--neg) 16%,var(--surface));color:var(--neg-ink)}.rk.mid{border:1px solid var(--ctl-line);border-radius:4px;padding:0 3px}
 .dv,.wl{flex:none;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:var(--fs-caption);font-weight:600;color:var(--muted);line-height:1.35}
-.pts{margin-left:auto;padding-left:var(--s2);font-variant-numeric:tabular-nums;font-weight:600;font-size:var(--fs-h2);line-height:1}
+.pts{flex:none;margin-left:auto;padding-left:var(--s2);font-variant-numeric:tabular-nums;font-weight:600;font-size:var(--fs-h2);line-height:1}
 .gc.final .team{font-weight:400;color:var(--muted)}.gc.final .pts{font-weight:400;color:var(--muted)}.gc.final .team.win{font-weight:600;color:var(--ink)}.gc.final .pts.win{font-weight:600;color:var(--pos)}
 .side{grid-area:side;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);min-width:0;min-height:24px;font-size:var(--fs-caption);color:var(--muted)}.side>span{white-space:nowrap}.side .wc{display:flex;gap:.3em}.state{font-size:var(--fs-small);font-weight:600;color:var(--ink)}.gc.live .state{color:var(--live);font-weight:600}.gc.final .state{color:var(--muted)}
 .star{grid-area:star;align-self:start;margin:-4px -4px -4px 0;border:0;background:transparent;color:var(--muted);width:32px;height:32px;padding:0;font-size:var(--fs-body);line-height:1}.star[aria-pressed="true"]{color:var(--warn)}
@@ -498,7 +498,7 @@ HOW = f"""<dl class="terms">
 <p>The left column shows the interest score and its bar.</p>
 <p>A number before a team is its season efficiency rank among Division III teams. A filled badge marks the top 25. An outlined badge marks ranks 26 to 100. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
 <p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations. <b>AQ</b> (automatic qualifier) marks the team with the best chance at its conference's automatic bid. <b>AL-01</b> and the numbers after it rank the other teams for an at-large bid, by their chance to have the NPI for one. The field takes {FIELD_BIDS} at-large teams, so AL-{FIELD_BIDS:02d} is the last team in. A team past AL-{FIELD_BIDS + 9:02d} has no badge.</p>
-<p>An <b>Undefeated</b> badge marks a team with zero losses to Division III teams before the game's date. A <b>Winless</b> badge marks a team with zero wins against them. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
+<p>A green record badge, such as <span class="wl up">6-0</span>, marks an undefeated team: zero losses to Division III teams before the game's date. A red one, such as <span class="wl down">0-5</span>, marks a winless team: zero wins against them. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
 <p>The line under the teams shows the status, the favorite's win probability, and the Game Leverage (Lev).</p>
 <ul>
 <li><b>Before tipoff</b>, the win probability comes from the efficiency margin line.</li>
@@ -509,8 +509,8 @@ HOW = f"""<dl class="terms">
 <dt>Colors</dt><dd>
 <p>Each color has one meaning. A word, symbol, or shape always goes with it.</p>
 <ul>
-<li>A <b>green</b> score or <span class="wl up">Undefeated</span> badge means good news for that team.</li>
-<li>A <b>soft red</b> <span class="wl down">Winless</span> badge means the opposite.</li>
+<li>A <b>green</b> score or record badge (<span class="wl up">6-0</span>) means good news for that team.</li>
+<li>A <b>soft red</b> record badge (<span class="wl down">0-5</span>) marks a winless team.</li>
 <li>A <b>bright red</b> 🔴 dot means the game is in progress.</li>
 <li>An <b>amber</b> upset tag means a result nobody expected.</li>
 <li>A <b>blue</b> rank badge, such as <span class="rk top">#5</span>, means a top-25 team. A blue button is the selected one.</li>
@@ -1197,7 +1197,8 @@ function fieldTag(g,side){const t=((BOOT.field||{}).tags||{})[g[side]];if(!t||(g
   return '<span class="dv">'+esc(t)+'</span>';}
 // A team with no losses, or no wins, against Division III teams before the game's date (stamp_records() in fetch_data.py).
 function wlTag(g,side){const r=g[side+'_wl'];if(!r||(g.division&&g[side]!==g.d3))return '';
-  return r[1]===0&&r[0]>0?'<span class="wl up">Undefeated</span>':r[0]===0&&r[1]>0?'<span class="wl down">Winless</span>':'';}
+  const rec=r[0]+'-'+r[1];
+  return r[1]===0&&r[0]>0?'<span class="wl up" title="Undefeated">'+rec+'</span>':r[0]===0&&r[1]>0?'<span class="wl down" title="Winless">'+rec+'</span>':'';}
 // tools/make_logos.py writes the files, and its slug() must match this.
 function logoSlug(n){return String(n||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 function logo(n){const f=logoSlug(n);return LOGOS.has(f)?'<img class="lg" src="logos/'+f+'.webp" alt="" width="20" height="20" loading="lazy" decoding="async">':'<span class="lg none" aria-hidden="true">'+esc(String(n||'?')[0])+'</span>';}
@@ -1239,7 +1240,7 @@ function leverage(g){return Math.abs(g.home_lev)+Math.abs(g.away_lev);}
 function line(g,side,i){
   const st=g.st,other=st.score?st.score[1-i]:0,mine=st.score?st.score[i]:0,won=st.final&&st.score&&mine>other,ahead=st.score&&mine>other;
   const at=side==='home'?(g.neutral?'vs':'at'):'';
-  return '<div class="ln"><span class="at">'+at+'</span>'+logo(g[side])+sideTag(g,side)+'<span class="team'+(won?' win':'')+'">'+esc(g[side])+'</span>'+fieldTag(g,side)+wlTag(g,side)+
+  return '<div class="ln"><span class="at">'+at+'</span>'+logo(g[side])+sideTag(g,side)+'<span class="nm"><span class="team'+(won?' win':'')+'">'+esc(g[side])+'</span>'+fieldTag(g,side)+wlTag(g,side)+'</span>'+
     (st.score?'<span class="pts'+(won?' win':ahead?' ahead':'')+'">'+mine+'</span>':'')+'</div>';
 }
 function card(g){
@@ -1254,7 +1255,7 @@ function card(g){
   const teams=line(g,'away',1)+line(g,'home',0);
   const wc=winCell(g,st),lev=leverage(g),side=['<span class="state">'+state+'</span>'],meta=[];
   if(wc!=='-'){const m=/^(.*) (\S+%)$/.exec(wc);side.push('<span class="wc" title="'+wc+'"><span class="who">'+m[1]+'</span><span class="pct">'+m[2]+'</span></span>');};
-  if(!g.division&&lev>0)side.push('<span class="lv" title="Game Leverage">'+(lev>=15?'⚡ ':'')+'Lev '+lev.toFixed(1)+'</span>');
+  if(!g.division&&lev>0)meta.push('<span class="lv" title="Game Leverage">'+(lev>=15?'⚡ ':'')+'Lev '+lev.toFixed(1)+'</span>');
   const w=tags(g,st);if(w)meta.push(w);
   const label=statsLabel(g,st);if(label)meta.push('<span class="tag quiet">'+esc(label)+'</span>');
   if(g.video&&!st.final)meta.push('<a class="watch" href="'+esc(g.video)+'" target="_blank" rel="noopener">\u{1F4FA} Watch</a>');
