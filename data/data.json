@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-02T00:28:22+00:00",
- "errors": [
-  "Asbury at Maryville feed: HTTP Error 404: Not Found"
- ],
+ "fetched_at": "2026-12-02T00:34:44+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
