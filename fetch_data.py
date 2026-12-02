@@ -318,6 +318,39 @@ def conferences(rows):
 QUALITY_LINE = 54.0  # NPI baseline for the quality win bonus (CLAUDE.md NPI formula in d3-bball-npi)
 
 
+FIELD_SIZE = 64  # NCAA Division III women's basketball tournament field
+FIRST_OUT = 9  # at-large places past the last bid that still get a tag
+
+
+def pct(value):
+    """'95.4%' -> 95.4; '-' or a blank -> 0.0."""
+    value = str(value or "").strip()
+    return 0.0 if value in ("", "-") else float(value.rstrip("%"))
+
+
+def field_tags(rows):
+    """{"bids": at-large bids, "tags": team -> "AQ" or "AL-NN"} from seasonSimulations.json rows.
+
+    The same rules as at_large_order() in d3-bball-npi (myapp/data_access/at_large.py), so the tags match the
+    field infographic and the at-large pages. The team with the best AQ% in its conference is "AQ"; a tie goes
+    to the better ALWYNI. Every other team takes an at-large place in ALWYNI order, best first; a tie goes to the
+    team name. The bids are the field size minus the AQ teams. Places past the last bid plus FIRST_OUT get no tag.
+    """
+    rows = [(r["Team"], r["Conf"], pct(r["AQ%"]), pct(r["ALWYNI%"])) for r in rows]
+    favorite = {}
+    for team, conf, aq, alwyni in rows:
+        best = favorite.get(conf)
+        if aq > 0 and (best is None or (aq, alwyni) > (best[1], best[2])):
+            favorite[conf] = (team, aq, alwyni)
+    aq_teams = {team for team, _, _ in favorite.values()}
+    bids = FIELD_SIZE - len(aq_teams)
+    tags = dict.fromkeys(aq_teams, "AQ")
+    others = sorted((r for r in rows if r[0] not in aq_teams), key=lambda r: (-r[3], r[0]))
+    for place, (team, *_) in enumerate(others[: bids + FIRST_OUT], 1):
+        tags[team] = f"AL-{place:02d}"
+    return {"bids": bids, "tags": tags}
+
+
 def quality_chance(rows):
     """Team -> chance, 0 to 1, that its final NPI ends above QUALITY_LINE, from seasonSimulations.json rows.
 
@@ -2409,6 +2442,7 @@ def collect(previous):
         tourn = tournament_chance(sims)
         out["conferences"] = conferences(sims)
         out["quality"] = quality_chance(sims)
+        out["field"] = field_tags(sims)
         newcomers = newcomers_by_team()
         regulars = regulars_by_team()
     except FETCH_ERRORS as exc:
@@ -2417,6 +2451,7 @@ def collect(previous):
         out["dates"] = previous.get("dates", {})
         out["conferences"] = previous.get("conferences", {})
         out["quality"] = previous.get("quality", {})
+        out["field"] = previous.get("field", {})
         return out
     extra = read_json(EXTRA, {"schools": {}, "games": []})
     names, rosters, classes = team_names(), team_rosters(), team_classes()

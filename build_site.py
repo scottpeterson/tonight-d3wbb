@@ -442,7 +442,8 @@ def sections():
     boot = {"dates": dates, "counts": DATA.get("dates", {}), "night": night, "slate": slate,
             "slates": sorted(p.stem for p in SLATES.glob("*.json")),
             "logos": sorted(p.stem for p in (OUT.parent / "logos").glob("*.webp")),
-            "results": season_results(), "conf": DATA.get("conferences", {}), "quality": DATA.get("quality", {})}
+            "results": season_results(), "conf": DATA.get("conferences", {}), "quality": DATA.get("quality", {}),
+            "field": DATA.get("field", {})}
     toolbar = ('<div class="toolbar" role="group" aria-label="Night and filters">'
                f'<button type="button" class="step" id="prev" aria-label="Previous night">{chevron("M15 5l-7 7 7 7")}</button>'
                '<span class="label" id="nightlabel"></span>'
@@ -488,11 +489,15 @@ def sections():
     return f'{toolbar}\n{newcomers}\n{topgames}\n{sat}\n{board}\n{season_sections()}\n{how}\n<script id="boot" type="application/json">{data}</script><script>{LIVE_JS}</script>'
 
 
+# At-large bids in the projected field: 64 minus the AQ teams (field_tags() in fetch_data.py).
+FIELD_BIDS = DATA.get("field", {}).get("bids") or 21
+
 HOW = f"""<dl class="terms">
 <dt>This page</dt><dd><p>{esc(SITE["intro"])}</p></dd>
 <dt>Reading a card</dt><dd>
 <p>The left column shows the interest score and its bar.</p>
 <p>A number before a team is its season efficiency rank among Division III teams. A filled badge marks the top 25. An outlined badge marks ranks 26 to 100. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
+<p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations. <b>AQ</b> (automatic qualifier) marks the team with the best chance at its conference's automatic bid. <b>AL-01</b> and the numbers after it rank the other teams for an at-large bid, by their chance to have the NPI for one. The field takes {FIELD_BIDS} at-large teams, so AL-{FIELD_BIDS:02d} is the last team in. A team past AL-{FIELD_BIDS + 9:02d} has no badge.</p>
 <p>An <b>Undefeated</b> badge marks a team with zero losses to Division III teams before the game's date. A <b>Winless</b> badge marks a team with zero wins against them. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
 <p>The line under the teams shows the status, the favorite's win probability, and the Game Leverage (Lev).</p>
 <ul>
@@ -1187,6 +1192,9 @@ async function tick(){
 function rank(r){return r?'<span class="rk'+(r<=25?' top':r<=100?' mid':'')+'">#'+r+'</span>':'';}
 // A Division I or II opponent gets its division badge where a D3 team shows its season rank.
 function sideTag(g,side){return g.division&&g[side]!==g.d3?'<span class="dv">D'+g.division+'</span>':rank(g[side+'_rank']);}
+// The projected field from the published simulations (field_tags() in fetch_data.py): AQ, or the at-large place.
+function fieldTag(g,side){const t=((BOOT.field||{}).tags||{})[g[side]];if(!t||(g.division&&g[side]!==g.d3))return '';
+  return '<span class="dv">'+esc(t)+'</span>';}
 // A team with no losses, or no wins, against Division III teams before the game's date (stamp_records() in fetch_data.py).
 function wlTag(g,side){const r=g[side+'_wl'];if(!r||(g.division&&g[side]!==g.d3))return '';
   return r[1]===0&&r[0]>0?'<span class="wl up">Undefeated</span>':r[0]===0&&r[1]>0?'<span class="wl down">Winless</span>':'';}
@@ -1231,7 +1239,7 @@ function leverage(g){return Math.abs(g.home_lev)+Math.abs(g.away_lev);}
 function line(g,side,i){
   const st=g.st,other=st.score?st.score[1-i]:0,mine=st.score?st.score[i]:0,won=st.final&&st.score&&mine>other,ahead=st.score&&mine>other;
   const at=side==='home'?(g.neutral?'vs':'at'):'';
-  return '<div class="ln"><span class="at">'+at+'</span>'+logo(g[side])+sideTag(g,side)+'<span class="team'+(won?' win':'')+'">'+esc(g[side])+'</span>'+wlTag(g,side)+
+  return '<div class="ln"><span class="at">'+at+'</span>'+logo(g[side])+sideTag(g,side)+'<span class="team'+(won?' win':'')+'">'+esc(g[side])+'</span>'+fieldTag(g,side)+wlTag(g,side)+
     (st.score?'<span class="pts'+(won?' win':ahead?' ahead':'')+'">'+mine+'</span>':'')+'</div>';
 }
 function card(g){

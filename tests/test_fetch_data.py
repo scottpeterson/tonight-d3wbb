@@ -1737,3 +1737,26 @@ def test_stamp_records_counts_finals_before_each_slate_date(monkeypatch, tmp_pat
     stamp = (tmp_path / "2026-11-10.json").stat().st_mtime_ns
     f.stamp_records(games)
     assert (tmp_path / "2026-11-10.json").stat().st_mtime_ns == stamp   # unchanged records: nothing rewritten
+
+
+def test_field_tags_follow_the_at_large_rules():
+    rows = [
+        {"Team": "A", "Conf": "X", "AQ%": "60.0%", "ALWYNI%": "90.0%"},
+        {"Team": "B", "Conf": "X", "AQ%": "40.0%", "ALWYNI%": "95.0%"},
+        {"Team": "C", "Conf": "Y", "AQ%": "50.0%", "ALWYNI%": "10.0%"},
+        {"Team": "D", "Conf": "Y", "AQ%": "50.0%", "ALWYNI%": "20.0%"},   # AQ tie: the better ALWYNI wins
+        {"Team": "E", "Conf": "Z", "AQ%": "-", "ALWYNI%": "95.0%"},       # ALWYNI tie: the team name decides
+        {"Team": "F", "Conf": "Z", "AQ%": "-", "ALWYNI%": "-"},
+    ]
+    out = f.field_tags(rows)
+    assert out["bids"] == 62
+    assert out["tags"] == {"A": "AQ", "D": "AQ", "B": "AL-01", "E": "AL-02", "C": "AL-03", "F": "AL-04"}
+
+
+def test_field_tags_stop_nine_places_past_the_last_bid(monkeypatch):
+    monkeypatch.setattr(f, "FIELD_SIZE", 3)
+    rows = [{"Team": f"T{i:02d}", "Conf": "X", "AQ%": "100.0%" if i == 0 else "0.0%", "ALWYNI%": f"{50 - i}.0%"}
+            for i in range(20)]
+    tags = f.field_tags(rows)["tags"]
+    assert tags["T00"] == "AQ"
+    assert tags["T11"] == "AL-11" and "T12" not in tags   # 2 bids + 9 first out
