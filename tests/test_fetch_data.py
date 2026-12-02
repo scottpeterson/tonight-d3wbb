@@ -1718,3 +1718,22 @@ def test_quality_chance_reads_the_simulated_final_npi():
     q = f.quality_chance(rows)
     assert 0.5 < q["DePauw"] < q["Illinois Wesleyan"] < 0.9
     assert q["Wartburg"] > 0.99 and q["Flat"] == 0.0 and "Bad" not in q
+
+
+def test_stamp_records_counts_finals_before_each_slate_date(monkeypatch, tmp_path):
+    monkeypatch.setattr(f, "SLATES", tmp_path)
+    games = [
+        {"date": "2026-11-06", "home": "A", "away": "B", "final": [70, 60]},
+        {"date": "2026-11-08", "home": "C", "away": "A", "final": [55, 66]},
+        {"date": "2026-11-10", "home": "B", "away": "C", "final": [80, 50]},   # same day as the slate: not counted
+        {"date": "2026-11-12", "home": "A", "away": "C", "final": None},
+    ]
+    slate = {"date": "2026-11-10", "games": [{"id": "x", "home": "B", "away": "C"}, {"id": "y", "home": "A", "away": "D"}]}
+    (tmp_path / "2026-11-10.json").write_text(json.dumps(slate))
+    f.stamp_records(games)
+    out = json.loads((tmp_path / "2026-11-10.json").read_text())["games"]
+    assert (out[0]["home_wl"], out[0]["away_wl"]) == ([0, 1], [0, 1])
+    assert (out[1]["home_wl"], out[1]["away_wl"]) == ([2, 0], None)   # a team with no final has no record
+    stamp = (tmp_path / "2026-11-10.json").stat().st_mtime_ns
+    f.stamp_records(games)
+    assert (tmp_path / "2026-11-10.json").stat().st_mtime_ns == stamp   # unchanged records: nothing rewritten

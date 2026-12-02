@@ -154,7 +154,7 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .ln{display:flex;align-items:center;gap:var(--s1);min-height:22px}.at{flex:0 0 16px;color:var(--muted);font-size:var(--fs-caption)}
 .lg{flex:0 0 20px;width:20px;height:20px;object-fit:contain;filter:var(--logo-edge)}.lg.none{display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:5px;color:var(--muted);font-size:var(--fs-caption);font-weight:600;filter:none}
 .team{font-weight:600;min-width:0;overflow-wrap:anywhere}.rk{flex:none;color:var(--muted);font-size:var(--fs-caption)}.rk.top{background:var(--accent);color:var(--on-accent);border-radius:4px;padding:0 4px;font-weight:600}
-.dv{flex:none;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:var(--fs-caption);font-weight:600;color:var(--muted);line-height:1.35}
+.dv,.wl{flex:none;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:var(--fs-caption);font-weight:600;color:var(--muted);line-height:1.35}
 .pts{margin-left:auto;padding-left:var(--s2);font-variant-numeric:tabular-nums;font-weight:600;font-size:var(--fs-h2);line-height:1}
 .gc.final .team{font-weight:400;color:var(--muted)}.gc.final .pts{font-weight:400;color:var(--muted)}.gc.final .team.win{font-weight:600;color:var(--ink)}.gc.final .pts.win{font-weight:600;color:var(--pos)}
 .side{grid-area:side;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);min-width:0;min-height:24px;font-size:var(--fs-caption);color:var(--muted)}.side>span{white-space:nowrap}.side .wc{display:flex;gap:.3em}.state{font-size:var(--fs-small);font-weight:600;color:var(--ink)}.gc.live .state{color:var(--live);font-weight:600}.gc.final .state{color:var(--muted)}
@@ -484,6 +484,7 @@ HOW = f"""<dl class="terms">
 <dt>Reading a card</dt><dd>
 <p>The left column shows the interest score and its bar.</p>
 <p>A number before a team is its season efficiency rank among Division III teams. A filled badge marks the top 25. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
+<p>An <b>Undefeated</b> badge marks a team with zero losses to Division III teams before the game's date. A <b>Winless</b> badge marks a team with zero wins against them. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
 <p>The line under the teams shows the status, the favorite's win probability, and the Game Leverage (Lev).</p>
 <ul>
 <li><b>Before tipoff</b>, the win probability comes from the efficiency margin line.</li>
@@ -1165,6 +1166,9 @@ async function tick(){
 function rank(r){return r?'<span class="rk'+(r<=25?' top':'')+'">#'+r+'</span>':'';}
 // A Division I or II opponent gets its division badge where a D3 team shows its season rank.
 function sideTag(g,side){return g.division&&g[side]!==g.d3?'<span class="dv">D'+g.division+'</span>':rank(g[side+'_rank']);}
+// A team with no losses, or no wins, against Division III teams before the game's date (stamp_records() in fetch_data.py).
+function wlTag(g,side){const r=g[side+'_wl'];if(!r||(g.division&&g[side]!==g.d3))return '';
+  return r[1]===0&&r[0]>0?'<span class="wl">Undefeated</span>':r[0]===0&&r[1]>0?'<span class="wl">Winless</span>':'';}
 // tools/make_logos.py writes the files, and its slug() must match this.
 function logoSlug(n){return String(n||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 function logo(n){const f=logoSlug(n);return LOGOS.has(f)?'<img class="lg" src="logos/'+f+'.webp" alt="" width="20" height="20" loading="lazy" decoding="async">':'<span class="lg none" aria-hidden="true">'+esc(String(n||'?')[0])+'</span>';}
@@ -1206,7 +1210,7 @@ function leverage(g){return Math.abs(g.home_lev)+Math.abs(g.away_lev);}
 function line(g,side,i){
   const st=g.st,other=st.score?st.score[1-i]:0,mine=st.score?st.score[i]:0,won=st.final&&st.score&&mine>other,ahead=st.score&&mine>other;
   const at=side==='home'?(g.neutral?'vs':'at'):'';
-  return '<div class="ln"><span class="at">'+at+'</span>'+logo(g[side])+sideTag(g,side)+'<span class="team'+(won?' win':'')+'">'+esc(g[side])+'</span>'+
+  return '<div class="ln"><span class="at">'+at+'</span>'+logo(g[side])+sideTag(g,side)+'<span class="team'+(won?' win':'')+'">'+esc(g[side])+'</span>'+wlTag(g,side)+
     (st.score?'<span class="pts'+(won?' win':ahead?' ahead':'')+'">'+mine+'</span>':'')+'</div>';
 }
 function card(g){

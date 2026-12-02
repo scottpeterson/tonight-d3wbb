@@ -2357,6 +2357,37 @@ def restamp_defense(defense, written):
             path.write_text(json.dumps(slate, separators=(",", ":")))
 
 
+def stamp_records(games):
+    """Write each team's Division III wins and losses before the slate's date into every stored slate.
+
+    The records come from the finals in gameLeverages.json, which holds only games between two Division
+    III teams: the games NPI counts. A game gets ``home_wl`` and ``away_wl`` as [wins, losses], or None
+    for a team with no final before that date. A slate is rewritten only when a record changes.
+    """
+    finals = sorted((g["date"], g["home"], g["away"], g["final"]) for g in games if g.get("final"))
+    for path in sorted(SLATES.glob("*.json")):
+        slate = read_json(path)
+        if not slate:
+            continue
+        wl = {}
+        for day, home, away, (hs, aws) in finals:
+            if day >= path.stem:
+                break
+            if hs == aws:
+                continue
+            winner, loser = (home, away) if hs > aws else (away, home)
+            wl.setdefault(winner, [0, 0])[0] += 1
+            wl.setdefault(loser, [0, 0])[1] += 1
+        changed = False
+        for g in slate.get("games", []):
+            pair = wl.get(g["home"]), wl.get(g["away"])
+            if (g.get("home_wl"), g.get("away_wl")) != pair:
+                g["home_wl"], g["away_wl"] = pair
+                changed = True
+        if changed:
+            path.write_text(json.dumps(slate, separators=(",", ":")))
+
+
 def read_json(path, default=None):
     try:
         return json.loads(path.read_text())
@@ -2371,6 +2402,7 @@ def collect(previous):
     try:
         statlab_games = statlab("gameLeverages.json")
         games = statlab_games["games"]
+        d3_games = games
         # Average adjusted defense / the team's own: the page multiplies it into each opposing player's game score.
         defense = statlab_games.get("defense", {})
         sims = statlab("seasonSimulations.json")
@@ -2456,6 +2488,7 @@ def collect(previous):
             g["home_def"], g["away_def"] = defense.get(g["home"]), defense.get(g["away"])
         path.write_text(json.dumps(slate, separators=(",", ":")))
     restamp_defense(defense, {d.isoformat() for d in window})
+    stamp_records(d3_games)
 
     record_finals(out, today, pages, extra.get("links"))
     return out
