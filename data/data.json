@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-03T01:34:54+00:00",
- "errors": [],
+ "fetched_at": "2026-12-03T01:41:21+00:00",
+ "errors": [
+  "Olivet at Adrian feed: IncompleteRead(16033 bytes read, 159428 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
