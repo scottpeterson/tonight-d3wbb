@@ -1,13 +1,6 @@
 {
- "fetched_at": "2026-12-03T00:30:44+00:00",
- "errors": [
-  "Delaware Valley at King's feed: Remote end closed connection without response",
-  "FDU-Florham at Lebanon Valley feed: IncompleteRead(179874 bytes read, 92976 more expected)",
-  "Sarah Lawrence at Merchant Marine feed: Remote end closed connection without response",
-  "Hanover at Mt. St. Joseph feed: Remote end closed connection without response",
-  "Martin Luther at Northwestern (MN) feed: Remote end closed connection without response",
-  "Webster at Westminster (MO) feed: Remote end closed connection without response"
- ],
+ "fetched_at": "2026-12-03T00:39:16+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
