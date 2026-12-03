@@ -1,6 +1,9 @@
 {
- "fetched_at": "2026-12-03T01:08:26+00:00",
- "errors": [],
+ "fetched_at": "2026-12-03T01:16:00+00:00",
+ "errors": [
+  "Bridgewater (VA) at Eastern Mennonite feed: IncompleteRead(48801 bytes read, 107205 more expected)",
+  "Tufts at MIT feed: IncompleteRead(48802 bytes read, 8017 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
