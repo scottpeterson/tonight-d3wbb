@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-03T04:39:17+00:00",
- "errors": [],
+ "fetched_at": "2026-12-03T04:44:27+00:00",
+ "errors": [
+  "Chapman at Caltech feed: IncompleteRead(16034 bytes read, 248333 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
