@@ -1,9 +1,6 @@
 {
- "fetched_at": "2026-12-04T00:47:42+00:00",
- "errors": [
-  "Roger Williams at Emmanuel feed: IncompleteRead(16033 bytes read, 126652 more expected)",
-  "Greensboro at Meredith feed: IncompleteRead(16033 bytes read, 316890 more expected)"
- ],
+ "fetched_at": "2026-12-04T00:48:28+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
