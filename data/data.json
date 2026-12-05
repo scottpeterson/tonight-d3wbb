@@ -1,8 +1,9 @@
 {
- "fetched_at": "2026-12-05T20:27:03+00:00",
+ "fetched_at": "2026-12-05T20:34:05+00:00",
  "errors": [
-  "St. John Fisher at Alfred feed: HTTP Error 500: Internal Server Error",
-  "Albion at Olivet feed: not well-formed (invalid token): line 1, column 0",
+  "Denison at Case Western feed: IncompleteRead(48802 bytes read, 265331 more expected)",
+  "Haverford at Dickinson feed: Remote end closed connection without response",
+  "LaGrange at Emory feed: Remote end closed connection without response",
   "Waynesburg at Penn St. Altoona box score: HTTP Error 405: Not Allowed",
   "Keuka at Sage feed: not well-formed (invalid token): line 1, column 0",
   "Anderson at Transylvania feed: HTTP Error 404: Not Found"
