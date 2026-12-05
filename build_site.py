@@ -468,7 +468,7 @@ def sections():
     sat = twisty("Key players with no minutes", '<p class="small">Players whose box score on this night shows no minutes. All-Americans and All-Region picks come first, then the players with the most 2026-27 minutes per game, up to 35 in all. '
                  'Minutes, points, rebounds, and assists are 2026-27 averages per game from the last stats update before this night. A game joins when it ends, or at halftime when its feed includes box lines.</p>'
                  + rank_bar("sat") + '<div id="satlist"></div>', count="", open_=False, id_="sat")
-    hope = twisty("Hope against its own seasons", '<p class="small" id="hopegame"></p><p class="small">Now is this game, from the live feed. Vs both is Now minus both seasons together, signed so a positive number is better for Hope. Green is better for Hope by 1 point or more, red is worse. '
+    hope = twisty("Hope compared to its own seasons", '<p class="small" id="hopegame"></p><p class="small">Now is this game, from the live feed. Vs both is Now minus both seasons together, signed so a positive number is better for Hope. Green is better for Hope by 1 point or more, red is worse. '
                   'Opp is the opponent. Method and definitions has the formulas.</p><div id="hopetable"></div>', count=None, open_=False, id_="hope", hidden=True)
     sort = ('<div class="sortbar ctl"><span class="seglabel caption"><span id="lbl-sort">Sort</span><span class="checked" id="checked"></span></span>'
             '<div class="seg" role="group" aria-labelledby="lbl-sort">'
@@ -658,7 +658,7 @@ HOW = f"""<dl class="terms">
 <p>Under each name is her count of team games in a row with no minutes, this night included. The count goes back only through games whose box score this site read, so it can be short.</p>
 <p>A box score with fewer than 5 players on the floor for a team lists no one from that team. A box line can spell a regular's name another way. So when a line with her last name matches no roster player, she stays off the list.</p>
 </dd>
-<dt>Hope against its own seasons</dt><dd>
+<dt>Hope compared to its own seasons</dt><dd>
 <p>On nights Hope plays, Hope's rates in the game sit next to its season rates. The season numbers come from every Hope box score on athletics.hope.edu. Exhibitions do not count.</p>
 <p>Each season column adds the box score totals first and then takes the rate, so a game with more possessions counts for more.</p>
 <ul>
@@ -1446,7 +1446,7 @@ function renderSat(){
   if(window.bindSort)$('#satlist').querySelectorAll('table.sortable').forEach(window.bindSort);
 }
 
-// ---------- Hope against its own seasons. hope_section() in fetch_data.py sends Hope's summed box score totals for
+// ---------- Hope compared to its own seasons. hope_section() in fetch_data.py sends Hope's summed box score totals for
 // 2025-26, 2026-27 before this night, and both; this game's totals come from its feed, or from its box score.
 const HOPE='Hope',FTA_COEF=0.475;
 function teamTotals(lines){

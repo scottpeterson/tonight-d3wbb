@@ -93,7 +93,7 @@ The browser model tests need `node` on the path and skip without it.
 - A player with more than one line in a list shows the count beside her name (`line_row()`, keyed by team and name).
 - Every line table shows the class year from `data/rosters.csv`. `tools/make_team_data.py` writes that file from `players.csv`. A line stored before the slates had a class gets it by name at build time.
 
-## Hope against its own seasons
+## Hope compared to its own seasons
 
 On a night Hope plays, the slate's Hope game carries `hope`: summed box score totals for 2025-26, for 2026-27 before that night, and for both (`hope_section()` in `fetch_data.py`), plus the night's own totals once its box score is posted. The page script computes the rates (`hopeRates()`) and fills the Now column from each feed read: the Sidearm full feed's team `Totals`, or the sum of the box lines for Presto and ESPN feeds. On other nights the section stays hidden. Method and definitions on the page holds the formulas.
 

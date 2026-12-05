@@ -1,4 +1,4 @@
-"""Hope against its own seasons: box score totals, the season split, and the rates the page computes."""
+"""Hope compared to its own seasons: box score totals, the season split, and the rates the page computes."""
 import json
 import shutil
 import subprocess
