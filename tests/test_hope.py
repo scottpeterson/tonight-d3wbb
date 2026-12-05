@@ -76,3 +76,12 @@ def test_hope_rates_are_empty_before_any_shot():
     out = subprocess.run(["node", "-e", js], capture_output=True, text=True)
     assert out.returncode == 0, out.stderr
     assert json.loads(out.stdout) == [None] * 9
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
+def test_vs_both_colors_only_from_one_point():
+    js = hope_js()
+    js += "\nconsole.log(JSON.stringify([5.2,1,0.5,-0.9,-1,-13.3,null].map(hopeTone)));"
+    out = subprocess.run(["node", "-e", js], capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    assert json.loads(out.stdout) == ["better", "better", "", "", "worse", "worse", ""]

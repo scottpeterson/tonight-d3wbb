@@ -144,7 +144,7 @@ th,td{padding:var(--s2) var(--s3);border-top:1px solid var(--line);text-align:le
 thead th{border-top:0;background:var(--surface2);font-weight:600;color:var(--muted)}
 th.num,td.num{text-align:right}td.lead{font-weight:600}
 .tablewrap.fit{width:fit-content;max-width:100%}.fit table{width:auto}
-.hopet tr.grp th{text-align:left;background:var(--surface2);color:var(--muted);font-size:var(--fs-caption)}.hopet td.lead{font-weight:400}.hopet td.now{font-weight:600}.hopet td.num{font-variant-numeric:tabular-nums}
+.hopet tr.grp th{text-align:left;background:var(--surface2);color:var(--muted);font-size:var(--fs-caption)}.hopet td.lead{font-weight:400}.hopet td.now{font-weight:600}.hopet td.better{color:var(--pos-ink);font-weight:600}.hopet td.worse{color:var(--neg-ink);font-weight:600}.hopet td.num{font-variant-numeric:tabular-nums}
 .sortable th{cursor:pointer;user-select:none}.sortable th::after{content:"";display:inline-block;width:.9em;color:var(--faint)}.sortable th[aria-sort="ascending"]::after{content:"\25B4"}.sortable th[aria-sort="descending"]::after{content:"\25BE"}.sortable th.num::before{content:"";display:inline-block;width:.9em;color:var(--faint)}.sortable th.num[aria-sort="ascending"]::before{content:"\25B4"}.sortable th.num[aria-sort="descending"]::before{content:"\25BE"}.sortable th.num::after{content:none}
 .opinion{margin-top:var(--s6);padding:var(--s4) var(--s5);border-radius:12px;background:var(--gray)}
 .opinion h2{margin:0 0 var(--s2);border:0;padding:0;font-size:var(--fs-h3)}.opinion .note{margin:0 0 var(--s3);font-size:var(--fs-sm);font-weight:600;color:var(--muted)}
@@ -468,7 +468,7 @@ def sections():
     sat = twisty("Key players with no minutes", '<p class="small">Players whose box score on this night shows no minutes. All-Americans and All-Region picks come first, then the players with the most 2026-27 minutes per game, up to 35 in all. '
                  'Minutes, points, rebounds, and assists are 2026-27 averages per game from the last stats update before this night. A game joins when it ends, or at halftime when its feed includes box lines.</p>'
                  + rank_bar("sat") + '<div id="satlist"></div>', count="", open_=False, id_="sat")
-    hope = twisty("Hope against its own seasons", '<p class="small" id="hopegame"></p><p class="small">Now is this game, from the live feed. Vs both is Now minus both seasons together, signed so a positive number is better for Hope. '
+    hope = twisty("Hope against its own seasons", '<p class="small" id="hopegame"></p><p class="small">Now is this game, from the live feed. Vs both is Now minus both seasons together, signed so a positive number is better for Hope. Green is better for Hope by 1 point or more, red is worse. '
                   'Opp is the opponent. Method and definitions has the formulas.</p><div id="hopetable"></div>', count=None, open_=False, id_="hope", hidden=True)
     sort = ('<div class="sortbar ctl"><span class="seglabel caption"><span id="lbl-sort">Sort</span><span class="checked" id="checked"></span></span>'
             '<div class="seg" role="group" aria-labelledby="lbl-sort">'
@@ -1477,6 +1477,9 @@ function hopeRates(h,o){
   return HOPE_ROWS.map(([label,f,dir])=>{const v=f(h,o,poss);return {label,dir,v:v==null||isNaN(v)?null:v};});
 }
 const HOPE_COLS=[['2025-26','2025-26'],['2026-27','2026-27'],['both','Both']];
+// Vs both turns green or red only from 1 point, so a gap of a few tenths stays neutral.
+const HOPE_TONE_MIN=1;
+function hopeTone(d){return d==null||Math.abs(d)<HOPE_TONE_MIN?'':d>0?'better':'worse';}
 function renderHope(){
   const d=$('#hope'),g=games.find(x=>x.hope&&(x.home===HOPE||x.away===HOPE));
   d.hidden=!g;if(!g)return;
@@ -1493,7 +1496,7 @@ function renderHope(){
   const span=cols.length+3,group=t=>'<tr class="grp"><th class="lead" colspan="'+span+'" scope="colgroup">'+t+'</th></tr>';
   const rows=HOPE_ROWS.map((r,i)=>{
     const v=live?live[i].v:null,diff=v!=null&&ref&&ref[i].v!=null?(v-ref[i].v)*r[2]:null;
-    return '<tr><td class="lead">'+esc(r[0])+'</td><td class="num now">'+f(v)+'</td><td class="num">'+signed(diff)+'</td>'+
+    return '<tr><td class="lead">'+esc(r[0])+'</td><td class="num now">'+f(v)+'</td><td class="num '+hopeTone(diff)+'">'+signed(diff)+'</td>'+
       cols.map(c=>'<td class="num">'+f(c.rates[i].v)+'</td>').join('')+'</tr>';});
   rows.splice(3,0,group('Defense'));rows.unshift(group('Offense'));
   $('#hopetable').innerHTML='<div class="tablewrap fit"><table class="hopet">'+head+'<tbody>'+rows.join('')+'</tbody></table></div>';
