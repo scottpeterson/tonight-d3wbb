@@ -1,9 +1,7 @@
 {
- "fetched_at": "2026-12-05T21:04:18+00:00",
+ "fetched_at": "2026-12-05T21:14:01+00:00",
  "errors": [
-  "Huntingdon schedule: HTTP Error 405: Not Allowed",
-  "Waynesburg at Penn St. Altoona box score: WAF challenge from psaltoonalions.com",
-  "Keuka at Sage feed: not well-formed (invalid token): line 1, column 0",
+  "Waynesburg at Penn St. Altoona box score: HTTP Error 404: Not Found",
   "Anderson at Transylvania feed: HTTP Error 404: Not Found"
  ],
  "stale": {},
