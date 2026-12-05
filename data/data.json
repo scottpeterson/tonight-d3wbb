@@ -1,6 +1,7 @@
 {
- "fetched_at": "2026-12-05T23:22:19+00:00",
+ "fetched_at": "2026-12-05T23:27:41+00:00",
  "errors": [
+  "Chapman at Claremont-Mudd-Scripps feed: HTTP Error 500: Internal Server Error",
   "Anderson at Transylvania feed: HTTP Error 404: Not Found"
  ],
  "stale": {},
