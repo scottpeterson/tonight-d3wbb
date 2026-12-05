@@ -62,6 +62,7 @@ table{border-collapse:collapse;width:100%;font-size:var(--fs-md)}caption{text-al
 th,td{padding:var(--s2) var(--s3);border-top:1px solid var(--line);text-align:left;white-space:nowrap}
 thead th{border-top:0;background:var(--surface2);font-weight:600;color:var(--muted)}
 th.num,td.num{text-align:right}td.lead{font-weight:600}
+.tablewrap.fit{width:fit-content;max-width:100%}.fit table{width:auto}
 .hopet tr.grp th{text-align:left;background:var(--surface2);color:var(--muted);font-size:var(--fs-caption)}.hopet td.lead{font-weight:400}.hopet td.now{font-weight:600}.hopet td.num{font-variant-numeric:tabular-nums}
 .sortable th{cursor:pointer;user-select:none}.sortable th::after{content:"";display:inline-block;width:.9em;color:var(--faint)}.sortable th[aria-sort="ascending"]::after{content:"\25B4"}.sortable th[aria-sort="descending"]::after{content:"\25BE"}.sortable th.num::before{content:"";display:inline-block;width:.9em;color:var(--faint)}.sortable th.num[aria-sort="ascending"]::before{content:"\25B4"}.sortable th.num[aria-sort="descending"]::before{content:"\25BE"}.sortable th.num::after{content:none}
 .opinion{margin-top:var(--s6);padding:var(--s4) var(--s5);border-radius:12px;background:var(--gray)}
@@ -1118,7 +1119,7 @@ function renderHope(){
     return '<tr><td class="lead">'+esc(r[0])+'</td><td class="num now">'+f(v)+'</td><td class="num">'+signed(diff)+'</td>'+
       cols.map(c=>'<td class="num">'+f(c.rates[i].v)+'</td>').join('')+'</tr>';});
   rows.splice(3,0,group('Defense'));rows.unshift(group('Offense'));
-  $('#hopetable').innerHTML='<div class="tablewrap"><table class="hopet">'+head+'<tbody>'+rows.join('')+'</tbody></table></div>';
+  $('#hopetable').innerHTML='<div class="tablewrap fit"><table class="hopet">'+head+'<tbody>'+rows.join('')+'</tbody></table></div>';
 }
 
 // ---------- nights
