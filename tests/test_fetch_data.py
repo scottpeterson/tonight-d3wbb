@@ -1005,6 +1005,16 @@ def test_sidearm_result_reads_postponed_not_the_final_label(monkeypatch):
     assert f.off_status({"result": "Cancelled"}) == "Canceled" and f.off_status({"result": "W, 70-62"}) is None
 
 
+def test_postponed_on_either_page_wins_over_canceled():
+    # Centenary (NJ) at Franklin & Marshall, 2026-12-04: F&M's page said Canceled, Centenary's said Postponed.
+    canceled, postponed, time = {"result": "Canceled"}, {"result": "Postponed"}, {"result": ""}
+    assert f.game_off_status(canceled, postponed) == "Postponed"
+    assert f.game_off_status(postponed, canceled) == "Postponed"
+    assert f.game_off_status(canceled, time) == "Canceled"
+    assert f.game_off_status(None, canceled) == "Canceled"
+    assert f.game_off_status(time, None) is None
+
+
 def test_a_postponed_game_shows_no_final_and_the_finals_pass_skips_it(monkeypatch, tmp_path):
     day = date(2026, 11, 7)
     pages = {"Hendrix": [f.row(day, (13, 0, "America/Chicago"), True, False, "Rhodes College", {}, "Postponed", "")]}

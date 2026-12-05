@@ -2138,6 +2138,14 @@ def off_status(r):
     return None if not m else "Canceled" if m.group(1).lower().startswith("c") else "Postponed"
 
 
+def game_off_status(home_row, away_row):
+    """The game's off status from both schedule rows. When one page says Postponed and the other says Canceled,
+    the game shows Postponed (Centenary (NJ) at Franklin & Marshall, 2026-12-04: F&M's page said Canceled, while
+    Centenary's page and F&M's own story said postponed)."""
+    states = {off_status(home_row), off_status(away_row)} - {None}
+    return "Postponed" if "Postponed" in states else "Canceled" if states else None
+
+
 def result_score(r, page_is_home):
     """'W 70-62' or 'L, 106-26' on a schedule page -> (home, away). Pages put the winner's score first, or
     sometimes their own, so the W or L decides which score is the page team's."""
@@ -2224,7 +2232,7 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
                 alternatives.append({"feed": house, "link": None})
         video = (home_row or {}).get("links", {}).get("video") or (away_row or {}).get("links", {}).get("video")
         old = prev.get(gid, {})
-        off = off_status(home_row) or off_status(away_row)
+        off = game_off_status(home_row, away_row)
         final = list(g["final"]) if g.get("final") else None
         if not final and not off:
             score = result_score(home_row, True) or result_score(away_row, False)
