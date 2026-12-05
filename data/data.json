@@ -1,9 +1,6 @@
 {
- "fetched_at": "2026-12-05T01:21:01+00:00",
- "errors": [
-  "Utica at Framingham St. feed: Remote end closed connection without response",
-  "Westfield St. at Keene St. feed: Remote end closed connection without response"
- ],
+ "fetched_at": "2026-12-05T01:26:19+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
