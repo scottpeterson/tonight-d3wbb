@@ -1,7 +1,8 @@
 {
- "fetched_at": "2026-12-05T01:15:39+00:00",
+ "fetched_at": "2026-12-05T01:21:01+00:00",
  "errors": [
-  "Berry at Maryville feed: HTTP Error 404: Not Found"
+  "Utica at Framingham St. feed: Remote end closed connection without response",
+  "Westfield St. at Keene St. feed: Remote end closed connection without response"
  ],
  "stale": {},
  "conferences": {
