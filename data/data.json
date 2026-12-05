@@ -1,11 +1,9 @@
 {
- "fetched_at": "2026-12-05T20:07:41+00:00",
+ "fetched_at": "2026-12-05T20:15:30+00:00",
  "errors": [
   "Albion at Olivet feed: not well-formed (invalid token): line 1, column 0",
-  "Westminster (MO) at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')",
-  "Anderson at Transylvania feed: HTTP Error 404: Not Found",
-  "Southern Maine at Western Connecticut St. feed: Remote end closed connection without response",
-  "Maine Presque Isle at Wheaton (MA) feed: Remote end closed connection without response"
+  "Waynesburg at Penn St. Altoona box score: HTTP Error 405: Not Allowed",
+  "Anderson at Transylvania feed: HTTP Error 404: Not Found"
  ],
  "stale": {},
  "conferences": {
