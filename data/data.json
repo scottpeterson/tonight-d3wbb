@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-05T20:51:07+00:00",
+ "fetched_at": "2026-12-05T20:57:59+00:00",
  "errors": [
+  "UW-Platteville at Buena Vista feed: Remote end closed connection without response",
+  "Calvin at Chicago feed: IncompleteRead(16034 bytes read, 154228 more expected)",
   "Waynesburg at Penn St. Altoona box score: HTTP Error 405: Not Allowed",
   "Keuka at Sage feed: not well-formed (invalid token): line 1, column 0",
   "Anderson at Transylvania feed: HTTP Error 404: Not Found"
