@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-05T19:14:28+00:00",
+ "fetched_at": "2026-12-05T19:25:31+00:00",
  "errors": [
-  "Susquehanna at Moravian box score: HTTP Error 405: Not Allowed",
+  "SUNY Delhi at Buffalo St. feed: IncompleteRead(16033 bytes read, 93932 more expected)",
   "Albion at Olivet feed: not well-formed (invalid token): line 1, column 0",
-  "Keuka at Sage box score: HTTP Error 405: Not Allowed",
   "Westminster (MO) at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')",
-  "Anderson at Transylvania feed: HTTP Error 404: Not Found"
+  "Anderson at Transylvania feed: HTTP Error 404: Not Found",
+  "Southern Maine at Western Connecticut St. feed: HTTP Error 500: Internal Server Error"
  ],
  "stale": {},
  "conferences": {
