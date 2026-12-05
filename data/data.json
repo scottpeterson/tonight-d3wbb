@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-05T19:46:50+00:00",
+ "fetched_at": "2026-12-05T19:55:32+00:00",
  "errors": [
-  "Ripon at Lawrence feed: Remote end closed connection without response",
-  "Stevens at Marywood feed: Remote end closed connection without response",
   "Albion at Olivet feed: not well-formed (invalid token): line 1, column 0",
   "Westminster (MO) at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')",
   "Anderson at Transylvania feed: HTTP Error 404: Not Found"
