@@ -1,6 +1,9 @@
 {
- "fetched_at": "2026-12-05T18:09:42+00:00",
- "errors": [],
+ "fetched_at": "2026-12-05T18:22:01+00:00",
+ "errors": [
+  "Albion at Olivet feed: not well-formed (invalid token): line 1, column 0",
+  "Westminster (MO) at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')"
+ ],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
