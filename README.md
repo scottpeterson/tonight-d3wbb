@@ -26,6 +26,7 @@ Live scores for every Division III women's basketball game that counts for the N
 | `tools/make_schools.py` | Rebuilds `data/schools.csv` from `~/projects/d3-bball-npi` (`team_base_websites.csv`, `school_demographics.csv`) |
 | `tools/dispatch_finals.sh`, `tools/com.scottpeterson.tonight-d3wbb-finals.plist` | Start the site's runs by dispatch from the Mac. The schedule is under [Refresh](#refresh). Install with `cp tools/com.scottpeterson.tonight-d3wbb-finals.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.scottpeterson.tonight-d3wbb-finals.plist`. Log in `logs/dispatch.log` |
 | `tools/make_logos.py` | Writes `docs/logos/<slug>.webp` from `logo_thumbs.json` in `~/projects/d3-bball-npi`. GitHub Actions cannot read that repo, so the logos are committed. Rerun it when a school changes its logo or a team joins. A team with no file, such as a D1 or D2 opponent, shows its first letter |
+| `data/hope_boxes.json` | Team totals from every Hope box score on athletics.hope.edu for 2025-26 and 2026-27, keyed by box score URL. `hope_games()` in `fetch_data.py` reads each box score once and adds new ones on nights Hope plays |
 | `data/presto_cache.json` | The Mac's copy of Presto data, written by `fetch_data.py --presto` from the runner clone. It holds every Presto school's schedule rows and the Presto box score pages of games still without a final. It also holds where each Presto short link (`<site>/links/<id>`) redirects. The GitHub runner reads it when a Presto page answers 405. The runner always reads the short links through it |
 | `tools/probe.py`, `.github/workflows/probe.yml` | Print what a GitHub runner gets from a URL with the site's user agent and a browser's: `gh workflow run probe.yml -f urls="URL URL"` |
 | `requirements.txt` | BeautifulSoup, for the Presto schedule templates |
@@ -91,6 +92,10 @@ The browser model tests need `node` on the path and skip without it.
 - The lists read only the lines each slate stores, at most 15 per team per game. They keep a running cut at the fifteenth score.
 - A player with more than one line in a list shows the count beside her name (`line_row()`, keyed by team and name).
 - Every line table shows the class year from `data/rosters.csv`. `tools/make_team_data.py` writes that file from `players.csv`. A line stored before the slates had a class gets it by name at build time.
+
+## Hope against its own seasons
+
+On a night Hope plays, the slate's Hope game carries `hope`: summed box score totals for 2025-26, for 2026-27 before that night, and for both (`hope_section()` in `fetch_data.py`), plus the night's own totals once its box score is posted. The page script computes the rates (`hopeRates()`) and fills the Now column from each feed read: the Sidearm full feed's team `Totals`, or the sum of the box lines for Presto and ESPN feeds. On other nights the section stays hidden. Method and definitions on the page holds the formulas.
 
 ## Data sources
 

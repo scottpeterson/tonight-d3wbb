@@ -143,6 +143,7 @@ table{border-collapse:collapse;width:100%;font-size:var(--fs-md)}caption{text-al
 th,td{padding:var(--s2) var(--s3);border-top:1px solid var(--line);text-align:left;white-space:nowrap}
 thead th{border-top:0;background:var(--surface2);font-weight:600;color:var(--muted)}
 th.num,td.num{text-align:right}td.lead{font-weight:600}
+.hopet tr.grp th{text-align:left;background:var(--surface2);color:var(--muted);font-size:var(--fs-caption)}.hopet td.lead{font-weight:400}.hopet td.now{font-weight:600}.hopet td.num{font-variant-numeric:tabular-nums}
 .sortable th{cursor:pointer;user-select:none}.sortable th::after{content:"";display:inline-block;width:.9em;color:var(--faint)}.sortable th[aria-sort="ascending"]::after{content:"\25B4"}.sortable th[aria-sort="descending"]::after{content:"\25BE"}.sortable th.num::before{content:"";display:inline-block;width:.9em;color:var(--faint)}.sortable th.num[aria-sort="ascending"]::before{content:"\25B4"}.sortable th.num[aria-sort="descending"]::before{content:"\25BE"}.sortable th.num::after{content:none}
 .opinion{margin-top:var(--s6);padding:var(--s4) var(--s5);border-radius:12px;background:var(--gray)}
 .opinion h2{margin:0 0 var(--s2);border:0;padding:0;font-size:var(--fs-h3)}.opinion .note{margin:0 0 var(--s3);font-size:var(--fs-sm);font-weight:600;color:var(--muted)}
@@ -466,6 +467,8 @@ def sections():
     sat = twisty("Key players with no minutes", '<p class="small">Players whose box score on this night shows no minutes. All-Americans and All-Region picks come first, then the players with the most 2026-27 minutes per game, up to 35 in all. '
                  'Minutes, points, rebounds, and assists are 2026-27 averages per game from the last stats update before this night. A game joins when it ends, or at halftime when its feed includes box lines.</p>'
                  + rank_bar("sat") + '<div id="satlist"></div>', count="", open_=False, id_="sat")
+    hope = twisty("Hope against its own seasons", '<p class="small" id="hopegame"></p><p class="small">Now is this game, from the live feed. Vs both is Now minus both seasons together, signed so a positive number is better for Hope. '
+                  'Opp is the opponent. Method and definitions has the formulas.</p><div id="hopetable"></div>', count=None, open_=False, id_="hope", hidden=True)
     sort = ('<div class="sortbar ctl"><span class="seglabel caption"><span id="lbl-sort">Sort</span><span class="checked" id="checked"></span></span>'
             '<div class="seg" role="group" aria-labelledby="lbl-sort">'
             '<button type="button" class="sorter" data-sort="interest">Interest</button><button type="button" class="sorter" data-sort="tipoff">Tipoff</button>'
@@ -486,7 +489,7 @@ def sections():
     board = f'{team_filter}{sort}<p class="empty" id="boardmsg" hidden></p>{groups}'
     how = twisty("Method and definitions", HOW, open_=False, id_="how")
     data = json.dumps(boot, separators=(",", ":")).replace("</", "<\\/")
-    return f'{toolbar}\n{newcomers}\n{topgames}\n{sat}\n{board}\n{season_sections()}\n{how}\n<script id="boot" type="application/json">{data}</script><script>{LIVE_JS}</script>'
+    return f'{toolbar}\n{newcomers}\n{topgames}\n{sat}\n{hope}\n{board}\n{season_sections()}\n{how}\n<script id="boot" type="application/json">{data}</script><script>{LIVE_JS}</script>'
 
 
 # At-large bids in the projected field: 64 minus the AQ teams (field_tags() in fetch_data.py).
@@ -653,6 +656,18 @@ HOW = f"""<dl class="terms">
 <p>An honoree counts even outside her team's top 8 and even with no 2026-27 minutes. A 2025-26 honor follows a player who transferred.</p>
 <p>Under each name is her count of team games in a row with no minutes, this night included. The count goes back only through games whose box score this site read, so it can be short.</p>
 <p>A box score with fewer than 5 players on the floor for a team lists no one from that team. A box line can spell a regular's name another way. So when a line with her last name matches no roster player, she stays off the list.</p>
+</dd>
+<dt>Hope against its own seasons</dt><dd>
+<p>On nights Hope plays, Hope's rates in the game sit next to its season rates. The season numbers come from every Hope box score on athletics.hope.edu. Exhibitions do not count.</p>
+<p>Each season column adds the box score totals first and then takes the rate, so a game with more possessions counts for more.</p>
+<ul>
+<li><b>Effective field goal percentage (eFG%)</b> counts a made three as 1.5 field goals.</li>
+<li><b>Possessions</b> average both teams. A team's count is its field goal attempts minus offensive rebounds, plus turnovers, plus 0.475 times free throw attempts.</li>
+<li><b>Offensive rebound percentage (ORB%)</b> is Hope's part of the rebounds after its own misses.</li>
+<li><b>Defensive rebound percentage (DRB%)</b> is Hope's part of the rebounds after opponent misses.</li>
+<li><b>Opp 3PA share</b> is the opponent's three-point attempts over all its field goal attempts.</li>
+</ul>
+<p>Rebounds and turnovers include the team rows of each box score. This game's numbers come from the live feed's team totals, or the sum of its box lines when the feed has no totals. A feed with no team rows can show slightly fewer rebounds and turnovers than the box score.</p>
 </dd>
 <dt>Season top {SEASON_N} lists</dt><dd>
 <p>Three lists under the games hold the best adjusted game scores since opening night: by any player, by newcomers, and by first-years. They come from every recorded box score. A player with more than one line in a list shows the count beside her name.</p>
@@ -902,18 +917,29 @@ function sidearmLines(full){
   const out={};
   [['H','HomeTeam'],['V','VisitingTeam']].forEach(([side,key])=>{
     const t=(full.Stats||{})[key]||{},people={};(t.Players||[]).forEach(p=>{people[p.PersonId||('#'+p.UniformNumber)]=p;});
-    out[side]=(((t.PlayerGroups||{}).Players||{}).Values||[]).map(v=>{const p=people[v.PersonId]||people['#'+v.Uni]||{};const fg=ma(v.Fgam),ft=ma(v.Ftma);
-      return {first:p.FirstName||'',last:p.LastName||'',abbr:v.Name||'',min:num(v.Minutes),pts:num(v.Points),fgm:fg[0],fga:fg[1],ftm:ft[0],fta:ft[1],
+    out[side]=(((t.PlayerGroups||{}).Players||{}).Values||[]).map(v=>{const p=people[v.PersonId]||people['#'+v.Uni]||{};const fg=ma(v.Fgam),fg3=ma(v.Tpam),ft=ma(v.Ftma);
+      return {first:p.FirstName||'',last:p.LastName||'',abbr:v.Name||'',min:num(v.Minutes),pts:num(v.Points),fgm:fg[0],fga:fg[1],fg3m:fg3[0],fg3a:fg3[1],ftm:ft[0],fta:ft[1],
         oreb:num(v.OffensiveRebounds),dreb:num(v.DefensiveRebounds),reb:num(v.TotalRebounds),ast:num(v.Assists),to:num(v.Turnovers),stl:num(v.Steals),blk:num(v.Blocks),pf:num(v.PersonalFouls)};});
   });
   return out;
+}
+// A Sidearm full feed's team Totals, keyed 'H' and 'V', in the shape of teamTotals().
+function sidearmTotals(full){
+  const out={};
+  [['H','HomeTeam'],['V','VisitingTeam']].forEach(([side,key])=>{
+    const v=((((full.Stats||{})[key]||{}).Totals)||{}).Values;if(!v)return;
+    const fg=ma(v.Fgam),fg3=ma(v.Tpam),ft=ma(v.Ftma);
+    out[side]={fgm:fg[0],fga:fg[1],fg3m:fg3[0],fg3a:fg3[1],ftm:ft[0],fta:ft[1],orb:num(v.OffensiveRebounds),drb:num(v.DefensiveRebounds),
+      to:num(v.Turnovers),stl:num(v.Steals),pts:num(v.Points)};
+  });
+  return out.H&&out.V?out:null;
 }
 function prestoLines(x){
   const out={};
   x.querySelectorAll('team').forEach(t=>{out[t.getAttribute('vh')]=[...t.querySelectorAll('player')].filter(p=>p.getAttribute('code')!=='TM'&&p.querySelector('stats')).map(p=>{
     const a=p.querySelector('stats'),g=k=>num(a.getAttribute(k)),name=p.getAttribute('name')||p.getAttribute('checkname')||'';
     const [last,first]=name.includes(',')?name.split(',').map(s=>s.trim()):[name.split(' ').slice(-1)[0],name.split(' ').slice(0,-1).join(' ')];
-    return {first,last,abbr:name,min:g('min'),pts:g('tp'),fgm:g('fgm'),fga:g('fga'),ftm:g('ftm'),fta:g('fta'),oreb:g('oreb'),dreb:g('dreb'),reb:g('treb'),ast:g('ast'),to:g('to'),stl:g('stl'),blk:g('blk'),pf:g('pf')};
+    return {first,last,abbr:name,min:g('min'),pts:g('tp'),fgm:g('fgm'),fga:g('fga'),fg3m:g('fgm3'),fg3a:g('fga3'),ftm:g('ftm'),fta:g('fta'),oreb:g('oreb'),dreb:g('dreb'),reb:g('treb'),ast:g('ast'),to:g('to'),stl:g('stl'),blk:g('blk'),pf:g('pf')};
   });});
   return out;
 }
@@ -936,8 +962,8 @@ function espnLines(j){
   ((j.boxscore||{}).players||[]).forEach(t=>{
     const b=(t.statistics||[])[0]||{},names=b.names||b.labels||[];
     out[side[t.team.id]||'V']=(b.athletes||[]).filter(a=>(a.stats||[]).length).map(a=>{
-      const v={};names.forEach((n,i)=>{v[n]=a.stats[i];});const fg=ma(v.FG),ft=ma(v.FT),full=a.athlete.displayName||'',sp=full.indexOf(' ');
-      return {first:sp>0?full.slice(0,sp):full,last:sp>0?full.slice(sp+1):'',abbr:a.athlete.shortName||full,min:num(v.MIN),pts:num(v.PTS),fgm:fg[0],fga:fg[1],ftm:ft[0],fta:ft[1],
+      const v={};names.forEach((n,i)=>{v[n]=a.stats[i];});const fg=ma(v.FG),fg3=ma(v['3PT']),ft=ma(v.FT),full=a.athlete.displayName||'',sp=full.indexOf(' ');
+      return {first:sp>0?full.slice(0,sp):full,last:sp>0?full.slice(sp+1):'',abbr:a.athlete.shortName||full,min:num(v.MIN),pts:num(v.PTS),fgm:fg[0],fga:fg[1],fg3m:fg3[0],fg3a:fg3[1],ftm:ft[0],fta:ft[1],
         oreb:num(v.OREB),dreb:num(v.DREB),reb:num(v.REB),ast:num(v.AST),to:num(v.TO),stl:num(v.STL),blk:num(v.BLK),pf:num(v.PF)};});
   });
   return out;
@@ -964,7 +990,7 @@ async function readFeed(g,full){
     // Some crews never set IsComplete (Butler, 2026-10-28). The clock at 0:00 in the last period with no tie is a final.
     const complete=!!G.IsComplete||(period>=regulation&&G.ClockSeconds===0&&num(G.HomeTeam.Score)!==num(G.VisitingTeam.Score));
     s={home:num(G.HomeTeam.Score),away:num(G.VisitingTeam.Score),sides:{H:{name:G.HomeTeam.Name,id:G.HomeTeam.Id},V:{name:G.VisitingTeam.Name,id:G.VisitingTeam.Id}},complete,period,regulation,
-       progress:complete?1:progressOf(period,clock,regulation),status:statusText(period,clock,regulation),lines:full?sidearmLines(j):null};
+       progress:complete?1:progressOf(period,clock,regulation),status:statusText(period,clock,regulation),lines:full?sidearmLines(j):null,totals:full?sidearmTotals(j):null};
   }else{
     const x=new DOMParser().parseFromString(await r.text(),'application/xml');
     const venue=x.querySelector('venue'),st=x.querySelector('status'),rules=x.querySelector('rules');
@@ -979,7 +1005,7 @@ async function readFeed(g,full){
   }
   if(f.type!=='espn'&&!feedIsGame(g,s)){if(otherGame(g,s))g.st.other=true;return null;}
   // The stat crew's home side can differ from the schedule's, and so can its labels; flip when the evidence says so.
-  if(orientFit(g,s,true)>orientFit(g,s,false)){[s.home,s.away]=[s.away,s.home];if(s.lines)s.lines={H:s.lines.V||[],V:s.lines.H||[]};}
+  if(orientFit(g,s,true)>orientFit(g,s,false)){[s.home,s.away]=[s.away,s.home];if(s.lines)s.lines={H:s.lines.V||[],V:s.lines.H||[]};if(s.totals)s.totals={H:s.totals.V,V:s.totals.H};}
   return s;
 }
 
@@ -1049,7 +1075,7 @@ function newcomerLines(g,s,when){
 // ---------- state
 function initState(g){
   const st={wp:g.pregame_wp,progress:0,live:false,final:false,score:null,status:null,finalRead:!!g.box_read,nc:(g.newcomer_games||[]).map(x=>Object.assign({when:'final'},x)),
-    top:(g.top_lines||[]).map(x=>Object.assign({when:'final'},x)),sat:(g.sat||[]).map(x=>Object.assign({when:'final'},x))};
+    top:(g.top_lines||[]).map(x=>Object.assign({when:'final'},x)),sat:(g.sat||[]).map(x=>Object.assign({when:'final'},x)),hope:null};
   // A final this browser read from the feed counts until the slate has one: the feed moves on to the host's next game,
   // and a reload must not put a finished game back under Not started.
   const possible=canBeFinal(g),slateFinal=possible?g.final:null,seenFinal=slateFinal||!possible?null:remembered()[g.id];
@@ -1127,12 +1153,14 @@ async function check(g){
     const lead=s.home-s.away;
     st.wp=s.complete?(lead>0?1:lead<0?0:0.5):winProb(g,lead,s.progress);
     st.status=s.complete?'Final'+(s.period>s.regulation?' (OT)':''):s.status;
+    if(g.hope&&(s.totals||s.lines))st.hope=gameTotals(s);
     if(s.lines&&!s.complete)readBox(g,s,'live');
     if(s.complete){
       st.final=true;st.live=false;remember(g.id,st.score,st.status);
       if(!st.finalRead){
         let full=s;if(g.feed.type!=='presto'&&!s.lines){try{full=await readFeed(g,true)||s;}catch(e){}}
         st.finalRead=true;readBox(g,full,'final');
+        if(g.hope&&(full.totals||full.lines))st.hope=gameTotals(full);
       }
     }
   }
@@ -1388,6 +1416,7 @@ function renderNewcomers(){
   renderLines('nc','#newcomers',nc,'Newcomer lines appear here once box scores for this night come in.');
   renderLines('top','#topgames',top,'The best game scores appear here once box scores for this night come in.');
   renderSat();
+  renderHope();
 }
 // The SAT_N regulars with the most minutes per game who did not play on this night, under the same rank cut.
 const SAT_N=35;
@@ -1414,6 +1443,59 @@ function renderSat(){
       '<td class="lead gm">'+esc(g.away)+' at '+esc(g.home)+'<span class="reason">'+(x.when==='live'?'Live, '+esc(g.st.status||''):'Final')+'</span></td></tr>';}).join('');
   $('#satlist').innerHTML='<div class="tablewrap"><table class="nc sat sortable">'+SAT_HEAD+'<tbody>'+rows+'</tbody></table></div>';
   if(window.bindSort)$('#satlist').querySelectorAll('table.sortable').forEach(window.bindSort);
+}
+
+// ---------- Hope against its own seasons. hope_section() in fetch_data.py sends Hope's summed box score totals for
+// 2025-26, 2026-27 before this night, and both; this game's totals come from its feed, or from its box score.
+const HOPE='Hope',FTA_COEF=0.475;
+function teamTotals(lines){
+  const t={fgm:0,fga:0,fg3m:0,fg3a:0,ftm:0,fta:0,orb:0,drb:0,to:0,stl:0,pts:0};
+  (lines||[]).forEach(p=>{t.fgm+=p.fgm;t.fga+=p.fga;t.fg3m+=p.fg3m||0;t.fg3a+=p.fg3a||0;t.ftm+=p.ftm;t.fta+=p.fta;
+    t.orb+=p.oreb;t.drb+=p.dreb;t.to+=p.to;t.stl+=p.stl;t.pts+=p.pts;});
+  return t;
+}
+// {H, V} team totals from one feed read: the feed's team Totals when it has them, else the sum of its box lines.
+function gameTotals(s){return s.totals||{H:teamTotals((s.lines||{}).H),V:teamTotals((s.lines||{}).V)};}
+// Each row: label, rate from Hope's (h) and the opponent's (o) totals, and +1 when a higher rate is better for Hope.
+const pct=(a,b)=>b>0?a/b*100:null;  // a share of b, out of 100; null when b is 0
+// The first three rows are Hope's offense and the rest its defense.
+const HOPE_ROWS=[
+  ['eFG%',(h)=>pct(h.fgm+0.5*h.fg3m,h.fga),1],
+  ['Turnovers per 100',(h,o,p)=>pct(h.to,p),-1],
+  ['ORB%',(h,o)=>pct(h.orb,h.orb+o.drb),1],
+  ['Opp eFG%',(h,o)=>pct(o.fgm+0.5*o.fg3m,o.fga),-1],
+  ['Opp turnovers per 100',(h,o,p)=>pct(o.to,p),1],
+  ['DRB%',(h,o)=>pct(h.drb,h.drb+o.orb),1],
+  ['Opp 3P%',(h,o)=>pct(o.fg3m,o.fg3a),-1],
+  ['Opp 3PA share',(h,o)=>pct(o.fg3a,o.fga),-1],
+  ['Steals per 100',(h,o,p)=>pct(h.stl,p),1],
+];
+// Possessions average both teams: FGA minus ORB plus turnovers plus 0.475 times FTA.
+function hopeRates(h,o){
+  const poss=(h.fga-h.orb+h.to+FTA_COEF*h.fta+o.fga-o.orb+o.to+FTA_COEF*o.fta)/2;
+  return HOPE_ROWS.map(([label,f,dir])=>{const v=f(h,o,poss);return {label,dir,v:v==null||isNaN(v)?null:v};});
+}
+const HOPE_COLS=[['2025-26','2025-26'],['2026-27','2026-27'],['both','Both']];
+function renderHope(){
+  const d=$('#hope'),g=games.find(x=>x.hope&&(x.home===HOPE||x.away===HOPE));
+  d.hidden=!g;if(!g)return;
+  const side=g.home===HOPE?'H':'V',other=side==='H'?'V':'H',base=g.hope.base||{};
+  const now=g.st.hope?{hope:g.st.hope[side],opp:g.st.hope[other]}:g.hope.game;
+  const cols=HOPE_COLS.filter(([k])=>base[k]).map(([k,label])=>({label,rates:hopeRates(base[k].hope,base[k].opp)}));
+  const n=k=>base[k]?base[k].n:0;
+  const live=now&&now.hope.fga>0?hopeRates(now.hope,now.opp):null,ref=base.both?hopeRates(base.both.hope,base.both.opp):null;
+  const f=v=>v==null?'-':v.toFixed(1),signed=v=>v==null?'-':(v>0?'+':v<0?'\u2212':'')+Math.abs(v).toFixed(1);
+  const opp=side==='H'?g.away:g.home,state=g.st.final?'final':g.st.live?(g.st.status||'live'):'not started';
+  $('#hopegame').textContent=(side==='H'?opp+' at Hope':'Hope at '+opp)+', '+state+'. The season columns hold '+n('2025-26')+' games in 2025-26 and '+n('2026-27')+' in 2026-27 before this game.';
+  const head='<thead><tr><th class="lead">Stat</th><th class="num">Now</th><th class="num">Vs both</th>'+
+    cols.map(c=>'<th class="num">'+esc(c.label)+'</th>').join('')+'</tr></thead>';
+  const span=cols.length+3,group=t=>'<tr class="grp"><th class="lead" colspan="'+span+'" scope="colgroup">'+t+'</th></tr>';
+  const rows=HOPE_ROWS.map((r,i)=>{
+    const v=live?live[i].v:null,diff=v!=null&&ref&&ref[i].v!=null?(v-ref[i].v)*r[2]:null;
+    return '<tr><td class="lead">'+esc(r[0])+'</td><td class="num now">'+f(v)+'</td><td class="num">'+signed(diff)+'</td>'+
+      cols.map(c=>'<td class="num">'+f(c.rates[i].v)+'</td>').join('')+'</tr>';});
+  rows.splice(3,0,group('Defense'));rows.unshift(group('Offense'));
+  $('#hopetable').innerHTML='<div class="tablewrap"><table class="hopet">'+head+'<tbody>'+rows.join('')+'</tbody></table></div>';
 }
 
 // ---------- nights

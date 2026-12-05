@@ -1633,6 +1633,88 @@ def presto_lines(root):
 BOX_COLUMNS = {"MIN": "min", "PTS": "pts", "REB": "reb", "A": "ast", "AST": "ast", "TO": "to", "STL": "stl", "BLK": "blk", "PF": "pf"}
 
 
+HOPE = "Hope"
+HOPE_SCHEDULES = {
+    "2025-26": "https://athletics.hope.edu/sports/womens-basketball/schedule/2025-26",
+    "2026-27": "https://athletics.hope.edu/sports/womens-basketball/schedule/2026-27",
+}
+TOTAL_KEYS = ("fgm", "fga", "fg3m", "fg3a", "ftm", "fta", "orb", "drb", "to", "stl", "pts")
+
+
+def box_totals(page):
+    """The Totals row of each team on a Sidearm box score page, keyed 'V' and 'H' like sidearm_box, each with the
+    team's name. The Totals row includes team rebounds and team turnovers. None when the page lacks the rows."""
+    box = sidearm_box(page)
+    if not box:
+        return None
+    soup = BeautifulSoup(page, "html.parser")
+    tables = [t for t in soup.select("table.overall-stats") if t.select_one("thead") and "Player" in t.select_one("thead").get_text()][:2]
+    out = {"date": box["date"]}
+    for side, table in zip(("V", "H"), tables):
+        heads = [c.get_text(" ", strip=True) for c in table.select("thead tr")[-1].find_all(["th", "td"])]
+        foot = next((r for r in table.select("tfoot tr") if "Totals" in r.get_text()), None)
+        if foot is None:
+            return None
+        v = {h: c.get_text(strip=True) for h, c in zip(heads, foot.find_all(["th", "td"]))}
+        fgm, fga = made_attempted(v.get("FG", ""))
+        fg3m, fg3a = made_attempted(v.get("3PT", ""))
+        ftm, fta = made_attempted(v.get("FT", ""))
+        orb, drb = made_attempted(v.get("ORB-DRB", ""))
+        out[side] = {"name": box["sides"][side]["name"], "fgm": fgm, "fga": fga, "fg3m": fg3m, "fg3a": fg3a, "ftm": ftm,
+                     "fta": fta, "orb": orb, "drb": drb, "to": num(v.get("TO", "")), "stl": num(v.get("STL", "")),
+                     "pts": num(v.get("PTS", ""))}
+    return out
+
+
+def hope_games(cache_path=None):
+    """Hope's box score totals for 2025-26 and 2026-27, from athletics.hope.edu, as
+    [{'season', 'date' (ISO), 'url', 'hope': totals, 'opp': totals}]. Exhibitions stay out. Each box score is read once
+    and kept in data/hope_boxes.json."""
+    cache_path = cache_path or DATA / "hope_boxes.json"
+    cache = read_json(cache_path, {})
+    games = []
+    for season, url in HOPE_SCHEDULES.items():
+        for r in sidearm_rows(url, "America/New_York"):
+            link = (r.get("links") or {}).get("boxscore")
+            if not link or r.get("exhibition"):
+                continue
+            if link not in cache:
+                try:
+                    totals = box_totals(get(link))
+                except FETCH_ERRORS:
+                    continue
+                if not totals:
+                    continue
+                cache[link] = totals
+            t = cache[link]
+            side = next((k for k in ("H", "V") if t[k]["name"] == HOPE), None)
+            if side is None or not t.get("date"):
+                continue
+            m, d, y = (int(x) for x in t["date"].split("/"))
+            games.append({"season": season, "date": date(y, m, d).isoformat(), "url": link,
+                          "hope": t[side], "opp": t["V" if side == "H" else "H"]})
+    cache_path.write_text(json.dumps(cache, indent=1))
+    return games
+
+
+def sum_totals(rows):
+    return {k: sum(r[k] for r in rows) for k in TOTAL_KEYS}
+
+
+def hope_section(day, games):
+    """The Hope comparison for a slate game on `day`: summed totals for 2025-26, 2026-27 before `day`, and both, plus
+    this game's totals once its box score is posted."""
+    groups = {
+        "2025-26": [g for g in games if g["season"] == "2025-26"],
+        "2026-27": [g for g in games if g["season"] == "2026-27" and g["date"] < day.isoformat()],
+    }
+    groups["both"] = groups["2025-26"] + groups["2026-27"]
+    base = {k: {"n": len(v), "hope": sum_totals([g["hope"] for g in v]), "opp": sum_totals([g["opp"] for g in v])}
+            for k, v in groups.items() if v}
+    today = next((g for g in games if g["date"] == day.isoformat()), None)
+    return {"base": base, "game": {"hope": today["hope"], "opp": today["opp"]} if today else None}
+
+
 def sidearm_box(page):
     """A Sidearm box score page as {'date': 'M/D/YYYY', 'sides': {...}, 'score': {...}, 'lines': {...}}, keyed 'V' and
     'H' like a feed. None when the page lacks two player tables. The page lists the visiting team first.
@@ -2517,6 +2599,7 @@ def collect(previous):
     resolve = opponent_resolver(schools, members)
     out["notes"] = []
     placed = place_games(games, window, pages, resolve, out["notes"])
+    hope = None  # Hope's box score totals, read once when the window holds a Hope game
     for d in window:
         hub = listing("Sidearm hub", hub_games, d)
         known = placed[d]
@@ -2529,6 +2612,15 @@ def collect(previous):
                             with_streaks(regulars, team_history(d)))
         for g in slate["games"]:
             g["home_def"], g["away_def"] = defense.get(g["home"]), defense.get(g["away"])
+            if HOPE in (g["home"], g["away"]) and g.get("division") is None:
+                if hope is None:
+                    try:
+                        hope = hope_games()
+                    except (*FETCH_ERRORS, ValueError, KeyError) as exc:
+                        out["errors"].append(f"Hope box scores: {exc!r}")
+                        hope = []
+                if hope:
+                    g["hope"] = hope_section(d, hope)
         path.write_text(json.dumps(slate, separators=(",", ":")))
     restamp_defense(defense, {d.isoformat() for d in window})
     stamp_records(d3_games)
