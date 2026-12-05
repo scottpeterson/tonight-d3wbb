@@ -1,7 +1,6 @@
 {
- "fetched_at": "2026-12-05T00:41:40+00:00",
+ "fetched_at": "2026-12-05T00:46:51+00:00",
  "errors": [
-  "Westfield St. at Keene St. feed: Remote end closed connection without response",
   "Berry at Maryville feed: HTTP Error 404: Not Found"
  ],
  "stale": {},
