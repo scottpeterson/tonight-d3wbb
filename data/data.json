@@ -1,7 +1,7 @@
 {
- "fetched_at": "2026-12-05T23:02:38+00:00",
+ "fetched_at": "2026-12-05T23:08:06+00:00",
  "errors": [
-  "Caltech at Cal Lutheran feed: Remote end closed connection without response",
+  "Chapman at Claremont-Mudd-Scripps feed: IncompleteRead(16034 bytes read, 149486 more expected)",
   "Anderson at Transylvania feed: HTTP Error 404: Not Found"
  ],
  "stale": {},
