@@ -1145,5 +1145,36 @@
    "stl": 4,
    "pts": 59
   }
+ },
+ "https://athletics.hope.edu/sports/womens-basketball/stats/2026-27/saint-marys-college-in-/boxscore/18672": {
+  "date": "12/5/2026",
+  "V": {
+   "name": "St. Mary's (IN)",
+   "fgm": 14,
+   "fga": 52,
+   "fg3m": 4,
+   "fg3a": 24,
+   "ftm": 8,
+   "fta": 19,
+   "orb": 15,
+   "drb": 23,
+   "to": 23,
+   "stl": 7,
+   "pts": 40
+  },
+  "H": {
+   "name": "Hope",
+   "fgm": 29,
+   "fga": 63,
+   "fg3m": 11,
+   "fg3a": 27,
+   "ftm": 7,
+   "fta": 12,
+   "orb": 13,
+   "drb": 30,
+   "to": 12,
+   "stl": 16,
+   "pts": 76
+  }
  }
 }
