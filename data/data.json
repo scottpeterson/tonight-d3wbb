@@ -1,7 +1,7 @@
 {
- "fetched_at": "2026-12-06T19:13:59+00:00",
+ "fetched_at": "2026-12-06T19:19:20+00:00",
  "errors": [
-  "Sewanee at Maryville feed: HTTP Error 404: Not Found"
+  "Millsaps at Oglethorpe feed: Remote end closed connection without response"
  ],
  "stale": {},
  "conferences": {
