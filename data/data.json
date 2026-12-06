@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-06T01:12:28+00:00",
- "errors": [],
+ "fetched_at": "2026-12-06T01:17:35+00:00",
+ "errors": [
+  "George Fox at Pacific Lutheran feed: IncompleteRead(16035 bytes read, 51976 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
