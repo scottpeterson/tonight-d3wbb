@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-06T01:41:48+00:00",
- "errors": [
-  "Linfield at Whitworth feed: IncompleteRead(16033 bytes read, 137369 more expected)"
- ],
+ "fetched_at": "2026-12-06T01:51:16+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
