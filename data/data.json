@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-05T23:55:59+00:00",
- "errors": [
-  "Anderson at Transylvania feed: HTTP Error 404: Not Found"
- ],
+ "fetched_at": "2026-12-06T00:01:07+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
