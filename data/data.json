@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-08T23:14:29+00:00",
- "errors": [],
+ "fetched_at": "2026-12-08T23:23:52+00:00",
+ "errors": [
+  "Gwynedd Mercy at Penn St. Harrisburg feed: IncompleteRead(16034 bytes read, 109969 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
