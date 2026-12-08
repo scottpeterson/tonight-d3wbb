@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-08T02:39:38+00:00",
- "errors": [
-  "Schreiner at Trinity (TX) feed: HTTP Error 404: Not Found"
- ],
+ "fetched_at": "2026-12-08T02:45:01+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
