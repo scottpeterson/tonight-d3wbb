@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-09T02:27:29+00:00",
- "errors": [
-  "Mt. St. Mary at Yeshiva feed: IncompleteRead(97953 bytes read, 124947 more expected)"
- ],
+ "fetched_at": "2026-12-09T02:32:37+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
