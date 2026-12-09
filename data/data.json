@@ -1,9 +1,6 @@
 {
- "fetched_at": "2026-12-09T01:53:04+00:00",
- "errors": [
-  "Greenville at WashU feed: IncompleteRead(16033 bytes read, 162558 more expected)",
-  "Mt. St. Mary at Yeshiva feed: IncompleteRead(16033 bytes read, 156632 more expected)"
- ],
+ "fetched_at": "2026-12-09T01:58:13+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
