@@ -1,12 +1,6 @@
 {
- "fetched_at": "2026-12-09T22:43:37+00:00",
- "errors": [
-  "Huntingdon schedule: HTTP Error 405: Not Allowed",
-  "Rutgers-Newark at Montclair St. feed: IncompleteRead(16034 bytes read, 75555 more expected)",
-  "Rowan at Stockton feed: IncompleteRead(16034 bytes read, 71928 more expected)",
-  "Keene St. at UMass Boston feed: IncompleteRead(16033 bytes read, 130030 more expected)",
-  "VTSU Lyndon at VTSU Castleton feed: IncompleteRead(16035 bytes read, 62454 more expected)"
- ],
+ "fetched_at": "2026-12-09T22:47:12+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
