@@ -1,6 +1,11 @@
 {
- "fetched_at": "2026-12-10T02:09:20+00:00",
- "errors": [],
+ "fetched_at": "2026-12-10T02:14:32+00:00",
+ "errors": [
+  "Concordia (IL) at Dominican feed: IncompleteRead(16034 bytes read, 180485 more expected)",
+  "Millikin at North Central (IL) feed: IncompleteRead(16034 bytes read, 221229 more expected)",
+  "Augsburg at St. Benedict feed: IncompleteRead(16034 bytes read, 198782 more expected)",
+  "Concordia (MN) at St. Olaf feed: IncompleteRead(48801 bytes read, 95892 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
