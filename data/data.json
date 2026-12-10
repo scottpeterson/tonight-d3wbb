@@ -1,12 +1,6 @@
 {
- "fetched_at": "2026-12-10T02:19:34+00:00",
- "errors": [
-  "North Park at Carthage feed: Remote end closed connection without response",
-  "Concordia (IL) at Dominican feed: Remote end closed connection without response",
-  "Augsburg at St. Benedict feed: IncompleteRead(16033 bytes read, 209473 more expected)",
-  "Macalester at St. Catherine feed: Remote end closed connection without response",
-  "UW-River Falls at Wartburg feed: IncompleteRead(16033 bytes read, 214683 more expected)"
- ],
+ "fetched_at": "2026-12-10T02:28:27+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
