@@ -1,6 +1,10 @@
 {
- "fetched_at": "2026-12-10T00:05:11+00:00",
- "errors": [],
+ "fetched_at": "2026-12-10T00:10:55+00:00",
+ "errors": [
+  "Penn St. Abington at Haverford feed: Remote end closed connection without response",
+  "Muhlenberg at Lancaster Bible feed: IncompleteRead(48802 bytes read, 23507 more expected)",
+  "Endicott at MIT feed: IncompleteRead(48802 bytes read, 25661 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
