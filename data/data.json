@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-10T00:31:46+00:00",
- "errors": [
-  "Kalamazoo at Hope feed: IncompleteRead(16034 bytes read, 106891 more expected)"
- ],
+ "fetched_at": "2026-12-10T00:37:27+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
