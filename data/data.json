@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-10T02:33:37+00:00",
- "errors": [],
+ "fetched_at": "2026-12-10T02:38:48+00:00",
+ "errors": [
+  "Aurora at Benedictine feed: Remote end closed connection without response"
+ ],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
