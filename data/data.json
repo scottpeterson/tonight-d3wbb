@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-11T01:26:01+00:00",
- "errors": [],
+ "fetched_at": "2026-12-11T01:35:27+00:00",
+ "errors": [
+  "St. Joseph's Long Island at Merchant Marine feed: HTTP Error 500: Internal Server Error"
+ ],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
