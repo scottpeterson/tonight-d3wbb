@@ -1,0 +1,29 @@
+{
+ "boxes": {
+  "curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml": {
+   "at": "2026-12-11T23:43:43+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 33,
+     "V": 23
+    },
+    "sides": {
+     "H": {
+      "name": "Curry"
+     },
+     "V": {
+      "name": "Fitchburg St."
+     }
+    },
+    "status": "01:53 Q2"
+   },
+   "source": "presto",
+   "url": "https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml"
+  }
+ }
+}
