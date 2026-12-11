@@ -1176,5 +1176,36 @@
    "stl": 16,
    "pts": 76
   }
+ },
+ "https://athletics.hope.edu/sports/womens-basketball/stats/2026-27/kalamazoo-college/boxscore/18673": {
+  "date": "12/9/2026",
+  "V": {
+   "name": "Kalamazoo",
+   "fgm": 20,
+   "fga": 61,
+   "fg3m": 6,
+   "fg3a": 22,
+   "ftm": 7,
+   "fta": 7,
+   "orb": 8,
+   "drb": 23,
+   "to": 21,
+   "stl": 7,
+   "pts": 53
+  },
+  "H": {
+   "name": "Hope",
+   "fgm": 31,
+   "fga": 66,
+   "fg3m": 11,
+   "fg3a": 25,
+   "ftm": 14,
+   "fta": 16,
+   "orb": 12,
+   "drb": 32,
+   "to": 16,
+   "stl": 12,
+   "pts": 87
+  }
  }
 }
