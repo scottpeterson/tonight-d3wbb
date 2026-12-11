@@ -9,6 +9,11 @@
 const READ_MS = 60 * 1000;
 const RELOAD_MS = 3 * 60 * 1000;
 const STATBROADCAST = location.hostname === 'stats.statbroadcast.com';
+// tools/open_game_tabs.py tags the tabs it opens. Those close when the game is complete, or after AUTO_MS.
+const AUTO = location.hash === '#tonight-auto';
+const AUTO_MS = 4 * 60 * 60 * 1000;
+const opened = Number(sessionStorage.getItem('tonight-opened')) || Date.now();
+sessionStorage.setItem('tonight-opened', String(opened));
 let timer = null;
 let reload = null;
 
@@ -22,7 +27,9 @@ function read() {
     } else if (answer.complete) {
       clearInterval(timer);
       clearTimeout(reload);
+      if (AUTO) chrome.runtime.sendMessage({close: true});
     }
+    if (AUTO && Date.now() - opened > AUTO_MS) chrome.runtime.sendMessage({close: true});
   });
 }
 

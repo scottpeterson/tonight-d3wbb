@@ -268,18 +268,19 @@ Presto feeds:
 Presto and StatBroadcast refuse scripted requests but serve Scott's own Chrome. So an extension in Scott's Chrome sends each open box score tab to a receiver on the Mac.
 
 1. `tools/chrome_reader/content.js` runs on Presto box score pages (`*/sports/wbkb/*/boxscores/*`) and StatBroadcast game pages (`stats.statbroadcast.com/broadcast/?id=<event>`). Every minute it sends the tab's address and title. It adds the page HTML for Presto and the page text for StatBroadcast. Older Presto templates do not update in place, so it reloads a Presto tab every 3 minutes. It stops once the receiver says the game is complete.
-2. `tools/chrome_receiver.py` listens on `127.0.0.1:8787`. It parses Presto pages with `presto_box()` and StatBroadcast pages with `statbroadcast_box()`, then writes `logs/chrome_reads.json`. It takes a read only with the `X-Tonight-Reader` header and a JSON body. A web page cannot send both to another address. launchd runs the receiver at login. Log in `logs/reader.log`.
-3. `tools/dispatch_finals.sh` copies the file into the runner clone and pushes it with the Presto cache every 5 minutes.
-4. `cached_box()` takes the newer of the Mac's copy and the Chrome read of a Presto page. `statbroadcast_read()` finds the read of a StatBroadcast game by its event id. When the card links a StatBroadcast schedule page, it matches both team names. The finals pass turns a read in progress into a snapshot and a final into the game's score. The box score page still gives the player lines later.
-5. A read in progress counts for 15 minutes (`CHROME_LIVE`), and a final at any age. With no read, a game shows what it showed before: the Mac's Presto copy, or "stats on StatBroadcast".
-6. The Mac's Presto passes skip a box score that Chrome read in the last 5 minutes.
+2. `tools/chrome_receiver.py` listens on `127.0.0.1:8787`. It parses Presto pages with `presto_box()`, or with `presto_live_box()` while Presto serves its live view, and StatBroadcast pages with `statbroadcast_box()`. Then it writes `logs/chrome_reads.json`. It takes a read only with the `X-Tonight-Reader` header and a JSON body. A web page cannot send both to another address. launchd runs the receiver at login. Log in `logs/reader.log`. The last page that gave no box is in `logs/last_no_box.html`.
+3. Every 5 minutes, `tools/dispatch_finals.sh` runs `tools/open_game_tabs.py`. That script opens a Chrome tab for a game in progress with no score from the last 10 minutes. The game must have tipped off less than 4 hours ago, and its card must link a Presto box score or a StatBroadcast game page. It opens each page once a night. Those tabs end in `#tonight-auto`, and the extension closes them when the game is complete or after 4 hours. `logs/opened_tabs.json` lists the pages it opened.
+4. `tools/dispatch_finals.sh` copies the file into the runner clone and pushes it with the Presto cache every 5 minutes.
+5. `cached_box()` takes a final first, then the newer of the Mac's copy and the Chrome read of a Presto page. `statbroadcast_read()` finds the read of a StatBroadcast game by its event id. When the card links a StatBroadcast schedule page, it matches both team names. The finals pass turns a read in progress into a snapshot and a final into the game's score. The box score page still gives the player lines later.
+6. A read in progress counts for 15 minutes (`CHROME_LIVE`), and a final at any age. With no read, a game shows what it showed before: the Mac's Presto copy, or "stats on StatBroadcast".
+7. The Mac's Presto passes skip a box score that Chrome read with player lines in the last 5 minutes. A read of Presto's live view has the score only, so the passes still read that page.
 
 Setup, once:
 
 1. In Chrome, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and pick `tools/chrome_reader`.
 2. Install the receiver: `cp tools/com.scottpeterson.tonight-d3wbb-reader.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.scottpeterson.tonight-d3wbb-reader.plist`.
 
-On a game night, open each game's Presto box score or StatBroadcast page in a Chrome tab, and pass any challenge the site shows. Leave the tabs open until the games end.
+On a game night, keep Chrome running. When a tab that `open_game_tabs.py` opened shows a challenge, pass it. After a change to `tools/chrome_reader`, click the reload button on the extension's card in `chrome://extensions`.
 
 ### In the browser
 

@@ -12,6 +12,8 @@
 #   CloudFront refuses to GitHub's runners (`fetch_data.py --presto`). Then it pushes data/presto_cache.json.
 # - It also copies logs/chrome_reads.json, the box scores read from Presto and StatBroadcast tabs in Scott's Chrome
 #   (tools/chrome_receiver.py), into the runner clone as data/chrome_reads.json and pushes it with the cache.
+# - Before the Presto reads, tools/open_game_tabs.py opens a Chrome tab for each game in progress that has no
+#   fresh score and a Presto or StatBroadcast link.
 set -u
 GH=/opt/homebrew/bin/gh
 UV=/Users/scottpeterson/.local/bin/uv
@@ -120,6 +122,7 @@ if [ -d "$RUNNER/.git" ]; then
   cd "$RUNNER" || exit 1
   git pull -q --rebase origin main || { echo "$(date -u '+%F %T') runner clone: pull failed"; exit 1; }
   copy_reads
+  "$UV" run --quiet --with beautifulsoup4 python3 "$(dirname "$READS")/../tools/open_game_tabs.py" "$RUNNER" 2>&1 | tail -5
   "$UV" run --quiet --with beautifulsoup4 python3 fetch_data.py --presto-live 2>&1 | tail -3
   push_cache " (live)"
   dispatch

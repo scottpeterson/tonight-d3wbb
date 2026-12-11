@@ -1,0 +1,89 @@
+"""Open the box score page of each game in progress that has no fresh score, in Scott's Chrome.
+
+tools/dispatch_finals.sh runs this every 5 minutes after it pulls the runner clone. The extension in
+tools/chrome_reader then reads each page, and tools/chrome_receiver.py stores the reads.
+
+A game gets a tab when all of these are true:
+
+- It tipped off less than 4 hours ago.
+- The slate shows neither a final nor a postponement for it.
+- Its card links a Presto box score or a StatBroadcast game page. The extension reads only those.
+- The slate has no snapshot from the last FRESH minutes, and Chrome has no read of the page from the last FRESH minutes.
+- This script did not open the page before. If Scott closes a tab, it stays closed.
+
+Each URL ends in #tonight-auto. The extension closes a tab with that tag when the receiver says the game is
+complete, and after 4 hours in any case. Tabs that Scott opens himself stay open.
+
+Usage: open_game_tabs.py <runner clone>
+"""
+
+import datetime
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import fetch_data as f
+
+LOGS = Path(__file__).resolve().parent.parent / "logs"
+READS = LOGS / "chrome_reads.json"
+OPENED = LOGS / "opened_tabs.json"
+FRESH = datetime.timedelta(minutes=10)
+WINDOW = datetime.timedelta(hours=4)
+TAG = "#tonight-auto"
+
+
+def readable(url):
+    """True for a page the extension reads: a Presto box score or a StatBroadcast game page."""
+    return bool(url) and ("stats.statbroadcast.com/broadcast/" in url and "id=" in url or bool(f.presto_box_date(url)))
+
+
+def to_open(games, reads, opened, now):
+    """The URLs to open for these slate games, given Chrome's reads and the pages opened before."""
+    out = []
+    for g in games:
+        if g.get("final") or g.get("off") or not g.get("tip"):
+            continue
+        tip = datetime.datetime.fromisoformat(g["tip"].replace("Z", "+00:00"))
+        if not tip <= now <= tip + WINDOW:
+            continue
+        url = next((u for u in (g.get("link"), g.get("boxscore")) if readable(u)), None)
+        if not url or f.page_key(url) in opened:
+            continue
+        snap = g.get("snapshot") or {}
+        if snap.get("at") and now - datetime.datetime.fromisoformat(snap["at"]) < FRESH:
+            continue
+        read = reads.get(f.page_key(url))
+        if read and now - datetime.datetime.fromisoformat(read["at"]) < FRESH:
+            continue
+        out.append(url)
+    return out
+
+
+def load(path, default):
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def main():
+    runner = Path(sys.argv[1])
+    now = datetime.datetime.now(datetime.UTC)
+    today = now.astimezone(f.EASTERN).date()
+    games = []
+    for day in (today - datetime.timedelta(days=1), today):
+        games += load(runner / "data" / "slates" / f"{day}.json", {}).get("games", [])
+    reads = load(READS, {}).get("boxes", {})
+    opened = {k: v for k, v in load(OPENED, {}).items()
+              if now - datetime.datetime.fromisoformat(v) < datetime.timedelta(days=2)}
+    for url in to_open(games, reads, opened, now):
+        subprocess.run(["/usr/bin/open", "-g", "-a", "Google Chrome", url.split("#")[0] + TAG], check=False)
+        opened[f.page_key(url)] = now.isoformat(timespec="seconds")
+        print(f"{now:%F %T} opened {url}")
+    OPENED.write_text(json.dumps(opened, indent=1, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
