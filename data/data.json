@@ -1,6 +1,11 @@
 {
- "fetched_at": "2026-12-11T22:55:02+00:00",
- "errors": [],
+ "fetched_at": "2026-12-11T23:05:30+00:00",
+ "errors": [
+  "SUNY Morrisville at Buffalo St. feed: IncompleteRead(16033 bytes read, 142981 more expected)",
+  "Penn St. Berks at Cairn feed: Remote end closed connection without response",
+  "Oswego St. at Fredonia St. feed: IncompleteRead(16034 bytes read, 118484 more expected)",
+  "Hamilton at Union feed: IncompleteRead(16034 bytes read, 199336 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
