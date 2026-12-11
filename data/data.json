@@ -1,7 +1,7 @@
 {
- "fetched_at": "2026-12-11T23:40:48+00:00",
+ "fetched_at": "2026-12-11T23:50:27+00:00",
  "errors": [
-  "LeTourneau at Centenary (LA) box score: HTTP Error 405: Not Allowed"
+  "LeTourneau at Centenary (LA) box score: HTTP Error 403: Forbidden"
  ],
  "stale": {},
  "conferences": {
