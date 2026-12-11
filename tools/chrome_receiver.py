@@ -1,0 +1,111 @@
+"""Receive box score reads from the Chrome extension in tools/chrome_reader and keep the newest one per page.
+
+Presto and StatBroadcast refuse scripted requests, but they serve Scott's own Chrome once he passes any challenge.
+The extension sends each open box score tab here once a minute. This server parses the page with the fetcher's own
+readers. It writes logs/chrome_reads.json. tools/dispatch_finals.sh copies that file into the runner clone as
+data/chrome_reads.json and pushes it with the Presto cache.
+
+Run: uv run --with beautifulsoup4 python3 tools/chrome_receiver.py
+launchd runs it at login (tools/com.scottpeterson.tonight-d3wbb-reader.plist).
+
+The server listens on 127.0.0.1 only. It takes a POST to /read only with the X-Tonight-Reader header and a JSON
+body. A web page cannot send that header to another address without a preflight request. The server answers no
+preflight. So only the extension can post reads.
+"""
+
+import json
+import os
+import sys
+import tempfile
+from datetime import datetime, timedelta, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Lock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import fetch_data as f  # noqa: E402
+
+PORT = 8787
+OUT = Path(__file__).resolve().parent.parent / "logs" / "chrome_reads.json"
+KEEP = timedelta(days=4)  # FINALS_DAYS_BACK is 3, so older reads are never used
+MAX_BODY = 8 * 1024 * 1024
+_lock = Lock()
+
+
+def parse(read):
+    """(key, entry) for one read from the extension, or None when the page holds no box score yet."""
+    url = read.get("url") or ""
+    if f.STATBROADCAST.search(url):
+        box = f.statbroadcast_box(read.get("title") or "", read.get("text") or "")
+        source = "statbroadcast"
+    elif f.presto_box_date(url):
+        box = f.presto_box(read.get("html") or "")
+        source = "presto"
+    else:
+        return None
+    if not box:
+        return None
+    at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return f.page_key(url), {"at": at, "url": url, "source": source, "box": box}
+
+
+def store(key, entry, path=OUT):
+    """Write the read into the file, drop reads older than KEEP, and replace the file in one step."""
+    with _lock:
+        try:
+            data = json.loads(path.read_text())
+        except (OSError, ValueError):
+            data = {}
+        boxes = data.get("boxes", {})
+        boxes[key] = entry
+        cutoff = datetime.now(timezone.utc) - KEEP
+        boxes = {k: v for k, v in boxes.items() if datetime.fromisoformat(v["at"]) >= cutoff}
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".chrome_reads.")
+        with os.fdopen(fd, "w") as out:
+            json.dump({"boxes": boxes}, out, indent=1, sort_keys=True)
+        os.replace(tmp, path)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def answer(self, status, body):
+        data = json.dumps(body).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_POST(self):
+        if self.path != "/read" or self.headers.get("X-Tonight-Reader") != "1" \
+                or not (self.headers.get("Content-Type") or "").startswith("application/json"):
+            return self.answer(403, {"ok": False, "error": "not the reader"})
+        size = int(self.headers.get("Content-Length") or 0)
+        if size <= 0 or size > MAX_BODY:
+            return self.answer(413, {"ok": False, "error": "body size"})
+        try:
+            read = json.loads(self.rfile.read(size))
+            parsed = parse(read)
+        except Exception as exc:  # one odd page must not stop the server
+            return self.answer(400, {"ok": False, "error": repr(exc)})
+        if not parsed:
+            return self.answer(200, {"ok": True, "complete": False, "box": False})
+        key, entry = parsed
+        store(key, entry)
+        box = entry["box"]
+        print(f'{entry["at"]} {entry["source"]} {box["sides"]["V"].get("name")} {box["score"]["V"]}, '
+              f'{box["sides"]["H"].get("name")} {box["score"]["H"]} ({box["status"]})', flush=True)
+        return self.answer(200, {"ok": True, "complete": box["complete"], "box": True})
+
+    def log_message(self, *args):
+        pass
+
+
+def main():
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    print(f"listening on 127.0.0.1:{PORT}, writing {OUT}", flush=True)
+    server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

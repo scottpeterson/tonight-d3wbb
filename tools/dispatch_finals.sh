@@ -10,6 +10,8 @@
 #   final. Saturday afternoon tournaments need it (2026-11-07).
 # - Before each run, the runner clone (~/projects/tonight-d3wbb-runner) reads the Presto pages that Presto's
 #   CloudFront refuses to GitHub's runners (`fetch_data.py --presto`). Then it pushes data/presto_cache.json.
+# - It also copies logs/chrome_reads.json, the box scores read from Presto and StatBroadcast tabs in Scott's Chrome
+#   (tools/chrome_receiver.py), into the runner clone as data/chrome_reads.json and pushes it with the cache.
 set -u
 GH=/opt/homebrew/bin/gh
 UV=/Users/scottpeterson/.local/bin/uv
@@ -75,10 +77,19 @@ dispatch() {
   fi
 }
 
-# Push the runner clone's Presto cache when it changed.
+# Copy the reads from Scott's Chrome into the runner clone. The receiver writes them outside the clone, so a
+# write never lands in the middle of a pull.
+READS="$(cd "$(dirname "$0")/.." && pwd)/logs/chrome_reads.json"
+copy_reads() {
+  [ -f "$READS" ] && cp "$READS" data/chrome_reads.json
+}
+
+# Push the runner clone's Presto cache and Chrome reads when they changed.
 push_cache() {
-  if [ -n "$(git status --porcelain data/presto_cache.json)" ]; then
+  copy_reads
+  if [ -n "$(git status --porcelain data/presto_cache.json data/chrome_reads.json)" ]; then
     git add data/presto_cache.json
+    [ -f data/chrome_reads.json ] && git add data/chrome_reads.json
     git commit -q -m "Presto cache $(date -u '+%F %H:%M UTC')$1"
     git pull -q --rebase origin main && git push -q origin HEAD:main && echo "$(date -u '+%F %T') pushed the Presto cache$1"
   fi
@@ -108,6 +119,7 @@ if [ -d "$RUNNER/.git" ]; then
   FULL_MARK="$(cd "$(dirname "$FULL_MARK")" && pwd)/$(basename "$FULL_MARK")"
   cd "$RUNNER" || exit 1
   git pull -q --rebase origin main || { echo "$(date -u '+%F %T') runner clone: pull failed"; exit 1; }
+  copy_reads
   "$UV" run --quiet --with beautifulsoup4 python3 fetch_data.py --presto-live 2>&1 | tail -3
   push_cache " (live)"
   dispatch

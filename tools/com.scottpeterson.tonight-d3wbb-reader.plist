@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.scottpeterson.tonight-d3wbb-reader</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/scottpeterson/.local/bin/uv</string>
+        <string>run</string>
+        <string>--quiet</string>
+        <string>--with</string>
+        <string>beautifulsoup4</string>
+        <string>python3</string>
+        <string>/Users/scottpeterson/projects/tonight-d3wbb/tools/chrome_receiver.py</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/scottpeterson/projects/tonight-d3wbb</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/scottpeterson/projects/tonight-d3wbb/logs/reader.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/scottpeterson/projects/tonight-d3wbb/logs/reader.err</string>
+</dict>
+</plist>

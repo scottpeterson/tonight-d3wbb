@@ -77,6 +77,11 @@ EXTRA = DATA / "extra_games.json"
 # The Mac's copy of what Presto sites refuse the runner. Tools/dispatch_finals.sh runs `fetch_data.py --presto` to write it.
 PRESTO_CACHE = DATA / "presto_cache.json"
 PRESTO_CACHE_LIVE = timedelta(hours=2)
+# Box scores that Scott's Chrome read from open Presto and StatBroadcast tabs. tools/chrome_reader sends each tab to
+# tools/chrome_receiver.py. tools/dispatch_finals.sh pushes the file. A read of a game in progress counts as a
+# snapshot for CHROME_LIVE. A final counts at any age.
+CHROME_READS = DATA / "chrome_reads.json"
+CHROME_LIVE = timedelta(minutes=15)
 PRESTO_LIVE_BUDGET = 20  # requests in the live pass (`--presto-live`): box scores of games under way only
 PRESTO_PACE = 10  # seconds between Presto requests: about six a minute from one address trip the WAF challenge
 PRESTO_BUDGET = 20  # Presto requests in the full pass, which runs every 15 minutes after the live pass (tools/dispatch_finals.sh)  # a cached in-progress box score older than this is no snapshot
@@ -779,13 +784,84 @@ def cached_rows(team):
 
 
 def cached_box(url):
-    """A box score page the Mac read: a final at any age, a score in progress only while it is fresh."""
-    entry = presto_cache().get("boxes", {}).get(url)
-    if not entry:
+    """The newest copy of a box score page that the Mac or Scott's Chrome read: a final at any age, a score in
+    progress only while it is fresh."""
+    def usable(entry, live):
+        return entry and (entry["box"]["complete"] or now() - datetime.fromisoformat(entry["at"]) <= live)
+    found = [e for e, live in ((presto_cache().get("boxes", {}).get(url), PRESTO_CACHE_LIVE),
+                               (chrome_reads().get("boxes", {}).get(page_key(url)), CHROME_LIVE)) if usable(e, live)]
+    return max(found, key=lambda e: datetime.fromisoformat(e["at"]))["box"] if found else None
+
+
+# ---------------------------------------------------------------- reads from Scott's Chrome
+
+_chrome_reads = None
+
+
+def chrome_reads():
+    global _chrome_reads
+    if _chrome_reads is None:
+        _chrome_reads = read_json(CHROME_READS, {}) or {}
+    return _chrome_reads
+
+
+def page_key(url):
+    """A page's address without scheme, query, or a leading www: 'curryathletics.com/sports/wbkb/...'. Tabs and
+    schedule links differ in those parts."""
+    m = re.match(r"(?:https?://)?(?:www\.)?([^/?#]+)([^?#]*)(\?[^#]*)?", (url or "").strip(), re.I)
+    if not m:
+        return url
+    query = m.group(3) or ""
+    # StatBroadcast names the game only in the query (?id=695450).
+    keep = re.search(r"[?&](id=\d+)", query) if "statbroadcast" in m.group(1).lower() else None
+    return m.group(1).lower() + m.group(2).rstrip("/") + ("?" + keep.group(1) if keep else "")
+
+
+SB_TITLE = re.compile(r"^\s*(.+?)\s+(\d{1,3}),\s+(.+?)\s+(\d{1,3})\s+-\s+(.+?)\s*$")
+SB_TEAMS = re.compile(r"^\s*(.+?)\s+vs\.?\s+(.+?)\s*$", re.I)
+
+
+def statbroadcast_box(title, text):
+    """A StatBroadcast game page as a box without player lines, or None before the game starts. The tab title gives
+    the score and status, visitor first ("UNT 38, UTSA 39 - FINAL", North Texas at UTSA, 2026-12-05). The page names
+    the teams "Visitor vs. Home" in full. The title's short names become each side's code."""
+    m = SB_TITLE.match(title or "")
+    if not m:
         return None
-    if not entry["box"]["complete"] and now() - datetime.fromisoformat(entry["at"]) > PRESTO_CACHE_LIVE:
-        return None
-    return entry["box"]
+    lines = [ln for ln in (text or "").splitlines() if SB_TEAMS.match(ln)]
+    # The page shows the line twice, once in capitals. The mixed-case copy keeps the school's own spelling.
+    names = SB_TEAMS.match(next((ln for ln in lines if not ln.isupper()), lines[0] if lines else "")) if lines else None
+    visitor, home = (names.group(1), names.group(2)) if names else (m.group(1), m.group(3))
+    status = m.group(5)
+    return {"status": status, "complete": status.lower().startswith("final"),
+            "sides": {"V": {"name": visitor, "id": m.group(1)}, "H": {"name": home, "id": m.group(3)}},
+            "score": {"V": int(m.group(2)), "H": int(m.group(4))}, "lines": {"V": [], "H": []}}
+
+
+def statbroadcast_read(game):
+    """The newest StatBroadcast read for this game: the event its card links, or a page whose two teams are this
+    game's teams. A read before tipoff, a read in progress older than CHROME_LIVE, and a final before
+    FINAL_EARLIEST are not this game's."""
+    want = page_key(game.get("link") or "")
+    want = want if "?id=" in want else None
+    tip = datetime.fromisoformat(game["tip"].replace("Z", "+00:00")) if game.get("tip") else None
+    best = None
+    for key, e in chrome_reads().get("boxes", {}).items():
+        if e.get("source") != "statbroadcast":
+            continue
+        at, box = datetime.fromisoformat(e["at"]), e["box"]
+        if tip and at < tip - timedelta(minutes=30):
+            continue
+        if not tip and at.astimezone(EASTERN).date().isoformat() != game["date"]:
+            continue
+        if not box["complete"] and now() - at > CHROME_LIVE:
+            continue
+        if box["complete"] and not final_can_exist(game):
+            continue
+        ours = key == want or all(any(names_team(box["sides"][k], game, t) for t in ("home", "away")) for k in "VH")
+        if ours and (best is None or at > best[0]):
+            best = (at, box)
+    return best[1] if best else None
 
 
 def presto_snapshot(previous=None, live_only=False):
@@ -888,8 +964,12 @@ def presto_snapshot(previous=None, live_only=False):
             urls.update(u for u in (links.get(c, c) for c in candidates) if presto_box_date(u))
         # The full pass skips a box score the live pass read in the last 5 minutes, so its budget goes to the
         # schedule pages.
-        fresh = {u for u in urls if not live_only and u in boxes
-                 and now() - datetime.fromisoformat(boxes[u]["at"]) < timedelta(minutes=5)}
+        # A box score that Scott's Chrome read in the last 5 minutes is skipped by both passes.
+        chrome = chrome_reads().get("boxes", {})
+        fresh = {u for u in urls if (not live_only and u in boxes
+                                     and now() - datetime.fromisoformat(boxes[u]["at"]) < timedelta(minutes=5))
+                 or (page_key(u) in chrome
+                     and now() - datetime.fromisoformat(chrome[page_key(u)]["at"]) < timedelta(minutes=5))}
         for url in sorted(urls - done - fresh, key=lambda u: (presto_box_date(u) != today, u)):
             done.add(url)
             paced(read, url)
@@ -2103,11 +2183,15 @@ def read_presto_page(game, url):
     return box if box and feed_is_game(game, box["sides"], box["lines"]) else None
 
 
+def oriented(game, box):
+    """A box's (home, away) score, with the sides turned when the box has them the wrong way round."""
+    home, away = box["score"]["H"], box["score"]["V"]
+    return (away, home) if should_flip(game, box["sides"], box["lines"]) else (home, away)
+
+
 def snapshot(game, box):
     """A score read from a box score page during the game, oriented to the card, for a game the browser cannot follow."""
-    home, away = box["score"]["H"], box["score"]["V"]
-    if should_flip(game, box["sides"], box["lines"]):
-        home, away = away, home
+    home, away = oriented(game, box)
     return {"home": home, "away": away, "status": box["status"], "at": now().isoformat(timespec="seconds")}
 
 
@@ -2410,6 +2494,13 @@ def record_finals(out, today, pages, links=None):
                 result = read_box_page(g, link)
         except FETCH_ERRORS as exc:
             errors.append(f'{g["away"]} at {g["home"]} box score: {exc}')
+        # Scott's Chrome can read a StatBroadcast game. Its final stays until a box score page gives the lines.
+        if not result and not posted and not g.get("feed") and STATBROADCAST.search(g.get("link") or ""):
+            box = statbroadcast_read(g)
+            if box and box["complete"]:
+                posted = oriented(g, box)
+            elif box:
+                snap = snapshot(g, box)
         if result and posted:
             result["home"], result["away"] = posted
         return g, result, posted, link, snap, errors

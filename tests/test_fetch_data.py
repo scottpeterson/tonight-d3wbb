@@ -1770,3 +1770,70 @@ def test_field_tags_stop_nine_places_past_the_last_bid(monkeypatch):
     tags = f.field_tags(rows)["tags"]
     assert tags["T00"] == "AQ"
     assert tags["T11"] == "AL-11" and "T12" not in tags   # 2 bids + 9 first out
+
+
+# ---------------------------------------------------------------- reads from Scott's Chrome
+
+SB_URL = "https://stats.statbroadcast.com/broadcast/?id=695450"
+SB_GAME = {"date": "2026-12-11", "tip": "2026-12-12T00:00:00Z", "home": "Trinity (TX)", "away": "Oglethorpe",
+           "neutral": False, "link": SB_URL}
+
+
+def chrome(monkeypatch, *entries):
+    monkeypatch.setattr(f, "_chrome_reads", {"boxes": {f.page_key(e["url"]): e for e in entries}})
+
+
+def test_page_key_drops_scheme_www_query_and_keeps_the_statbroadcast_event():
+    assert f.page_key("https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261108_pykt.xml?view=box#t") \
+        == "curryathletics.com/sports/wbkb/2026-27/boxscores/20261108_pykt.xml"
+    assert f.page_key(SB_URL + "&t=1#main") == "stats.statbroadcast.com/broadcast?id=695450"
+
+
+def test_statbroadcast_box_reads_the_title_and_the_full_names():
+    box = f.statbroadcast_box("OGLE 41, TRIN 38 - 2nd 4:12",
+                              "OGLETHORPE VS. TRINITY UNIV.\nOglethorpe vs. Trinity Univ.\nTRINITY UNIVERSITY")
+    assert box["sides"] == {"V": {"name": "Oglethorpe", "id": "OGLE"}, "H": {"name": "Trinity Univ.", "id": "TRIN"}}
+    assert box["score"] == {"V": 41, "H": 38} and box["status"] == "2nd 4:12" and box["complete"] is False
+    assert f.statbroadcast_box("UNT 38, UTSA 39 - FINAL", "")["complete"] is True
+    # Before the game the title is "Visitor vs. Home" with no score.
+    assert f.statbroadcast_box("Oglethorpe vs. Trinity Univ.", "") is None
+
+
+def test_statbroadcast_read_takes_a_fresh_read_of_this_game_only(monkeypatch):
+    monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 12, 1, 0, tzinfo=timezone.utc))
+    box = f.statbroadcast_box("OGLE 41, TRIN 38 - 2nd 4:12", "Oglethorpe vs. Trinity Univ.")
+    entry = {"at": "2026-12-12T00:55:00+00:00", "url": SB_URL, "source": "statbroadcast", "box": box}
+    chrome(monkeypatch, entry)
+    assert f.statbroadcast_read(SB_GAME) == box
+    assert f.snapshot(SB_GAME, box)["home"] == 38
+    # A game whose card links a StatBroadcast schedule page matches by both team names.
+    assert f.statbroadcast_read({**SB_GAME, "link": "https://www.statbroadcast.com/events/statbroadcast.php?gid=trin"}) == box
+    assert f.statbroadcast_read({**SB_GAME, "away": "Centre", "link": None}) is None
+    # A read in progress older than CHROME_LIVE, or from before tipoff, is not a snapshot.
+    chrome(monkeypatch, {**entry, "at": "2026-12-12T00:40:00+00:00"})
+    assert f.statbroadcast_read(SB_GAME) is None
+    chrome(monkeypatch, {**entry, "at": "2026-12-11T23:00:00+00:00"})
+    assert f.statbroadcast_read(SB_GAME) is None
+
+
+def test_statbroadcast_final_counts_only_after_final_earliest(monkeypatch):
+    final = f.statbroadcast_box("OGLE 60, TRIN 64 - FINAL", "Oglethorpe vs. Trinity Univ.")
+    chrome(monkeypatch, {"at": "2026-12-12T00:20:00+00:00", "url": SB_URL, "source": "statbroadcast", "box": final})
+    monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 12, 0, 30, tzinfo=timezone.utc))
+    assert f.statbroadcast_read(SB_GAME) is None
+    monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 13, 3, 0, tzinfo=timezone.utc))
+    assert f.oriented(SB_GAME, f.statbroadcast_read(SB_GAME)) == (64, 60)
+
+
+def test_cached_box_takes_the_newest_copy_from_the_mac_or_chrome(monkeypatch):
+    box = f.presto_box(presto_page())
+    older = (f.now() - f.timedelta(minutes=10)).isoformat(timespec="seconds")
+    newer = (f.now() - f.timedelta(minutes=1)).isoformat(timespec="seconds")
+    live = {**box, "complete": False, "status": "2nd"}
+    monkeypatch.setattr(f, "_presto_cache", {"boxes": {PRESTO_URL: {"at": older, "box": live}}})
+    chrome(monkeypatch, {"at": newer, "url": PRESTO_URL.replace("https://", "https://www."), "source": "presto", "box": box})
+    assert f.cached_box(PRESTO_URL)["complete"] is True
+    # A Chrome read of a game in progress older than CHROME_LIVE gives way to the Mac's copy.
+    stale = (f.now() - f.CHROME_LIVE - f.timedelta(minutes=1)).isoformat(timespec="seconds")
+    chrome(monkeypatch, {"at": stale, "url": PRESTO_URL, "source": "presto", "box": {**live, "status": "1st"}})
+    assert f.cached_box(PRESTO_URL)["status"] == "2nd"

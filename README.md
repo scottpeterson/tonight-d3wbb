@@ -29,6 +29,8 @@ Live scores for every Division III women's basketball game that counts for the N
 | `tools/make_logos.py` | Writes `docs/logos/<slug>.webp` from `logo_thumbs.json` in `~/projects/d3-bball-npi`. GitHub Actions cannot read that repo, so the logos are committed. Rerun it when a school changes its logo or a team joins. A team with no file, such as a D1 or D2 opponent, shows its first letter |
 | `data/hope_boxes.json` | Team totals from every Hope box score on athletics.hope.edu for 2025-26 and 2026-27, keyed by box score URL. `hope_games()` in `fetch_data.py` reads each box score once and adds new ones on nights Hope plays |
 | `data/presto_cache.json` | The Mac's copy of Presto data, written by `fetch_data.py --presto` from the runner clone. It holds every Presto school's schedule rows and the Presto box score pages of games still without a final. It also holds where each Presto short link (`<site>/links/<id>`) redirects. The GitHub runner reads it when a Presto page answers 405. The runner always reads the short links through it |
+| `tools/chrome_reader/`, `tools/chrome_receiver.py`, `tools/com.scottpeterson.tonight-d3wbb-reader.plist` | The Chrome extension and the receiver on the Mac that read Presto and StatBroadcast tabs open in Scott's Chrome. The rules are under [Reads from Chrome](#reads-from-chrome) |
+| `data/chrome_reads.json` | The newest read of each Presto or StatBroadcast tab from the last 4 days, keyed by page address without scheme, `www`, or query (`page_key()`). `tools/dispatch_finals.sh` copies it from `logs/chrome_reads.json` in the main clone and pushes it from the runner clone |
 | `tools/probe.py`, `.github/workflows/probe.yml` | Print what a GitHub runner gets from a URL with the site's user agent and a browser's: `gh workflow run probe.yml -f urls="URL URL"` |
 | `requirements.txt` | BeautifulSoup, for the Presto schedule templates |
 | `tests/` | Parser tests against saved pages and feeds in `tests/fixtures/`, and browser model tests that run `LIVE_JS` functions in Node |
@@ -114,7 +116,7 @@ On a night Hope plays, the slate's Hope game carries `hope`: summed box score to
 | Presto box score page `<site>/sports/wbkb/<season>/boxscores/<YYYYMMDD>_<id>.xml` | Linescore (period or Final, visitor row first), then a player table per team |
 | Sidearm hub feed `aggregation-service.sidearmsports.com/services/games.ashx?start_date=…&end_date=…` (behind sidearmstats.com/hub) | Every game a Sidearm school lists. Each listing has the tipoff in UTC, both teams' names and sites, the division, and the live stats link |
 | ESPN `site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball` | `scoreboard?dates=YYYYMMDD&groups=50&limit=500` gives Division I regular-season games, including games against D3 teams. `scoreboard/<id>` (about 14 KB) gives the live score. `summary?event=<id>` (about 500 KB) gives player box scores |
-| StatBroadcast | Nothing readable |
+| StatBroadcast | Nothing a script can read. A game page open in Scott's Chrome gives the score and status (see [Reads from Chrome](#reads-from-chrome)) |
 
 ### The D3 Stat Lab files
 
@@ -219,6 +221,7 @@ Presto feeds:
 - Cloudflare blocks scripted requests, the data calls need per-session tokens, and there is no CORS.
 - Rows show the link only. From tipoff the card says "stats on StatBroadcast" (`statsLabel()`). Without it, the card would say "no live stats" 45 minutes after tipoff.
 - The final comes from the Sidearm box score page afterward.
+- A game page open in Scott's Chrome gives the score from tipoff. Its tab title reads "Visitor score, Home score - status", visitor first, with short names ("UNT 38, UTSA 39 - FINAL", 2026-12-05). The page names the teams in full as "Visitor vs. Home". Before the game the title has no score.
 
 ## Refresh chores
 
@@ -259,6 +262,24 @@ Presto feeds:
 - `get()` raises on a challenge. A challenge shows as status 202, an `x-amzn-waf-action` header, or a short page that loads `challenge.js`. The cache keeps the last copy of a page that fails.
 - Presto's newer page template (SUNY Delhi, Curry, Eureka, 2026-11-08) serves empty tables. It loads the box from the school's own `/action/sports/liveupdate?e=<event>&h=<hash>` JSON. That JSON is the "Basketball LiveStats In-Arena Tool" export with status, linescore, and player lines. It has no CORS, so the browser cannot read it.
 - `pt3_source()` finds the hash in the page's `conf` block. `pt3_box()` turns the JSON into the same box dict, as a second paced request.
+
+### Reads from Chrome
+
+Presto and StatBroadcast refuse scripted requests but serve Scott's own Chrome. So an extension in Scott's Chrome sends each open box score tab to a receiver on the Mac.
+
+1. `tools/chrome_reader/content.js` runs on Presto box score pages (`*/sports/wbkb/*/boxscores/*`) and StatBroadcast game pages (`stats.statbroadcast.com/broadcast/?id=<event>`). Every minute it sends the tab's address and title. It adds the page HTML for Presto and the page text for StatBroadcast. Older Presto templates do not update in place, so it reloads a Presto tab every 3 minutes. It stops once the receiver says the game is complete.
+2. `tools/chrome_receiver.py` listens on `127.0.0.1:8787`. It parses Presto pages with `presto_box()` and StatBroadcast pages with `statbroadcast_box()`, then writes `logs/chrome_reads.json`. It takes a read only with the `X-Tonight-Reader` header and a JSON body. A web page cannot send both to another address. launchd runs the receiver at login. Log in `logs/reader.log`.
+3. `tools/dispatch_finals.sh` copies the file into the runner clone and pushes it with the Presto cache every 5 minutes.
+4. `cached_box()` takes the newer of the Mac's copy and the Chrome read of a Presto page. `statbroadcast_read()` finds the read of a StatBroadcast game by its event id. When the card links a StatBroadcast schedule page, it matches both team names. The finals pass turns a read in progress into a snapshot and a final into the game's score. The box score page still gives the player lines later.
+5. A read in progress counts for 15 minutes (`CHROME_LIVE`), and a final at any age. With no read, a game shows what it showed before: the Mac's Presto copy, or "stats on StatBroadcast".
+6. The Mac's Presto passes skip a box score that Chrome read in the last 5 minutes.
+
+Setup, once:
+
+1. In Chrome, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and pick `tools/chrome_reader`.
+2. Install the receiver: `cp tools/com.scottpeterson.tonight-d3wbb-reader.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.scottpeterson.tonight-d3wbb-reader.plist`.
+
+On a game night, open each game's Presto box score or StatBroadcast page in a Chrome tab, and pass any challenge the site shows. Leave the tabs open until the games end.
 
 ### In the browser
 
