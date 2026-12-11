@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-11T23:34:34+00:00",
- "errors": [],
+ "fetched_at": "2026-12-11T23:40:48+00:00",
+ "errors": [
+  "LeTourneau at Centenary (LA) box score: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
