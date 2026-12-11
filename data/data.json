@@ -1,10 +1,10 @@
 {
- "fetched_at": "2026-12-11T23:05:30+00:00",
+ "fetched_at": "2026-12-11T23:11:49+00:00",
  "errors": [
-  "SUNY Morrisville at Buffalo St. feed: IncompleteRead(16033 bytes read, 142981 more expected)",
-  "Penn St. Berks at Cairn feed: Remote end closed connection without response",
-  "Oswego St. at Fredonia St. feed: IncompleteRead(16034 bytes read, 118484 more expected)",
-  "Hamilton at Union feed: IncompleteRead(16034 bytes read, 199336 more expected)"
+  "SUNY Morrisville at Buffalo St. feed: IncompleteRead(16033 bytes read, 154761 more expected)",
+  "Sarah Lawrence at CCNY feed: IncompleteRead(16034 bytes read, 27741 more expected)",
+  "Medgar Evers at Drew feed: Remote end closed connection without response",
+  "University of New England at St. Joseph's (ME) feed: IncompleteRead(16034 bytes read, 143040 more expected)"
  ],
  "stale": {},
  "conferences": {
