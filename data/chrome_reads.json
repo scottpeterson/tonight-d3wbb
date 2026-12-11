@@ -1,7 +1,7 @@
 {
  "boxes": {
   "curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml": {
-   "at": "2026-12-11T23:49:58+00:00",
+   "at": "2026-12-11T23:54:48+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -24,6 +24,31 @@
    },
    "source": "presto",
    "url": "https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml"
+  },
+  "gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml": {
+   "at": "2026-12-11T23:55:59+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 10,
+     "V": 18
+    },
+    "sides": {
+     "H": {
+      "name": "Centenary (La.)"
+     },
+     "V": {
+      "name": "LeTourneau"
+     }
+    },
+    "status": "00:26 Q1"
+   },
+   "source": "presto",
+   "url": "https://gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
   }
  }
 }
