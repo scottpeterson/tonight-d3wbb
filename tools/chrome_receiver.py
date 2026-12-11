@@ -28,6 +28,7 @@ import fetch_data as f  # noqa: E402
 PORT = 8787
 OUT = Path(__file__).resolve().parent.parent / "logs" / "chrome_reads.json"
 KEEP = timedelta(days=4)  # FINALS_DAYS_BACK is 3, so older reads are never used
+NO_BOX = OUT.parent / "last_no_box.html"  # the last page with no box, to read when a parse fails
 MAX_BODY = 8 * 1024 * 1024
 _lock = Lock()
 
@@ -39,7 +40,8 @@ def parse(read):
         box = f.statbroadcast_box(read.get("title") or "", read.get("text") or "")
         source = "statbroadcast"
     elif f.presto_box_date(url):
-        box = f.presto_box(read.get("html") or "")
+        page = read.get("html") or ""
+        box = f.presto_box(page) or f.presto_live_box(page)
         source = "presto"
     else:
         return None
@@ -89,6 +91,9 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc:  # one odd page must not stop the server
             return self.answer(400, {"ok": False, "error": repr(exc)})
         if not parsed:
+            print(f'no box: {read.get("url")} title {read.get("title")!r} '
+                  f'html {len(read.get("html") or "")} text {len(read.get("text") or "")}', flush=True)
+            NO_BOX.write_text(read.get("html") or read.get("text") or "")
             return self.answer(200, {"ok": True, "complete": False, "box": False})
         key, entry = parsed
         store(key, entry)
@@ -97,8 +102,12 @@ class Handler(BaseHTTPRequestHandler):
               f'{box["sides"]["H"].get("name")} {box["score"]["H"]} ({box["status"]})', flush=True)
         return self.answer(200, {"ok": True, "complete": box["complete"], "box": True})
 
-    def log_message(self, *args):
-        pass
+    def log_request(self, code="-", size="-"):
+        if str(code) != "200":  # a read prints its own line; a refused or failed request prints this one
+            super().log_request(code, size)
+
+    def log_message(self, fmt, *args):
+        print(f"{self.log_date_time_string()} {fmt % args}", flush=True)
 
 
 def main():

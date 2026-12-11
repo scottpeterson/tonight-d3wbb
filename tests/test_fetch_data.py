@@ -1837,3 +1837,33 @@ def test_cached_box_takes_the_newest_copy_from_the_mac_or_chrome(monkeypatch):
     stale = (f.now() - f.CHROME_LIVE - f.timedelta(minutes=1)).isoformat(timespec="seconds")
     chrome(monkeypatch, {"at": stale, "url": PRESTO_URL, "source": "presto", "box": {**live, "status": "1st"}})
     assert f.cached_box(PRESTO_URL)["status"] == "2nd"
+
+
+def test_cached_box_takes_a_final_over_a_newer_score_in_progress(monkeypatch):
+    box = f.presto_box(presto_page())
+    older = (f.now() - f.timedelta(minutes=10)).isoformat(timespec="seconds")
+    newer = (f.now() - f.timedelta(minutes=1)).isoformat(timespec="seconds")
+    monkeypatch.setattr(f, "_presto_cache", {"boxes": {PRESTO_URL: {"at": older, "box": box}}})
+    live = {**box, "complete": False, "status": "00:12 Q4", "lines": {"V": [], "H": []}}
+    chrome(monkeypatch, {"at": newer, "url": PRESTO_URL, "source": "presto", "box": live})
+    assert f.cached_box(PRESTO_URL)["complete"] is True
+
+
+PRIMETIME = """<div class="pt-match-scoreboard clearfix">
+ <p class="team-score visitor-team-score">{v}</p><p class="team-score home-team-score">{h}</p>
+ <div class="pt-mtach-info"><span class="time scoreboard-time">5:30</span><br/>
+ <span class="period scoreboard-period">2nd</span></div></div>
+<table id="scoreByPeriod"><tbody>
+ <tr class="visitor"><td><span class="team-name visitor-team-name">Fitchburg St.</span></td><td>17</td></tr>
+ <tr class="home"><td><span class="team-name home-team-name">Curry</span></td><td>27</td></tr>
+</tbody></table>"""
+
+
+def test_presto_live_box_reads_the_rendered_scoreboard():
+    box = f.presto_live_box(PRIMETIME.format(v=17, h=27))
+    assert box == {"status": "05:30 Q2", "complete": False,
+                   "sides": {"V": {"name": "Fitchburg St."}, "H": {"name": "Curry"}},
+                   "score": {"V": 17, "H": 27}, "lines": {"V": [], "H": []}}
+    # The page as fetched, before its script fills the scoreboard, gives no box. The live update JSON reads it.
+    assert f.presto_live_box(PRIMETIME.format(v="", h="")) is None
+    assert f.presto_box(PRIMETIME.format(v=17, h=27)) is None

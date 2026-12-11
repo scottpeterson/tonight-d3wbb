@@ -784,13 +784,14 @@ def cached_rows(team):
 
 
 def cached_box(url):
-    """The newest copy of a box score page that the Mac or Scott's Chrome read: a final at any age, a score in
-    progress only while it is fresh."""
+    """The newest copy of a box score page that the Mac or Scott's Chrome read. A final counts at any age. A score in
+    progress counts only while it is fresh. A read of Presto's live view is never complete, so a final comes before a
+    newer score in progress."""
     def usable(entry, live):
         return entry and (entry["box"]["complete"] or now() - datetime.fromisoformat(entry["at"]) <= live)
     found = [e for e, live in ((presto_cache().get("boxes", {}).get(url), PRESTO_CACHE_LIVE),
                                (chrome_reads().get("boxes", {}).get(page_key(url)), CHROME_LIVE)) if usable(e, live)]
-    return max(found, key=lambda e: datetime.fromisoformat(e["at"]))["box"] if found else None
+    return max(found, key=lambda e: (e["box"]["complete"], datetime.fromisoformat(e["at"])))["box"] if found else None
 
 
 # ---------------------------------------------------------------- reads from Scott's Chrome
@@ -964,11 +965,12 @@ def presto_snapshot(previous=None, live_only=False):
             urls.update(u for u in (links.get(c, c) for c in candidates) if presto_box_date(u))
         # The full pass skips a box score the live pass read in the last 5 minutes, so its budget goes to the
         # schedule pages.
-        # A box score that Scott's Chrome read in the last 5 minutes is skipped by both passes.
+        # Both passes skip a box score that Scott's Chrome read with player lines in the last 5 minutes. A read of
+        # the live view has the score only, so the pass still reads the page for the lines and the final.
         chrome = chrome_reads().get("boxes", {})
         fresh = {u for u in urls if (not live_only and u in boxes
                                      and now() - datetime.fromisoformat(boxes[u]["at"]) < timedelta(minutes=5))
-                 or (page_key(u) in chrome
+                 or (page_key(u) in chrome and any(chrome[page_key(u)]["box"]["lines"].values())
                      and now() - datetime.fromisoformat(chrome[page_key(u)]["at"]) < timedelta(minutes=5))}
         for url in sorted(urls - done - fresh, key=lambda u: (presto_box_date(u) != today, u)):
             done.add(url)
@@ -1890,6 +1892,35 @@ def presto_box(page):
                         **{key: num(v.get(col)) for col, key in PRESTO_COLUMNS.items()}})
         lines[side] = out
     return {"status": status, "complete": status.lower().startswith("final"), "sides": sides, "score": score, "lines": lines}
+
+
+PERIODS = {"1st": "Q1", "2nd": "Q2", "3rd": "Q3", "4th": "Q4"}
+
+
+def presto_live_box(page):
+    """The score on Presto's live view ("PrimeTime") as Chrome shows it (Fitchburg St. at Curry, 2026-12-11). The box
+    score link serves that view while a game is on. Script fills its scoreboard, so only a page Chrome rendered has
+    the score. A fetched copy goes through pt3_source() instead. The status takes the box score's form ("05:30 Q2").
+
+    The box has no player lines and is never complete. The final comes from the live update JSON or the box score
+    layout. None when the page has no scoreboard with two scores."""
+    soup = BeautifulSoup(page, "html.parser")
+    board = soup.select_one(".pt-match-scoreboard")
+    names = [soup.select_one(f".{side}-team-name") for side in ("visitor", "home")]
+    scores = [board.select_one(f".{side}-team-score") for side in ("visitor", "home")] if board else []
+    if not board or not all(names) or not all(scores) \
+            or not all(re.fullmatch(r"\d+", t.get_text(strip=True)) for t in scores):
+        return None
+    clock = board.select_one(".scoreboard-time")
+    period = board.select_one(".scoreboard-period")
+    clock = clock.get_text(strip=True) if clock else ""
+    period = period.get_text(" ", strip=True) if period else ""
+    if re.fullmatch(r"\d{1,2}:\d{2}", clock):
+        clock = clock.zfill(5)
+    status = " ".join(x for x in (clock, PERIODS.get(period, period)) if x)
+    return {"status": status, "complete": False,
+            "sides": {k: {"name": n.get_text(" ", strip=True)} for k, n in zip("VH", names)},
+            "score": {k: num(t.get_text(strip=True)) for k, t in zip("VH", scores)}, "lines": {"V": [], "H": []}}
 
 
 def presto_box_date(url):
