@@ -53,6 +53,28 @@ STAR_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
             'stroke-linejoin="round" vector-effect="non-scaling-stroke" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>')
 
 
+# Card symbols: Lucide icons (ISC license, lucide-static 0.468.0), inline SVG so each one sits at the size and
+# height the CSS sets on every platform. Emoji fonts differ: Android's Noto Color Emoji drew the TV half a pixel
+# below the text (2026-12-10). "live" is a filled dot in --live.
+ICONS = {
+    "live": '<circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/>',
+    "upset": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>",
+    "close": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>",
+    "decided": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>",
+    "ripple": "<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>",
+    "quiet": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>",
+    "lev": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>",
+    "height": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>",
+    "watch": "<rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\"/><polyline points=\"17 2 12 7 7 2\"/>",
+}
+
+
+def icon(name):
+    """The inline SVG for a card symbol. CSS (.ic) sizes it to the text and centers it on the capitals."""
+    return ('<svg class="ic ic-' + name + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
+            ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS[name] + '</svg>')
+
+
 def chevron(path):
     """A line chevron for a round step button. CSS sizes it to 55% of the circle."""
     return ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + path +
@@ -171,7 +193,7 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .side{grid-area:side;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);min-width:0;min-height:24px;font-size:var(--fs-caption);color:var(--muted)}.side>span{white-space:nowrap}.side .wc{display:flex;gap:.3em}.state{font-size:var(--fs-small);font-weight:600;color:var(--ink)}.gc.live .state{color:var(--live);font-weight:600}.gc.final .state{color:var(--muted)}
 .star{grid-area:star;align-self:start;margin:-4px -4px -4px 0;border:0;background:transparent;color:var(--muted);width:32px;height:32px;padding:0;font-size:var(--fs-body);line-height:1}.star[aria-pressed="true"]{color:var(--warn)}
 .meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:0 var(--s3);font-size:var(--fs-caption);color:var(--muted);padding-bottom:var(--s1)}.meta:empty{display:none}.meta .root{flex-basis:100%;color:var(--ink)}
-.tag{white-space:nowrap}.tag.upset{color:var(--warn);font-weight:600}.tag.close{color:var(--ink)}.tag.ripple{color:var(--ink)}.tag.height{color:var(--ink)}.tag.quiet{color:var(--faint)}.watch{color:var(--link);font-weight:600;text-decoration:none}.watch:hover{text-decoration:underline}
+.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;margin-right:.3em;flex:none}.ic-live{color:var(--live)}.toolbar .flt{display:inline-flex;align-items:center;justify-content:center;gap:.35em}.toolbar .flt .ic{margin:0;width:1.1em;height:1.1em}.toolbar .ic *{vector-effect:non-scaling-stroke}.tag{white-space:nowrap}.tag.upset{color:var(--warn);font-weight:600}.tag.close{color:var(--ink)}.tag.ripple{color:var(--ink)}.tag.height{color:var(--ink)}.tag.quiet{color:var(--faint)}.watch{color:var(--link);font-weight:600;text-decoration:none}.watch:hover{text-decoration:underline}
 #how{scroll-margin-top:64px}dl.terms{max-width:900px}
 .nc td.lead{font-weight:400}.nc td:last-child{white-space:normal;min-width:150px}.nc td.lead:first-child{font-weight:600}.nc td.lead .reason{display:block;font-size:var(--fs-caption);color:var(--muted);font-weight:400}
 .nc td.m{display:none}.nc .cls{display:none}.nc .times{color:var(--muted);font-weight:400;font-size:var(--fs-sm);white-space:nowrap}
@@ -185,9 +207,9 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .nc td.gs::after{content:"adjusted game score";display:block;font-size:var(--fs-caption);font-weight:400;color:var(--muted);letter-spacing:.02em}
 .nc td.gm{grid-area:gm;font-size:var(--fs-caption);color:var(--muted)}.nc td.lead.gm .reason{display:inline}.nc td.gm .reason::before{content:" · "}}
 .empty{color:var(--muted);padding:var(--s3) var(--s4);margin:0}
-dl.terms{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:var(--s2) var(--s4);margin:0}dl.terms dt{font-weight:600}dl.terms dd{margin:0;color:var(--muted)}dl.terms dd p{margin:0 0 var(--s2)}dl.terms ul{margin:0 0 var(--s2);padding-left:1.2em}dl.terms li{margin:0 0 var(--s1)}dl.terms dd>:last-child{margin-bottom:0}dl.terms b{font-weight:600;color:var(--ink)}dl.terms .sym{display:inline-block;width:1.7em}dl.terms ul.legend{list-style:none;padding-left:0}
+dl.terms{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:var(--s2) var(--s4);margin:0}dl.terms dt{font-weight:600}dl.terms dd{margin:0;color:var(--muted)}dl.terms dd p{margin:0 0 var(--s2)}dl.terms ul{margin:0 0 var(--s2);padding-left:1.2em}dl.terms li{margin:0 0 var(--s1)}dl.terms dd>:last-child{margin-bottom:0}dl.terms b{font-weight:600;color:var(--ink)}dl.terms .sym{display:inline-block;width:1.7em}dl.terms ul.legend{list-style:none;padding-left:0}dl.terms ul.legend li{padding-left:1.7em;text-indent:-1.7em}dl.terms ul.legend .sym{text-indent:0}
 @media (max-width:600px){:root{--pill:44px;--control-h:44px}.seg button{min-height:44px}.toolbar .step{flex:none;min-width:44px}.star{width:44px;height:44px;margin:-10px -10px -10px 0}}
-@media (max-width:640px){.board{grid-auto-rows:auto;gap:var(--s2)}main{padding:var(--s2) var(--s4) 48px}h1{font-size:var(--fs-h3)}.controls{width:100%}th,td{padding:var(--s2)}.toolbar .mine span,.toolbar .flt span{display:none}.toolbar{flex-wrap:wrap}.toolbar input{flex:1 1 120px;min-width:120px;order:1;padding:0 var(--s3)}.toolbar .label{flex:none}.toolbar button{padding:0 var(--s2)}.toolbar .step{padding:0}.toolbar .mine{margin-left:auto;flex:none;width:var(--pill);padding:0}.toolbar .mine svg{width:calc(var(--pill) * .5);height:calc(var(--pill) * .5)}.toolbar .flt{flex:none;width:var(--pill);padding:0;order:2}.toolbar button,.toolbar input,.settings summary{font-size:var(--fs-sm)}dl.terms{grid-template-columns:1fr}dl.terms dd{margin-bottom:var(--s2)}}
+@media (max-width:640px){.board{grid-auto-rows:auto;gap:var(--s2)}main{padding:var(--s2) var(--s4) 48px}h1{font-size:var(--fs-h3)}.controls{width:100%}th,td{padding:var(--s2)}.toolbar .mine span,.toolbar .flt span{display:none}.toolbar{flex-wrap:wrap}.toolbar input{flex:1 1 120px;min-width:120px;order:1;padding:0 var(--s3)}.toolbar .label{flex:none}.toolbar button{padding:0 var(--s2)}.toolbar .step{padding:0}.toolbar .mine{margin-left:auto;flex:none;width:var(--pill);padding:0}.toolbar .mine svg{width:calc(var(--pill) * .5);height:calc(var(--pill) * .5)}.toolbar .flt .ic{width:calc(var(--pill) * .5);height:calc(var(--pill) * .5)}.toolbar .flt{flex:none;width:var(--pill);padding:0;order:2}.toolbar button,.toolbar input,.settings summary{font-size:var(--fs-sm)}dl.terms{grid-template-columns:1fr}dl.terms dd{margin-bottom:var(--s2)}}
 @media (max-width:380px){.seg button{padding:var(--s2)}}
 @media (max-width:350px){.seg button{font-size:var(--fs-sm)}}
 """
@@ -462,7 +484,7 @@ def sections():
                '<button type="button" id="tonight">Tonight</button>'
                '<input type="search" id="find" placeholder="Team" aria-label="Find a team" autocomplete="off">'
                '<button type="button" class="mine" id="mine" aria-pressed="false" aria-label="Show only My Watchlist">' + STAR_SVG + '<span>My Watchlist</span></button>'
-               '<button type="button" class="flt" id="ripplef" aria-pressed="false" aria-label="Show only ripple games">\U0001F30A<span> Ripple</span></button></div>')
+               '<button type="button" class="flt" id="ripplef" aria-pressed="false" aria-label="Show only ripple games">' + icon("ripple") + '<span>Ripple</span></button></div>')
     def rank_bar(list_id):
         # Both lists share one rank cut; the two button rows stay in step.
         buttons = "".join(f'<button type="button" class="cut" data-cut="{n}">{label}</button>'
@@ -524,7 +546,7 @@ HOW = f"""<dl class="terms">
 <ul>
 <li>A <b>green</b> score or record badge (<span class="wl up">6-0</span>) means good news for that team.</li>
 <li>A <b>soft red</b> record badge (<span class="wl down">0-5</span>) means a winless team.</li>
-<li>A <b>bright red</b> 🔴 dot means the game is in progress.</li>
+<li>A <b>bright red</b> dot ({icon("live")}) means the game is in progress.</li>
 <li>An <b>amber</b> upset tag means a result nobody expected.</li>
 <li>A <b>blue</b> rank badge, such as <span class="rk top">#5</span>, means a top-25 team. A blue button is the selected one.</li>
 <li><b>Gray</b> text, such as the tag for no tournament stakes, is information with no judgment.</li>
@@ -571,7 +593,7 @@ HOW = f"""<dl class="terms">
 <li>The team ranks in the top 200 by median NPI in the simulations.</li>
 <li>The team's pregame win probability is between 10% and 90%.</li>
 </ul>
-<p>The \U0001F30A Ripple button at the top shows only ripple games. This browser remembers your choice.</p>
+<p>The {icon("ripple")}Ripple button at the top shows only ripple games. This browser remembers your choice.</p>
 </dd>
 <dt>Interest</dt><dd>
 <p>A score from 0 to 100, from four parts:</p>
@@ -629,15 +651,15 @@ HOW = f"""<dl class="terms">
 </dd>
 <dt>Symbols</dt><dd>
 <ul class="legend">
-<li><span class="sym" aria-hidden="true">\U0001F534</span>A game in progress.</li>
-<li><span class="sym" aria-hidden="true">\U0001F525</span>Close: a live game where the trailing team still has better than a 30% chance.</li>
-<li><span class="sym" aria-hidden="true">\U0001F6A8</span>Upset, or an upset alert during play.</li>
-<li><span class="sym" aria-hidden="true">\U0001F30A</span>Ripple game. See <a href="#ripple">Ripple games</a>.</li>
-<li><span class="sym" aria-hidden="true">\U0001F512</span>Decided: the trailing team has under a 2% chance.</li>
-<li><span class="sym" aria-hidden="true">\U0001F4A4</span>Neither team has a tournament chance.</li>
-<li><span class="sym" aria-hidden="true">⚡</span>Game Leverage of 15 or more.</li>
-<li><span class="sym" aria-hidden="true">\U0001F4CF</span>Height gap: the named team is taller by the inches shown. A team's height is the average height of its players, weighted by minutes played. The tag appears when the gap is 2.0 inches or more.</li>
-<li><span class="sym" aria-hidden="true">\U0001F4FA</span>Watch: opens the video stream when the schedule page lists one.</li>
+<li><span class="sym" aria-hidden="true">{icon("live")}</span>A game in progress.</li>
+<li><span class="sym" aria-hidden="true">{icon("close")}</span>Close: a live game where the trailing team still has better than a 30% chance.</li>
+<li><span class="sym" aria-hidden="true">{icon("upset")}</span>Upset, or an upset alert during play.</li>
+<li><span class="sym" aria-hidden="true">{icon("ripple")}</span>Ripple game. See <a href="#ripple">Ripple games</a>.</li>
+<li><span class="sym" aria-hidden="true">{icon("decided")}</span>Decided: the trailing team has under a 2% chance.</li>
+<li><span class="sym" aria-hidden="true">{icon("quiet")}</span>Neither team has a tournament chance.</li>
+<li><span class="sym" aria-hidden="true">{icon("lev")}</span>Game Leverage of 15 or more.</li>
+<li><span class="sym" aria-hidden="true">{icon("height")}</span>Height gap: the named team is taller by the inches shown. A team's height is the average height of its players, weighted by minutes played. The tag appears when the gap is 2.0 inches or more.</li>
+<li><span class="sym" aria-hidden="true">{icon("watch")}</span>Watch: opens the video stream when the schedule page lists one.</li>
 <li><span class="sym" aria-hidden="true">★</span>On My Watchlist.</li>
 </ul>
 </dd>
@@ -694,6 +716,9 @@ const BOOT=JSON.parse(document.getElementById('boot').textContent);
 const KEY='SITE_KEY';
 const BUDGET_PER_MIN=40;           // feed reads per minute for the whole page
 const GAME_MS=2*3600000;           // tipoff to expected final
+// The card symbols from ICONS in build_site.py; icon() there writes the same markup.
+const ICONS=ICONS_JSON;
+function icon(n){return '<svg class="ic ic-'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+ICONS[n]+'</svg>';}
 // NCAA women's basketball halftime is 15 minutes (NCAA Women's Basketball Playing Rules History, 2015-16 entry, in
 // force through 2026-27). Feed plays carry no wall-clock time, so halftime starts at the first read that shows it,
 // when this browser read the period before it running within HALF_SEEN_MS. Near the end of that period and at the
@@ -1293,14 +1318,14 @@ function tags(g,st,h){
   // Each tag: [class, symbol, words]. Red is a live game, green a winner, amber an upset, gray a game with nothing left to decide.
   const out=g.label?[['quiet','',g.label.toLowerCase()]]:[];
   const dogWp=g.pregame_wp<0.5?st.wp-g.pregame_wp:(1-st.wp)-(1-g.pregame_wp);
-  if(modeled(g)&&dogChance(g)<=UPSET_MAX_DOG&&(st.live||st.final)&&dogWp>0.2)out.push(['upset','\u{1F6A8}',st.final?'upset':'upset alert']);
-  if(st.live&&Math.min(st.wp,1-st.wp)>0.3)out.push(['close','\u{1F525}','close']);
+  if(modeled(g)&&dogChance(g)<=UPSET_MAX_DOG&&(st.live||st.final)&&dogWp>0.2)out.push(['upset','upset',st.final?'upset':'upset alert']);
+  if(st.live&&Math.min(st.wp,1-st.wp)>0.3)out.push(['close','close','close']);
   const sw=st.live&&st.score?scoreWp(st.score[0]-st.score[1],st.progress||0):0.5;
-  if(st.live&&Math.min(st.wp,1-st.wp)<0.02&&Math.min(sw,1-sw)<SCORE_DECIDED)out.push(['quiet','\u{1F512}','decided']);
-  if((g.ripple||[]).length)out.push(['ripple','\u{1F30A}','ripple']);
-  if(!g.division&&Math.max(g.home_tourn,g.away_tourn)<0.005)out.push(['quiet','\u{1F4A4}','no tournament stakes']);
-  const hg=heightGap(g,h);if(hg)out.push(['height','\u{1F4CF}',hg.team+' +'+hg.inches.toFixed(1)+' in']);
-  return out.map(t=>'<span class="tag '+t[0]+'">'+(t[1]?t[1]+'\u00a0':'')+esc(t[2])+'</span>').join('');
+  if(st.live&&Math.min(st.wp,1-st.wp)<0.02&&Math.min(sw,1-sw)<SCORE_DECIDED)out.push(['quiet','decided','decided']);
+  if((g.ripple||[]).length)out.push(['ripple','ripple','ripple']);
+  if(!g.division&&Math.max(g.home_tourn,g.away_tourn)<0.005)out.push(['quiet','quiet','no tournament stakes']);
+  const hg=heightGap(g,h);if(hg)out.push(['height','height',hg.team+' +'+hg.inches.toFixed(1)+' in']);
+  return out.map(t=>'<span class="tag '+t[0]+'">'+(t[1]?icon(t[1]):'')+esc(t[2])+'</span>').join('');
 }
 // A score the fetcher read from a Presto box score page counts as live while it is fresh (SNAP_LIVE_MS): those
 // games sat under Not started with a score on the card (Bryn Mawr at SUNY Delhi, 2026-11-08).
@@ -1326,16 +1351,16 @@ function card(g){
   if(g.off)state=esc(g.off);
   else if(st.final)state=esc(st.status||'Final');
   else if(st.ended)state='Final pending';
-  else if(st.live){const left=halfLeft(st,Date.now());state='\u{1F534} '+esc(st.status)+(left?' \u00b7 '+left:'');}
-  else if(st.snap)state=(snapLive(st)?'\u{1F534} ':'')+esc(st.snap.status)+' \u00b7 '+ago(Date.parse(st.snap.at));
+  else if(st.live){const left=halfLeft(st,Date.now());state=icon('live')+esc(st.status)+(left?' \u00b7 '+left:'');}
+  else if(st.snap)state=(snapLive(st)?icon('live'):'')+esc(st.snap.status)+' \u00b7 '+ago(Date.parse(st.snap.at));
   else state=g.tip?fmtTime(g.tip):'Time TBA';
   const teams=line(g,'away',1)+line(g,'home',0);
   const wc=winCell(g,st),lev=leverage(g),side=['<span class="state">'+state+'</span>'],meta=[];
   if(wc!=='-'){const m=/^(.*) (\S+%)$/.exec(wc);side.push('<span class="wc" title="'+wc+'"><span class="who">'+m[1]+'</span><span class="pct">'+m[2]+'</span></span>');};
-  if(!g.division&&lev>0)meta.push('<span class="lv" title="Game Leverage">'+(lev>=15?'⚡ ':'')+'Lev '+lev.toFixed(1)+'</span>');
+  if(!g.division&&lev>0)meta.push('<span class="lv" title="Game Leverage">'+(lev>=15?icon('lev'):'')+'Lev '+lev.toFixed(1)+'</span>');
   const w=tags(g,st,BOOT.heights);if(w)meta.push(w);
   const label=statsLabel(g,st);if(label)meta.push('<span class="tag quiet">'+esc(label)+'</span>');
-  if(g.video&&!st.final)meta.push('<a class="watch" href="'+esc(g.video)+'" target="_blank" rel="noopener">\u{1F4FA} Watch</a>');
+  if(g.video&&!st.final)meta.push('<a class="watch" href="'+esc(g.video)+'" target="_blank" rel="noopener">'+icon('watch')+'Watch</a>');
   const root=st.final?null:rootFor(focusTeam,g,BOOT.results||[],BOOT.quality||{});
   if(root)meta.push('<span class="root">'+esc(root)+'</span>');
   return '<article class="gc '+(st.live||snapLive(st)?'live':st.final?'final':'pre')+'" data-id="'+esc(g.id)+'">'+
@@ -1626,7 +1651,7 @@ document.addEventListener('tzchange',render);
 go(defaultNight());
 tick();timer=setInterval(tick,5000);
 })();
-""".replace("SITE_KEY", SITE["slug"])
+""".replace("SITE_KEY", SITE["slug"]).replace("ICONS_JSON", json.dumps(ICONS))
 
 
 def copy_slates():

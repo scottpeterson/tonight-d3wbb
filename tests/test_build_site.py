@@ -116,7 +116,7 @@ def test_ripple_button_filters_to_ripple_games():
     page = b.LIVE_JS
     assert "if(onlyRipple&&!(g.ripple||[]).length)return false;" in page
     assert "save('ripple',onlyRipple)" in page
-    assert "The \U0001F30A Ripple button" in b.HOW
+    assert "Ripple button at the top" in b.HOW and b.icon("ripple") in b.HOW
 
 
 def test_root_for_names_the_team_the_picked_team_wants_to_win(tmp_path):
@@ -150,3 +150,10 @@ def test_root_for_names_the_team_the_picked_team_wants_to_win(tmp_path):
                       "console.log(JSON.stringify(C.map(c=>rootFor(c[0],{home:c[1],away:c[2]},R,c[3]))));")
     out = json.loads(subprocess.run([node, str(script)], capture_output=True, text=True, check=True).stdout)
     assert out == [c[4] for c in cases]
+
+
+def test_card_symbols_are_svg_icons_not_emoji():
+    # Emoji fonts place glyphs differently per platform (Android drew the TV low, 2026-12-10).
+    for ch in ("\U0001F534", "\U0001F525", "\U0001F6A8", "\U0001F30A", "\U0001F512", "\U0001F4A4", "⚡", "\U0001F4CF", "\U0001F4FA"):
+        assert ch not in b.LIVE_JS and ch not in b.HOW
+    assert all(name in b.ICONS for name in ("live", "upset", "close", "decided", "ripple", "quiet", "lev", "height", "watch"))
