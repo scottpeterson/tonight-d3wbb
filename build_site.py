@@ -644,6 +644,7 @@ HOW = f"""<dl class="terms">
 <dt>Status words</dt><dd>
 <ul>
 <li><b>Postponed</b> or <b>Canceled</b> replaces the tipoff time when a schedule page says so.</li>
+<li><b>Halftime</b> shows the minutes left in the 15-minute halftime, the NCAA rule. The live feeds give no time of day for each play. The page starts the count at its first read that shows halftime. It checks every 30 seconds in the last two minutes of the second quarter, so the count runs at most about half a minute long. When the page first reads a game at halftime, or reloads without its earlier reads, the card shows Halftime with no count.</li>
 <li><b>Final pending</b> means the host's feed moved on to its next game before the host posted a box score. The last score the page read stays on the card. The page looks at the feed every 10 minutes for four hours after tipoff in case it shows the game again. The score follows once a schedule page links the box score.</li>
 </ul>
 <p>The page remembers the last live score it read for each game, so a reload keeps it.</p>
@@ -693,6 +694,11 @@ const BOOT=JSON.parse(document.getElementById('boot').textContent);
 const KEY='SITE_KEY';
 const BUDGET_PER_MIN=40;           // feed reads per minute for the whole page
 const GAME_MS=2*3600000;           // tipoff to expected final
+// NCAA women's basketball halftime is 15 minutes (NCAA Women's Basketball Playing Rules History, 2015-16 entry, in
+// force through 2026-27). Feed plays carry no wall-clock time, so halftime starts at the first read that shows it,
+// when this browser read the period before it running within HALF_SEEN_MS. Near the end of that period and at the
+// end of halftime, checks come every HALF_POLL_MS.
+const HALF_MS=15*60000,HALF_SEEN_MS=3*60000,HALF_POLL_MS=30000,HALF_NEAR_SEC=120;
 const SD=11;                       // points, full-game spread of the final margin
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -851,7 +857,12 @@ function nextCheck(g,st,now){
   // A feed that has not shown the game yet: every EARLY_RETRY_MS until GIVE_UP_MS, whatever the interest. Crews
   // start the feed late (La Verne, UMass Dartmouth, Hollins, Smith: nothing 9 minutes after tipoff, 2026-11-08).
   if(tip&&!st.seen&&now<tip+GIVE_UP_MS)return Math.min(now+EARLY_RETRY_MS,tip+GIVE_UP_MS);
-  return Math.min(now+waitMs(g,st),end);
+  let next=now+waitMs(g,st);
+  // At halftime, the next check comes a minute before the 15 minutes end. Late in the period before it, checks come
+  // every HALF_POLL_MS, so the first read at halftime is close to when it began.
+  if(st.halfAt&&st.status==='Halftime')next=Math.max(now+HALF_POLL_MS,st.halfAt+HALF_MS-60000);
+  else if(st.live&&st.period===st.regulation/2&&st.clock>0&&st.clock<=HALF_NEAR_SEC)next=Math.min(next,now+HALF_POLL_MS);
+  return Math.min(next,end);
 }
 
 // ---------- feeds
@@ -965,7 +976,7 @@ function espnState(j){
     clock=typeof st.clock==='number'?Math.round(st.clock):clockToSec(st.displayClock||'0:00');
   const complete=!!type.completed;
   const tm=h=>({name:(side(h).team||{}).location,id:(side(h).team||{}).abbreviation});
-  return {home:num(side('home').score),away:num(side('away').score),sides:{H:tm('home'),V:tm('away')},complete,period,regulation,
+  return {home:num(side('home').score),away:num(side('away').score),sides:{H:tm('home'),V:tm('away')},complete,period,regulation,clock,
     progress:complete?1:progressOf(period,clock,regulation),status:statusText(period,clock,regulation),lines:j.boxscore?espnLines(j):null};
 }
 function espnLines(j){
@@ -1001,7 +1012,7 @@ async function readFeed(g,full){
     const regulation=num((G.Rules||{}).PeriodMinutes)>=20?2:4,period=num(G.Period),clock=num(G.ClockSeconds);
     // Some crews never set IsComplete (Butler, 2026-10-28). The clock at 0:00 in the last period with no tie is a final.
     const complete=!!G.IsComplete||(period>=regulation&&G.ClockSeconds===0&&num(G.HomeTeam.Score)!==num(G.VisitingTeam.Score));
-    s={home:num(G.HomeTeam.Score),away:num(G.VisitingTeam.Score),sides:{H:{name:G.HomeTeam.Name,id:G.HomeTeam.Id},V:{name:G.VisitingTeam.Name,id:G.VisitingTeam.Id}},complete,period,regulation,
+    s={home:num(G.HomeTeam.Score),away:num(G.VisitingTeam.Score),sides:{H:{name:G.HomeTeam.Name,id:G.HomeTeam.Id},V:{name:G.VisitingTeam.Name,id:G.VisitingTeam.Id}},complete,period,regulation,clock,
        progress:complete?1:progressOf(period,clock,regulation),status:statusText(period,clock,regulation),lines:full?sidearmLines(j):null,totals:full?sidearmTotals(j):null};
   }else{
     const x=new DOMParser().parseFromString(await r.text(),'application/xml');
@@ -1012,7 +1023,7 @@ async function readFeed(g,full){
     x.querySelectorAll('team').forEach(t=>{const ls=t.querySelector('linescore'),vh=t.getAttribute('vh');sc[vh]=num(ls&&ls.getAttribute('score'));
       if(sides[vh])sides[vh]={name:t.getAttribute('name')||sides[vh].name,id:t.getAttribute('id')};});
     const complete=st.getAttribute('complete')==='Y';
-    s={home:sc.H||0,away:sc.V||0,sides,complete,period,regulation,
+    s={home:sc.H||0,away:sc.V||0,sides,complete,period,regulation,clock,
        progress:complete?1:progressOf(period,clock,regulation),status:statusText(period,clock,regulation),lines:prestoLines(x)};
   }
   if(f.type!=='espn'&&!feedIsGame(g,s)){if(otherGame(g,s))g.st.other=true;return null;}
@@ -1098,6 +1109,7 @@ function initState(g){
   // before a reload, whichever is newer. Without it a reload forgot a game the page had seen live, and when the host's
   // crew reset the feed for its next game the card said "no live stats" (Hardin-Simmons vs CMS at UCSC, 2026-11-08).
   else{const snap=newerSnap(g.snapshot,possible?liveSeen()[g.id]:null);if(snap)snapState(g,st,snap);}
+  if(!fin&&st.status==='Halftime')st.halfAt=halfSeen()[g.id]||null;
   st.interest=interest(g,st);
   return st;
 }
@@ -1111,6 +1123,25 @@ function rememberLive(id,snap){
     keep[id]=snap;localStorage.setItem(KEY+'-live',JSON.stringify(keep));
   }catch(e){}
 }
+// When this browser saw each game reach halftime (halfUpdate()), kept the same way as live scores.
+function halfSeen(){try{return JSON.parse(localStorage.getItem(KEY+'-half'))||{}}catch(e){return {}}}
+function rememberHalf(id,at){
+  try{
+    const cut=new Date(Date.now()-4*86400000).toISOString().slice(0,10),all=halfSeen(),keep={};
+    Object.keys(all).forEach(k=>{if(k.slice(0,10)>=cut)keep[k]=all[k];});
+    keep[id]=at;localStorage.setItem(KEY+'-half',JSON.stringify(keep));
+  }catch(e){}
+}
+// st.q2At: the last read with the clock running in the period before halftime. st.halfAt: the first read at halftime,
+// set only when q2At is within HALF_SEEN_MS of it. Any read past halftime clears both.
+function halfUpdate(st,s,now){
+  st.period=s.period;st.clock=s.clock;st.regulation=s.regulation;
+  if(s.complete){st.halfAt=null;st.q2At=null;return;}
+  if(s.status==='Halftime'){if(!st.halfAt&&st.q2At&&now-st.q2At<=HALF_SEEN_MS)st.halfAt=now;return;}
+  st.halfAt=null;st.q2At=s.period===s.regulation/2?now:null;
+}
+// "9 min left" while the 15 minutes run, rounded up; nothing once they are over.
+function halfLeft(st,now){if(!st.halfAt||st.status!=='Halftime')return '';const ms=st.halfAt+HALF_MS-now;return ms>0?Math.ceil(ms/60000)+' min left':'';}
 // Finals this browser read from feeds, by game id. Ids start with the date, so entries older than 4 days drop out.
 function remembered(){try{return JSON.parse(localStorage.getItem(KEY+'-finals'))||{}}catch(e){return {}}}
 function remember(id,score,status){
@@ -1165,6 +1196,7 @@ async function check(g){
     const lead=s.home-s.away;
     st.wp=s.complete?(lead>0?1:lead<0?0:0.5):winProb(g,lead,s.progress);
     st.status=s.complete?'Final'+(s.period>s.regulation?' (OT)':''):s.status;
+    halfUpdate(st,s,now);if(st.halfAt)rememberHalf(g.id,st.halfAt);
     if(g.hope&&(s.totals||s.lines))st.hope=gameTotals(s);
     if(s.lines&&!s.complete)readBox(g,s,'live');
     if(s.complete){
@@ -1222,7 +1254,7 @@ async function tick(){
   const due=games.filter(g=>g.feed&&g.st.nextAt&&g.st.nextAt<=now).sort((a,b)=>b.st.interest-a.st.interest);
   const room=Math.max(0,BUDGET_PER_MIN-tokens.length);
   const batch=due.slice(0,room);
-  if(!batch.length){renderNext();return;}
+  if(!batch.length){if(games.some(g=>halfLeft(g.st,now)))render();else renderNext();return;}
   await Promise.all(batch.map(check));
   render();
 }
@@ -1294,7 +1326,7 @@ function card(g){
   if(g.off)state=esc(g.off);
   else if(st.final)state=esc(st.status||'Final');
   else if(st.ended)state='Final pending';
-  else if(st.live)state='\u{1F534} '+esc(st.status);
+  else if(st.live){const left=halfLeft(st,Date.now());state='\u{1F534} '+esc(st.status)+(left?' \u00b7 '+left:'');}
   else if(st.snap)state=(snapLive(st)?'\u{1F534} ':'')+esc(st.snap.status)+' \u00b7 '+ago(Date.parse(st.snap.at));
   else state=g.tip?fmtTime(g.tip):'Time TBA';
   const teams=line(g,'away',1)+line(g,'home',0);

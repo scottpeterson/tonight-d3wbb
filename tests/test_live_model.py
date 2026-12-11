@@ -12,9 +12,9 @@ from build_site import LIVE_JS
 FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
-         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "heightGap"]
+         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "heightGap", "halfUpdate", "halfLeft"]
 CONSTS = ["KEY", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "LINE_SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
-          "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HEIGHT_GAP"]
+          "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HEIGHT_GAP", "HALF_MS"]
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
 
@@ -608,3 +608,29 @@ def test_height_tag_names_the_taller_team_at_two_inches():
     assert "height" not in run(f"tags({g},{{wp:0.5}})")
     d1 = json.dumps(dict(GAME, home="Merchant Marine", away="St. Joseph's Long Island", division=1))
     assert run(f"heightGap({d1},{json.dumps(tall)})") is None
+
+
+def test_halftime_starts_at_the_first_read_only_after_a_recent_second_quarter_read():
+    q2 = {"period": 2, "clock": 15, "regulation": 4, "status": "0:15 Q2", "complete": False}
+    half = {"period": 2, "clock": 0, "regulation": 4, "status": "Halftime", "complete": False}
+    q3 = {"period": 3, "clock": 600, "regulation": 4, "status": "10:00 Q3", "complete": False}
+    seq = f"const st={{}};halfUpdate(st,{json.dumps(q2)},1000);halfUpdate(st,{json.dumps(half)},31000);"
+    assert run(f"(()=>{{{seq}return st.halfAt??null}})()") == 31000
+    assert run(f"(()=>{{{seq}halfUpdate(st,{json.dumps(half)},61000);return st.halfAt??null}})()") == 31000
+    assert run(f"(()=>{{{seq}halfUpdate(st,{json.dumps(q3)},900000);return st.halfAt??null}})()") is None
+    late = f"const st={{}};halfUpdate(st,{json.dumps(q2)},0);halfUpdate(st,{json.dumps(half)},181000);"
+    assert run(f"(()=>{{{late}return st.halfAt??null}})()") is None
+    cold = f"const st={{}};halfUpdate(st,{json.dumps(half)},5000);"
+    assert run(f"(()=>{{{cold}return st.halfAt??null}})()") is None
+
+
+def test_halftime_count_and_checks():
+    st = {"halfAt": 1000, "status": "Halftime", "live": True, "interest": 50, "wp": 0.5, "period": 2, "clock": 0, "regulation": 4}
+    assert run(f"halfLeft({json.dumps(st)},61000)") == "14 min left"
+    assert run(f"halfLeft({json.dumps(st)},900000)") == "1 min left"
+    assert run(f"halfLeft({json.dumps(st)},901000)") == ""
+    g = json.dumps(dict(GAME, tip="1970-01-01T00:00:00Z"))
+    assert run(f"nextCheck({g},{json.dumps(dict(st, seen=True))},61000)") == 841000
+    assert run(f"nextCheck({g},{json.dumps(dict(st, seen=True))},851000)") == 881000
+    near = dict(st, halfAt=None, status="1:40 Q2", clock=100, seen=True, interest=0)
+    assert run(f"nextCheck({g},{json.dumps(near)},3000000)") == 3030000
