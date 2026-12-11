@@ -12,9 +12,9 @@ from build_site import LIVE_JS
 FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
-         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder"]
+         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "heightGap"]
 CONSTS = ["KEY", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "LINE_SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
-          "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N"]
+          "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HEIGHT_GAP"]
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
 
@@ -597,3 +597,14 @@ def test_honorees_lead_the_sat_out_list_and_all_stay_past_the_cap():
     assert out[:3] == ["Star", "Hurt", "P0"] and len(out) == 35
     many = [dict(stars[0], name=f"S{i}") for i in range(37)]
     assert len(run(f"satOrder({json.dumps(many + plain)})")) == 37
+
+
+def test_height_tag_names_the_taller_team_at_two_inches():
+    g = json.dumps(dict(GAME, home="Merchant Marine", away="St. Joseph's Long Island"))
+    tall = {"Merchant Marine": 69.89, "St. Joseph's Long Island": 67.67}
+    assert "Merchant Marine +2.2 in" in run(f"tags({g},{{wp:0.5}},{json.dumps(tall)})")
+    near = {"Merchant Marine": 69.5, "St. Joseph's Long Island": 67.67}
+    assert "height" not in run(f"tags({g},{{wp:0.5}},{json.dumps(near)})")
+    assert "height" not in run(f"tags({g},{{wp:0.5}})")
+    d1 = json.dumps(dict(GAME, home="Merchant Marine", away="St. Joseph's Long Island", division=1))
+    assert run(f"heightGap({d1},{json.dumps(tall)})") is None

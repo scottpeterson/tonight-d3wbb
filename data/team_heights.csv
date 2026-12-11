@@ -1,0 +1,411 @@
+team,inches
+Adrian,68.91
+Agnes Scott,67.15
+Albertus Magnus,64.53
+Albion,67.84
+Albright,67.73
+Alfred,66.49
+Alfred St.,67.10
+Allegheny,67.40
+Alma,68.28
+Alvernia,67.65
+Amherst,69.83
+Anderson,68.47
+Arcadia,67.56
+Asbury,68.90
+Augsburg,66.77
+Augustana,67.37
+Aurora,67.59
+Austin,68.43
+Averett,65.92
+Babson,68.07
+Baldwin Wallace,68.72
+Bard,65.85
+Baruch,65.21
+Bates,68.10
+Batten,68.00
+Belhaven,66.65
+Beloit,67.66
+Benedictine,68.75
+Berea,68.07
+Berry,68.68
+Bethany,69.10
+Bethany Lutheran,68.06
+Bethel,68.52
+Blackburn,67.15
+Bluffton,67.76
+Bowdoin,69.31
+Brandeis,68.45
+Brevard,66.43
+Bridgewater (VA),67.91
+Bridgewater St.,68.47
+Brooklyn,67.57
+Bryn Mawr,67.03
+Buena Vista,68.59
+Buffalo St.,66.27
+CCNY,67.16
+Cairn,67.53
+Cal Lutheran,68.80
+Caltech,67.75
+Calvin,69.59
+Capital,67.07
+Carleton,68.91
+Carlow,66.94
+Carnegie Mellon,69.73
+Carroll,68.44
+Carthage,68.26
+Case Western,68.09
+Catholic,69.04
+Cedar Crest,66.54
+Centenary (LA),66.92
+Centenary (NJ),67.75
+Central,67.75
+Centre,67.96
+Chapman,66.80
+Chatham,68.15
+Chicago,69.93
+Christopher Newport,69.48
+Claremont-Mudd-Scripps,67.91
+Clark,68.30
+Clarkson,68.59
+Coast Guard,69.33
+Coe,68.47
+Colby,68.83
+Colby-Sawyer,66.74
+Colorado College,68.47
+Concordia (IL),67.38
+Concordia (MN),69.07
+Concordia (TX),67.99
+Concordia (WI),68.44
+Connecticut College,68.43
+Cornell,69.46
+Covenant,68.94
+Crown,67.51
+Curry,67.91
+Dallas,68.95
+DePauw,69.31
+DeSales,67.40
+Dean,65.55
+Delaware Valley,67.53
+Denison,70.00
+Dickinson,69.30
+Dominican,66.31
+Drew,68.14
+Dubuque,67.38
+Earlham,67.58
+East Texas Baptist,69.50
+Eastern,65.95
+Eastern Connecticut St.,68.77
+Eastern Mennonite,66.51
+Edgewood,68.25
+Elizabethtown,67.92
+Elmhurst,67.50
+Elmira,67.26
+Elms,65.88
+Emerson,67.94
+Emmanuel,68.64
+Emory,69.48
+Endicott,67.59
+Eureka,66.08
+FDU-Florham,67.00
+Farmingdale St.,65.95
+Fitchburg St.,67.18
+Framingham St.,68.08
+Franciscan,67.73
+Franklin,67.08
+Franklin & Marshall,68.31
+Fredonia St.,67.65
+Gallaudet,67.86
+Geneva,66.87
+George Fox,67.06
+Gettysburg,67.52
+Gordon,67.69
+Goucher,67.52
+Greensboro,65.80
+Greenville,68.47
+Grinnell,68.62
+Grove City,67.57
+Guilford,68.54
+Gustavus Adolphus,68.42
+Gwynedd Mercy,67.06
+Hamilton,69.85
+Hamline,68.09
+Hanover,68.46
+Hardin-Simmons,69.31
+Hartford,68.82
+Hartwick,68.05
+Haverford,68.85
+Heidelberg,68.73
+Hendrix,66.86
+Hilbert,64.59
+Hiram,67.75
+Hollins,68.97
+Hood,66.49
+Hope,70.02
+Houghton,67.95
+Howard Payne,66.39
+Hunter,66.84
+Huntingdon,67.97
+Husson,67.85
+Illinois College,67.77
+Illinois Tech,68.33
+Illinois Wesleyan,69.09
+Immaculata,67.87
+Ithaca,67.95
+John Carroll,68.56
+John Jay,66.96
+Johns Hopkins,68.87
+Johnson & Wales Providence,67.55
+Juniata,68.33
+Kalamazoo,68.71
+Kean,67.24
+Keene St.,67.99
+Kenyon,68.70
+Keuka,66.88
+Keystone,64.45
+King's,67.42
+Knox,67.36
+La Roche,68.10
+La Verne,67.12
+LaGrange,67.98
+Lake Forest,66.52
+Lakeland,68.65
+Lancaster Bible,64.95
+Lasell,67.17
+Lawrence,67.75
+LeTourneau,66.05
+Lebanon Valley,68.03
+Lehman,66.96
+Lesley,65.92
+Lewis & Clark,68.76
+Linfield,68.89
+Loras,67.63
+Luther,68.42
+Lycoming,67.91
+Lynchburg,68.51
+Lyon,67.27
+MCLA,65.56
+MIT,68.19
+MSOE,68.70
+MUW,67.27
+Macalester,67.44
+Maine Farmington,67.88
+Maine Maritime,69.87
+Maine Presque Isle,67.83
+Manchester,66.38
+Manhattanville,67.39
+Maranatha Baptist,65.62
+Marian,67.65
+Marietta,67.93
+Martin Luther,67.51
+Mary Baldwin,66.11
+Mary Hardin-Baylor,66.98
+Mary Washington,68.90
+Marymount,68.15
+Maryville,68.48
+Marywood,66.89
+McDaniel,68.28
+McMurry,67.85
+Medgar Evers,67.02
+Merchant Marine,69.89
+Meredith,67.74
+Messiah,69.81
+Methodist,67.23
+Middlebury,69.13
+Millikin,68.58
+Millsaps,67.59
+Minnesota Morris,69.61
+Misericordia,68.82
+Mitchell,65.81
+Monmouth,67.93
+Montclair St.,68.15
+Moravian,68.16
+Mt. Aloysius,67.41
+Mt. Holyoke,67.59
+Mt. St. Joseph,69.19
+Mt. St. Mary,67.24
+Mt. St. Vincent,68.36
+Mt. Union,67.26
+Muhlenberg,68.96
+Muskingum,68.47
+NC Wesleyan,65.96
+NYU,70.28
+Nazareth,69.57
+Nebraska Wesleyan,68.94
+Neumann,67.09
+New England College,67.59
+Nichols,67.78
+North Central (IL),67.76
+North Central (MN),67.72
+North Park,66.92
+Northwestern (MN),67.46
+Norwich,68.37
+Notre Dame (MD),69.22
+Oberlin,68.04
+Occidental,67.86
+Oglethorpe,69.37
+Ohio Northern,68.58
+Ohio Wesleyan,68.68
+Olivet,69.09
+Oswego St.,67.39
+Otterbein,67.63
+Ozarks,67.87
+Pacific,67.10
+Pacific Lutheran,67.79
+Penn College,67.39
+Penn St. Abington,67.29
+Penn St. Altoona,66.20
+Penn St. Behrend,67.39
+Penn St. Berks,66.72
+Penn St. Brandywine,65.81
+Penn St. Harrisburg,67.84
+Pfeiffer,67.60
+Piedmont,69.11
+Pitt-Bradford,66.07
+Pitt-Greensburg,68.73
+Plattsburgh St.,67.65
+Plymouth St.,68.53
+Pomona-Pitzer,68.57
+Pratt,70.24
+Principia,66.67
+Puget Sound,68.42
+Purchase,66.38
+RIT,68.09
+Ramapo,68.03
+Randolph,67.89
+Randolph-Macon,68.46
+Redlands,68.39
+Regis,66.66
+Rensselaer,70.19
+Rhode Island College,68.24
+Rhodes,67.47
+Ripon,67.41
+Rivier,66.94
+Roanoke,68.85
+Rochester,69.97
+Rockford,67.38
+Roger Williams,68.31
+Rose-Hulman,67.88
+Rowan,68.82
+Rutgers-Camden,67.54
+Rutgers-Newark,65.78
+SUNY Brockport,67.78
+SUNY Canton,67.79
+SUNY Cobleskill,68.25
+SUNY Cortland,68.79
+SUNY Delhi,66.07
+SUNY Geneseo,69.16
+SUNY Morrisville,67.11
+SUNY New Paltz,67.96
+SUNY Old Westbury,66.85
+SUNY Oneonta,69.69
+SUNY Poly,66.81
+SUNY Potsdam,66.84
+Sage,67.14
+Salem (NC),66.70
+Salem St.,65.60
+Salisbury,69.08
+Salve Regina,68.31
+Sarah Lawrence,67.32
+Schreiner,68.47
+Scranton,67.87
+Sewanee,68.89
+Shenandoah,68.87
+Simpson,69.26
+Skidmore,68.84
+Smith,68.29
+Southern Maine,69.17
+Southern Virginia,67.12
+Southwestern,67.36
+Spalding,67.67
+Springfield,67.35
+St. Benedict,68.89
+St. Catherine,68.90
+St. Elizabeth,66.56
+St. John Fisher,69.15
+St. Joseph (CT),67.40
+St. Joseph's (ME),67.70
+St. Joseph's Brooklyn,67.62
+St. Joseph's Long Island,67.67
+St. Lawrence,67.47
+St. Mary's (IN),67.72
+St. Mary's (MD),66.70
+St. Mary's (MN),68.03
+St. Norbert,68.37
+St. Olaf,68.32
+St. Scholastica,68.09
+St. Thomas (TX),66.82
+St. Vincent,68.36
+Stevens,69.14
+Stevenson,67.42
+Stockton,65.23
+Suffolk,68.48
+Susquehanna,68.53
+Swarthmore,69.38
+TCNJ,67.31
+Texas Lutheran,66.06
+Thiel,68.24
+Thomas,67.44
+Transylvania,68.50
+Trine,69.15
+Trinity (CT),68.67
+Trinity (TX),67.54
+Tufts,68.98
+UC Santa Cruz,67.09
+UMass Boston,67.16
+UMass Dartmouth,67.12
+UW-Eau Claire,68.50
+UW-La Crosse,69.49
+UW-Oshkosh,69.91
+UW-Platteville,68.64
+UW-River Falls,68.73
+UW-Stevens Point,68.72
+UW-Stout,69.43
+UW-Superior,67.74
+UW-Whitewater,69.16
+Union,67.82
+University of New England,68.60
+Ursinus,68.84
+Utica,68.44
+VTSU Castleton,65.75
+VTSU Johnson,67.36
+VTSU Lyndon,67.23
+Vassar,68.01
+WPI,68.57
+Warren Wilson,65.49
+Wartburg,69.47
+WashU,69.00
+Washington & Jefferson,68.54
+Washington & Lee,69.22
+Washington College,67.77
+Waynesburg,67.23
+Webster,67.50
+Wellesley,67.25
+Wentworth,65.55
+Wesleyan (CT),69.34
+Western Connecticut St.,66.02
+Western New England,68.90
+Westfield St.,66.64
+Westminster (MO),68.51
+Westminster (PA),67.78
+Wheaton (IL),68.23
+Wheaton (MA),67.60
+Whitman,68.10
+Whittier,68.50
+Whitworth,67.55
+Widener,66.96
+Wilkes,68.70
+Willamette,67.34
+William Paterson,66.63
+William Peace,67.47
+William Smith,67.75
+Williams,70.62
+Wilmington,67.33
+Wilson,67.16
+Wisconsin Lutheran,69.43
+Wittenberg,67.88
+Wooster,66.84
+Worcester St.,67.79
+Yeshiva,66.48
+York (NY),66.73
+York (PA),69.19

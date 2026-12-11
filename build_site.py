@@ -171,7 +171,7 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .side{grid-area:side;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);min-width:0;min-height:24px;font-size:var(--fs-caption);color:var(--muted)}.side>span{white-space:nowrap}.side .wc{display:flex;gap:.3em}.state{font-size:var(--fs-small);font-weight:600;color:var(--ink)}.gc.live .state{color:var(--live);font-weight:600}.gc.final .state{color:var(--muted)}
 .star{grid-area:star;align-self:start;margin:-4px -4px -4px 0;border:0;background:transparent;color:var(--muted);width:32px;height:32px;padding:0;font-size:var(--fs-body);line-height:1}.star[aria-pressed="true"]{color:var(--warn)}
 .meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:0 var(--s3);font-size:var(--fs-caption);color:var(--muted);padding-bottom:var(--s1)}.meta:empty{display:none}.meta .root{flex-basis:100%;color:var(--ink)}
-.tag{white-space:nowrap}.tag.upset{color:var(--warn);font-weight:600}.tag.close{color:var(--ink)}.tag.ripple{color:var(--ink)}.tag.quiet{color:var(--faint)}.watch{color:var(--link);font-weight:600;text-decoration:none}.watch:hover{text-decoration:underline}
+.tag{white-space:nowrap}.tag.upset{color:var(--warn);font-weight:600}.tag.close{color:var(--ink)}.tag.ripple{color:var(--ink)}.tag.height{color:var(--ink)}.tag.quiet{color:var(--faint)}.watch{color:var(--link);font-weight:600;text-decoration:none}.watch:hover{text-decoration:underline}
 #how{scroll-margin-top:64px}dl.terms{max-width:900px}
 .nc td.lead{font-weight:400}.nc td:last-child{white-space:normal;min-width:150px}.nc td.lead:first-child{font-weight:600}.nc td.lead .reason{display:block;font-size:var(--fs-caption);color:var(--muted);font-weight:400}
 .nc td.m{display:none}.nc .cls{display:none}.nc .times{color:var(--muted);font-weight:400;font-size:var(--fs-sm);white-space:nowrap}
@@ -317,6 +317,15 @@ SEASON_N = 20
 NC_HEADERS = ["Player", "Team", "Class", "Points", "Rebounds", "Assists", "Steals plus blocks", "Field goals", "Game score", "Adjusted game score", "Game"]
 
 
+def team_heights():
+    """{team: inches} from data/team_heights.csv (tools/make_team_data.py): average player height, weighted by minutes."""
+    path = BASE / "data" / "team_heights.csv"
+    if not path.exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as f:
+        return {r["team"]: float(r["inches"]) for r in csv.DictReader(f)}
+
+
 def roster_classes(rows=None):
     """{team: [{'name', 'class'}]} from data/rosters.csv: the canonical names and class years."""
     if rows is None:
@@ -445,7 +454,7 @@ def sections():
             "slates": sorted(p.stem for p in SLATES.glob("*.json")),
             "logos": sorted(p.stem for p in (OUT.parent / "logos").glob("*.webp")),
             "results": season_results(), "conf": DATA.get("conferences", {}), "quality": DATA.get("quality", {}),
-            "field": DATA.get("field", {})}
+            "field": DATA.get("field", {}), "heights": team_heights()}
     toolbar = ('<div class="toolbar" role="group" aria-label="Night and filters">'
                f'<button type="button" class="step" id="prev" aria-label="Previous night">{chevron("M15 5l-7 7 7 7")}</button>'
                '<span class="label" id="nightlabel"></span>'
@@ -468,8 +477,8 @@ def sections():
     sat = twisty("Key players with no minutes", '<p class="small">Players whose box score on this night shows no minutes. All-Americans and All-Region picks come first, then the players with the most 2026-27 minutes per game, up to 35 in all. '
                  'Minutes, points, rebounds, and assists are 2026-27 averages per game from the last stats update before this night. A game joins when it ends, or at halftime when its feed includes box lines.</p>'
                  + rank_bar("sat") + '<div id="satlist"></div>', count="", open_=False, id_="sat")
-    hope = twisty("Hope compared to its own seasons", '<p class="small" id="hopegame"></p><p class="small">Now is this game, from the live feed. Vs both is Now minus both seasons together, signed so a positive number is better for Hope. Green is better for Hope by 1 point or more, red is worse. '
-                  'Opp is the opponent. Method and definitions has the formulas.</p><div id="hopetable"></div>', count=None, open_=False, id_="hope", hidden=True)
+    hope = twisty("Hope compared to its own seasons", '<p class="small" id="hopegame"></p><p class="small">Now is this game, from the live feed. Vs both is Now minus both seasons together, signed so a positive number is better for Hope. Opp is the opponent.</p><p class="small">A green number is 1 point or more better for Hope. A red number is 1 point or more worse. '
+                  'Method and definitions has the formulas.</p><div id="hopetable"></div>', count=None, open_=False, id_="hope", hidden=True)
     sort = ('<div class="sortbar ctl"><span class="seglabel caption"><span id="lbl-sort">Sort</span><span class="checked" id="checked"></span></span>'
             '<div class="seg" role="group" aria-labelledby="lbl-sort">'
             '<button type="button" class="sorter" data-sort="interest">Interest</button><button type="button" class="sorter" data-sort="tipoff">Tipoff</button>'
@@ -500,9 +509,9 @@ HOW = f"""<dl class="terms">
 <dt>This page</dt><dd><p>{esc(SITE["intro"])}</p></dd>
 <dt>Reading a card</dt><dd>
 <p>The left column shows the interest score and its bar.</p>
-<p>A number before a team is its season efficiency rank among Division III teams. A filled badge marks the top 25. An outlined badge marks ranks 26 to 100. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
-<p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations. <b>AQ</b> (automatic qualifier) marks the team with the best chance at its conference's automatic bid. <b>AL-01</b> and the numbers after it rank the other teams for an at-large bid, by their chance to have the NPI for one. The field takes {FIELD_BIDS} at-large teams, so AL-{FIELD_BIDS:02d} is the last team in. A team past AL-{FIELD_BIDS + 9:02d} has no badge.</p>
-<p>A green record badge, such as <span class="wl up">6-0</span>, marks an undefeated team: zero losses to Division III teams before the game's date. A red one, such as <span class="wl down">0-5</span>, marks a winless team: zero wins against them. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
+<p>A number before a team is its season efficiency rank among Division III teams. The top 25 teams have a filled badge. Teams ranked 26 to 100 have an outlined badge. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
+<p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations. <b>AQ</b> (automatic qualifier) goes to the team with the best chance at its conference's automatic bid. <b>AL-01</b> and the numbers after it rank the other teams for an at-large bid, by their chance to have the NPI for one. The field takes {FIELD_BIDS} at-large teams, so AL-{FIELD_BIDS:02d} is the last team in. A team past AL-{FIELD_BIDS + 9:02d} has no badge.</p>
+<p>An undefeated team has a green record badge, such as <span class="wl up">6-0</span>: zero losses to Division III teams before the game's date. A winless team has a red one, such as <span class="wl down">0-5</span>: zero wins against them. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
 <p>The line under the teams shows the status, the favorite's win probability, and the Game Leverage (Lev).</p>
 <ul>
 <li><b>Before tipoff</b>, the win probability comes from the efficiency margin line.</li>
@@ -514,7 +523,7 @@ HOW = f"""<dl class="terms">
 <p>Each color has one meaning. A word, symbol, or shape always goes with it.</p>
 <ul>
 <li>A <b>green</b> score or record badge (<span class="wl up">6-0</span>) means good news for that team.</li>
-<li>A <b>soft red</b> record badge (<span class="wl down">0-5</span>) marks a winless team.</li>
+<li>A <b>soft red</b> record badge (<span class="wl down">0-5</span>) means a winless team.</li>
 <li>A <b>bright red</b> 🔴 dot means the game is in progress.</li>
 <li>An <b>amber</b> upset tag means a result nobody expected.</li>
 <li>A <b>blue</b> rank badge, such as <span class="rk top">#5</span>, means a top-25 team. A blue button is the selected one.</li>
@@ -530,7 +539,7 @@ HOW = f"""<dl class="terms">
 <li><b>Progress</b> puts the game furthest along first, then the earliest tipoff.</li>
 <li><b>Game Leverage</b> puts the most at stake first.</li>
 </ul>
-<p>The Final group has its own Sort finals buttons. <b>As above</b> follows the Sort buttons. <b>Largest upset</b> puts the winner with the lowest pregame win chance first, so every upset comes before every expected result. A game the model has no line for goes last.</p>
+<p>The Final group has its own Sort finals buttons. <b>As above</b> follows the Sort buttons. <b>Largest upset</b> puts the winner with the lowest pregame win chance first. A game the model has no line for goes last.</p>
 </dd>
 <dt>Team filter</dt><dd>
 <p>Pick a team, then pick which games to show:</p>
@@ -572,7 +581,8 @@ HOW = f"""<dl class="terms">
 <li><b>Closeness.</b> A 50-50 game counts in full and a 90-10 game counts a fifth as much. Late in the game, this counts more. It is weighted by the quality of the two teams, so a close game between two teams ranked near 300 adds little.</li>
 <li><b>Upset.</b> How far an underdog is past its pregame chance, weighted by the quality of the team being upset. An upset of the 20th team is news. An upset of the 254th is not.</li>
 </ul>
-<p>Late in a game, a score within reach moves the game toward 100. Within reach means the margin is small for the time left: 2 points with three minutes left counts almost in full, and 6 points with one minute left counts for almost nothing. The lift is small before halftime and largest in the last minutes. It counts in full for a game between good teams and adds little to a game between low-ranked teams or a game that is not close.</p>
+<p>Late in a game, a score within reach moves the game toward 100. Within reach means the margin is small for the time left. A 2-point margin with three minutes left counts almost in full. A 6-point margin with one minute left counts for almost nothing.</p>
+<p>The lift is small before halftime and largest in the last minutes. The lift counts in full for a game between good teams. It adds little to a game between low-ranked teams or a game that is not close.</p>
 <p>Team quality is the largest part of the score. Before tipoff, an even game between two top-ten teams scores about 90, and a 60-40 game between the 5th and 12th teams about 84. Game Leverage adds up to 10 points.</p>
 <p>The page then multiplies the score by the better of the two teams' tournament chances. A game between two teams with almost no chance scores near 0.</p>
 <p>A finished game gets its own score from four parts:</p>
@@ -606,7 +616,7 @@ HOW = f"""<dl class="terms">
 <li>A tournament host runs one Sidearm feed per court. If a feed shows another game after tipoff, the page also tries the host's other feeds and every other feed the schedule pages gave.</li>
 <li>A feed that does not show its game yet gets a look every 5 minutes for 45 minutes after tipoff, whatever the game's interest. If it still does not show the game, the page stops checking and the game shows "no live stats".</li>
 <li>A game whose stats link goes to StatBroadcast, which the page cannot read, shows "stats on StatBroadcast" from the start. The team names link to that page.</li>
-<li>A game whose only stats link is a Presto box score page, which the page cannot read, shows "stats on Presto" until its score arrives from the next update. The team names link to that page.</li>
+<li>The page cannot read a Presto box score page. A game with only that stats link shows "stats on Presto" until its score arrives from the next update. The team names link to that page.</li>
 </ul>
 </dd>
 <dt>Colors</dt><dd>
@@ -626,6 +636,7 @@ HOW = f"""<dl class="terms">
 <li><span class="sym" aria-hidden="true">\U0001F512</span>Decided: the trailing team has under a 2% chance.</li>
 <li><span class="sym" aria-hidden="true">\U0001F4A4</span>Neither team has a tournament chance.</li>
 <li><span class="sym" aria-hidden="true">⚡</span>Game Leverage of 15 or more.</li>
+<li><span class="sym" aria-hidden="true">\U0001F4CF</span>Height gap: the named team is taller by the inches shown. A team's height is the average height of its players, weighted by minutes played. The tag appears when the gap is 2.0 inches or more.</li>
 <li><span class="sym" aria-hidden="true">\U0001F4FA</span>Watch: opens the video stream when the schedule page lists one.</li>
 <li><span class="sym" aria-hidden="true">★</span>On My Watchlist.</li>
 </ul>
@@ -633,7 +644,7 @@ HOW = f"""<dl class="terms">
 <dt>Status words</dt><dd>
 <ul>
 <li><b>Postponed</b> or <b>Canceled</b> replaces the tipoff time when a schedule page says so.</li>
-<li><b>Final pending</b> marks a game whose host's feed moved on to its next game before the host posted a box score. The last score the page read stays on the card. The page looks at the feed every 10 minutes for four hours after tipoff in case it shows the game again. The score follows once a schedule page links the box score.</li>
+<li><b>Final pending</b> means the host's feed moved on to its next game before the host posted a box score. The last score the page read stays on the card. The page looks at the feed every 10 minutes for four hours after tipoff in case it shows the game again. The score follows once a schedule page links the box score.</li>
 </ul>
 <p>The page remembers the last live score it read for each game, so a reload keeps it.</p>
 </dd>
@@ -671,7 +682,7 @@ HOW = f"""<dl class="terms">
 <p>Rebounds and turnovers include the team rows of each box score. This game's numbers come from the live feed's team totals, or the sum of its box lines when the feed has no totals. A feed with no team rows can show slightly fewer rebounds and turnovers than the box score.</p>
 </dd>
 <dt>Season top {SEASON_N} lists</dt><dd>
-<p>Three lists under the games hold the best adjusted game scores since opening night: by any player, by newcomers, and by first-years. They come from every recorded box score. A player with more than one line in a list shows the count beside her name.</p>
+<p>Three lists under the games rank the best adjusted game scores since opening night. The lists cover every player, newcomers only, and first-years only. They come from every recorded box score. A player with more than one line in a list shows the count beside her name.</p>
 <p>They update at each rebuild. Rebuilds run a few times a day, plus every 20 minutes on game nights. A game still going joins after its final is recorded.</p>
 </dd>
 </dl>"""
@@ -1242,8 +1253,12 @@ function winCell(g,st){
   // p is at least 0.5 here. A chance that rounds to 100 shows as >99% because the game is not over.
   return esc(team)+' '+(p>=0.995?'>99':Math.round(p*100))+'%';
 }
-function tags(g,st){
-  // Each tag: [class, symbol, words]. Red marks a live game, green a winner, amber an upset, gray a game with nothing left to decide.
+// The taller team and the gap when the minutes-weighted heights (team_heights() in build_site.py) differ by HEIGHT_GAP or more.
+const HEIGHT_GAP=2;
+function heightGap(g,h){const a=(h||{})[g.away],b=(h||{})[g.home];if(g.division||a==null||b==null||Math.abs(a-b)<HEIGHT_GAP)return null;
+  return {team:a>b?g.away:g.home,inches:Math.abs(a-b)};}
+function tags(g,st,h){
+  // Each tag: [class, symbol, words]. Red is a live game, green a winner, amber an upset, gray a game with nothing left to decide.
   const out=g.label?[['quiet','',g.label.toLowerCase()]]:[];
   const dogWp=g.pregame_wp<0.5?st.wp-g.pregame_wp:(1-st.wp)-(1-g.pregame_wp);
   if(modeled(g)&&dogChance(g)<=UPSET_MAX_DOG&&(st.live||st.final)&&dogWp>0.2)out.push(['upset','\u{1F6A8}',st.final?'upset':'upset alert']);
@@ -1252,6 +1267,7 @@ function tags(g,st){
   if(st.live&&Math.min(st.wp,1-st.wp)<0.02&&Math.min(sw,1-sw)<SCORE_DECIDED)out.push(['quiet','\u{1F512}','decided']);
   if((g.ripple||[]).length)out.push(['ripple','\u{1F30A}','ripple']);
   if(!g.division&&Math.max(g.home_tourn,g.away_tourn)<0.005)out.push(['quiet','\u{1F4A4}','no tournament stakes']);
+  const hg=heightGap(g,h);if(hg)out.push(['height','\u{1F4CF}',hg.team+' +'+hg.inches.toFixed(1)+' in']);
   return out.map(t=>'<span class="tag '+t[0]+'">'+(t[1]?t[1]+'\u00a0':'')+esc(t[2])+'</span>').join('');
 }
 // A score the fetcher read from a Presto box score page counts as live while it is fresh (SNAP_LIVE_MS): those
@@ -1285,7 +1301,7 @@ function card(g){
   const wc=winCell(g,st),lev=leverage(g),side=['<span class="state">'+state+'</span>'],meta=[];
   if(wc!=='-'){const m=/^(.*) (\S+%)$/.exec(wc);side.push('<span class="wc" title="'+wc+'"><span class="who">'+m[1]+'</span><span class="pct">'+m[2]+'</span></span>');};
   if(!g.division&&lev>0)meta.push('<span class="lv" title="Game Leverage">'+(lev>=15?'⚡ ':'')+'Lev '+lev.toFixed(1)+'</span>');
-  const w=tags(g,st);if(w)meta.push(w);
+  const w=tags(g,st,BOOT.heights);if(w)meta.push(w);
   const label=statsLabel(g,st);if(label)meta.push('<span class="tag quiet">'+esc(label)+'</span>');
   if(g.video&&!st.final)meta.push('<a class="watch" href="'+esc(g.video)+'" target="_blank" rel="noopener">\u{1F4FA} Watch</a>');
   const root=st.final?null:rootFor(focusTeam,g,BOOT.results||[],BOOT.quality||{});
