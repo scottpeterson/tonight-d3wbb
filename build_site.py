@@ -14,7 +14,7 @@ import html
 import json
 from collections import Counter
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -88,7 +88,7 @@ def table(headers, rows, lead_cols=1, caption=None, sortable=True, text_cols=())
     text columns such as dates or opponents) are left-aligned. Every other
     column is numeric and right-aligned, header cells included, so place values
     line up. Headers sort on click unless `sortable=False`. Pass cells as HTML
-    strings; put a `data-sort` attribute on a cell when its visible text is not
+    strings. A cell given as (html, key) sorts by key, for a cell whose visible text is not
     what should sort (a date, a rank)."""
 
     def cls(i):
@@ -97,7 +97,8 @@ def table(headers, rows, lead_cols=1, caption=None, sortable=True, text_cols=())
     th = "".join(f'<th{cls(i)}{" role=button tabindex=0 aria-sort=none" if sortable else ""}>{h}</th>' for i, h in enumerate(headers))
     body = []
     for row in rows:
-        td = "".join(f"<td{cls(i)}>{c}</td>" for i, c in enumerate(row))
+        td = "".join(f'<td{cls(i)} data-sort="{esc(c[1])}">{c[0]}</td>' if isinstance(c, tuple) else f"<td{cls(i)}>{c}</td>"
+                     for i, c in enumerate(row))
         body.append(f"<tr>{td}</tr>")
     cap = f"<caption>{esc(caption)}</caption>" if caption else ""
     return f'<div class="tablewrap"><table{" class=sortable" if sortable else ""}>{cap}<thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
@@ -198,6 +199,7 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:0 var(--s3);font-size:var(--fs-caption);color:var(--muted);padding-bottom:var(--s1)}.meta:empty{display:none}.meta .root{flex-basis:100%;color:var(--ink)}
 .ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;margin-right:.3em;flex:none}.ic-live{color:var(--live)}.ic-close{color:var(--i-close)}.ic-ripple{color:var(--i-ripple)}.ic-height{color:var(--i-height)}.toolbar .flt{display:inline-flex;align-items:center;justify-content:center;gap:.35em}.toolbar .flt .ic{margin:0;width:1.1em;height:1.1em}.toolbar .ic *{vector-effect:non-scaling-stroke}.tag{white-space:nowrap}.tag.upset{color:var(--warn);font-weight:600}.tag.close{color:var(--ink)}.tag.ripple{color:var(--ink)}.tag.height{color:var(--ink)}.tag.quiet{color:var(--faint)}.watch{color:var(--link);font-weight:600;text-decoration:none}.watch:hover{text-decoration:underline}
 #how{scroll-margin-top:64px}dl.terms{max-width:900px}
+#short td .reason{color:var(--muted)}
 .nc td.lead{font-weight:400}.nc td:last-child{white-space:normal;min-width:150px}.nc td.lead:first-child{font-weight:600}.nc td.lead .reason{display:block;font-size:var(--fs-caption);color:var(--muted);font-weight:400}
 .nc td.m{display:none}.nc .cls{display:none}.nc .times{color:var(--muted);font-weight:400;font-size:var(--fs-sm);white-space:nowrap}
 @media (max-width:640px){.nc thead{display:none}.nc,.nc tbody{display:block}
@@ -459,6 +461,68 @@ def season_sections():
                + nc_table(season["fr"], "No first-year line has been recorded yet."), count=len(season["fr"]), open_=False, id_="s-fr")))
 
 
+SHORT_DAYS = 21  # postponed and canceled games count for this many days back
+SHORT_OFF = 2  # this many off games puts a team on the short-handed list
+SHORT_PLAYERS = 7  # a box score with this many players or fewer puts a team on the list
+SHORT_FLOOR = 5  # a team side with fewer played lines lost its lines in the box score
+
+
+def short_handed(today=None, slates=None, teams=None):
+    """Teams with SHORT_OFF or more postponed or canceled games in the last SHORT_DAYS days, or SHORT_PLAYERS
+    or fewer players with minutes in either of their last two box scores. Centenary (NJ), 2026-12-12: four games
+    off since November 21, and 6 players in each of its last two games. The players come from the stored lines
+    (top_lines keeps up to 15 played lines a team). An off game counts for both teams.
+    Returns rows sorted by off games, then by fewest players in the last game."""
+    today = today or datetime.now(ZoneInfo("America/New_York")).date()
+    if teams is None:
+        with open(BASE / "data" / "schools.csv", newline="", encoding="utf-8") as f:
+            teams = {r["team"] for r in csv.DictReader(f)}
+    if slates is None:
+        slates = [(date.fromisoformat(p.stem), json.loads(p.read_text())) for p in sorted(SLATES.glob("*.json"))]
+    off, counts = {}, {}
+    for day, slate in sorted(slates, key=lambda x: x[0]):
+        if day > today:
+            continue
+        for g in slate.get("games", []):
+            for team in (g["home"], g["away"]):
+                if team not in teams:
+                    continue
+                if g.get("off"):
+                    if (today - day).days <= SHORT_DAYS:
+                        off.setdefault(team, []).append((day, g["off"]))
+                elif g.get("box_read") and g.get("final"):
+                    n = sum(1 for x in g.get("top_lines") or [] if x.get("team") == team)
+                    if n >= SHORT_FLOOR:
+                        counts.setdefault(team, []).append((day, n))
+    rows = []
+    for team in teams:
+        offs, last2 = off.get(team, []), counts.get(team, [])[-2:][::-1]
+        if len(offs) >= SHORT_OFF or any(n <= SHORT_PLAYERS for _, n in last2):
+            rows.append({"team": team, "off": offs, "players": last2})
+    return sorted(rows, key=lambda r: (-len(r["off"]), r["players"][0][1] if r["players"] else 99, r["team"]))
+
+
+def short_section(rows, next_games):
+    """The collapsed short-handed list: one row a team, with the dated facts that put it there."""
+    fmt = lambda d: d.strftime("%b %-d")
+    body = []
+    for r in rows:
+        players = [(f'{n}<span class="reason"> on {fmt(d)}</span>', n) for d, n in r["players"]]
+        players += [("", 99), ("", 99)][len(players):]
+        offs = ", ".join(f"{kind} {fmt(d)}" for d, kind in r["off"])
+        nxt = next_games.get(r["team"])
+        where = {"home": "vs", "away": "at", "neutral": "vs"}.get((nxt or {}).get("site"), "vs")
+        nxt_text = f'{fmt(date.fromisoformat(nxt["date"]))} {where} {esc(nxt["opponent"])}' if nxt else ""
+        body.append([esc(r["team"]), players[0], players[1], str(len(r["off"])), esc(offs),
+                     (nxt_text, nxt["date"] if nxt else "9999")])
+    intro = ('<p class="small">A team appears here when it had 2 or more games postponed or canceled in the last 21 days. '
+             'A team also appears when 7 or fewer players logged minutes in either of its last 2 box scores. '
+             'A postponed or canceled game counts for both teams. A schedule page rarely says which team asked for the change.</p>')
+    tbl = table(["Team", "Players, last game", "Players, game before", "Off games", "Postponed or canceled", "Next game"], body,
+                text_cols=(4, 5)) if body else '<p class="empty">No team meets either condition.</p>'
+    return twisty("Short-handed teams", intro + tbl, count=len(rows), open_=False, id_="short")
+
+
 def season_results():
     """[winner, loser] for every final between Division III teams in the stored slates. The team filter reads them."""
     out = []
@@ -522,9 +586,10 @@ def sections():
                    '<option value="conf">Its conference</option></select>'
                    '<button type="button" id="relclear" disabled>Clear</button></div></div>')
     board = f'{team_filter}{sort}<p class="empty" id="boardmsg" hidden></p>{groups}'
+    short = short_section(short_handed(), DATA.get("next_games", {}))
     how = twisty("Method and definitions", HOW, open_=False, id_="how")
     data = json.dumps(boot, separators=(",", ":")).replace("</", "<\\/")
-    return f'{toolbar}\n{newcomers}\n{topgames}\n{sat}\n{hope}\n{board}\n{season_sections()}\n{how}\n<script id="boot" type="application/json">{data}</script><script>{LIVE_JS}</script>'
+    return f'{toolbar}\n{newcomers}\n{topgames}\n{sat}\n{hope}\n{board}\n{season_sections()}\n{short}\n{how}\n<script id="boot" type="application/json">{data}</script><script>{LIVE_JS}</script>'
 
 
 # At-large bids in the projected field: 64 minus the AQ teams (field_tags() in fetch_data.py).

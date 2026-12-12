@@ -2685,6 +2685,25 @@ def read_json(path, default=None):
         return default
 
 
+def next_games(pages, today, resolve, previous=None):
+    """{team: {'date', 'opponent', 'site'}} from each schedule page: the first row on or after `today` with no
+    result and no exhibition. The opponent is the D3 team the row names, else the name as the page writes it. A
+    team whose page failed this run keeps its entry from `previous`. The short-handed list shows these."""
+    out = {}
+    for team, rows in pages.items():
+        if not rows:
+            if (previous or {}).get(team):
+                out[team] = previous[team]
+            continue
+        for r in sorted(rows, key=lambda r: str(r["day"])):
+            if str(r["day"]) < today.isoformat() or r.get("exhibition") or (r.get("result") or "").strip():
+                continue
+            site = "neutral" if r.get("neutral") else "home" if r.get("home") else "away"
+            out[team] = {"date": str(r["day"]), "opponent": resolve(r) or plain_name(r["opponent"]), "site": site}
+            break
+    return out
+
+
 def collect(previous):
     out = {"fetched_at": now().isoformat(timespec="seconds"), "errors": [], "stale": {}}
     SLATES.mkdir(parents=True, exist_ok=True)
@@ -2764,6 +2783,7 @@ def collect(previous):
             return []
 
     resolve = opponent_resolver(schools, members)
+    out["next_games"] = next_games(pages, today, resolve, previous.get("next_games"))
     out["notes"] = []
     placed = place_games(games, window, pages, resolve, out["notes"])
     hope = None  # Hope's box score totals, read once when the window holds a Hope game

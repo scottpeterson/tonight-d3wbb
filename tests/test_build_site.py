@@ -157,3 +157,45 @@ def test_card_symbols_are_svg_icons_not_emoji():
     for ch in ("\U0001F534", "\U0001F525", "\U0001F6A8", "\U0001F30A", "\U0001F512", "\U0001F4A4", "⚡", "\U0001F4CF", "\U0001F4FA"):
         assert ch not in b.LIVE_JS and ch not in b.HOW
     assert all(name in b.ICONS for name in ("live", "upset", "close", "decided", "ripple", "quiet", "lev", "height", "watch"))
+
+
+def short_game(home, away, home_n=10, away_n=10, off=None):
+    lines = [{"team": home, "name": f"H{i}"} for i in range(home_n)] + [{"team": away, "name": f"A{i}"} for i in range(away_n)]
+    if off:
+        return {"home": home, "away": away, "off": off, "final": None, "box_read": False, "top_lines": []}
+    return {"home": home, "away": away, "final": [60, 50], "box_read": True, "top_lines": lines}
+
+
+def test_short_handed_lists_teams_with_off_games_or_few_players():
+    from datetime import date
+    d = date.fromisoformat
+    slates = [
+        (d("2026-11-14"), {"games": [short_game("Keystone", "Centenary (NJ)", home_n=8, away_n=6)]}),
+        (d("2026-11-21"), {"games": [short_game("Penn St. Berks", "Centenary (NJ)", off="Postponed")]}),
+        (d("2026-12-01"), {"games": [short_game("Centenary (NJ)", "York (NY)", home_n=6, away_n=9)]}),
+        (d("2026-12-04"), {"games": [short_game("Franklin & Marshall", "Centenary (NJ)", off="Postponed")]}),
+        # Old enough that the 21-day window leaves it out.
+        (d("2026-11-10"), {"games": [short_game("Lakeland", "Elmhurst", off="Canceled")]}),
+        # 7 players two games back still lists the team; a 3-line side lost its lines and counts for nothing.
+        (d("2026-12-05"), {"games": [short_game("Cairn", "Pratt", home_n=7, away_n=3)]}),
+        (d("2026-12-06"), {"games": [short_game("Cairn", "Wilson", home_n=9)]}),
+        (d("2026-12-20"), {"games": [short_game("Wilson", "Cairn", off="Postponed")]}),
+    ]
+    teams = {"Centenary (NJ)", "Keystone", "Penn St. Berks", "York (NY)", "Franklin & Marshall", "Lakeland", "Elmhurst",
+             "Cairn", "Pratt", "Wilson"}
+    rows = b.short_handed(d("2026-12-12"), slates, teams)
+    assert [r["team"] for r in rows] == ["Centenary (NJ)", "Cairn"]
+    cent = rows[0]
+    assert [k for _, k in cent["off"]] == ["Postponed", "Postponed"]
+    assert [n for _, n in cent["players"]] == [6, 6]
+    assert [n for _, n in rows[1]["players"]] == [9, 7]
+
+
+def test_short_section_sorts_players_and_next_game_by_their_keys():
+    from datetime import date
+    rows = [{"team": "Centenary (NJ)", "off": [(date(2026, 12, 4), "Postponed")], "players": [(date(2026, 12, 1), 6)]}]
+    out = b.short_section(rows, {"Centenary (NJ)": {"date": "2026-12-17", "opponent": "Washington College", "site": "away"}})
+    assert 'data-sort="6">6<span class="reason"> on Dec 1</span>' in out
+    assert 'data-sort="2026-12-17">Dec 17 at Washington College' in out
+    assert "Postponed Dec 4" in out and 'id="short"' in out
+    assert b.short_section([], {}).count("No team meets either condition.") == 1

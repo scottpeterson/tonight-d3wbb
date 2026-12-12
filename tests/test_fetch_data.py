@@ -1925,3 +1925,20 @@ def test_sb_status_turns_periods_into_quarters_and_overtimes():
     assert f.sb_status("FINAL") == "FINAL"
     box = f.statbroadcast_box("OGLETHORPE 3, TRINITY UNIV. 4 - 07:50 (PRD 1)", "")
     assert (box["status"], box["complete"], box["score"]) == ("07:50 Q1", False, {"V": 3, "H": 4})
+
+
+def test_next_games_takes_the_first_unplayed_row_and_keeps_a_failed_page():
+    def r(day, opp, result="", home=True, neutral=False, exhibition=False):
+        return {"day": date.fromisoformat(day), "opponent": opp, "result": result, "home": home, "neutral": neutral,
+                "exhibition": exhibition}
+    pages = {
+        "Centenary (NJ)": [r("2026-12-12", "Muhlenberg College", "Canceled"), r("2026-12-01", "York College (NY)", "W, 45-35"),
+                           r("2026-12-17", "Washington College (Md.)", home=False)],
+        "Eureka": [r("2026-12-13", "Scrimmage", exhibition=True), r("2026-12-19", "Monmouth (Ill.)")],
+        "Lakeland": [],
+    }
+    resolve = lambda row: "Monmouth (IL)" if "Monmouth" in row["opponent"] else None
+    out = f.next_games(pages, date(2026, 12, 12), resolve, {"Lakeland": {"date": "2026-12-14", "opponent": "Carroll", "site": "home"}})
+    assert out["Centenary (NJ)"] == {"date": "2026-12-17", "opponent": "Washington College", "site": "away"}
+    assert out["Eureka"] == {"date": "2026-12-19", "opponent": "Monmouth (IL)", "site": "home"}
+    assert out["Lakeland"]["opponent"] == "Carroll"
