@@ -1,11 +1,6 @@
 {
- "fetched_at": "2026-12-12T21:41:44+00:00",
- "errors": [
-  "Greenville at Loras feed: Remote end closed connection without response",
-  "Dubuque at UW-La Crosse feed: Remote end closed connection without response",
-  "UW-Oshkosh at Wheaton (IL) feed: Remote end closed connection without response",
-  "Salem (NC) at William Peace feed: Remote end closed connection without response"
- ],
+ "fetched_at": "2026-12-12T21:46:00+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
