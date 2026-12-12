@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-12T01:18:30+00:00",
- "errors": [],
+ "fetched_at": "2026-12-12T01:23:45+00:00",
+ "errors": [
+  "Colorado College at Ozarks feed: Remote end closed connection without response"
+ ],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
