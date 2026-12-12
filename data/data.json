@@ -1,6 +1,7 @@
 {
- "fetched_at": "2026-12-12T19:47:14+00:00",
+ "fetched_at": "2026-12-12T19:50:11+00:00",
  "errors": [
+  "Knox at Lake Forest feed: IncompleteRead(16033 bytes read, 141122 more expected)",
   "Asbury at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')"
  ],
  "stale": {},
