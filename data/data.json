@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-12T18:03:50+00:00",
- "errors": [],
+ "fetched_at": "2026-12-12T18:10:39+00:00",
+ "errors": [
+  "Berea at Anderson box score: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
