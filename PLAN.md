@@ -7,14 +7,14 @@ One page with one table per night of NPI games in Division III women's basketbal
 
 ## Scope
 
-A game appears when both teams count for the 2026-27 NPI and the game is not an exhibition. Since 2026-10-27, a game between a counting team and a Division I or II team appears too, exhibitions included, marked D1 or D2. Those games come from the D3 team's schedule page, classified with the NCAA directory, and have no win chance, leverage, or upset term. Excluded: exhibitions, Division I and other non-D3 opponents, and second-year provisional members or earlier (Regent, Johnson & Wales Charlotte, Azusa Pacific, St. Francis (PA), Maine-Augusta). Third-year provisional members (Carlow, Penn State-Brandywine) count.
+A game appears when both teams count for the 2026-27 NPI and the game is not an exhibition. Since 2026-10-27, a game between a counting team and a Division I or II team appears too, exhibitions included, with a D1 or D2 tag. Those games come from the D3 team's schedule page, classified with the NCAA directory, and have no win chance, leverage, or upset term. Excluded: exhibitions, Division I and other non-D3 opponents, and second-year provisional members or earlier (Regent, Johnson & Wales Charlotte, Azusa Pacific, St. Francis (PA), Maine-Augusta). Third-year provisional members (Carlow, Penn State-Brandywine) count.
 
 ## Data flow
 
 | Step | Where | What |
 |---|---|---|
 | 1. Export | Mac, `d3-bball-npi/export_scoreboard_inputs.py` | Writes `gameLeverages.json` and `newcomers.json` to `scottpeterson.github.io/data/`. `gameLeverages.json` has each remaining game's date, both teams, and each team's leverage. `newcomers.json` has each newcomer's team, name, and reason. Run after each simulation rerun and each roster update. You commit and push The D3 Stat Lab as usual |
-| 2. Slate | GitHub Actions, `fetch_data.py` | Reads the two files plus `seasonSimulations.json` (tournament chance). For each game in the next two days, reads the home team's schedule page, or the away team's as a fallback. The page gives the tipoff, the home and away sides, and the live stats feed. Writes `data/slates/YYYY-MM-DD.json` |
+| 2. Slate | GitHub Actions, `fetch_data.py` | Reads the two files plus `seasonSimulations.json` (tournament chance). For each game in the next two days, reads the home team's schedule page, or the away team's as a fallback. From that page it takes the tipoff, the home and away sides, and the live stats feed. Writes `data/slates/YYYY-MM-DD.json` |
 | 3. Finals | GitHub Actions, late-night run | Reads each finished game's feed once. Stores the final score, newcomer lines, and top lines in the slate file, so past nights load without any live checks. A game can lack a complete box score in the feed 2.5 hours after tipoff, or when a schedule page posts the final. For those, it reads the Box Score link on either team's schedule page instead, for up to three days. A score a schedule page posts outranks the feed's |
 | 4. Page | `build_site.py` writes `docs/index.html` and copies slates to `docs/slates/` | The browser loads the chosen night's slate and runs the live checks |
 
@@ -86,11 +86,11 @@ A newcomer is a player on a 2026-27 roster who meets one of these:
 - absent from every 2025-26 roster's stats
 - under 30 minutes in 2025-26
 
-The section shows the 15 best newcomer game scores of the night, from every newcomer who played. It reads the full box score on every check of a live game. When a newer line arrives, it replaces that player's older line.
+The newcomer list has the night's 15 best newcomer game scores, from every newcomer who played. The page reads the full box score on every check of a live game. When a newer line arrives, it replaces that player's older line.
 
 Game score is `PTS + 0.4 FGM - 0.7 FGA - 0.4 (FTA - FTM) + 0.7 OREB + 0.3 DREB + STL + 0.7 AST + 0.7 BLK - 0.4 PF - TO`.
 
-The newcomer list is above the scoreboard and sorts by game score. Each row shows the player, team, reason, line, and game. The reason is freshman, transfer from X, no 2025-26 minutes, or under 30 minutes.
+The newcomer list is above the scoreboard and sorts by game score. The reason column is freshman, transfer from X, no 2025-26 minutes, or under 30 minutes.
 
 ## Key players with no minutes
 
@@ -102,7 +102,7 @@ A regular is one of a team's 8 players with the most 2026-27 minutes per game (`
 
 Honorees sort first, and all of them show. Other regulars complete the list to 35. `HONOR_SKIP` in the exporter omits honorees known to be out for the season.
 
-The key players list holds the 35 regulars with the most minutes per game who did not play that night. Their team's box score shows them with 0 minutes or does not list them. Under each name is her count of team games in a row with no minutes. `with_streaks()` counts the earlier games from the stored slates when the slate is built. It stops at a game whose box score was never read.
+The key players list has the 35 regulars with the most minutes per game who did not play that night. Their team's box score shows them with 0 minutes or does not list them. Under each name is her count of team games in a row with no minutes. `with_streaks()` counts the earlier games from the stored slates when the slate is built. It stops at a game whose box score was never read.
 
 The finals pass stores each game's list as `sat`. When a live game's feed has box lines at halftime, `LIVE_JS` adds that game. A side with fewer than 5 players on the floor lists no one. A played line that matches no roster player keeps regulars with its last name off the list. The rank buttons apply.
 
@@ -122,7 +122,7 @@ The browser keeps these settings in `localStorage`:
 
 ## Feed facts
 
-- Sidearm light feed `sidearmstats.com/<client>/wbball/game.json`: about 4 KB. It has the score, period, clock, and `IsComplete`. Holds the client's latest game, so the date must match.
+- Sidearm light feed `sidearmstats.com/<client>/wbball/game.json`: about 4 KB. It has the score, period, clock, and `IsComplete`. It has only the client's latest game, so the date must match.
 - Sidearm full feed `?detail=full`: adds `Stats.<side>.PlayerGroups.Players.Values` (Name as "E. WILLIAMSON", Minutes, Fgam "made-attempted", Points, rebounds, and so on) and `Stats.<side>.Players` (FirstName, LastName, PersonId).
 - Presto `data.prestolivestats.com/xml/<site>/events/<event>.xml`: StatCrew XML with `<player>` stats.
 - ESPN `scoreboard/<id>` (light, about 14 KB) and `summary?event=<id>` (player box scores, about 500 KB). They are the feed for a Division I regular-season game with no Sidearm or Presto feed. Added 2026-10-28.

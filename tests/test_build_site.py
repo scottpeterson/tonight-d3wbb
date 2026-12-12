@@ -116,7 +116,7 @@ def test_ripple_button_filters_to_ripple_games():
     page = b.LIVE_JS
     assert "if(onlyRipple&&!(g.ripple||[]).length)return false;" in page
     assert "save('ripple',onlyRipple)" in page
-    assert "Ripple button at the top" in b.HOW and b.icon("ripple") in b.HOW
+    assert "Ripple button" in b.HOW and b.icon("ripple") in b.HOW
 
 
 def test_root_for_names_the_team_the_picked_team_wants_to_win(tmp_path):

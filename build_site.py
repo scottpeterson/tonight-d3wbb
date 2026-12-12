@@ -451,14 +451,11 @@ def nc_table(rows, empty):
 
 def season_sections():
     season = season_lines()
-    tail = ' Ranked by adjusted game score. The list updates at each rebuild, so a game still going joins after its final is recorded.</p>'
     return "\n".join((
-        twisty(f"Top {SEASON_N} game scores this season", f'<p class="small">The {SEASON_N} best adjusted game scores since opening night by any player, from every recorded box score.' + tail
-               + nc_table(season["top"], "No box score has been recorded yet."), count=len(season["top"]), open_=False, id_="s-top"),
-        twisty(f"Top {SEASON_N} newcomer game scores this season", f'<p class="small">The {SEASON_N} best adjusted game scores since opening night by first-years, transfers, and players with no 2025-26 minutes or under 30 minutes.' + tail
+        twisty(f"Top {SEASON_N} game scores this season", nc_table(season["top"], "No box score has been recorded yet."), count=len(season["top"]), open_=False, id_="s-top"),
+        twisty(f"Top {SEASON_N} newcomer game scores this season", '<p class="small">Newcomers are first-years, transfers, and players with no 2025-26 minutes or under 30 minutes.</p>'
                + nc_table(season["nc"], "No newcomer line has been recorded yet."), count=len(season["nc"]), open_=False, id_="s-nc"),
-        twisty(f"Top {SEASON_N} first-year game scores this season", f'<p class="small">The {SEASON_N} best adjusted game scores since opening night by first-years.' + tail
-               + nc_table(season["fr"], "No first-year line has been recorded yet."), count=len(season["fr"]), open_=False, id_="s-fr")))
+        twisty(f"Top {SEASON_N} first-year game scores this season", nc_table(season["fr"], "No first-year line has been recorded yet."), count=len(season["fr"]), open_=False, id_="s-fr")))
 
 
 SHORT_DAYS = 21  # postponed and canceled games count for this many days back
@@ -614,17 +611,12 @@ def sections():
 FIELD_BIDS = DATA.get("field", {}).get("bids") or 21
 
 HOW = f"""<dl class="terms">
-<dt>This page</dt><dd><p>{esc(SITE["intro"])}</p></dd>
 <dt>Reading a card</dt><dd>
-<p>The left column shows the interest score and its bar.</p>
+<p>The number in the left column is the game's interest score.</p>
 <p>A number before a team is its season efficiency rank among Division III teams. The top 25 teams have a filled badge. Teams ranked 26 to 100 have an outlined badge. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
-<p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations. <b>AQ</b> (automatic qualifier) goes to the team with the best chance at its conference's automatic bid. <b>AL-01</b> and the numbers after it rank the other teams for an at-large bid, by their chance to have the NCAA Power Index (NPI) for one. The field takes {FIELD_BIDS} at-large teams, so AL-{FIELD_BIDS:02d} is the last team in. A team past AL-{FIELD_BIDS + 9:02d} has no badge.</p>
-<p>An undefeated team has a green record badge, such as <span class="wl up">6-0</span>: zero losses to Division III teams before the game's date. A winless team has a red one, such as <span class="wl down">0-5</span>: zero wins against them. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
-<p>The line under the teams shows the status, the favorite's win probability, and the Game Leverage (Lev).</p>
-<ul>
-<li><b>Before tipoff</b>, the win probability comes from the efficiency margin line.</li>
-<li><b>During the game</b>, the line counts as one game of evidence and the score so far as the part of a game played. A heavy favorite that leads by one after a quarter sits near 97% rather than the 99% the line alone gives.</li>
-</ul>
+<p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations. <b>AQ</b> (automatic qualifier) goes to the team with the best chance at its conference's automatic bid. <b>AL-01</b> and the numbers after it rank the other teams for an at-large bid. The order is each team's chance to have the NCAA Power Index (NPI) for one. The field takes {FIELD_BIDS} at-large teams, so AL-{FIELD_BIDS:02d} is the last team in. A team past AL-{FIELD_BIDS + 9:02d} has no badge.</p>
+<p>A green record badge, such as <span class="wl up">6-0</span>, means the team had no losses to Division III teams before the game's date. A red record badge, such as <span class="wl down">0-5</span>, means the team had no wins against Division III teams before that date. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
+<p>The line under the teams shows the favorite's win probability and the Game Leverage (Lev).</p>
 <p><span class="sym" aria-hidden="true">★</span>Click the star to add a game to My Watchlist at the top of the page. The game also stays in its usual group, starred in both places. This browser remembers your stars.</p>
 </dd>
 <dt>Colors</dt><dd>
@@ -632,22 +624,16 @@ HOW = f"""<dl class="terms">
 <li>A <b>green</b> score or record badge (<span class="wl up">6-0</span>) means good news for that team.</li>
 <li>A <b>soft red</b> record badge (<span class="wl down">0-5</span>) means a winless team.</li>
 <li>A <b>bright red</b> dot ({icon("live")}) means the game is in progress.</li>
-<li>An <b>amber</b> upset tag means a result nobody expected.</li>
+<li>An <b>amber</b> upset tag means the team won after the model gave it 42% or less before tipoff. During play, the tag appears when the team's win probability is more than 20 points above its pregame chance. A game the model has no line for (one the schedule pages added) gets no upset tag.</li>
 <li>A <b>blue</b> rank badge, such as <span class="rk top">#5</span>, means a top-25 team. A blue button is the selected one.</li>
-<li><b>Gray</b> text, such as the tag for no tournament stakes, is information with no judgment.</li>
+<li><b>Gray</b> text, such as the tag for no tournament stakes, means neither good nor bad news.</li>
 <li>The <b>orange</b> flame, <b>teal</b> waves, and <b>violet</b> ruler show a close game, a ripple game, and a height gap. Only the icon has the color.</li>
 </ul>
 </dd>
 <dt>Order</dt><dd>
 <p>Games group as live, not started, and final. A game whose score the page read from a box score during play counts as live for two hours after that read.</p>
-<p>The Sort buttons set the order inside each group:</p>
-<ul>
-<li><b>Interest</b> puts the highest score first.</li>
-<li><b>Tipoff</b> puts the earliest game first.</li>
-<li><b>Progress</b> puts the game furthest along first, then the earliest tipoff.</li>
-<li><b>Game Leverage</b> puts the most at stake first.</li>
-</ul>
-<p>The Final group has its own Sort finals buttons. <b>As above</b> follows the Sort buttons. <b>Largest upset</b> puts the winner with the lowest pregame win chance first. A game the model has no line for goes last.</p>
+<p>The Sort buttons set the order inside each group. <b>Progress</b> puts the game furthest along first, then the earliest tipoff.</p>
+<p>The Final group has its own Sort finals buttons. <b>As above</b> uses the order of the Sort buttons. <b>Largest upset</b> puts the winner with the lowest pregame win chance first. A game the model has no line for goes last.</p>
 </dd>
 <dt>Team filter</dt><dd>
 <p>Pick a team, then pick which games to show:</p>
@@ -659,7 +645,7 @@ HOW = f"""<dl class="terms">
 <p>Wins and opponents come from the final scores on this page since opening night. A game with no final score here does not count. This browser remembers your choice.</p>
 <p>While a team is picked, each card for a live or upcoming game names the team the picked team wants to win. A team's NPI averages its game values. Each game value is 80% of the opponent's NPI. A win also earns a quality bonus of two thirds of each point the opponent ends above 54.</p>
 <p>The picked team gains when a team it played wins. It gains more when it beat that team and that team ends above 54. The page takes each team's chance to end above 54 from its simulated final NPI. A team that the picked team's opponents played counts less. The NPI counts only wins and losses, so the game margin does not matter.</p>
-<p>When both teams give about the same gain, the card names both ties. A card shows no line when the picked team plays in the game, or when neither team ties to it.</p>
+<p>When both teams give about the same gain, the card says how each team is connected to the picked team. The card names no team when the picked team plays in the game. It also names none when neither team played the picked team or one of its opponents.</p>
 </dd>
 <dt>Which games</dt><dd>
 <p>A game appears when both teams count for the NCAA Power Index and a schedule page lists it.</p>
@@ -679,74 +665,65 @@ HOW = f"""<dl class="terms">
 <li>The team ranks in the top 200 by median NPI in the simulations.</li>
 <li>The team's pregame win probability is between 10% and 90%.</li>
 </ul>
-<p>The {icon("ripple")}Ripple button at the top shows only ripple games. This browser remembers your choice.</p>
+<p>This browser remembers the setting of the {icon("ripple")}Ripple button.</p>
 </dd>
 <dt>Interest</dt><dd>
-<p>A score from 0 to 100, from four parts:</p>
+<p>The interest score runs from 0 to 100.</p>
 <ul>
-<li><b>Team quality.</b> The season efficiency ranks of both teams. The better team counts more, and a rank near the top counts far more than one in the middle. The gap between 13th and 39th counts about four times the gap between 213th and 239th.</li>
-<li><b>Game Leverage.</b> See Game Leverage below.</li>
-<li><b>Closeness.</b> A 50-50 game counts in full and a 90-10 game counts a fifth as much. Late in the game, this counts more. It is weighted by the quality of the two teams, so a close game between two teams ranked near 300 adds little.</li>
-<li><b>Upset.</b> How far an underdog is past its pregame chance, weighted by the quality of the team being upset. An upset of the 20th team is news. An upset of the 254th is not.</li>
+<li><b>Team quality</b> uses each team's season efficiency rank. The better team counts more, and a rank near the top counts far more than one in the middle. The gap between 13th and 39th counts about four times the gap between 213th and 239th.</li>
+<li><b>Game Leverage</b> is defined below.</li>
+<li><b>Closeness:</b> a 50-50 game counts in full and a 90-10 game counts a fifth as much. Late in the game, this counts more. It is weighted by the quality of the two teams, so a close game between two teams ranked near 300 adds little.</li>
+<li><b>Upset</b> measures how far an underdog's win probability is above its pregame chance, adjusted for the strength of the favorite. An upset of the 20th team counts far more than an upset of the 254th.</li>
 </ul>
 <p>Late in a game, a score within reach moves the game toward 100. Within reach means the margin is small for the time left. A 2-point margin with three minutes left counts almost in full. A 6-point margin with one minute left counts for almost nothing.</p>
-<p>The lift is small before halftime and largest in the last minutes. The lift counts in full for a game between good teams. It adds little to a game between low-ranked teams or a game that is not close.</p>
+<p>This late-game boost is small before halftime and largest in the last minutes. The boost counts in full for a game between good teams. It adds little to a game between low-ranked teams or a game that is not close.</p>
 <p>Team quality is the largest part of the score. Before tipoff, an even game between two top-ten teams scores about 90, and a 60-40 game between the 5th and 12th teams about 84. Game Leverage adds up to 10 points.</p>
 <p>The page then multiplies the score by the better of the two teams' tournament chances. A game between two teams with almost no chance scores near 0.</p>
 <p>A finished game gets its own score from four parts:</p>
 <ul>
-<li><b>Team quality (30%).</b> The season efficiency ranks of both teams.</li>
-<li><b>Upset (30%).</b> How far the underdog beat the pregame spread. A win counts in full. A closer loss than expected counts 60%.</li>
-<li><b>Closeness (25%).</b> The final margin sets it: a one-point game counts almost in full and a 14-point game a seventh as much. Overtime counts as the closest finish.</li>
-<li><b>Game Leverage (15%).</b> See Game Leverage below.</li>
+<li><b>Team quality (30%)</b> uses each team's season efficiency rank.</li>
+<li><b>Upset (30%)</b> measures how far the underdog beat the pregame spread. A win counts in full. A closer loss than expected counts 60%.</li>
+<li><b>Closeness (25%):</b> a one-point game counts almost in full, and a 14-point game counts a seventh as much. Overtime counts as the closest finish.</li>
+<li><b>Game Leverage (15%)</b> is defined below.</li>
 </ul>
-<p>The upset and closeness parts count in full between top teams. Between teams ranked near 400, they count about a third as much. A one-point upset in the middle of the table therefore sits below a six-point game between two top-50 teams.</p>
+<p>The upset and closeness parts count in full between top teams. Between teams ranked near 400, they count about a third as much. A one-point upset between teams ranked in the middle scores lower than a six-point game between two top-50 teams.</p>
 <p>Tournament chances lower a finished game's score by at most half.</p>
 </dd>
 <dt>Win probability</dt><dd>
 <ul>
-<li><b>Before tipoff:</b> the season efficiency margins plus 3 points for the home team.</li>
-<li><b>During the game:</b> the current lead plus the expected margin for the time left, against a spread that shrinks as the clock runs down.</li>
+<li><b>Before tipoff</b>, the win probability comes from the season efficiency margins, plus 3 points for the home team.</li>
+<li><b>During the game</b>, it adds the current lead to the expected margin for the time left. The spread around that margin shrinks as the clock runs down. The pregame line counts as one game of evidence, and the score so far counts as the part of a game played. A heavy favorite that leads by one after a quarter has about a 97% chance. The line alone gives 99%.</li>
 </ul>
 </dd>
 <dt>Game Leverage</dt><dd><p>A team's leverage is how many percentage points its NCAA Tournament chance moves between a win and a loss, from the season simulations. Game Leverage adds the leverage of both teams.</p></dd>
 <dt>How often a game is checked</dt><dd>
-<p>The page reads each game's live stats feed itself. Hover over a card to see its last and next check.</p>
+<p>The page reads each game's live stats feed in your browser. Hover over a card to see its last and next check.</p>
 <p>The wait between checks:</p>
 <ul>
 <li><b>Interest</b> sets the base wait: 1 minute at interest 100, 60 minutes at interest 0.</li>
 <li><b>Margin</b> stretches it. The wait grows with the leader's margin. A tie keeps the wait as it is.</li>
-<li><b>Decided</b> games stretch it past the end of the game, so the next check reads the final score. A game is decided when the model's win probability, from the pregame line and the score, passes 98%. The score and clock alone must also put the comeback chance under 20%. A 30-point lead at the half does it.</li>
-<li><b>No tournament chance</b> for either team: about two checks for the whole game.</li>
+<li><b>Decided</b> games stretch it past the end of the game, so the next check reads the final score. A game is decided when the model's win probability, from the pregame line and the score, passes 98%. The score and clock alone must also put the comeback chance under 20%. A 30-point lead at halftime meets both tests.</li>
+<li><b>No tournament chance:</b> if neither team has a tournament chance, the page checks the game about twice.</li>
 </ul>
 <p>Finding the feed:</p>
 <ul>
 <li>A tournament host runs one Sidearm feed per court. If a feed shows another game after tipoff, the page also tries the host's other feeds and every other feed the schedule pages gave.</li>
-<li>A feed that does not show its game yet gets a look every 5 minutes for 45 minutes after tipoff, whatever the game's interest. If it still does not show the game, the page stops checking and the game shows "no live stats".</li>
-<li>A game whose stats link goes to StatBroadcast, which the page cannot read, shows "stats on StatBroadcast" from the start. The team names link to that page.</li>
-<li>The page cannot read a Presto box score page. A game with only that stats link shows "stats on Presto" until its score arrives from the next update. The team names link to that page.</li>
-</ul>
-</dd>
-<dt>Colors</dt><dd>
-<ul>
-<li><b>Red:</b> a game in progress. The dot and the clock are red. Nothing else on the page is red.</li>
-<li><b>Green:</b> the winner of a finished game.</li>
-<li><b>Amber:</b> an upset. The team won after the model gave it 42% or less before tipoff. During play, its win probability is more than 20 points above its pregame chance. A game the model has no line for (one the schedule pages added) gets no upset tag.</li>
-<li><b>Gray:</b> a game with nothing left to decide.</li>
+<li>If a feed does not show its game yet, the page checks it every 5 minutes for 45 minutes after tipoff, whatever the game's interest. If it still does not show the game, the page stops checking and the game shows "no live stats".</li>
+<li>The page cannot read StatBroadcast pages or Presto box score pages. A game whose stats link goes to StatBroadcast shows "stats on StatBroadcast". A game whose only stats link is a Presto box score shows "stats on Presto" until the next rebuild records its score. In both cases the team names link to the stats page.</li>
 </ul>
 </dd>
 <dt>Symbols</dt><dd>
 <ul class="legend">
-<li><span class="sym" aria-hidden="true">{icon("live")}</span>A game in progress.</li>
-<li><span class="sym" aria-hidden="true">{icon("close")}</span>Close: a live game where the trailing team still has better than a 30% chance.</li>
-<li><span class="sym" aria-hidden="true">{icon("upset")}</span>Upset, or an upset alert during play.</li>
-<li><span class="sym" aria-hidden="true">{icon("ripple")}</span>Ripple game. See <a href="#ripple">Ripple games</a>.</li>
+<li><span class="sym" aria-hidden="true">{icon("live")}</span>The game is in progress.</li>
+<li><span class="sym" aria-hidden="true">{icon("close")}</span>Close: the trailing team in a live game has better than a 30% chance.</li>
+<li><span class="sym" aria-hidden="true">{icon("upset")}</span>Upset, or an upset alert during play: see the amber color above.</li>
+<li><span class="sym" aria-hidden="true">{icon("ripple")}</span>Ripple game: see <a href="#ripple">Ripple games</a>.</li>
 <li><span class="sym" aria-hidden="true">{icon("decided")}</span>Decided: the trailing team has under a 2% chance.</li>
 <li><span class="sym" aria-hidden="true">{icon("quiet")}</span>Neither team has a tournament chance.</li>
 <li><span class="sym" aria-hidden="true">{icon("lev")}</span>Game Leverage of 15 or more.</li>
 <li><span class="sym" aria-hidden="true">{icon("height")}</span>Height gap: the named team is taller by the inches shown. A team's height is the average height of its players, weighted by minutes played. The tag appears when the gap is 2.0 inches or more.</li>
-<li><span class="sym" aria-hidden="true">{icon("watch")}</span>Watch: opens the video stream when the schedule page lists one.</li>
-<li><span class="sym" aria-hidden="true">★</span>On My Watchlist.</li>
+<li><span class="sym" aria-hidden="true">{icon("watch")}</span>Watch opens the video stream. It appears when the schedule page lists one.</li>
+<li><span class="sym" aria-hidden="true">★</span>The game is on My Watchlist.</li>
 </ul>
 </dd>
 <dt>Status words</dt><dd>
@@ -766,7 +743,7 @@ HOW = f"""<dl class="terms">
 <p>The lists rank players by <b>adjusted game score</b>: game score times the cube of the Division III average adjusted defense divided by the opponent's. A line against a team that allows 10% more points than average counts about 25% less. Game score is a net stat, so it swings further than points allowed. A fit of this season's lines measured the swing at about three times the plain ratio. The cube matches it. An opponent outside Division III counts as average.</p>
 </dd>
 <dt>Key players with no minutes</dt><dd>
-<p>A team's regulars are its 8 players with the most minutes per game in 2026-27. A team's games are its players' total minutes divided by 200. A regular joins the list when her team's box score on this night shows her with no minutes or does not list her. The list sorts by minutes per game and shows 35.</p>
+<p>A team's regulars are its 8 players with the most minutes per game in 2026-27. The page counts a team's games as its players' total minutes divided by 200. A regular joins the list when her team's box score on this night shows her with no minutes or does not list her. The list sorts by minutes per game and shows 35.</p>
 <p>These players also count as regulars and always sort first, each with her honors under her name:</p>
 <ul>
 <li>2026-27 preseason All-Americans</li>
@@ -778,8 +755,8 @@ HOW = f"""<dl class="terms">
 <p>A box score with fewer than 5 players on the floor for a team lists no one from that team. A box line can spell a regular's name another way. So when a line with her last name matches no roster player, she stays off the list.</p>
 </dd>
 <dt>Hope compared to its own seasons</dt><dd>
-<p>On nights Hope plays, Hope's rates in the game sit next to its season rates. The season numbers come from every Hope box score on athletics.hope.edu. Exhibitions do not count.</p>
-<p>Each season column adds the box score totals first and then takes the rate, so a game with more possessions counts for more.</p>
+<p>On nights Hope plays, Hope's rates in the game appear beside its season rates. The season numbers come from every Hope box score on athletics.hope.edu. Exhibitions do not count.</p>
+<p>Each season rate comes from the summed box score totals of all games. A game with more possessions therefore counts for more.</p>
 <ul>
 <li><b>Effective field goal percentage (eFG%)</b> counts a made three as 1.5 field goals.</li>
 <li><b>Possessions</b> average both teams. A team's count is its field goal attempts minus offensive rebounds, plus turnovers, plus 0.475 times free throw attempts.</li>
@@ -790,8 +767,8 @@ HOW = f"""<dl class="terms">
 <p>Rebounds and turnovers include the team rows of each box score. This game's numbers come from the live feed's team totals, or the sum of its box lines when the feed has no totals. A feed with no team rows can show slightly fewer rebounds and turnovers than the box score.</p>
 </dd>
 <dt>Season top {SEASON_N} lists</dt><dd>
-<p>Three lists under the games rank the best adjusted game scores since opening night. The lists cover every player, newcomers only, and first-years only. They come from every recorded box score. A player with more than one line in a list shows the count beside her name.</p>
-<p>They update at each rebuild. Rebuilds run a few times a day, plus every 20 minutes on game nights. A game still going joins after its final is recorded.</p>
+<p>A player with more than one line in a list shows the count beside her name.</p>
+<p>The lists update at each rebuild. Rebuilds run a few times a day, plus every 20 minutes on game nights. A game still going joins after its final is recorded.</p>
 </dd>
 </dl>"""
 

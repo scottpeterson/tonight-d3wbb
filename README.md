@@ -5,7 +5,7 @@
 <!-- ste-keep: synonym-rotation directory folder = Two concepts -->
 <!-- ste-keep: synonym-rotation start launch = Two concepts -->
 
-Live scores for every Division III women's basketball game that counts for the NPI, sorted by how interesting each game is right now. `PLAN.md` holds the design: the interest score, the win probability model, the check schedule, and the newcomer rules.
+This repository builds [www.tonightind3wbb.com](https://www.tonightind3wbb.com/), live scores for Division III women's basketball games that count for the NCAA Power Index (NPI). The page sorts games by how interesting each one is right now. `PLAN.md` describes the interest score, the win probability model, the check schedule, and the newcomer rules.
 
 ## Files
 
@@ -15,9 +15,9 @@ Live scores for every Division III women's basketball game that counts for the N
 | `fetch_data.py` | Builds `data/slates/YYYY-MM-DD.json` for today and tomorrow and writes `data/data.json`. The rules are under [Slates](#slates) |
 | `player_names.py` | Maps a box line to its roster player for the fetcher, the builder, and the page (as `matchNewcomer()`). The rules are under [Player names](#player-names) |
 | `build_site.py` season lists | Three lists under the games, from `season_lines()`. The rules are under [Season lists](#season-lists) |
-| `build_site.py` | Renders `docs/index.html`, embeds the default night's slate, and copies the slates to `docs/slates/`. `LIVE_JS` holds the browser model and scheduler |
-| `data/schools.csv` | Each school's schedule page, page type (Sidearm or Presto), and time zone. Written by `tools/make_schools.py` |
-| `data/ncaa_members.csv` | Every NCAA school with women's basketball. Each row has the name, division, conference, and athletics site. Written by `tools/make_ncaa_members.py` |
+| `build_site.py` | Renders `docs/index.html`, embeds the default night's slate, and copies the slates to `docs/slates/`. `LIVE_JS` is the browser model and scheduler |
+| `data/schools.csv` | One row per school, with its schedule page, page type (Sidearm or Presto), and time zone. Written by `tools/make_schools.py` |
+| `data/ncaa_members.csv` | One row per NCAA school with women's basketball, with its name, division, conference, and athletics site. Written by `tools/make_ncaa_members.py` |
 | `tools/make_ncaa_members.py` | Rebuilds `data/ncaa_members.csv` from the NCAA directory |
 | `data/extra_games.json` | Games the schedule pages miss, such as a D3 exhibition at a Division I school on a page the reader cannot parse. Its `short_handed` list adds a team to **Short-handed teams** from a school story, for 21 days after the story's date. The file's `note` lists the fields |
 | `data/team_names.csv`, `data/rosters.csv` | Every name a source uses for each D3 team, and each team's 2026-27 roster. The feed rules that use them are under [Live stats feeds](#live-stats-feeds). Written by `tools/make_team_data.py`. Rerun it after a roster update |
@@ -26,15 +26,15 @@ Live scores for every Division III women's basketball game that counts for the N
 | `data/team_heights.csv` | Each team's average player height in inches, weighted by minutes played. A game card shows the 📏 height tag when the two teams differ by `HEIGHT_GAP` (2.0 inches) or more. Written by `tools/make_team_data.py` from `2027/players.csv`. Rerun it each week so the minutes stay current |
 | `tools/make_schools.py` | Rebuilds `data/schools.csv` from `~/projects/d3-bball-npi` (`team_base_websites.csv`, `school_demographics.csv`) |
 | `tools/dispatch_finals.sh`, `tools/com.scottpeterson.tonight-d3wbb-finals.plist` | Start the site's runs by dispatch from the Mac. The schedule is under [Refresh](#refresh). Install with `cp tools/com.scottpeterson.tonight-d3wbb-finals.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.scottpeterson.tonight-d3wbb-finals.plist`. Log in `logs/dispatch.log` |
-| `tools/make_logos.py` | Writes `docs/logos/<slug>.webp` from `logo_thumbs.json` in `~/projects/d3-bball-npi`. GitHub Actions cannot read that repo, so the logos are committed. Rerun it when a school changes its logo or a team joins. A team with no file, such as a D1 or D2 opponent, shows its first letter |
+| `tools/make_logos.py` | Writes `docs/logos/<slug>.webp` from `logo_thumbs.json` in `~/projects/d3-bball-npi`. GitHub Actions cannot read that repository, so the logos are committed. Rerun it when a school changes its logo or a team joins. A team with no file, such as a D1 or D2 opponent, shows its first letter |
 | `data/hope_boxes.json` | Team totals from every Hope box score on athletics.hope.edu for 2025-26 and 2026-27, keyed by box score URL. `hope_games()` in `fetch_data.py` reads each box score once and adds new ones on nights Hope plays |
-| `data/presto_cache.json` | The Mac's copy of Presto data, written by `fetch_data.py --presto` from the runner clone. It holds every Presto school's schedule rows and the Presto box score pages of games still without a final. It also holds where each Presto short link (`<site>/links/<id>`) redirects. The GitHub runner reads it when a Presto page answers 405. The runner always reads the short links through it |
+| `data/presto_cache.json` | The Mac's copy of Presto data, written by `fetch_data.py --presto` from the runner clone. It has every Presto school's schedule rows and the Presto box score pages of games still without a final. It also records where each Presto short link (`<site>/links/<id>`) redirects. The GitHub runner reads it when a Presto page answers 405. The runner always reads the short links through it |
 | `tools/chrome_reader/`, `tools/chrome_receiver.py`, `tools/com.scottpeterson.tonight-d3wbb-reader.plist` | The Chrome extension and the receiver on the Mac that read Presto and StatBroadcast tabs open in Scott's Chrome. The rules are under [Reads from Chrome](#reads-from-chrome) |
 | `data/chrome_reads.json` | The newest read of each Presto or StatBroadcast tab from the last 4 days, keyed by page address without scheme, `www`, or query (`page_key()`). `tools/dispatch_finals.sh` copies it from `logs/chrome_reads.json` in the main clone and pushes it from the runner clone |
 | `tools/probe.py`, `.github/workflows/probe.yml` | Print what a GitHub runner gets from a URL with the site's user agent and a browser's: `gh workflow run probe.yml -f urls="URL URL"` |
 | `requirements.txt` | BeautifulSoup, for the Presto schedule templates |
 | `tests/` | Parser tests against saved pages and feeds in `tests/fixtures/`, and browser model tests that run `LIVE_JS` functions in Node |
-| `docs/` | The published page and slates. With a custom domain, `docs/CNAME` holds it |
+| `docs/` | The published page and slates. With a custom domain, `docs/CNAME` contains the domain name |
 | `.github/workflows/update.yml` | Scheduled fetch, build, commit |
 
 ## Build
@@ -68,10 +68,10 @@ The browser model tests need `node` on the path and skip without it.
 - `fetch_data.py` builds `data/slates/YYYY-MM-DD.json` for today and tomorrow. Each slate records finals, newcomer lines, and top lines for the last three days.
 - The lines come from the live feed first. They switch to the Box Score link on either team's schedule page at one of two points. One is 2.5 hours after tipoff. The other is when a schedule page posts its final score.
 - A game cannot end before 45 minutes after tipoff. The fetcher drops a stored final in that window, so a wrong score cannot stay from build to build.
-- `data/data.json` holds the fetch time, the errors, the game count per date, and each team's conference for the team filter.
+- `data/data.json` has the fetch time, the errors, the game count per date, and each team's conference for the team filter.
 - On each run, `restamp_defense()` gives every stored slate the day's defense factors from `gameLeverages.json`. The season lists then rank every line by the current ratings.
 - A schedule page can list a D3 game before the Stat Lab's `gameLeverages.json` does. An example is a tournament's second-day game, which the pages show as TBA until the first day ends. That game joins the slate with an even win chance, no leverage, and `modeled: false`. The page never calls its result an upset.
-- A Stat Lab game that both schedule pages contradict stays out. Each page lists another D3 opponent that day. That opponent's page names it back. Such a game is a projected tournament pairing (Salisbury at Marywood, 2026-11-07). The run prints it as a note.
+- A Stat Lab game that both schedule pages contradict stays out. On each team's page, a different D3 opponent appears that day, and that opponent's page lists the team too. Such a game is a projected tournament pairing (Salisbury at Marywood, 2026-11-07). The run prints it as a note.
 - A Stat Lab game that neither page lists on its day moves to the day the pages agree on, within three days. If the pair is already on that day, the fetcher drops the game. La Verne vs Pacific was listed on 2026-11-07 and 11-08 and played on the 8th.
 - A Stat Lab game that neither page lists at all stays out when both pages were read and neither shows a game that day. Buena Vista at North Central (MN) on 2026-11-10 is an example. Massey listed it, and both pages showed only Nov 7 and Nov 14.
 - A game that a page adds stays out when either page calls it a scrimmage (Merchant Marine at Lehman, 2026-11-07).
@@ -94,11 +94,13 @@ The browser model tests need `node` on the path and skip without it.
 - `season_lines()` builds three lists under the games. Each list shows the 20 best adjusted game scores since opening night. One list covers any player, one covers newcomers, and one covers freshmen.
 - The lists read only the lines each slate stores, at most 15 per team per game. They keep a running cut at the fifteenth score.
 - A player with more than one line in a list shows the count beside her name (`line_row()`, keyed by team and name).
-- Every line table shows the class year from `data/rosters.csv`. `tools/make_team_data.py` writes that file from `players.csv`. A line stored before the slates had a class gets it by name at build time.
+- The class year in the line tables comes from `data/rosters.csv`. `tools/make_team_data.py` writes that file from `players.csv`. A line stored before the slates had a class gets it by name at build time.
 
 ## Hope compared to its own seasons
 
-On a night Hope plays, the slate's Hope game carries `hope`: summed box score totals for 2025-26, for 2026-27 before that night, and for both (`hope_section()` in `fetch_data.py`), plus the night's own totals once its box score is posted. The page script computes the rates (`hopeRates()`) and fills the Now column from each feed read: the Sidearm full feed's team `Totals`, or the sum of the box lines for Presto and ESPN feeds. On other nights the section stays hidden. Method and definitions on the page holds the formulas.
+On a night Hope plays, the slate's Hope game has a `hope` field (`hope_section()` in `fetch_data.py`). The field lists the summed box score totals for 2025-26, for 2026-27 before that night, and for both. It adds the night's own totals once the box score is posted.
+
+The page script computes the rates (`hopeRates()`). It fills the Now column from each feed read. A Sidearm full feed gives its team `Totals`. For Presto and ESPN feeds, the script sums the box lines. On other nights the page hides the Hope section. **Method and definitions** on the page gives the formulas.
 
 ## Data sources
 
@@ -107,7 +109,7 @@ On a night Hope plays, the slate's Hope game carries `hope`: summed box score to
 | `thed3statlab.com/data/gameLeverages.json` | Every scheduled game between two NPI teams, with date, home, away, neutral, season efficiency ranks, pregame margin, home win chance, and each team's leverage. It also has `defense`, each team's factor for opposing players' game scores |
 | `thed3statlab.com/data/newcomers.json` | Freshmen, incoming transfers, players with no 2025-26 minutes, and players under 30 minutes in 2025-26 |
 | `thed3statlab.com/data/regulars.json` | Each team's 8 players with the most 2026-27 minutes per game, plus its All-American and All-Region honorees with an `honors` list. Each player has points, rebounds, and assists per game |
-| `thed3statlab.com/data/seasonSimulations.json` | Each team's tournament chance (`Tourn%`) and conference (`Conf`, for the team filter) |
+| `thed3statlab.com/data/seasonSimulations.json` | The tournament chance (`Tourn%`) and conference (`Conf`, for the team filter) of each team |
 | Sidearm schedule pages | Tipoff, home or away, live stats link |
 | Presto schedule pages (47 schools) | Tipoff, home or away, live stats link |
 | NCAA directory `web3.ncaa.org/directory/api/directory/memberList?type=12&sportCode=WBB` | Each NCAA school with women's basketball, with its division, conference, and athletics site |
@@ -133,7 +135,7 @@ On a night Hope plays, the slate's Hope game carries `hope`: summed box score to
 - Times often print with no zone, so each school's zone comes from `data/schools.csv`.
 - The home page sometimes lists a game with no time while the away page has it.
 - Conference-hosted pages (Penn St. Brandywine on gounitedeast.com) use the older table layout with no live stats links. `sidearm_table_rows()` reads them.
-- Many Division I sites use a newer layout of game cards. A card has a "vs" or "at" stamp, a date such as "Oct 28 (Wed) 7:00 PM", the opponent linked as "<name> Website", and a Live stats or Stats link. `sidearm_card_rows()` reads them.
+- Many Division I sites use a newer layout of game cards. `sidearm_card_rows()` reads these cards. Their parts are a "vs" or "at" stamp, a date such as "Oct 28 (Wed) 7:00 PM", the opponent linked as "<name> Website", and a Live stats or Stats link.
 - A D1 or D2 host's page supplies a tipoff or link that the D3 page omits. Its times print without a zone, so the D3 team's zone applies.
 - Hosts label exhibitions differently from their guests (Green Bay: "UW-Stevens Point (Exh.)"). So D1 and D2 games match rows whatever the label. Some hosts do not list an exhibition at all (Cal State Fullerton, Binghamton).
 - Rhodes (rhodeslynx.com, 2026-11-14) uses a component layout. It embeds the season's first 20 games as JSON in `var obj = {"type":"events", ...}` script blocks. The browser draws the list, so the list reader finds nothing. `sidearm_component_rows()` reads the JSON (links, results, tipoffs). It fills the rest of the season from the site's plain-text schedule, `/services/schedule_txt.ashx?schedule=<id>`. That schedule has no links and shows "Postponed" in the result column.
@@ -168,12 +170,12 @@ A live stats feed counts for a game only when it shows that game:
 
 Sidearm feeds:
 
-- CORS is open. The feed holds the client's latest game, so the page checks `Game.Date`.
+- CORS is open. The feed has only the client's latest game, so the page checks `Game.Date`.
 - A crew can reuse the feed for its next game. The earlier box score is then gone from the feed. So the fetcher reads finals from the schedule page's Box Score link (`/sports/womens-basketball/stats/<season>/<opponent>/boxscore/<id>`). That page lists the visiting team first, writes names as "Last,First", and has the date in the title.
 - Player box scores come only with `?detail=full` (about 300 KB).
 - A crew's box score page can name one team's players after the other team's. Rhodes's page for Babson at Dallas (2026-11-14) gave six Babson players the names of Rhodes players with the same jersey numbers. `crew_named()` drops a line whose name fits the other roster and not its own. Those players' lines then appear under neither team.
 - Every Sidearm site has a stats page that names a client.
-- A women's schedule page can link the host's men's folder. On 2026-11-11, Alvernia's page sent its game at Ursinus to `ursinusathletics.com/sidearmstats/mbball`. The card said "no live stats" while `wbball` held the final. `womens()` maps an `mbball` folder to `wbball` in every link read.
+- A women's schedule page can link the host's men's folder. On 2026-11-11, Alvernia's page sent its game at Ursinus to `ursinusathletics.com/sidearmstats/mbball`. The card said "no live stats" while `wbball` had the final. `womens()` maps an `mbball` folder to `wbball` in every link read.
 - A client's feed answers 404 until its first game of the season starts. A school whose crews use StatBroadcast may never have one. So a 404 before tipoff gives no information. `house_feed()` uses the host's feed without reading it first.
 - A tournament host runs its own game on `wbball` and the other game on `wbball2` (Hope, 2026-11-07). The schools' pages can link either folder until the hour before tipoff. When a feed shows another game after tipoff, the page and the finals pass try the host's other folders (`sibling_feeds()`, `siblingFeeds()`). They adopt the folder that shows the game.
 - A neutral game at a third school takes that school's listing of it first ("SUNY Cobleskill vs. Christopher Newport" on Susquehanna's page, `host_listings()`). Next comes a page link to a site that is neither team's own, then either team's own link. On 2026-11-07, Christopher Newport's page linked its own idle feed for its game at Susquehanna.
@@ -203,7 +205,7 @@ Presto feeds:
 - D3 pages often omit an exhibition at a Division I school (Spalding at Bellarmine, 2026-10-29). So the hub can add a game for any D3 team.
 - A listing can name the wrong opponent. On 2026-10-28 Indiana listed "Marian" with the site and school ID of Marian of Wisconsin. Marian of Indiana (NAIA) listed the same game.
 - A team that the hub puts against two different `school_global_id` values that day adds no game.
-- Exhibition marks are in `game_promotion_name` ("Exhibition", "Scrimmage") or on a team name.
+- Exhibition labels are in `game_promotion_name` ("Exhibition", "Scrimmage") or on a team name.
 - The hub skips listings with status "C".
 - A TBA game shows midnight UTC on its date.
 - A stat crew can leave a template's team name in the feed. Butler's feed named Columbia as the visitor for the Franklin game. The visitor ID was `FRA`.
