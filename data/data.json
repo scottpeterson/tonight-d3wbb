@@ -1,7 +1,8 @@
 {
- "fetched_at": "2026-12-12T18:10:39+00:00",
+ "fetched_at": "2026-12-12T18:17:37+00:00",
  "errors": [
-  "Berea at Anderson box score: HTTP Error 405: Not Allowed"
+  "Berea at Anderson box score: HTTP Error 405: Not Allowed",
+  "Nichols at Westfield St. box score: HTTP Error 405: Not Allowed"
  ],
  "stale": {},
  "conferences": {
