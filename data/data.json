@@ -1,12 +1,7 @@
 {
- "fetched_at": "2026-12-12T18:28:00+00:00",
+ "fetched_at": "2026-12-12T18:34:55+00:00",
  "errors": [
-  "Neumann at Alvernia feed: IncompleteRead(48801 bytes read, 83624 more expected)",
-  "Ohio Northern at Capital feed: IncompleteRead(48801 bytes read, 63517 more expected)",
-  "Farmingdale St. at Mt. St. Vincent feed: IncompleteRead(16034 bytes read, 256121 more expected)",
-  "Muskingum at Mt. Union feed: IncompleteRead(16033 bytes read, 92428 more expected)",
-  "Wilkes at Penn St. Harrisburg feed: IncompleteRead(16033 bytes read, 91003 more expected)",
-  "Western Connecticut St. at Plymouth St. feed: IncompleteRead(16033 bytes read, 221407 more expected)"
+  "Adrian at St. Mary's (IN) feed: IncompleteRead(16033 bytes read, 109573 more expected)"
  ],
  "stale": {},
  "conferences": {
