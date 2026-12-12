@@ -834,7 +834,7 @@
    "url": "https://gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
   },
   "stats.statbroadcast.com/broadcast?id=686014": {
-   "at": "2026-12-12T01:50:52+00:00",
+   "at": "2026-12-12T01:53:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -842,8 +842,8 @@
      "V": []
     },
     "score": {
-     "H": 52,
-     "V": 38
+     "H": 55,
+     "V": 42
     },
     "sides": {
      "H": {
@@ -855,15 +855,15 @@
       "name": "UST"
      }
     },
-    "status": "09:12 Q4"
+    "status": "07:32 Q4"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=686014#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695450": {
-   "at": "2026-12-12T01:51:10+00:00",
+   "at": "2026-12-12T01:53:10+00:00",
    "box": {
-    "complete": false,
+    "complete": true,
     "lines": {
      "H": [],
      "V": []
@@ -882,7 +882,7 @@
       "name": "OGLETHORPE"
      }
     },
-    "status": "00:00 Q4"
+    "status": "FINAL"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695450#tonight-auto"
