@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-12T20:23:27+00:00",
+ "fetched_at": "2026-12-12T20:28:38+00:00",
  "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed",
+  "North Park at Augustana feed: HTTP Error 500: Internal Server Error",
   "Asbury at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')"
  ],
  "stale": {},
