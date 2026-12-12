@@ -834,7 +834,7 @@
    "url": "https://gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
   },
   "salemstatevikings.com/sports/wbkb/2026-27/boxscores/20261212_w5j4.xml": {
-   "at": "2026-12-12T17:00:44+00:00",
+   "at": "2026-12-12T17:03:52+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -913,7 +913,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695450#tonight-auto"
   },
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": {
-   "at": "2026-12-12T17:00:44+00:00",
+   "at": "2026-12-12T17:04:42+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -938,7 +938,7 @@
    "url": "https://vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml#tonight-auto"
   },
   "westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml": {
-   "at": "2026-12-12T17:00:38+00:00",
+   "at": "2026-12-12T17:04:45+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -946,7 +946,7 @@
      "V": []
     },
     "score": {
-     "H": 3,
+     "H": 9,
      "V": 0
     },
     "sides": {
@@ -957,7 +957,7 @@
       "name": "Nichols"
      }
     },
-    "status": "08:55 Q1"
+    "status": "06:24 Q1"
    },
    "source": "presto",
    "url": "https://westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml#tonight-auto"
