@@ -855,6 +855,10 @@ function siblingFeeds(f){
 function probeFeeds(g){
   const out=siblingFeeds(g.feed).map(f=>({feed:f,link:siblingLink(g.link,f)}));
   (g.alt_feeds||[]).forEach(a=>{if(a.feed&&a.feed.url!==(g.feed||{}).url&&!out.some(o=>o.feed.url===a.feed.url))out.push({feed:a.feed,link:a.link||g.link});});
+  // Last, the same school's wbball feed. TCNJ's page linked sidearmstats/wbb, which held a 2021 game, while the crew ran
+  // Montclair St. at TCNJ on wbball (2026-12-12). find_sibling() in fetch_data.py tries the same feed.
+  const m=g.feed&&g.feed.type==='sidearm'?/^(https:\/\/sidearmstats\.com\/[^/]+\/)([a-z]+\d*)\/game\.json$/.exec(g.feed.url):null;
+  if(m&&m[2]!=='wbball'){const f={type:'sidearm',url:m[1]+'wbball/game.json'};if(!out.some(o=>o.feed.url===f.url))out.push({feed:f,link:siblingLink(g.link,f)});}
   return out;
 }
 function siblingLink(link,f){const m=/\/([a-z]+?\d*)\/game\.json$/.exec(f.url);return link&&m?link.replace(/\/sidearmstats\/[a-z]+?\d*\//,'/sidearmstats/'+m[1]+'/'):link;}
