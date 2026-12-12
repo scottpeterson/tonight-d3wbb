@@ -463,17 +463,31 @@ def season_sections():
 
 SHORT_DAYS = 21  # postponed and canceled games count for this many days back
 SHORT_OFF = 2  # this many off games puts a team on the short-handed list
-SHORT_PLAYERS = 7  # a box score with this many players or fewer puts a team on the list
+SHORT_PLAYERS = 6  # a box score with this many players or fewer puts a team on the list
 SHORT_FLOOR = 5  # a team side with fewer played lines lost its lines in the box score
 
 
-def short_handed(today=None, slates=None, teams=None):
+def hand_reports(today=None):
+    """{team: [{'date', 'note', 'url'}]} from short_handed in data/extra_games.json, the entries dated in the last
+    SHORT_DAYS days. A school story is the only source for some teams: Lakeland postponed Elmhurst on 2026-11-24
+    because it might not have enough players, after one off game and 9 or more players in every box score."""
+    today = today or datetime.now(ZoneInfo("America/New_York")).date()
+    path = BASE / "data" / "extra_games.json"
+    out = {}
+    for e in (json.loads(path.read_text()).get("short_handed", []) if path.exists() else []):
+        if 0 <= (today - date.fromisoformat(e["date"])).days <= SHORT_DAYS:
+            out.setdefault(e["team"], []).append(e)
+    return out
+
+
+def short_handed(today=None, slates=None, teams=None, reports=None):
     """Teams with SHORT_OFF or more postponed or canceled games in the last SHORT_DAYS days, or SHORT_PLAYERS
-    or fewer players with minutes in either of their last two box scores. Centenary (NJ), 2026-12-12: four games
+    or fewer players with minutes in either of their last two box scores, or a school story in `reports`. Centenary (NJ), 2026-12-12: four games
     off since November 21, and 6 players in each of its last two games. The players come from the stored lines
     (top_lines keeps up to 15 played lines a team). An off game counts for both teams.
     Returns rows sorted by off games, then by fewest players in the last game."""
     today = today or datetime.now(ZoneInfo("America/New_York")).date()
+    reports = hand_reports(today) if reports is None else reports
     if teams is None:
         with open(BASE / "data" / "schools.csv", newline="", encoding="utf-8") as f:
             teams = {r["team"] for r in csv.DictReader(f)}
@@ -495,10 +509,10 @@ def short_handed(today=None, slates=None, teams=None):
                     if n >= SHORT_FLOOR:
                         counts.setdefault(team, []).append((day, n))
     rows = []
-    for team in teams:
+    for team in teams | set(reports):
         offs, last2 = off.get(team, []), counts.get(team, [])[-2:][::-1]
-        if len(offs) >= SHORT_OFF or any(n <= SHORT_PLAYERS for _, n in last2):
-            rows.append({"team": team, "off": offs, "players": last2})
+        if len(offs) >= SHORT_OFF or any(n <= SHORT_PLAYERS for _, n in last2) or reports.get(team):
+            rows.append({"team": team, "off": offs, "players": last2, "reports": reports.get(team, [])})
     return sorted(rows, key=lambda r: (-len(r["off"]), r["players"][0][1] if r["players"] else 99, r["team"]))
 
 
@@ -513,13 +527,17 @@ def short_section(rows, next_games):
         nxt = next_games.get(r["team"])
         where = {"home": "vs", "away": "at", "neutral": "vs"}.get((nxt or {}).get("site"), "vs")
         nxt_text = f'{fmt(date.fromisoformat(nxt["date"]))} {where} {esc(nxt["opponent"])}' if nxt else ""
+        story = " ".join(f'<a href="{esc(e["url"])}" target="_blank" rel="noopener">{esc(e["note"])}</a>'
+                         for e in r.get("reports", []))
         body.append([esc(r["team"]), players[0], players[1], str(len(r["off"])), esc(offs),
-                     (nxt_text, nxt["date"] if nxt else "9999")])
-    intro = ('<p class="small">A team appears here when it had 2 or more games postponed or canceled in the last 21 days. '
-             'A team also appears when 7 or fewer players logged minutes in either of its last 2 box scores. '
-             'A postponed or canceled game counts for both teams. A schedule page rarely says which team asked for the change.</p>')
-    tbl = table(["Team", "Players, last game", "Players, game before", "Off games", "Postponed or canceled", "Next game"], body,
-                text_cols=(4, 5)) if body else '<p class="empty">No team meets either condition.</p>'
+                     (nxt_text, nxt["date"] if nxt else "9999"), story])
+    intro = ('<p class="small">A team appears here when one of these is true:</p><ul class="small">'
+             '<li>It had 2 or more games postponed or canceled in the last 21 days.</li>'
+             '<li>6 or fewer players logged minutes in either of its last 2 box scores.</li>'
+             '<li>A school story in the last 21 days says it may not have enough players. The School story column links the story.</li></ul>'
+             '<p class="small">A postponed or canceled game counts for both teams. A schedule page rarely says which team asked for the change.</p>')
+    tbl = table(["Team", "Players, last game", "Players, game before", "Off games", "Postponed or canceled", "Next game", "School story"], body,
+                text_cols=(4, 5, 6)) if body else '<p class="empty">No team meets either condition.</p>'
     return twisty("Short-handed teams", intro + tbl, count=len(rows), open_=False, id_="short")
 
 

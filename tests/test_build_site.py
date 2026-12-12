@@ -177,18 +177,35 @@ def test_short_handed_lists_teams_with_off_games_or_few_players():
         # Old enough that the 21-day window leaves it out.
         (d("2026-11-10"), {"games": [short_game("Lakeland", "Elmhurst", off="Canceled")]}),
         # 7 players two games back still lists the team; a 3-line side lost its lines and counts for nothing.
-        (d("2026-12-05"), {"games": [short_game("Cairn", "Pratt", home_n=7, away_n=3)]}),
+        (d("2026-12-05"), {"games": [short_game("Cairn", "Pratt", home_n=6, away_n=3)]}),
         (d("2026-12-06"), {"games": [short_game("Cairn", "Wilson", home_n=9)]}),
         (d("2026-12-20"), {"games": [short_game("Wilson", "Cairn", off="Postponed")]}),
     ]
     teams = {"Centenary (NJ)", "Keystone", "Penn St. Berks", "York (NY)", "Franklin & Marshall", "Lakeland", "Elmhurst",
              "Cairn", "Pratt", "Wilson"}
-    rows = b.short_handed(d("2026-12-12"), slates, teams)
+    rows = b.short_handed(d("2026-12-12"), slates, teams, reports={})
     assert [r["team"] for r in rows] == ["Centenary (NJ)", "Cairn"]
     cent = rows[0]
     assert [k for _, k in cent["off"]] == ["Postponed", "Postponed"]
     assert [n for _, n in cent["players"]] == [6, 6]
-    assert [n for _, n in rows[1]["players"]] == [9, 7]
+    assert [n for _, n in rows[1]["players"]] == [9, 6]
+    # 7 players no longer lists a team. A school story does, with its link.
+    slates[5] = (d("2026-12-05"), {"games": [short_game("Cairn", "Pratt", home_n=7, away_n=3)]})
+    story = {"date": "2026-11-23", "note": "Postponed Elmhurst", "url": "https://lakelandmuskies.com/news/x"}
+    rows = b.short_handed(d("2026-12-12"), slates, teams, reports={"Lakeland": [story]})
+    assert [r["team"] for r in rows] == ["Centenary (NJ)", "Lakeland"]
+    assert rows[1]["reports"] == [story]
+
+
+def test_hand_reports_keep_stories_from_the_last_21_days(tmp_path, monkeypatch):
+    from datetime import date
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "extra_games.json").write_text(json.dumps({"short_handed": [
+        {"team": "Lakeland", "date": "2026-11-23", "note": "n", "url": "u"},
+        {"team": "Eureka", "date": "2026-11-01", "note": "n", "url": "u"}]}))
+    monkeypatch.setattr(b, "BASE", tmp_path)
+    assert list(b.hand_reports(date(2026, 12, 12))) == ["Lakeland"]
+    assert b.hand_reports(date(2026, 12, 15)) == {}
 
 
 def test_short_section_sorts_players_and_next_game_by_their_keys():
@@ -198,4 +215,6 @@ def test_short_section_sorts_players_and_next_game_by_their_keys():
     assert 'data-sort="6">6<span class="reason"> on Dec 1</span>' in out
     assert 'data-sort="2026-12-17">Dec 17 at Washington College' in out
     assert "Postponed Dec 4" in out and 'id="short"' in out
+    out = b.short_section([{**rows[0], "reports": [{"date": "2026-11-23", "note": "Postponed Elmhurst", "url": "https://x.test/s"}]}], {})
+    assert '<a href="https://x.test/s" target="_blank" rel="noopener">Postponed Elmhurst</a>' in out
     assert b.short_section([], {}).count("No team meets either condition.") == 1

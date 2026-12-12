@@ -19,7 +19,7 @@ Live scores for every Division III women's basketball game that counts for the N
 | `data/schools.csv` | Each school's schedule page, page type (Sidearm or Presto), and time zone. Written by `tools/make_schools.py` |
 | `data/ncaa_members.csv` | Every NCAA school with women's basketball. Each row has the name, division, conference, and athletics site. Written by `tools/make_ncaa_members.py` |
 | `tools/make_ncaa_members.py` | Rebuilds `data/ncaa_members.csv` from the NCAA directory |
-| `data/extra_games.json` | Games the schedule pages miss, such as a D3 exhibition at a Division I school on a page the reader cannot parse. The file's `note` lists the fields |
+| `data/extra_games.json` | Games the schedule pages miss, such as a D3 exhibition at a Division I school on a page the reader cannot parse. Its `short_handed` list adds a team to **Short-handed teams** from a school story, for 21 days after the story's date. The file's `note` lists the fields |
 | `data/team_names.csv`, `data/rosters.csv` | Every name a source uses for each D3 team, and each team's 2026-27 roster. The feed rules that use them are under [Live stats feeds](#live-stats-feeds). Written by `tools/make_team_data.py`. Rerun it after a roster update |
 | `data/other_d3_names.csv` | The names of Division III teams that play this season but do not count (Johnson & Wales Charlotte, Regent, St. Francis, Azusa Pacific). A schedule row whose name also fits one of them, such as a bare "Johnson & Wales University", names no opponent. Written by `tools/make_team_data.py` |
 | `tools/make_team_data.py` | Rebuilds `data/team_names.csv` and `data/other_d3_names.csv` from `D3 Schools Name Mapping.csv` and `data/rosters.csv` from `2027/players.csv` in `~/projects/d3-bball-npi` |
