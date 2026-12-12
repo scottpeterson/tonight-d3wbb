@@ -1,10 +1,8 @@
 {
- "fetched_at": "2026-12-12T20:08:35+00:00",
+ "fetched_at": "2026-12-12T20:14:15+00:00",
  "errors": [
-  "SUNY Brockport at Rochester feed: Remote end closed connection without response",
-  "Alfred St. at SUNY Canton feed: IncompleteRead(16034 bytes read, 164818 more expected)",
-  "Asbury at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')",
-  "Bethel at UW-River Falls feed: Remote end closed connection without response"
+  "Huntingdon schedule: HTTP Error 405: Not Allowed",
+  "Asbury at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')"
  ],
  "stale": {},
  "conferences": {
