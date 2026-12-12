@@ -618,7 +618,7 @@ HOW = f"""<dl class="terms">
 <dt>Reading a card</dt><dd>
 <p>The left column shows the interest score and its bar.</p>
 <p>A number before a team is its season efficiency rank among Division III teams. The top 25 teams have a filled badge. Teams ranked 26 to 100 have an outlined badge. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
-<p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations. <b>AQ</b> (automatic qualifier) goes to the team with the best chance at its conference's automatic bid. <b>AL-01</b> and the numbers after it rank the other teams for an at-large bid, by their chance to have the NPI for one. The field takes {FIELD_BIDS} at-large teams, so AL-{FIELD_BIDS:02d} is the last team in. A team past AL-{FIELD_BIDS + 9:02d} has no badge.</p>
+<p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations. <b>AQ</b> (automatic qualifier) goes to the team with the best chance at its conference's automatic bid. <b>AL-01</b> and the numbers after it rank the other teams for an at-large bid, by their chance to have the NCAA Power Index (NPI) for one. The field takes {FIELD_BIDS} at-large teams, so AL-{FIELD_BIDS:02d} is the last team in. A team past AL-{FIELD_BIDS + 9:02d} has no badge.</p>
 <p>An undefeated team has a green record badge, such as <span class="wl up">6-0</span>: zero losses to Division III teams before the game's date. A winless team has a red one, such as <span class="wl down">0-5</span>: zero wins against them. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
 <p>The line under the teams shows the status, the favorite's win probability, and the Game Leverage (Lev).</p>
 <ul>
@@ -628,7 +628,6 @@ HOW = f"""<dl class="terms">
 <p><span class="sym" aria-hidden="true">★</span>Click the star to add a game to My Watchlist at the top of the page. The game also stays in its usual group, starred in both places. This browser remembers your stars.</p>
 </dd>
 <dt>Colors</dt><dd>
-<p>Each color has one meaning. A word, symbol, or shape always goes with it.</p>
 <ul>
 <li>A <b>green</b> score or record badge (<span class="wl up">6-0</span>) means good news for that team.</li>
 <li>A <b>soft red</b> record badge (<span class="wl down">0-5</span>) means a winless team.</li>
@@ -663,7 +662,7 @@ HOW = f"""<dl class="terms">
 <p>When both teams give about the same gain, the card names both ties. A card shows no line when the picked team plays in the game, or when neither team ties to it.</p>
 </dd>
 <dt>Which games</dt><dd>
-<p>Every game between two teams that count for the NCAA Power Index. A game appears only when a schedule page lists it.</p>
+<p>A game appears when both teams count for the NCAA Power Index and a schedule page lists it.</p>
 <p>These games do not appear:</p>
 <ul>
 <li>Exhibitions.</li>
@@ -759,7 +758,6 @@ HOW = f"""<dl class="terms">
 <p>The page remembers the last live score it read for each game, so a reload keeps it.</p>
 </dd>
 <dt>Top 15 lists</dt><dd>
-<p>Each score check reads the game's full box score, so the lists move with the games.</p>
 <p><b>Top 200</b> and <b>Top 100</b> show only players whose team has that season efficiency rank or better. The choice applies to both lists. This browser remembers it.</p>
 <p><b>Class</b> is the player's class year on this season's roster.</p>
 </dd>
@@ -768,7 +766,7 @@ HOW = f"""<dl class="terms">
 <p>The lists rank players by <b>adjusted game score</b>: game score times the cube of the Division III average adjusted defense divided by the opponent's. A line against a team that allows 10% more points than average counts about 25% less. Game score is a net stat, so it swings further than points allowed. A fit of this season's lines measured the swing at about three times the plain ratio. The cube matches it. An opponent outside Division III counts as average.</p>
 </dd>
 <dt>Key players with no minutes</dt><dd>
-<p>Each team's 8 players with the most 2026-27 minutes per game are its regulars. A team's games are its players' total minutes divided by 200. A regular joins the list when her team's box score on this night shows her with no minutes or does not list her. The list sorts by minutes per game and shows 35.</p>
+<p>A team's regulars are its 8 players with the most minutes per game in 2026-27. A team's games are its players' total minutes divided by 200. A regular joins the list when her team's box score on this night shows her with no minutes or does not list her. The list sorts by minutes per game and shows 35.</p>
 <p>These players also count as regulars and always sort first, each with her honors under her name:</p>
 <ul>
 <li>2026-27 preseason All-Americans</li>
