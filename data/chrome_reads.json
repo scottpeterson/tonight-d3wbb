@@ -1,7 +1,7 @@
 {
  "boxes": {
   "athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml": {
-   "at": "2026-12-12T18:34:23+00:00",
+   "at": "2026-12-12T18:40:47+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -10,7 +10,7 @@
     },
     "score": {
      "H": 10,
-     "V": 21
+     "V": 25
     },
     "sides": {
      "H": {
@@ -20,13 +20,13 @@
       "name": "Berea"
      }
     },
-    "status": "06:12 Q2"
+    "status": "03:49 Q2"
    },
    "source": "presto",
    "url": "https://athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml#tonight-auto"
   },
   "athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml": {
-   "at": "2026-12-12T18:33:33+00:00",
+   "at": "2026-12-12T18:40:55+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -34,8 +34,8 @@
      "V": []
     },
     "score": {
-     "H": 5,
-     "V": 5
+     "H": 8,
+     "V": 11
     },
     "sides": {
      "H": {
@@ -45,13 +45,13 @@
       "name": "Dean College"
      }
     },
-    "status": "02:30 Q1"
+    "status": "00:00 Q1"
    },
    "source": "presto",
    "url": "https://athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml#tonight-auto"
   },
   "bsubears.com/sports/wbkb/2026-27/boxscores/20261212_6he5.xml": {
-   "at": "2026-12-12T18:34:07+00:00",
+   "at": "2026-12-12T18:40:30+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -59,8 +59,8 @@
      "V": []
     },
     "score": {
-     "H": 28,
-     "V": 27
+     "H": 35,
+     "V": 32
     },
     "sides": {
      "H": {
@@ -70,7 +70,7 @@
       "name": "Eastern Conn. St."
      }
     },
-    "status": "02:08 Q2"
+    "status": "00:00 Q2"
    },
    "source": "presto",
    "url": "https://www.bsubears.com/sports/wbkb/2026-27/boxscores/20261212_6he5.xml#tonight-auto"
@@ -909,7 +909,7 @@
    "url": "https://gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
   },
   "goregispride.com/sports/wbkb/2026-27/boxscores/20261212_yssa.xml": {
-   "at": "2026-12-12T18:33:50+00:00",
+   "at": "2026-12-12T18:40:20+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -917,8 +917,8 @@
      "V": []
     },
     "score": {
-     "H": 23,
-     "V": 22
+     "H": 28,
+     "V": 28
     },
     "sides": {
      "H": {
@@ -928,18 +928,438 @@
       "name": "Mass.-Boston"
      }
     },
-    "status": "03:26 Q2"
+    "status": "00:00 Q2"
    },
    "source": "presto",
    "url": "https://www.goregispride.com/sports/wbkb/2026-27/boxscores/20261212_yssa.xml#tonight-auto"
   },
   "salemstatevikings.com/sports/wbkb/2026-27/boxscores/20261212_w5j4.xml": {
-   "at": "2026-12-12T18:34:12+00:00",
+   "at": "2026-12-12T18:35:17+00:00",
    "box": {
-    "complete": false,
+    "complete": true,
     "lines": {
-     "H": [],
-     "V": []
+     "H": [
+      {
+       "abbr": "Amayah McConney",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 3,
+       "fga": 7,
+       "fgm": 0,
+       "first": "Amayah",
+       "fta": 0,
+       "ftm": 0,
+       "last": "McConney",
+       "min": 24,
+       "oreb": 0,
+       "pf": 1,
+       "pts": 0,
+       "reb": 3,
+       "stl": 0,
+       "to": 6
+      },
+      {
+       "abbr": "Lauren Wilson",
+       "ast": 1,
+       "blk": 1,
+       "dreb": 5,
+       "fga": 5,
+       "fgm": 2,
+       "first": "Lauren",
+       "fta": 3,
+       "ftm": 0,
+       "last": "Wilson",
+       "min": 23,
+       "oreb": 0,
+       "pf": 3,
+       "pts": 5,
+       "reb": 5,
+       "stl": 1,
+       "to": 0
+      },
+      {
+       "abbr": "Keisha Perez-Vazquez",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 2,
+       "fga": 6,
+       "fgm": 2,
+       "first": "Keisha",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Perez-Vazquez",
+       "min": 28,
+       "oreb": 2,
+       "pf": 2,
+       "pts": 5,
+       "reb": 4,
+       "stl": 1,
+       "to": 2
+      },
+      {
+       "abbr": "Kylie Schrock",
+       "ast": 0,
+       "blk": 2,
+       "dreb": 5,
+       "fga": 7,
+       "fgm": 2,
+       "first": "Kylie",
+       "fta": 4,
+       "ftm": 4,
+       "last": "Schrock",
+       "min": 31,
+       "oreb": 3,
+       "pf": 3,
+       "pts": 8,
+       "reb": 8,
+       "stl": 0,
+       "to": 2
+      },
+      {
+       "abbr": "Liliana Martinez",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 3,
+       "fga": 9,
+       "fgm": 3,
+       "first": "Liliana",
+       "fta": 2,
+       "ftm": 1,
+       "last": "Martinez",
+       "min": 27,
+       "oreb": 3,
+       "pf": 1,
+       "pts": 8,
+       "reb": 6,
+       "stl": 1,
+       "to": 0
+      },
+      {
+       "abbr": "Destiny Alce",
+       "ast": 2,
+       "blk": 0,
+       "dreb": 1,
+       "fga": 8,
+       "fgm": 2,
+       "first": "Destiny",
+       "fta": 6,
+       "ftm": 5,
+       "last": "Alce",
+       "min": 29,
+       "oreb": 0,
+       "pf": 4,
+       "pts": 9,
+       "reb": 1,
+       "stl": 1,
+       "to": 0
+      },
+      {
+       "abbr": "Allison George",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 1,
+       "fga": 0,
+       "fgm": 0,
+       "first": "Allison",
+       "fta": 0,
+       "ftm": 0,
+       "last": "George",
+       "min": 3,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 0,
+       "reb": 1,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Brylee Beaulieu",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 2,
+       "fga": 1,
+       "fgm": 0,
+       "first": "Brylee",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Beaulieu",
+       "min": 8,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 0,
+       "reb": 2,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Jordan Purdue-Del Torchio",
+       "ast": 2,
+       "blk": 1,
+       "dreb": 3,
+       "fga": 14,
+       "fgm": 6,
+       "first": "Jordan",
+       "fta": 6,
+       "ftm": 4,
+       "last": "Purdue-Del Torchio",
+       "min": 28,
+       "oreb": 1,
+       "pf": 3,
+       "pts": 16,
+       "reb": 4,
+       "stl": 2,
+       "to": 4
+      }
+     ],
+     "V": [
+      {
+       "abbr": "Sophie Gibbons",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 3,
+       "fga": 23,
+       "fgm": 8,
+       "first": "Sophie",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Gibbons",
+       "min": 35,
+       "oreb": 2,
+       "pf": 0,
+       "pts": 17,
+       "reb": 5,
+       "stl": 2,
+       "to": 2
+      },
+      {
+       "abbr": "Aleah Bracey",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 7,
+       "fgm": 1,
+       "first": "Aleah",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Bracey",
+       "min": 19,
+       "oreb": 0,
+       "pf": 2,
+       "pts": 2,
+       "reb": 0,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Emma Shinney",
+       "ast": 7,
+       "blk": 0,
+       "dreb": 4,
+       "fga": 6,
+       "fgm": 2,
+       "first": "Emma",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Shinney",
+       "min": 17,
+       "oreb": 2,
+       "pf": 3,
+       "pts": 4,
+       "reb": 6,
+       "stl": 4,
+       "to": 0
+      },
+      {
+       "abbr": "Sofia Mazzotta",
+       "ast": 4,
+       "blk": 0,
+       "dreb": 4,
+       "fga": 13,
+       "fgm": 4,
+       "first": "Sofia",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Mazzotta",
+       "min": 31,
+       "oreb": 2,
+       "pf": 2,
+       "pts": 9,
+       "reb": 6,
+       "stl": 4,
+       "to": 2
+      },
+      {
+       "abbr": "Cali McCoy",
+       "ast": 2,
+       "blk": 0,
+       "dreb": 5,
+       "fga": 7,
+       "fgm": 3,
+       "first": "Cali",
+       "fta": 4,
+       "ftm": 1,
+       "last": "McCoy",
+       "min": 16,
+       "oreb": 4,
+       "pf": 1,
+       "pts": 7,
+       "reb": 9,
+       "stl": 0,
+       "to": 2
+      },
+      {
+       "abbr": "Lyla Stein",
+       "ast": 2,
+       "blk": 0,
+       "dreb": 6,
+       "fga": 9,
+       "fgm": 5,
+       "first": "Lyla",
+       "fta": 1,
+       "ftm": 0,
+       "last": "Stein",
+       "min": 25,
+       "oreb": 8,
+       "pf": 2,
+       "pts": 11,
+       "reb": 14,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Cora Nadeau",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 2,
+       "fgm": 0,
+       "first": "Cora",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Nadeau",
+       "min": 8,
+       "oreb": 1,
+       "pf": 1,
+       "pts": 0,
+       "reb": 1,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Julia Laughlan",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 0,
+       "fgm": 0,
+       "first": "Julia",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Laughlan",
+       "min": 2,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 0,
+       "reb": 0,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Lily Cooper",
+       "ast": 0,
+       "blk": 1,
+       "dreb": 2,
+       "fga": 2,
+       "fgm": 0,
+       "first": "Lily",
+       "fta": 2,
+       "ftm": 1,
+       "last": "Cooper",
+       "min": 11,
+       "oreb": 0,
+       "pf": 1,
+       "pts": 1,
+       "reb": 2,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Mia McGarrity",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 3,
+       "fgm": 0,
+       "first": "Mia",
+       "fta": 0,
+       "ftm": 0,
+       "last": "McGarrity",
+       "min": 7,
+       "oreb": 3,
+       "pf": 1,
+       "pts": 0,
+       "reb": 3,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Avery Brown",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 1,
+       "fga": 7,
+       "fgm": 3,
+       "first": "Avery",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Brown",
+       "min": 13,
+       "oreb": 0,
+       "pf": 1,
+       "pts": 6,
+       "reb": 1,
+       "stl": 1,
+       "to": 1
+      },
+      {
+       "abbr": "Tricia Wladkowski",
+       "ast": 2,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 3,
+       "fgm": 1,
+       "first": "Tricia",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Wladkowski",
+       "min": 5,
+       "oreb": 0,
+       "pf": 3,
+       "pts": 2,
+       "reb": 0,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Sarah Shaw",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 1,
+       "fga": 2,
+       "fgm": 2,
+       "first": "Sarah",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Shaw",
+       "min": 12,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 4,
+       "reb": 1,
+       "stl": 0,
+       "to": 0
+      }
+     ]
     },
     "score": {
      "H": 51,
@@ -953,7 +1373,7 @@
       "name": "Endicott"
      }
     },
-    "status": "Q4"
+    "status": "Final"
    },
    "source": "presto",
    "url": "https://salemstatevikings.com/sports/wbkb/2026-27/boxscores/20261212_w5j4.xml#tonight-auto"
@@ -1013,7 +1433,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695450#tonight-auto"
   },
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": {
-   "at": "2026-12-12T18:33:47+00:00",
+   "at": "2026-12-12T18:40:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1021,8 +1441,8 @@
      "V": []
     },
     "score": {
-     "H": 33,
-     "V": 39
+     "H": 37,
+     "V": 45
     },
     "sides": {
      "H": {
@@ -1032,13 +1452,13 @@
       "name": "MCLA"
      }
     },
-    "status": "08:32 Q4"
+    "status": "05:49 Q4"
    },
    "source": "presto",
    "url": "https://vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml#tonight-auto"
   },
   "westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml": {
-   "at": "2026-12-12T18:34:22+00:00",
+   "at": "2026-12-12T18:40:33+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1046,8 +1466,8 @@
      "V": []
     },
     "score": {
-     "H": 77,
-     "V": 67
+     "H": 79,
+     "V": 74
     },
     "sides": {
      "H": {
@@ -1057,7 +1477,7 @@
       "name": "Nichols"
      }
     },
-    "status": "03:36 Q4"
+    "status": "01:14 Q4"
    },
    "source": "presto",
    "url": "https://westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml#tonight-auto"
