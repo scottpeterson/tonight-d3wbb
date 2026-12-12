@@ -1900,15 +1900,15 @@
    "url": "https://salemstatevikings.com/sports/wbkb/2026-27/boxscores/20261212_w5j4.xml#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=685260": {
-   "at": "2026-12-12T22:48:20+00:00",
+   "at": "2026-12-12T22:51:20+00:00",
    "box": {
-    "complete": false,
+    "complete": true,
     "lines": {
      "H": [],
      "V": []
     },
     "score": {
-     "H": 45,
+     "H": 46,
      "V": 44
     },
     "sides": {
@@ -1921,7 +1921,7 @@
       "name": "HAM"
      }
     },
-    "status": "00:03 Q4"
+    "status": "FINAL"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=685260#tonight-auto"
@@ -2833,7 +2833,7 @@
   "athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml": "2026-12-12T18:56:38+00:00",
   "athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml": "2026-12-12T18:56:26+00:00",
   "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T21:36:27+00:00",
-  "stats.statbroadcast.com/broadcast?id=685260": "2026-12-12T22:48:20+00:00",
+  "stats.statbroadcast.com/broadcast?id=685260": "2026-12-12T22:51:20+00:00",
   "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T21:45:53+00:00",
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": "2026-12-12T18:56:50+00:00",
   "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T20:52:39+00:00"
