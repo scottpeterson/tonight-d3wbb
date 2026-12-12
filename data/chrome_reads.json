@@ -834,7 +834,7 @@
    "url": "https://gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
   },
   "salemstatevikings.com/sports/wbkb/2026-27/boxscores/20261212_w5j4.xml": {
-   "at": "2026-12-12T17:46:12+00:00",
+   "at": "2026-12-12T17:52:30+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -913,7 +913,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695450#tonight-auto"
   },
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": {
-   "at": "2026-12-12T17:46:54+00:00",
+   "at": "2026-12-12T17:52:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -921,7 +921,7 @@
      "V": []
     },
     "score": {
-     "H": 16,
+     "H": 18,
      "V": 15
     },
     "sides": {
@@ -932,13 +932,13 @@
       "name": "MCLA"
      }
     },
-    "status": "01:55 Q2"
+    "status": "00:00 Q2"
    },
    "source": "presto",
    "url": "https://vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml#tonight-auto"
   },
   "westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml": {
-   "at": "2026-12-12T17:46:10+00:00",
+   "at": "2026-12-12T17:52:23+00:00",
    "box": {
     "complete": false,
     "lines": {
