@@ -86,7 +86,9 @@ CHROME_READS = DATA / "chrome_reads.json"
 CHROME_LIVE = timedelta(minutes=15)
 PRESTO_LIVE_BUDGET = 20  # requests in the live pass (`--presto-live`): box scores of games under way only
 PRESTO_PACE = 10  # seconds between Presto requests: about six a minute from one address trip the WAF challenge
-PRESTO_BUDGET = 20  # Presto requests in the full pass. The full pass runs every 15 minutes after the live pass (tools/dispatch_finals.sh).  # a cached in-progress box score older than this is no snapshot
+# Presto requests in the full pass. The full pass runs every 15 minutes after the live pass
+# (tools/dispatch_finals.sh).
+PRESTO_BUDGET = 20
 MEMBERS = DATA / "ncaa_members.csv"
 SITE = json.loads((BASE / "site.json").read_text())
 # The bare domain: ESPN answers 403 to this user agent when it names www.tonightind3wbb.com.
