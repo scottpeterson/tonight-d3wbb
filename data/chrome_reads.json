@@ -389,7 +389,7 @@
    "url": "https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml"
   },
   "gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml": {
-   "at": "2026-12-12T01:08:33+00:00",
+   "at": "2026-12-12T01:12:43+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -397,7 +397,7 @@
      "V": []
     },
     "score": {
-     "H": 39,
+     "H": 43,
      "V": 74
     },
     "sides": {
@@ -408,13 +408,13 @@
       "name": "LeTourneau"
      }
     },
-    "status": "02:38 Q4"
+    "status": "00:26 Q4"
    },
    "source": "presto",
    "url": "https://gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
   },
   "stats.statbroadcast.com/broadcast?id=686014": {
-   "at": "2026-12-12T01:08:12+00:00",
+   "at": "2026-12-12T01:12:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -431,8 +431,8 @@
       "name": "HDX"
      },
      "V": {
-      "id": "UST",
-      "name": "UST"
+      "id": "[Paused] UST",
+      "name": "[Paused] UST"
      }
     },
     "status": "10:00 Q3"
@@ -441,7 +441,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=686014#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695450": {
-   "at": "2026-12-12T01:08:10+00:00",
+   "at": "2026-12-12T01:12:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -462,7 +462,7 @@
       "name": "OGLETHORPE"
      }
     },
-    "status": "05:33 Q3"
+    "status": "04:19 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695450#tonight-auto"
