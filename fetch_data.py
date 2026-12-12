@@ -50,6 +50,7 @@ Each run has these steps:
 import csv
 import html
 import http.client
+import itertools
 import json
 import math
 import os
@@ -1353,7 +1354,9 @@ def sidearm_client(site, url):
     "case"). A school has one client, so one page read serves its other feeds (wbball2) with no second read."""
     if site not in _client_cache:
         page = get(url)
-        client = (re.search(r'livestats_foldername\s*=\s*"([^"]+)"', page)
+        # Spalding's page sets the folder name to "Golden Eagles", which is no folder (2026-12-12). A name with
+        # characters a folder never has falls back to the client name.
+        client = (re.search(r'livestats_foldername\s*=\s*"([\w-]+)"', page)
                   or re.search(r'client_shortname\s*=\s*"([^"]+)"', page))
         if not client:
             return None
@@ -1390,10 +1393,26 @@ def sidearm_sides(g):
 
 
 def find_sibling(game, day):
-    """The host's other feed, or an alternative feed the pages gave, that shows this game today, or None. Reads
-    each candidate's game.json (about 4 KB)."""
+    """The host's other feed, an alternative feed the pages gave, or a school's own wbball feed, that shows this game
+    today, or None. Reads each candidate's game.json (about 4 KB).
+
+    The own feed covers a schedule link to an old folder. TCNJ's page linked sidearmstats/wbb, which still held a
+    2021 game, while the crew ran Montclair St. at TCNJ on wbball (2026-12-12)."""
+    global _SCHOOLS
+    if _SCHOOLS is None:
+        _SCHOOLS = load_schools()
+    teams = (game["home"], game["away"]) if game.get("neutral") else (game["home"],)
+    # The own feeds come last and are found only when the others fail: each can cost a read of the school's page.
+    def houses():
+        for t in teams:
+            try:
+                yield house_feed(_SCHOOLS.get(t))
+            except (*FETCH_ERRORS, TypeError, AttributeError):
+                continue
     seen = []
-    for feed in sibling_feeds(game.get("feed")) + [a["feed"] for a in game.get("alt_feeds") or []]:
+    for feed in itertools.chain(sibling_feeds(game.get("feed")), [a["feed"] for a in game.get("alt_feeds") or []], houses()):
+        if not feed:
+            continue
         if feed in seen or feed.get("type") != "sidearm" or feed == game.get("feed"):
             continue
         seen.append(feed)

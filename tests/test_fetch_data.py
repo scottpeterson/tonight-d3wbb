@@ -1309,6 +1309,28 @@ def test_the_finals_pass_tries_the_alternative_feeds(monkeypatch):
     assert (game["feed"], game["link"]) == (found, "https://suriverhawks.com/sidearmstats/wbball/summary")
 
 
+def test_the_finals_pass_tries_the_home_schools_own_feed_last(monkeypatch):
+    # TCNJ's schedule linked sidearmstats/wbb, which held a 2021 game. The crew ran the game on wbball (2026-12-12).
+    game = {"home": "TCNJ", "away": "Montclair St.", "date": "2026-12-12", "neutral": False,
+            "feed": {"type": "sidearm", "url": "https://sidearmstats.com/tcnj/wbb/game.json"}, "alt_feeds": []}
+    live = {"Game": {"HasStarted": True, "Date": "12/12/2026", "HomeTeam": {"Name": "TCNJ"},
+                     "VisitingTeam": {"Name": "Montclair State"}}}
+    house = {"type": "sidearm", "url": "https://sidearmstats.com/tcnj/wbball/game.json"}
+    seen = []
+
+    def get(url, **k):
+        seen.append(url)
+        if url == house["url"]:
+            return live
+        raise f.FETCH_ERRORS[0]("404")
+    monkeypatch.setattr(f, "get", get)
+    monkeypatch.setattr(f, "house_feed", lambda school: house if school and school["team"] == "TCNJ" else None)
+    monkeypatch.setattr(f, "_SCHOOLS", {"TCNJ": {"team": "TCNJ", "type": "Sidearm"}})
+    assert f.find_sibling(game, date(2026, 12, 12)) == house
+    assert seen[-1] == house["url"] and seen[:2] == ["https://sidearmstats.com/tcnj/wbb2/game.json",
+                                                     "https://sidearmstats.com/tcnj/wbb3/game.json"]
+
+
 def test_get_treats_a_waf_challenge_as_a_fetch_error(monkeypatch):
     # Presto's CloudFront answers a JavaScript challenge after about six requests a minute (2026-11-08). The
     # challenge is status 202 with x-amzn-waf-action, or a 200 with a short page that loads challenge.js. Neither

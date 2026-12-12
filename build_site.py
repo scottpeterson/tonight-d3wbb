@@ -1280,7 +1280,10 @@ async function tick(){
   const now=Date.now();
   if(now-slateAt>=SLATE_MS)refreshSlate();
   while(tokens.length&&tokens[0]<now-60000)tokens.shift();
-  const due=games.filter(g=>g.feed&&g.st.nextAt&&g.st.nextAt<=now).sort((a,b)=>b.st.interest-a.st.interest);
+  // A game with no read yet comes first, then by interest. On 2026-12-12 at 2 PM, 60 games were on and the page reads
+  // BUDGET_PER_MIN feeds a minute. Live games with high interest took the reads again and again, and 2 PM games
+  // stayed under "Not started" for minutes after tipoff.
+  const due=games.filter(g=>g.feed&&g.st.nextAt&&g.st.nextAt<=now).sort((a,b)=>(a.st.seen?1:0)-(b.st.seen?1:0)||b.st.interest-a.st.interest);
   const room=Math.max(0,BUDGET_PER_MIN-tokens.length);
   const batch=due.slice(0,room);
   if(!batch.length){if(games.some(g=>halfLeft(g.st,now)))render();else renderNext();return;}
