@@ -1458,7 +1458,7 @@
    "url": "https://vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml#tonight-auto"
   },
   "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": {
-   "at": "2026-12-12T19:39:53+00:00",
+   "at": "2026-12-12T19:46:13+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1466,8 +1466,8 @@
      "V": []
     },
     "score": {
-     "H": 18,
-     "V": 15
+     "H": 25,
+     "V": 25
     },
     "sides": {
      "H": {
@@ -1477,7 +1477,7 @@
       "name": "Vermont State University - Lyndon"
      }
     },
-    "status": "06:47 Q2"
+    "status": "02:03 Q2"
    },
    "source": "presto",
    "url": "https://www.wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml#tonight-auto"
@@ -1989,6 +1989,6 @@
   "athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml": "2026-12-12T18:56:38+00:00",
   "athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml": "2026-12-12T18:56:26+00:00",
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": "2026-12-12T18:56:50+00:00",
-  "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T19:39:53+00:00"
+  "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T19:46:13+00:00"
  }
 }
