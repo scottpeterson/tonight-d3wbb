@@ -934,7 +934,7 @@
    "url": "https://www.goregispride.com/sports/wbkb/2026-27/boxscores/20261212_yssa.xml#tonight-auto"
   },
   "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": {
-   "at": "2026-12-12T20:27:42+00:00",
+   "at": "2026-12-12T20:32:56+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -942,8 +942,8 @@
      "V": []
     },
     "score": {
-     "H": 21,
-     "V": 17
+     "H": 33,
+     "V": 22
     },
     "sides": {
      "H": {
@@ -953,7 +953,7 @@
       "name": "MUW"
      }
     },
-    "status": "03:30 Q2"
+    "status": "00:00 Q2"
    },
    "source": "presto",
    "url": "https://www.huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml#tonight-auto"
@@ -1431,7 +1431,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=686014#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=693499": {
-   "at": "2026-12-12T20:28:03+00:00",
+   "at": "2026-12-12T20:33:08+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1439,7 +1439,7 @@
      "V": []
     },
     "score": {
-     "H": 19,
+     "H": 23,
      "V": 17
     },
     "sides": {
@@ -1452,7 +1452,7 @@
       "name": "COLORADO COLLEGE"
      }
     },
-    "status": "06:09 Q2"
+    "status": "04:57 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=693499#tonight-auto"
@@ -1510,7 +1510,7 @@
    "url": "https://vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml#tonight-auto"
   },
   "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": {
-   "at": "2026-12-12T20:28:19+00:00",
+   "at": "2026-12-12T20:33:37+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1518,8 +1518,8 @@
      "V": []
     },
     "score": {
-     "H": 45,
-     "V": 43
+     "H": 52,
+     "V": 51
     },
     "sides": {
      "H": {
@@ -1529,7 +1529,7 @@
       "name": "Vermont State University - Lyndon"
      }
     },
-    "status": "08:07 Q4"
+    "status": "04:02 Q4"
    },
    "source": "presto",
    "url": "https://www.wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml#tonight-auto"
@@ -2040,9 +2040,9 @@
  "seen": {
   "athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml": "2026-12-12T18:56:38+00:00",
   "athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml": "2026-12-12T18:56:26+00:00",
-  "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T20:27:42+00:00",
-  "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T20:28:03+00:00",
+  "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T20:32:56+00:00",
+  "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T20:33:08+00:00",
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": "2026-12-12T18:56:50+00:00",
-  "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T20:28:19+00:00"
+  "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T20:33:37+00:00"
  }
 }
