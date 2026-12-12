@@ -1867,3 +1867,31 @@ def test_presto_live_box_reads_the_rendered_scoreboard():
     # The page as fetched, before its script fills the scoreboard, gives no box. The live update JSON reads it.
     assert f.presto_live_box(PRIMETIME.format(v="", h="")) is None
     assert f.presto_box(PRIMETIME.format(v=17, h=27)) is None
+
+
+# ---------------------------------------------------------------- link labels
+
+@pytest.mark.parametrize("label,key", [
+    ("watch", "video"), ("watch ($)", "video"), ("watch (s)", "video"), ("watch (paid)", "video"),
+    ("flosports ($)", "video"), ("live stats (opens in new window)", "live_stats"), ("box score", "boxscore"),
+    ("history", None), ("tickets", None),
+])
+def test_link_key_ignores_parenthesized_note(label, key):
+    assert f.link_key(label, f.LINK_KEYS) == key
+
+
+def test_links_in_reads_flosports_label():
+    block = '<a href="https://www.flocollege.com/teams/1-whitman">FloSports ($)</a><a href="/sidearmstats/wbball/summary">Live Stats</a>'
+    links = f.links_in(block, "https://athletics.hope.edu/sports/womens-basketball/schedule")
+    assert links["video"] == "https://www.flocollege.com/teams/1-whitman"
+    assert links["live_stats"] == "https://athletics.hope.edu/sidearmstats/wbball/summary"
+
+
+def test_sb_status_turns_periods_into_quarters_and_overtimes():
+    assert f.sb_status("07:50 (PRD 1)") == "07:50 Q1"
+    assert f.sb_status("2:05 (PRD 4)") == "02:05 Q4"
+    assert f.sb_status("01:00 (PRD 5)") == "01:00 OT"
+    assert f.sb_status("01:00 (PRD 6)") == "01:00 OT2"
+    assert f.sb_status("FINAL") == "FINAL"
+    box = f.statbroadcast_box("OGLETHORPE 3, TRINITY UNIV. 4 - 07:50 (PRD 1)", "")
+    assert (box["status"], box["complete"], box["score"]) == ("07:50 Q1", False, {"V": 3, "H": 4})

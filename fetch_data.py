@@ -465,7 +465,14 @@ def game_blocks(page, start_pattern):
 
 LINK_KEYS = {"live stats": "live_stats", "live stats live stats": "live_stats", "live stats (opens in new window)": "live_stats", "statview": "live_stats",
              "box score": "boxscore", "watch": "video", "video": "video", "watch live": "video", "live video": "video",
-             "watch (s)": "video"}
+             "flosports": "video"}
+
+
+def link_key(label, keys):
+    """The link type for a schedule link label, or None. Schools add a note in parentheses to a label: "Watch ($)",
+    "Watch (S)", "Watch (Paid)", "FloSports ($)". The label matches with or without that note. Hope's men's page
+    used "FloSports ($)" on 2026-12-11; exact matching missed it."""
+    return keys.get(label) or keys.get(re.sub(r"\s*\([^)]*\)\s*$", "", label))
 
 
 # A Presto site's "Live Stats" link is often a short link on the school's own site. It redirects to the stats
@@ -514,7 +521,7 @@ def short_target(url):
 def links_in(block, base):
     links = {}
     for href, label in re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', block, re.S):
-        key = LINK_KEYS.get(text(label).lower())
+        key = link_key(text(label).lower(), LINK_KEYS)
         if key and key not in links:
             links[key] = womens(unshorten(absolute(href, base)))
     return links
@@ -647,7 +654,7 @@ def sidearm_card_rows(page, url, tz):
         stamp = card.select_one(".s-stamp__text")
         links = {}
         for a in card.select("a[href]"):
-            key = CARD_LINKS.get(a.get_text(" ", strip=True).lower())
+            key = link_key(a.get_text(" ", strip=True).lower(), CARD_LINKS)
             if key and key not in links:
                 links[key] = absolute(a["href"], url)
         result = re.search(r"\b[WLT],?\s*\d{1,3}\s*-\s*\d{1,3}", words)
@@ -822,6 +829,19 @@ SB_TITLE = re.compile(r"^\s*(.+?)\s+(\d{1,3}),\s+(.+?)\s+(\d{1,3})\s+-\s+(.+?)\s
 SB_TEAMS = re.compile(r"^\s*(.+?)\s+vs\.?\s+(.+?)\s*$", re.I)
 
 
+SB_PERIOD = re.compile(r"^(\d{1,2}:\d{2})\s*\(PRD\s*(\d+)\)$", re.I)
+
+
+def sb_status(status):
+    """A StatBroadcast title's status in the box score's form: '07:50 (PRD 1)' becomes '07:50 Q1' (Oglethorpe at
+    Trinity (TX), 2026-12-11). Periods past the fourth are overtimes. Other statuses ("FINAL") stay as written."""
+    m = SB_PERIOD.match(status.strip())
+    if not m:
+        return status
+    clock, period = m.group(1).zfill(5), int(m.group(2))
+    return f"{clock} " + (f"Q{period}" if period <= 4 else "OT" if period == 5 else f"OT{period - 4}")
+
+
 def statbroadcast_box(title, text):
     """A StatBroadcast game page as a box without player lines, or None before the game starts. The tab title gives
     the score and status, visitor first ("UNT 38, UTSA 39 - FINAL", North Texas at UTSA, 2026-12-05). The page names
@@ -833,7 +853,7 @@ def statbroadcast_box(title, text):
     # The page shows the line twice, once in capitals. The mixed-case copy keeps the school's own spelling.
     names = SB_TEAMS.match(next((ln for ln in lines if not ln.isupper()), lines[0] if lines else "")) if lines else None
     visitor, home = (names.group(1), names.group(2)) if names else (m.group(1), m.group(3))
-    status = m.group(5)
+    status = sb_status(m.group(5))
     return {"status": status, "complete": status.lower().startswith("final"),
             "sides": {"V": {"name": visitor, "id": m.group(1)}, "H": {"name": home, "id": m.group(3)}},
             "score": {"V": int(m.group(2)), "H": int(m.group(4))}, "lines": {"V": [], "H": []}}
