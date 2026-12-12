@@ -834,7 +834,7 @@
    "url": "https://gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
   },
   "salemstatevikings.com/sports/wbkb/2026-27/boxscores/20261212_w5j4.xml": {
-   "at": "2026-12-12T17:34:45+00:00",
+   "at": "2026-12-12T17:39:55+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -842,8 +842,8 @@
      "V": []
     },
     "score": {
-     "H": 15,
-     "V": 31
+     "H": 18,
+     "V": 33
     },
     "sides": {
      "H": {
@@ -853,7 +853,7 @@
       "name": "Endicott"
      }
     },
-    "status": "01:56 Q2"
+    "status": "10:00 Q3"
    },
    "source": "presto",
    "url": "https://salemstatevikings.com/sports/wbkb/2026-27/boxscores/20261212_w5j4.xml#tonight-auto"
@@ -913,7 +913,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695450#tonight-auto"
   },
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": {
-   "at": "2026-12-12T17:34:17+00:00",
+   "at": "2026-12-12T17:40:34+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -932,13 +932,13 @@
       "name": "MCLA"
      }
     },
-    "status": "06:05 Q2"
+    "status": "03:52 Q2"
    },
    "source": "presto",
    "url": "https://vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml#tonight-auto"
   },
   "westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml": {
-   "at": "2026-12-12T17:34:51+00:00",
+   "at": "2026-12-12T17:39:57+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -946,8 +946,8 @@
      "V": []
     },
     "score": {
-     "H": 40,
-     "V": 33
+     "H": 46,
+     "V": 36
     },
     "sides": {
      "H": {
@@ -957,7 +957,7 @@
       "name": "Nichols"
      }
     },
-    "status": "02:21 Q2"
+    "status": "00:32 Q2"
    },
    "source": "presto",
    "url": "https://westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml#tonight-auto"
