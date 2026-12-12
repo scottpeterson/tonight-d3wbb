@@ -934,7 +934,7 @@
    "url": "https://www.goregispride.com/sports/wbkb/2026-27/boxscores/20261212_yssa.xml#tonight-auto"
   },
   "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": {
-   "at": "2026-12-12T20:47:23+00:00",
+   "at": "2026-12-12T20:52:43+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -942,8 +942,8 @@
      "V": []
     },
     "score": {
-     "H": 33,
-     "V": 22
+     "H": 40,
+     "V": 24
     },
     "sides": {
      "H": {
@@ -953,7 +953,7 @@
       "name": "MUW"
      }
     },
-    "status": "00:00 Q2"
+    "status": "07:53 Q3"
    },
    "source": "presto",
    "url": "https://www.huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml#tonight-auto"
@@ -1431,7 +1431,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=686014#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=693499": {
-   "at": "2026-12-12T20:47:10+00:00",
+   "at": "2026-12-12T20:52:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1510,16 +1510,284 @@
    "url": "https://vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml#tonight-auto"
   },
   "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": {
-   "at": "2026-12-12T20:47:19+00:00",
+   "at": "2026-12-12T20:52:39+00:00",
    "box": {
-    "complete": false,
+    "complete": true,
     "lines": {
-     "H": [],
-     "V": []
+     "H": [
+      {
+       "abbr": "Elise Ayer",
+       "ast": 2,
+       "blk": 0,
+       "dreb": 5,
+       "fga": 11,
+       "fgm": 1,
+       "first": "Elise",
+       "fta": 8,
+       "ftm": 2,
+       "last": "Ayer",
+       "min": 28,
+       "oreb": 4,
+       "pf": 3,
+       "pts": 4,
+       "reb": 9,
+       "stl": 0,
+       "to": 5
+      },
+      {
+       "abbr": "Taylor Garabedian",
+       "ast": 4,
+       "blk": 1,
+       "dreb": 6,
+       "fga": 23,
+       "fgm": 12,
+       "first": "Taylor",
+       "fta": 2,
+       "ftm": 2,
+       "last": "Garabedian",
+       "min": 38,
+       "oreb": 2,
+       "pf": 0,
+       "pts": 26,
+       "reb": 8,
+       "stl": 3,
+       "to": 5
+      },
+      {
+       "abbr": "Grace Moltenbrey",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 3,
+       "fga": 3,
+       "fgm": 2,
+       "first": "Grace",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Moltenbrey",
+       "min": 25,
+       "oreb": 1,
+       "pf": 2,
+       "pts": 5,
+       "reb": 4,
+       "stl": 0,
+       "to": 2
+      },
+      {
+       "abbr": "Mia Luna Zayas",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 2,
+       "fga": 12,
+       "fgm": 4,
+       "first": "Mia",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Luna Zayas",
+       "min": 38,
+       "oreb": 0,
+       "pf": 1,
+       "pts": 11,
+       "reb": 2,
+       "stl": 2,
+       "to": 4
+      },
+      {
+       "abbr": "Maddie Gaynor",
+       "ast": 6,
+       "blk": 0,
+       "dreb": 2,
+       "fga": 7,
+       "fgm": 2,
+       "first": "Maddie",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Gaynor",
+       "min": 37,
+       "oreb": 2,
+       "pf": 2,
+       "pts": 4,
+       "reb": 4,
+       "stl": 2,
+       "to": 5
+      },
+      {
+       "abbr": "Avery Barteaux",
+       "ast": 2,
+       "blk": 0,
+       "dreb": 2,
+       "fga": 2,
+       "fgm": 2,
+       "first": "Avery",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Barteaux",
+       "min": 25,
+       "oreb": 1,
+       "pf": 4,
+       "pts": 6,
+       "reb": 3,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Victoria Vieira",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 0,
+       "fgm": 0,
+       "first": "Victoria",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Vieira",
+       "min": 7,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 0,
+       "reb": 0,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Kailee McPhillips",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 0,
+       "fgm": 0,
+       "first": "Kailee",
+       "fta": 0,
+       "ftm": 0,
+       "last": "McPhillips",
+       "min": 2,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 0,
+       "reb": 0,
+       "stl": 0,
+       "to": 0
+      }
+     ],
+     "V": [
+      {
+       "abbr": "Kiera Quintal",
+       "ast": 0,
+       "blk": 4,
+       "dreb": 8,
+       "fga": 13,
+       "fgm": 5,
+       "first": "Kiera",
+       "fta": 1,
+       "ftm": 1,
+       "last": "Quintal",
+       "min": 34,
+       "oreb": 5,
+       "pf": 2,
+       "pts": 12,
+       "reb": 13,
+       "stl": 0,
+       "to": 3
+      },
+      {
+       "abbr": "Diana Tafoya",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 1,
+       "fga": 4,
+       "fgm": 0,
+       "first": "Diana",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Tafoya",
+       "min": 20,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 0,
+       "reb": 1,
+       "stl": 1,
+       "to": 3
+      },
+      {
+       "abbr": "Chloe Murphy",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 7,
+       "fga": 12,
+       "fgm": 5,
+       "first": "Chloe",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Murphy",
+       "min": 39,
+       "oreb": 1,
+       "pf": 3,
+       "pts": 15,
+       "reb": 8,
+       "stl": 2,
+       "to": 3
+      },
+      {
+       "abbr": "Taliyah Carter",
+       "ast": 9,
+       "blk": 0,
+       "dreb": 2,
+       "fga": 15,
+       "fgm": 5,
+       "first": "Taliyah",
+       "fta": 2,
+       "ftm": 1,
+       "last": "Carter",
+       "min": 38,
+       "oreb": 1,
+       "pf": 1,
+       "pts": 12,
+       "reb": 3,
+       "stl": 3,
+       "to": 6
+      },
+      {
+       "abbr": "Nei'Shae Clegg",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 3,
+       "fga": 13,
+       "fgm": 6,
+       "first": "Nei'Shae",
+       "fta": 5,
+       "ftm": 3,
+       "last": "Clegg",
+       "min": 39,
+       "oreb": 7,
+       "pf": 4,
+       "pts": 16,
+       "reb": 10,
+       "stl": 1,
+       "to": 7
+      },
+      {
+       "abbr": "Cori Carrier",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 3,
+       "fga": 7,
+       "fgm": 1,
+       "first": "Cori",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Carrier",
+       "min": 30,
+       "oreb": 1,
+       "pf": 1,
+       "pts": 3,
+       "reb": 4,
+       "stl": 2,
+       "to": 3
+      }
+     ]
     },
     "score": {
      "H": 56,
-     "V": 55
+     "V": 58
     },
     "sides": {
      "H": {
@@ -1529,7 +1797,7 @@
       "name": "Vermont State University - Lyndon"
      }
     },
-    "status": "00:21 Q4"
+    "status": "Final"
    },
    "source": "presto",
    "url": "https://www.wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml#tonight-auto"
@@ -2040,9 +2308,9 @@
  "seen": {
   "athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml": "2026-12-12T18:56:38+00:00",
   "athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml": "2026-12-12T18:56:26+00:00",
-  "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T20:47:23+00:00",
-  "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T20:47:10+00:00",
+  "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T20:52:43+00:00",
+  "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T20:52:10+00:00",
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": "2026-12-12T18:56:50+00:00",
-  "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T20:47:19+00:00"
+  "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T20:52:39+00:00"
  }
 }
