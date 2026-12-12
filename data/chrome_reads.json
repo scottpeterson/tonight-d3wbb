@@ -1,7 +1,7 @@
 {
  "boxes": {
   "athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml": {
-   "at": "2026-12-12T18:40:47+00:00",
+   "at": "2026-12-12T18:43:59+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -9,8 +9,8 @@
      "V": []
     },
     "score": {
-     "H": 10,
-     "V": 25
+     "H": 14,
+     "V": 27
     },
     "sides": {
      "H": {
@@ -20,13 +20,13 @@
       "name": "Berea"
      }
     },
-    "status": "03:49 Q2"
+    "status": "01:09 Q2"
    },
    "source": "presto",
    "url": "https://athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml#tonight-auto"
   },
   "athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml": {
-   "at": "2026-12-12T18:40:55+00:00",
+   "at": "2026-12-12T18:44:14+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -34,8 +34,8 @@
      "V": []
     },
     "score": {
-     "H": 8,
-     "V": 11
+     "H": 10,
+     "V": 12
     },
     "sides": {
      "H": {
@@ -45,13 +45,13 @@
       "name": "Dean College"
      }
     },
-    "status": "00:00 Q1"
+    "status": "07:45 Q2"
    },
    "source": "presto",
    "url": "https://athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml#tonight-auto"
   },
   "bsubears.com/sports/wbkb/2026-27/boxscores/20261212_6he5.xml": {
-   "at": "2026-12-12T18:40:30+00:00",
+   "at": "2026-12-12T18:43:42+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -909,7 +909,7 @@
    "url": "https://gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
   },
   "goregispride.com/sports/wbkb/2026-27/boxscores/20261212_yssa.xml": {
-   "at": "2026-12-12T18:40:20+00:00",
+   "at": "2026-12-12T18:43:32+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1433,7 +1433,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695450#tonight-auto"
   },
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": {
-   "at": "2026-12-12T18:40:10+00:00",
+   "at": "2026-12-12T18:44:25+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1441,7 +1441,7 @@
      "V": []
     },
     "score": {
-     "H": 37,
+     "H": 41,
      "V": 45
     },
     "sides": {
@@ -1452,13 +1452,13 @@
       "name": "MCLA"
      }
     },
-    "status": "05:49 Q4"
+    "status": "04:24 Q4"
    },
    "source": "presto",
    "url": "https://vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml#tonight-auto"
   },
   "westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml": {
-   "at": "2026-12-12T18:40:33+00:00",
+   "at": "2026-12-12T18:43:39+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1467,7 +1467,7 @@
     },
     "score": {
      "H": 79,
-     "V": 74
+     "V": 78
     },
     "sides": {
      "H": {
@@ -1477,7 +1477,7 @@
       "name": "Nichols"
      }
     },
-    "status": "01:14 Q4"
+    "status": "00:42 Q4"
    },
    "source": "presto",
    "url": "https://westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml#tonight-auto"
