@@ -1,7 +1,7 @@
 {
  "boxes": {
   "curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml": {
-   "at": "2026-12-12T00:19:13+00:00",
+   "at": "2026-12-12T00:25:50+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -9,8 +9,8 @@
      "V": []
     },
     "score": {
-     "H": 51,
-     "V": 46
+     "H": 53,
+     "V": 47
     },
     "sides": {
      "H": {
@@ -20,13 +20,13 @@
       "name": "Fitchburg St."
      }
     },
-    "status": "01:26 Q3"
+    "status": "10:00 Q4"
    },
    "source": "presto",
    "url": "https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml"
   },
   "gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml": {
-   "at": "2026-12-12T00:19:12+00:00",
+   "at": "2026-12-12T00:25:50+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -45,13 +45,13 @@
       "name": "LeTourneau"
      }
     },
-    "status": "00:00 Q2"
+    "status": "10:00 Q3"
    },
    "source": "presto",
    "url": "https://gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
   },
   "stats.statbroadcast.com/broadcast?id=686014": {
-   "at": "2026-12-12T00:19:01+00:00",
+   "at": "2026-12-12T00:25:33+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -59,8 +59,8 @@
      "V": []
     },
     "score": {
-     "H": 10,
-     "V": 12
+     "H": 11,
+     "V": 15
     },
     "sides": {
      "H": {
@@ -72,13 +72,13 @@
       "name": "UST"
      }
     },
-    "status": "02:47 Q1"
+    "status": "01:24 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=686014#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695450": {
-   "at": "2026-12-12T00:19:10+00:00",
+   "at": "2026-12-12T00:26:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -86,8 +86,8 @@
      "V": []
     },
     "score": {
-     "H": 21,
-     "V": 23
+     "H": 24,
+     "V": 25
     },
     "sides": {
      "H": {
@@ -99,7 +99,7 @@
       "name": "OGLETHORPE"
      }
     },
-    "status": "00:40 Q1"
+    "status": "08:03 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695450#tonight-auto"
