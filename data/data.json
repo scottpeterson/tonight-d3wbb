@@ -1,6 +1,9 @@
 {
- "fetched_at": "2026-12-12T00:26:55+00:00",
- "errors": [],
+ "fetched_at": "2026-12-12T00:36:29+00:00",
+ "errors": [
+  "Colorado College at Ozarks feed: Remote end closed connection without response",
+  "Denison at Wilmington feed: IncompleteRead(32417 bytes read, 266783 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
