@@ -934,7 +934,7 @@
    "url": "https://www.goregispride.com/sports/wbkb/2026-27/boxscores/20261212_yssa.xml#tonight-auto"
   },
   "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": {
-   "at": "2026-12-12T21:01:07+00:00",
+   "at": "2026-12-12T21:06:17+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -953,7 +953,7 @@
       "name": "MUW"
      }
     },
-    "status": "04:51 Q3"
+    "status": "03:31 Q3"
    },
    "source": "presto",
    "url": "https://www.huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml#tonight-auto"
@@ -1431,7 +1431,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=686014#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=693499": {
-   "at": "2026-12-12T21:01:10+00:00",
+   "at": "2026-12-12T21:06:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1439,8 +1439,8 @@
      "V": []
     },
     "score": {
-     "H": 39,
-     "V": 33
+     "H": 43,
+     "V": 37
     },
     "sides": {
      "H": {
@@ -1452,7 +1452,7 @@
       "name": "COLORADO COLLEGE"
      }
     },
-    "status": "06:32 Q3"
+    "status": "04:20 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=693499#tonight-auto"
@@ -2308,8 +2308,8 @@
  "seen": {
   "athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml": "2026-12-12T18:56:38+00:00",
   "athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml": "2026-12-12T18:56:26+00:00",
-  "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T21:01:07+00:00",
-  "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T21:01:10+00:00",
+  "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T21:06:17+00:00",
+  "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T21:06:10+00:00",
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": "2026-12-12T18:56:50+00:00",
   "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T20:52:39+00:00"
  }
