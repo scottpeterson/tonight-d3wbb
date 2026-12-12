@@ -1,8 +1,9 @@
 {
- "fetched_at": "2026-12-12T19:50:11+00:00",
+ "fetched_at": "2026-12-12T19:53:17+00:00",
  "errors": [
-  "Knox at Lake Forest feed: IncompleteRead(16033 bytes read, 141122 more expected)",
-  "Asbury at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')"
+  "Batten at Salisbury feed: Remote end closed connection without response",
+  "Asbury at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')",
+  "Hilbert at St. John Fisher feed: Remote end closed connection without response"
  ],
  "stale": {},
  "conferences": {
