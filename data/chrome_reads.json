@@ -1,7 +1,7 @@
 {
  "boxes": {
   "curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml": {
-   "at": "2026-12-12T00:03:24+00:00",
+   "at": "2026-12-12T00:06:36+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -9,8 +9,8 @@
      "V": []
     },
     "score": {
-     "H": 35,
-     "V": 28
+     "H": 38,
+     "V": 34
     },
     "sides": {
      "H": {
@@ -20,13 +20,13 @@
       "name": "Fitchburg St."
      }
     },
-    "status": "09:06 Q3"
+    "status": "07:12 Q3"
    },
    "source": "presto",
    "url": "https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml"
   },
   "gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml": {
-   "at": "2026-12-12T00:03:27+00:00",
+   "at": "2026-12-12T00:06:48+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -34,8 +34,8 @@
      "V": []
     },
     "score": {
-     "H": 12,
-     "V": 27
+     "H": 17,
+     "V": 29
     },
     "sides": {
      "H": {
@@ -45,13 +45,13 @@
       "name": "LeTourneau"
      }
     },
-    "status": "06:44 Q2"
+    "status": "05:04 Q2"
    },
    "source": "presto",
    "url": "https://gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
   },
   "stats.statbroadcast.com/broadcast?id=686014": {
-   "at": "2026-12-12T00:03:13+00:00",
+   "at": "2026-12-12T00:06:13+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -60,7 +60,7 @@
     },
     "score": {
      "H": 0,
-     "V": 0
+     "V": 3
     },
     "sides": {
      "H": {
@@ -72,13 +72,13 @@
       "name": "UST"
      }
     },
-    "status": "00:00 (PRD 1)"
+    "status": "09:28 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=686014#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695450": {
-   "at": "2026-12-12T00:03:10+00:00",
+   "at": "2026-12-12T00:07:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -86,8 +86,8 @@
      "V": []
     },
     "score": {
-     "H": 4,
-     "V": 3
+     "H": 10,
+     "V": 7
     },
     "sides": {
      "H": {
@@ -99,7 +99,7 @@
       "name": "OGLETHORPE"
      }
     },
-    "status": "07:50 (PRD 1)"
+    "status": "05:48 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695450#tonight-auto"
