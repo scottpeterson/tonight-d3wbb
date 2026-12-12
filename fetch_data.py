@@ -1428,7 +1428,7 @@ def find_sibling(game, day):
 def adopt_feed(game, feed):
     """Switch the game to `feed`, and keep the feed it replaces in "passed_over". refresh_feed() never takes a passed
     over feed again. For Montclair St. at TCNJ (2026-12-12), each finals run switched back to the schedule's link to
-    sidearmstats/wbb. At 19:50 UTC the search for wbball then failed, and the final waited."""
+    sidearmstats/wbb. At 19:50 UTC the search for wbball failed, so the run recorded no final."""
     old = (game.get("feed") or {}).get("url")
     if old and old != feed.get("url") and old not in game.setdefault("passed_over", []):
         game["passed_over"].append(old)
