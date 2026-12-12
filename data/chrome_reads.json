@@ -1,7 +1,7 @@
 {
  "boxes": {
   "curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml": {
-   "at": "2026-12-12T00:25:50+00:00",
+   "at": "2026-12-12T00:30:02+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -9,8 +9,8 @@
      "V": []
     },
     "score": {
-     "H": 53,
-     "V": 47
+     "H": 56,
+     "V": 49
     },
     "sides": {
      "H": {
@@ -20,13 +20,13 @@
       "name": "Fitchburg St."
      }
     },
-    "status": "10:00 Q4"
+    "status": "08:29 Q4"
    },
    "source": "presto",
    "url": "https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml"
   },
   "gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml": {
-   "at": "2026-12-12T00:25:50+00:00",
+   "at": "2026-12-12T00:30:05+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -78,7 +78,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=686014#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695450": {
-   "at": "2026-12-12T00:26:10+00:00",
+   "at": "2026-12-12T00:30:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -86,7 +86,7 @@
      "V": []
     },
     "score": {
-     "H": 24,
+     "H": 29,
      "V": 25
     },
     "sides": {
@@ -99,7 +99,7 @@
       "name": "OGLETHORPE"
      }
     },
-    "status": "08:03 Q2"
+    "status": "05:25 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695450#tonight-auto"
