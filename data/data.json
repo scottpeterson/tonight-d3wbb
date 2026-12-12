@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-12T21:32:02+00:00",
+ "fetched_at": "2026-12-12T21:35:50+00:00",
  "errors": [
   "Huntingdon schedule: HTTP Error 405: Not Allowed"
  ],
@@ -833,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "DeSales": "AQ",
-   "Piedmont": "AQ",
-   "Wartburg": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Rowan": "AQ",
+   "NYU": "AQ",
    "Christopher Newport": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Trine": "AQ",
-   "Denison": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Immaculata": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Ozarks": "AQ",
-   "Ripon": "AQ",
-   "Northwestern (MN)": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Maine Maritime": "AQ",
-   "Webster": "AQ",
+   "Bridgewater St.": "AQ",
    "Redlands": "AQ",
-   "Transylvania": "AQ",
-   "UW-Oshkosh": "AQ",
    "Penn St. Abington": "AQ",
+   "Berry": "AQ",
+   "DeSales": "AQ",
+   "St. Joseph's Long Island": "AQ",
+   "Ozarks": "AQ",
+   "Scranton": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "St. Lawrence": "AQ",
+   "Wartburg": "AQ",
+   "Otterbein": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Webster": "AQ",
+   "Whitman": "AQ",
+   "Messiah": "AQ",
+   "Transylvania": "AQ",
+   "Illinois Wesleyan": "AQ",
+   "Gettysburg": "AQ",
+   "Trine": "AQ",
+   "Brooklyn": "AQ",
+   "Immaculata": "AQ",
+   "East Texas Baptist": "AQ",
+   "Maine Maritime": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Nazareth": "AQ",
+   "Denison": "AQ",
+   "Emmanuel": "AQ",
+   "Ripon": "AQ",
+   "Amherst": "AQ",
    "SUNY Cortland": "AQ",
    "Randolph-Macon": "AQ",
-   "Emmanuel": "AQ",
-   "Berry": "AQ",
-   "NYU": "AQ",
-   "St. Lawrence": "AQ",
-   "Otterbein": "AQ",
-   "Illinois Wesleyan": "AQ",
-   "Amherst": "AQ",
-   "Nazareth": "AQ",
-   "Pfeiffer": "AQ",
-   "East Texas Baptist": "AQ",
-   "Gettysburg": "AQ",
    "Johnson & Wales Providence": "AQ",
-   "Whitman": "AQ",
-   "Bridgewater St.": "AQ",
-   "Scranton": "AQ",
-   "Brooklyn": "AQ",
-   "Babson": "AQ",
-   "Messiah": "AQ",
+   "Rowan": "AQ",
    "Keene St.": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Piedmont": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Babson": "AQ",
+   "Pfeiffer": "AQ",
+   "Northwestern (MN)": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1013,6 +1013,2063 @@
   "2027-02-21": 8,
   "2027-02-27": 4,
   "2026-10-27": 1
+ },
+ "next_games": {
+  "Adrian": {
+   "date": "2026-12-14",
+   "opponent": "Wittenberg",
+   "site": "away"
+  },
+  "Agnes Scott": {
+   "date": "2026-12-29",
+   "opponent": "Sewanee",
+   "site": "away"
+  },
+  "Albertus Magnus": {
+   "date": "2026-12-12",
+   "opponent": "Southern Maine",
+   "site": "away"
+  },
+  "Albion": {
+   "date": "2026-12-15",
+   "opponent": "DePauw",
+   "site": "away"
+  },
+  "Albright": {
+   "date": "2026-12-18",
+   "opponent": "Moravian",
+   "site": "away"
+  },
+  "Alfred": {
+   "date": "2026-12-28",
+   "opponent": "La Roche",
+   "site": "away"
+  },
+  "Alfred St.": {
+   "date": "2026-12-12",
+   "opponent": "SUNY Canton",
+   "site": "away"
+  },
+  "Allegheny": {
+   "date": "2026-12-15",
+   "opponent": "Waynesburg",
+   "site": "away"
+  },
+  "Alma": {
+   "date": "2026-12-18",
+   "opponent": "Washington & Jefferson",
+   "site": "neutral"
+  },
+  "Alvernia": {
+   "date": "2026-12-16",
+   "opponent": "York (PA)",
+   "site": "home"
+  },
+  "Alverno": {
+   "date": "2026-12-14",
+   "opponent": "North Central (MN)",
+   "site": "away"
+  },
+  "Amherst": {
+   "date": "2026-12-28",
+   "opponent": "LaGrange",
+   "site": "neutral"
+  },
+  "Anderson": {
+   "date": "2026-12-12",
+   "opponent": "Berea",
+   "site": "home"
+  },
+  "Arcadia": {
+   "date": "2026-12-19",
+   "opponent": "Alvernia",
+   "site": "away"
+  },
+  "Asbury": {
+   "date": "2026-12-17",
+   "opponent": "Guilford",
+   "site": "neutral"
+  },
+  "Augsburg": {
+   "date": "2026-12-19",
+   "opponent": "UW-River Falls",
+   "site": "home"
+  },
+  "Augustana": {
+   "date": "2026-12-12",
+   "opponent": "North Park",
+   "site": "home"
+  },
+  "Aurora": {
+   "date": "2026-12-16",
+   "opponent": "Rockford",
+   "site": "away"
+  },
+  "Austin": {
+   "date": "2026-12-16",
+   "opponent": "Howard Payne",
+   "site": "home"
+  },
+  "Averett": {
+   "date": "2026-12-13",
+   "opponent": "Washington & Lee",
+   "site": "home"
+  },
+  "Babson": {
+   "date": "2026-12-30",
+   "opponent": "Wesleyan (CT)",
+   "site": "home"
+  },
+  "Baldwin Wallace": {
+   "date": "2026-12-19",
+   "opponent": "Capital",
+   "site": "home"
+  },
+  "Bard": {
+   "date": "2026-12-12",
+   "opponent": "Rensselaer",
+   "site": "away"
+  },
+  "Baruch": {
+   "date": "2026-12-30",
+   "opponent": "Drew",
+   "site": "away"
+  },
+  "Bates": {
+   "date": "2026-12-18",
+   "opponent": "Bridgewater (VA)",
+   "site": "neutral"
+  },
+  "Batten": {
+   "date": "2026-12-15",
+   "opponent": "Christopher Newport",
+   "site": "away"
+  },
+  "Belhaven": {
+   "date": "2026-12-12",
+   "opponent": "Southeastern Baptist",
+   "site": "away"
+  },
+  "Beloit": {
+   "date": "2026-12-12",
+   "opponent": "Illinois College",
+   "site": "away"
+  },
+  "Benedictine": {
+   "date": "2026-12-12",
+   "opponent": "Marian",
+   "site": "away"
+  },
+  "Berea": {
+   "date": "2026-12-14",
+   "opponent": "Piedmont",
+   "site": "home"
+  },
+  "Berry": {
+   "date": "2026-12-18",
+   "opponent": "Rhodes",
+   "site": "home"
+  },
+  "Bethany": {
+   "date": "2026-12-12",
+   "opponent": "Geneva",
+   "site": "home"
+  },
+  "Bethany Lutheran": {
+   "date": "2026-12-16",
+   "opponent": "North Central (MN)",
+   "site": "away"
+  },
+  "Bethel": {
+   "date": "2026-12-20",
+   "opponent": "Scranton",
+   "site": "neutral"
+  },
+  "Blackburn": {
+   "date": "2026-12-15",
+   "opponent": "Maranatha Baptist",
+   "site": "away"
+  },
+  "Bluffton": {
+   "date": "2026-12-12",
+   "opponent": "Rose-Hulman",
+   "site": "away"
+  },
+  "Bowdoin": {
+   "date": "2026-12-29",
+   "opponent": "Pomona-Pitzer",
+   "site": "away"
+  },
+  "Brandeis": {
+   "date": "2027-01-05",
+   "opponent": "Lasell",
+   "site": "home"
+  },
+  "Brevard": {
+   "date": "2026-12-16",
+   "opponent": "Warren Wilson",
+   "site": "home"
+  },
+  "Bridgewater (VA)": {
+   "date": "2026-12-18",
+   "opponent": "Bates",
+   "site": "away"
+  },
+  "Bridgewater St.": {
+   "date": "2026-12-30",
+   "opponent": "Smith",
+   "site": "away"
+  },
+  "Brooklyn": {
+   "date": "2026-12-29",
+   "opponent": "Clark",
+   "site": "neutral"
+  },
+  "Bryn Mawr": {
+   "date": "2026-12-12",
+   "opponent": "Wilson",
+   "site": "away"
+  },
+  "Buena Vista": {
+   "date": "2026-12-13",
+   "opponent": "UW-Eau Claire",
+   "site": "away"
+  },
+  "Buffalo St.": {
+   "date": "2026-12-12",
+   "opponent": "Oswego St.",
+   "site": "home"
+  },
+  "CCNY": {
+   "date": "2026-12-30",
+   "opponent": "University of Mount Saint Vincent",
+   "site": "away"
+  },
+  "Cairn": {
+   "date": "2026-12-18",
+   "opponent": "St. Elizabeth",
+   "site": "away"
+  },
+  "Cal Lutheran": {
+   "date": "2026-12-13",
+   "opponent": "McMurry",
+   "site": "home"
+  },
+  "Caltech": {
+   "date": "2026-12-12",
+   "opponent": "UC Santa Cruz",
+   "site": "home"
+  },
+  "Calvin": {
+   "date": "2026-12-30",
+   "opponent": "UW-Whitewater",
+   "site": "away"
+  },
+  "Capital": {
+   "date": "2026-12-16",
+   "opponent": "Kalamazoo",
+   "site": "home"
+  },
+  "Carleton": {
+   "date": "2027-01-02",
+   "opponent": "Bethel",
+   "site": "home"
+  },
+  "Carlow": {
+   "date": "2026-12-16",
+   "opponent": "Penn College",
+   "site": "home"
+  },
+  "Carnegie Mellon": {
+   "date": "2026-12-16",
+   "opponent": "Mt. Union",
+   "site": "home"
+  },
+  "Carroll": {
+   "date": "2026-12-12",
+   "opponent": "Millikin",
+   "site": "home"
+  },
+  "Carthage": {
+   "date": "2026-12-12",
+   "opponent": "Elmhurst",
+   "site": "away"
+  },
+  "Case Western": {
+   "date": "2026-12-16",
+   "opponent": "Thiel",
+   "site": "away"
+  },
+  "Catholic": {
+   "date": "2026-12-13",
+   "opponent": "Christopher Newport",
+   "site": "home"
+  },
+  "Cedar Crest": {
+   "date": "2026-12-17",
+   "opponent": "Delaware Valley",
+   "site": "away"
+  },
+  "Centenary (LA)": {
+   "date": "2026-12-18",
+   "opponent": "St. Thomas",
+   "site": "away"
+  },
+  "Centenary (NJ)": {
+   "date": "2026-12-17",
+   "opponent": "Washington College",
+   "site": "home"
+  },
+  "Central": {
+   "date": "2026-12-12",
+   "opponent": "RV/ Wis.-Stout",
+   "site": "home"
+  },
+  "Centre": {
+   "date": "2026-12-13",
+   "opponent": "Rhodes",
+   "site": "away"
+  },
+  "Chapman": {
+   "date": "2026-12-13",
+   "opponent": "Occidental",
+   "site": "away"
+  },
+  "Chatham": {
+   "date": "2026-12-12",
+   "opponent": "Thiel",
+   "site": "away"
+  },
+  "Chicago": {
+   "date": "2026-12-16",
+   "opponent": "Illinois Wesleyan",
+   "site": "away"
+  },
+  "Christopher Newport": {
+   "date": "2026-12-13",
+   "opponent": "Catholic",
+   "site": "away"
+  },
+  "Claremont-Mudd-Scripps": {
+   "date": "2026-12-12",
+   "opponent": "Azusa Pacific University",
+   "site": "home"
+  },
+  "Clark": {
+   "date": "2026-12-29",
+   "opponent": "Brooklyn",
+   "site": "neutral"
+  },
+  "Clarkson": {
+   "date": "2026-12-14",
+   "opponent": "Plattsburgh St.",
+   "site": "home"
+  },
+  "Coast Guard": {
+   "date": "2026-12-19",
+   "opponent": "Stockton",
+   "site": "away"
+  },
+  "Coe": {
+   "date": "2026-12-12",
+   "opponent": "St. Mary's (MN)",
+   "site": "away"
+  },
+  "Colby": {
+   "date": "2026-12-29",
+   "opponent": "Berry",
+   "site": "away"
+  },
+  "Colby-Sawyer": {
+   "date": "2026-12-30",
+   "opponent": "Curry",
+   "site": "away"
+  },
+  "Colorado College": {
+   "date": "2026-12-12",
+   "opponent": "Hendrix",
+   "site": "away"
+  },
+  "Concordia (IL)": {
+   "date": "2026-12-12",
+   "opponent": "Wisconsin Lutheran",
+   "site": "away"
+  },
+  "Concordia (MN)": {
+   "date": "2026-12-12",
+   "opponent": "Hamline",
+   "site": "home"
+  },
+  "Concordia (TX)": {
+   "date": "2026-12-14",
+   "opponent": "Mary Hardin-Baylor",
+   "site": "home"
+  },
+  "Concordia (WI)": {
+   "date": "2026-12-12",
+   "opponent": "St. Norbert",
+   "site": "away"
+  },
+  "Connecticut College": {
+   "date": "2026-12-14",
+   "opponent": "Johnson & Wales University",
+   "site": "away"
+  },
+  "Cornell": {
+   "date": "2026-12-17",
+   "opponent": "Eureka",
+   "site": "home"
+  },
+  "Covenant": {
+   "date": "2026-12-29",
+   "opponent": "Illinois Wesleyan",
+   "site": "neutral"
+  },
+  "Crown": {
+   "date": "2026-12-19",
+   "opponent": "Minnesota Morris",
+   "site": "away"
+  },
+  "Curry": {
+   "date": "2026-12-13",
+   "opponent": "Mitchell",
+   "site": "away"
+  },
+  "Dallas": {
+   "date": "2026-12-18",
+   "opponent": "Austin",
+   "site": "away"
+  },
+  "DePauw": {
+   "date": "2026-12-15",
+   "opponent": "Albion",
+   "site": "home"
+  },
+  "DeSales": {
+   "date": "2026-12-30",
+   "opponent": "Rowan",
+   "site": "away"
+  },
+  "Dean": {
+   "date": "2027-01-02",
+   "opponent": "Westfield St.",
+   "site": "away"
+  },
+  "Delaware Valley": {
+   "date": "2026-12-16",
+   "opponent": "Drexel University",
+   "site": "away"
+  },
+  "Denison": {
+   "date": "2026-12-18",
+   "opponent": "Otterbein",
+   "site": "home"
+  },
+  "Dickinson": {
+   "date": "2026-12-30",
+   "opponent": "Carnegie Mellon",
+   "site": "home"
+  },
+  "Dominican": {
+   "date": "2026-12-12",
+   "opponent": "Lakeland",
+   "site": "away"
+  },
+  "Drew": {
+   "date": "2026-12-20",
+   "opponent": "St. Elizabeth",
+   "site": "home"
+  },
+  "Dubuque": {
+   "date": "2026-12-12",
+   "opponent": "UW-La Crosse",
+   "site": "away"
+  },
+  "Earlham": {
+   "date": "2026-12-16",
+   "opponent": "Manchester",
+   "site": "away"
+  },
+  "East Texas Baptist": {
+   "date": "2026-12-15",
+   "opponent": "Lyon",
+   "site": "home"
+  },
+  "Eastern": {
+   "date": "2026-12-19",
+   "opponent": "Keystone",
+   "site": "home"
+  },
+  "Eastern Connecticut St.": {
+   "date": "2026-12-29",
+   "opponent": "Mt. Holyoke",
+   "site": "neutral"
+  },
+  "Eastern Mennonite": {
+   "date": "2026-12-19",
+   "opponent": "Notre Dame (MD)",
+   "site": "home"
+  },
+  "Edgewood": {
+   "date": "2026-12-16",
+   "opponent": "Dominican",
+   "site": "away"
+  },
+  "Elizabethtown": {
+   "date": "2026-12-12",
+   "opponent": "Dickinson",
+   "site": "away"
+  },
+  "Elmhurst": {
+   "date": "2026-12-12",
+   "opponent": "Carthage",
+   "site": "home"
+  },
+  "Elmira": {
+   "date": "2026-12-12",
+   "opponent": "Lycoming",
+   "site": "away"
+  },
+  "Elms": {
+   "date": "2026-12-30",
+   "opponent": "Wheaton",
+   "site": "home"
+  },
+  "Emerson": {
+   "date": "2026-12-17",
+   "opponent": "Caltech",
+   "site": "away"
+  },
+  "Emmanuel": {
+   "date": "2026-12-21",
+   "opponent": "Lake Forest",
+   "site": "neutral"
+  },
+  "Emory": {
+   "date": "2026-12-20",
+   "opponent": "DePauw",
+   "site": "neutral"
+  },
+  "Endicott": {
+   "date": "2026-12-12",
+   "opponent": "Salem St.",
+   "site": "away"
+  },
+  "Eureka": {
+   "date": "2026-12-17",
+   "opponent": "Cornell College",
+   "site": "away"
+  },
+  "FDU-Florham": {
+   "date": "2026-12-12",
+   "opponent": "Arcadia",
+   "site": "home"
+  },
+  "Farmingdale St.": {
+   "date": "2026-12-15",
+   "opponent": "Sarah Lawrence",
+   "site": "home"
+  },
+  "Fitchburg St.": {
+   "date": "2027-01-02",
+   "opponent": "Wheaton",
+   "site": "away"
+  },
+  "Framingham St.": {
+   "date": "2026-12-30",
+   "opponent": "SUNY Cortland",
+   "site": "neutral"
+  },
+  "Franciscan": {
+   "date": "2026-12-15",
+   "opponent": "Washington & Jefferson",
+   "site": "home"
+  },
+  "Franklin": {
+   "date": "2026-12-12",
+   "opponent": "Hanover",
+   "site": "home"
+  },
+  "Franklin & Marshall": {
+   "date": "2026-12-29",
+   "opponent": "Mary Washington",
+   "site": "neutral"
+  },
+  "Fredonia St.": {
+   "date": "2026-12-12",
+   "opponent": "SUNY Morrisville",
+   "site": "home"
+  },
+  "Gallaudet": {
+   "date": "2026-12-19",
+   "opponent": "Grove City",
+   "site": "home"
+  },
+  "Geneva": {
+   "date": "2026-12-12",
+   "opponent": "Bethany",
+   "site": "away"
+  },
+  "George Fox": {
+   "date": "2026-12-19",
+   "opponent": "Azusa Pacific",
+   "site": "home"
+  },
+  "Gettysburg": {
+   "date": "2026-12-15",
+   "opponent": "Stevenson",
+   "site": "home"
+  },
+  "Gordon": {
+   "date": "2027-01-02",
+   "opponent": "Wentworth",
+   "site": "away"
+  },
+  "Goucher": {
+   "date": "2026-12-19",
+   "opponent": "St. Mary's",
+   "site": "away"
+  },
+  "Greensboro": {
+   "date": "2026-12-16",
+   "opponent": "Averett",
+   "site": "home"
+  },
+  "Greenville": {
+   "date": "2026-12-12",
+   "opponent": "Loras",
+   "site": "away"
+  },
+  "Grinnell": {
+   "date": "2026-12-30",
+   "opponent": "Dubuque",
+   "site": "away"
+  },
+  "Grove City": {
+   "date": "2026-12-12",
+   "opponent": "St. Vincent",
+   "site": "home"
+  },
+  "Guilford": {
+   "date": "2026-12-17",
+   "opponent": "Asbury",
+   "site": "neutral"
+  },
+  "Gustavus Adolphus": {
+   "date": "2026-12-15",
+   "opponent": "UW-La Crosse",
+   "site": "away"
+  },
+  "Gwynedd Mercy": {
+   "date": "2026-12-19",
+   "opponent": "Delaware Valley",
+   "site": "home"
+  },
+  "Hamilton": {
+   "date": "2026-12-30",
+   "opponent": "Shenandoah",
+   "site": "away"
+  },
+  "Hamline": {
+   "date": "2026-12-12",
+   "opponent": "Concordia (MN)",
+   "site": "away"
+  },
+  "Hanover": {
+   "date": "2026-12-12",
+   "opponent": "Franklin",
+   "site": "away"
+  },
+  "Hardin-Simmons": {
+   "date": "2026-12-18",
+   "opponent": "Belhaven",
+   "site": "home"
+  },
+  "Hartford": {
+   "date": "2026-12-29",
+   "opponent": "NYU",
+   "site": "away"
+  },
+  "Hartwick": {
+   "date": "2027-01-02",
+   "opponent": "SUNY Potsdam",
+   "site": "away"
+  },
+  "Haverford": {
+   "date": "2026-12-28",
+   "opponent": "Claremont-Mudd-Scripps",
+   "site": "away"
+  },
+  "Heidelberg": {
+   "date": "2026-12-16",
+   "opponent": "Olivet",
+   "site": "away"
+  },
+  "Hendrix": {
+   "date": "2026-12-12",
+   "opponent": "Colorado College",
+   "site": "home"
+  },
+  "Hilbert": {
+   "date": "2027-01-02",
+   "opponent": "Lycoming",
+   "site": "away"
+  },
+  "Hiram": {
+   "date": "2026-12-16",
+   "opponent": "Adrian",
+   "site": "home"
+  },
+  "Hollins": {
+   "date": "2027-01-02",
+   "opponent": "Regent University",
+   "site": "home"
+  },
+  "Hood": {
+   "date": "2026-12-12",
+   "opponent": "Widener",
+   "site": "away"
+  },
+  "Hope": {
+   "date": "2026-12-29",
+   "opponent": "Manchester",
+   "site": "neutral"
+  },
+  "Houghton": {
+   "date": "2026-12-17",
+   "opponent": "Marywood",
+   "site": "home"
+  },
+  "Howard Payne": {
+   "date": "2026-12-12",
+   "opponent": "College of Biblical Studies",
+   "site": "home"
+  },
+  "Hunter": {
+   "date": "2027-01-06",
+   "opponent": "CCNY",
+   "site": "away"
+  },
+  "Husson": {
+   "date": "2026-12-29",
+   "opponent": "UW-La Crosse",
+   "site": "neutral"
+  },
+  "Illinois College": {
+   "date": "2026-12-19",
+   "opponent": "Caltech",
+   "site": "away"
+  },
+  "Illinois Tech": {
+   "date": "2026-12-19",
+   "opponent": "Belhaven",
+   "site": "neutral"
+  },
+  "Illinois Wesleyan": {
+   "date": "2026-12-12",
+   "opponent": "North Central (IL)",
+   "site": "away"
+  },
+  "Immaculata": {
+   "date": "2026-12-15",
+   "opponent": "Washington College",
+   "site": "home"
+  },
+  "Ithaca": {
+   "date": "2026-12-29",
+   "opponent": "Immaculata",
+   "site": "neutral"
+  },
+  "John Carroll": {
+   "date": "2026-12-30",
+   "opponent": "Marietta",
+   "site": "away"
+  },
+  "John Jay": {
+   "date": "2026-12-30",
+   "opponent": "St. Elizabeth",
+   "site": "away"
+  },
+  "Johns Hopkins": {
+   "date": "2026-12-29",
+   "opponent": "Southern Virginia",
+   "site": "neutral"
+  },
+  "Johnson & Wales Providence": {
+   "date": "2026-12-14",
+   "opponent": "Connecticut College",
+   "site": "home"
+  },
+  "Juniata": {
+   "date": "2026-12-19",
+   "opponent": "Westminster",
+   "site": "home"
+  },
+  "Kalamazoo": {
+   "date": "2026-12-15",
+   "opponent": "Muskingum",
+   "site": "away"
+  },
+  "Kean": {
+   "date": "2026-12-12",
+   "opponent": "William Paterson",
+   "site": "home"
+  },
+  "Keene St.": {
+   "date": "2027-01-02",
+   "opponent": "Southern Maine",
+   "site": "away"
+  },
+  "Kenyon": {
+   "date": "2026-12-19",
+   "opponent": "Pitt-Greensburg",
+   "site": "home"
+  },
+  "Keuka": {
+   "date": "2027-01-08",
+   "opponent": "SUNY Poly",
+   "site": "away"
+  },
+  "Keystone": {
+   "date": "2026-12-14",
+   "opponent": "Paul Smith's College",
+   "site": "home"
+  },
+  "King's": {
+   "date": "2026-12-15",
+   "opponent": "Lebanon Valley",
+   "site": "away"
+  },
+  "Knox": {
+   "date": "2026-12-15",
+   "opponent": "Lawrence",
+   "site": "home"
+  },
+  "La Roche": {
+   "date": "2026-12-28",
+   "opponent": "Alfred",
+   "site": "home"
+  },
+  "La Verne": {
+   "date": "2026-12-13",
+   "opponent": "UC Santa Cruz",
+   "site": "home"
+  },
+  "LaGrange": {
+   "date": "2026-12-16",
+   "opponent": "University of West Georgia",
+   "site": "away"
+  },
+  "Lake Forest": {
+   "date": "2026-12-21",
+   "opponent": "Emmanuel",
+   "site": "neutral"
+  },
+  "Lakeland": {
+   "date": "2026-12-12",
+   "opponent": "Dominican",
+   "site": "home"
+  },
+  "Lancaster Bible": {
+   "date": "2026-12-12",
+   "opponent": "Lehman",
+   "site": "home"
+  },
+  "Lasell": {
+   "date": "2026-12-12",
+   "opponent": "Gordon",
+   "site": "away"
+  },
+  "Lawrence": {
+   "date": "2026-12-15",
+   "opponent": "Knox",
+   "site": "away"
+  },
+  "LeTourneau": {
+   "date": "2026-12-18",
+   "opponent": "Colorado College",
+   "site": "away"
+  },
+  "Lebanon Valley": {
+   "date": "2026-12-15",
+   "opponent": "King's",
+   "site": "home"
+  },
+  "Lehman": {
+   "date": "2026-12-12",
+   "opponent": "Lancaster Bible",
+   "site": "away"
+  },
+  "Lesley": {
+   "date": "2027-01-09",
+   "opponent": "VTSU Johnson",
+   "site": "home"
+  },
+  "Lewis & Clark": {
+   "date": "2026-12-12",
+   "opponent": "Seattle University",
+   "site": "away"
+  },
+  "Linfield": {
+   "date": "2026-12-16",
+   "opponent": "Azusa Pacific",
+   "site": "home"
+  },
+  "Loras": {
+   "date": "2026-12-12",
+   "opponent": "Greenville",
+   "site": "home"
+  },
+  "Luther": {
+   "date": "2026-12-28",
+   "opponent": "Dallas",
+   "site": "away"
+  },
+  "Lycoming": {
+   "date": "2026-12-12",
+   "opponent": "Elmira",
+   "site": "home"
+  },
+  "Lynchburg": {
+   "date": "2026-12-13",
+   "opponent": "Warren Wilson",
+   "site": "home"
+  },
+  "Lyon": {
+   "date": "2026-12-15",
+   "opponent": "East Texas Baptist",
+   "site": "away"
+  },
+  "MCLA": {
+   "date": "2026-12-12",
+   "opponent": "Vermont State Johnson",
+   "site": "away"
+  },
+  "MIT": {
+   "date": "2027-01-04",
+   "opponent": "Trinity (CT)",
+   "site": "home"
+  },
+  "MSOE": {
+   "date": "2026-12-16",
+   "opponent": "St. Norbert",
+   "site": "away"
+  },
+  "MUW": {
+   "date": "2026-12-12",
+   "opponent": "Huntingdon",
+   "site": "away"
+  },
+  "Macalester": {
+   "date": "2026-12-31",
+   "opponent": "Chicago",
+   "site": "home"
+  },
+  "Maine Farmington": {
+   "date": "2027-01-09",
+   "opponent": "Maine Presque Isle",
+   "site": "home"
+  },
+  "Maine Maritime": {
+   "date": "2026-12-30",
+   "opponent": "Southern Maine",
+   "site": "away"
+  },
+  "Maine Presque Isle": {
+   "date": "2026-12-12",
+   "opponent": "Fisher College",
+   "site": "home"
+  },
+  "Manchester": {
+   "date": "2026-12-12",
+   "opponent": "Transylvania",
+   "site": "home"
+  },
+  "Manhattanville": {
+   "date": "2027-01-03",
+   "opponent": "Merchant Marine",
+   "site": "home"
+  },
+  "Maranatha Baptist": {
+   "date": "2026-12-15",
+   "opponent": "Blackburn",
+   "site": "home"
+  },
+  "Marian": {
+   "date": "2026-12-16",
+   "opponent": "Lakeland",
+   "site": "away"
+  },
+  "Marietta": {
+   "date": "2026-12-15",
+   "opponent": "Otterbein",
+   "site": "away"
+  },
+  "Martin Luther": {
+   "date": "2026-12-16",
+   "opponent": "Minnesota Morris",
+   "site": "home"
+  },
+  "Mary Baldwin": {
+   "date": "2027-01-02",
+   "opponent": "Meredith",
+   "site": "home"
+  },
+  "Mary Hardin-Baylor": {
+   "date": "2026-12-14",
+   "opponent": "Concordia (TX)",
+   "site": "away"
+  },
+  "Mary Washington": {
+   "date": "2026-12-13",
+   "opponent": "Randolph-Macon",
+   "site": "home"
+  },
+  "Marymount": {
+   "date": "2026-12-20",
+   "opponent": "Mt. Union",
+   "site": "neutral"
+  },
+  "Maryville": {
+   "date": "2026-12-13",
+   "opponent": "Millsaps",
+   "site": "away"
+  },
+  "Marywood": {
+   "date": "2026-12-18",
+   "opponent": "Houghton",
+   "site": "away"
+  },
+  "McDaniel": {
+   "date": "2026-12-15",
+   "opponent": "Hood",
+   "site": "home"
+  },
+  "McMurry": {
+   "date": "2026-12-13",
+   "opponent": "Cal Lutheran",
+   "site": "away"
+  },
+  "Medgar Evers": {
+   "date": "2026-12-28",
+   "opponent": "Mt. St. Vincent",
+   "site": "away"
+  },
+  "Merchant Marine": {
+   "date": "2027-01-03",
+   "opponent": "Manhattanville",
+   "site": "away"
+  },
+  "Meredith": {
+   "date": "2026-12-16",
+   "opponent": "Southern Virginia",
+   "site": "home"
+  },
+  "Messiah": {
+   "date": "2026-12-19",
+   "opponent": "Concordia (WI)",
+   "site": "neutral"
+  },
+  "Methodist": {
+   "date": "2026-12-15",
+   "opponent": "North Carolina Wesleyan University",
+   "site": "away"
+  },
+  "Middlebury": {
+   "date": "2026-12-29",
+   "opponent": "Westfield St.",
+   "site": "neutral"
+  },
+  "Millikin": {
+   "date": "2026-12-12",
+   "opponent": "Carroll",
+   "site": "away"
+  },
+  "Millsaps": {
+   "date": "2026-12-13",
+   "opponent": "Maryville",
+   "site": "home"
+  },
+  "Minnesota Morris": {
+   "date": "2026-12-16",
+   "opponent": "Martin Luther",
+   "site": "away"
+  },
+  "Misericordia": {
+   "date": "2026-12-29",
+   "opponent": "SUNY Canton",
+   "site": "neutral"
+  },
+  "Mitchell": {
+   "date": "2026-12-13",
+   "opponent": "Curry",
+   "site": "home"
+  },
+  "Monmouth": {
+   "date": "2026-12-19",
+   "opponent": "Eureka",
+   "site": "home"
+  },
+  "Montclair St.": {
+   "date": "2026-12-16",
+   "opponent": "SUNY New Paltz",
+   "site": "home"
+  },
+  "Moravian": {
+   "date": "2026-12-18",
+   "opponent": "Albright",
+   "site": "home"
+  },
+  "Mt. Aloysius": {
+   "date": "2026-12-29",
+   "opponent": "Baldwin Wallace",
+   "site": "away"
+  },
+  "Mt. Holyoke": {
+   "date": "2026-12-12",
+   "opponent": "Dean",
+   "site": "home"
+  },
+  "Mt. St. Joseph": {
+   "date": "2026-12-16",
+   "opponent": "Bluffton",
+   "site": "away"
+  },
+  "Mt. St. Mary": {
+   "date": "2027-01-02",
+   "opponent": "St. Joseph's Long Island",
+   "site": "home"
+  },
+  "Mt. St. Vincent": {
+   "date": "2026-12-15",
+   "opponent": "Albertus Magnus",
+   "site": "home"
+  },
+  "Mt. Union": {
+   "date": "2026-12-16",
+   "opponent": "Carnegie Mellon",
+   "site": "away"
+  },
+  "Muhlenberg": {
+   "date": "2026-12-29",
+   "opponent": "Alvernia",
+   "site": "home"
+  },
+  "Muskingum": {
+   "date": "2026-12-12",
+   "opponent": "Mt. Union",
+   "site": "away"
+  },
+  "NC Wesleyan": {
+   "date": "2026-12-15",
+   "opponent": "Methodist",
+   "site": "home"
+  },
+  "NYU": {
+   "date": "2026-12-14",
+   "opponent": "Yeshiva",
+   "site": "home"
+  },
+  "Nazareth": {
+   "date": "2026-12-29",
+   "opponent": "SUNY Potsdam",
+   "site": "home"
+  },
+  "Nebraska Wesleyan": {
+   "date": "2026-12-20",
+   "opponent": "South Dakota Mines",
+   "site": "away"
+  },
+  "Neumann": {
+   "date": "2026-12-30",
+   "opponent": "Arcadia",
+   "site": "away"
+  },
+  "New England College": {
+   "date": "2027-01-05",
+   "opponent": "Mitchell",
+   "site": "home"
+  },
+  "Nichols": {
+   "date": "2027-01-02",
+   "opponent": "Hartford",
+   "site": "away"
+  },
+  "North Central (IL)": {
+   "date": "2026-12-12",
+   "opponent": "Illinois Wesleyan",
+   "site": "home"
+  },
+  "North Central (MN)": {
+   "date": "2026-12-14",
+   "opponent": "Alverno",
+   "site": "home"
+  },
+  "North Park": {
+   "date": "2026-12-12",
+   "opponent": "Augustana",
+   "site": "away"
+  },
+  "Northwestern (MN)": {
+   "date": "2026-12-16",
+   "opponent": "UW-Superior",
+   "site": "away"
+  },
+  "Norwich": {
+   "date": "2026-12-12",
+   "opponent": "Babson",
+   "site": "away"
+  },
+  "Notre Dame (MD)": {
+   "date": "2026-12-12",
+   "opponent": "UMBC",
+   "site": "away"
+  },
+  "Oberlin": {
+   "date": "2026-12-29",
+   "opponent": "Otterbein",
+   "site": "away"
+  },
+  "Occidental": {
+   "date": "2026-12-13",
+   "opponent": "Chapman",
+   "site": "home"
+  },
+  "Oglethorpe": {
+   "date": "2026-12-13",
+   "opponent": "Southwestern",
+   "site": "away"
+  },
+  "Ohio Northern": {
+   "date": "2026-12-12",
+   "opponent": "Capital",
+   "site": "away"
+  },
+  "Ohio Wesleyan": {
+   "date": "2026-12-18",
+   "opponent": "Trine",
+   "site": "away"
+  },
+  "Olivet": {
+   "date": "2026-12-12",
+   "opponent": "Trine",
+   "site": "away"
+  },
+  "Oswego St.": {
+   "date": "2026-12-12",
+   "opponent": "Buffalo St.",
+   "site": "away"
+  },
+  "Otterbein": {
+   "date": "2026-12-15",
+   "opponent": "Marietta",
+   "site": "home"
+  },
+  "Ozarks": {
+   "date": "2026-12-12",
+   "opponent": "St. Thomas (TX)",
+   "site": "home"
+  },
+  "Pacific": {
+   "date": "2026-12-12",
+   "opponent": "Warner Pacific University",
+   "site": "home"
+  },
+  "Pacific Lutheran": {
+   "date": "2026-12-12",
+   "opponent": "Walla Walla University",
+   "site": "home"
+  },
+  "Penn College": {
+   "date": "2026-12-16",
+   "opponent": "Carlow",
+   "site": "away"
+  },
+  "Penn St. Abington": {
+   "date": "2026-12-30",
+   "opponent": "Rutgers-Newark",
+   "site": "away"
+  },
+  "Penn St. Altoona": {
+   "date": "2026-12-30",
+   "opponent": "Wilkes",
+   "site": "home"
+  },
+  "Penn St. Behrend": {
+   "date": "2026-12-20",
+   "opponent": "Hiram",
+   "site": "home"
+  },
+  "Penn St. Berks": {
+   "date": "2027-01-05",
+   "opponent": "Penn State York",
+   "site": "home"
+  },
+  "Penn St. Brandywine": {
+   "date": "2026-12-17",
+   "opponent": "Lafayette College",
+   "site": "away"
+  },
+  "Penn St. Harrisburg": {
+   "date": "2026-12-12",
+   "opponent": "Wilkes",
+   "site": "home"
+  },
+  "Pfeiffer": {
+   "date": "2027-01-03",
+   "opponent": "NC Wesleyan",
+   "site": "home"
+  },
+  "Piedmont": {
+   "date": "2026-12-14",
+   "opponent": "Berea",
+   "site": "away"
+  },
+  "Pitt-Bradford": {
+   "date": "2026-12-16",
+   "opponent": "Chatham",
+   "site": "home"
+  },
+  "Pitt-Greensburg": {
+   "date": "2026-12-14",
+   "opponent": "Chatham",
+   "site": "home"
+  },
+  "Plattsburgh St.": {
+   "date": "2026-12-14",
+   "opponent": "Clarkson",
+   "site": "away"
+  },
+  "Plymouth St.": {
+   "date": "2027-01-05",
+   "opponent": "Keene St.",
+   "site": "away"
+  },
+  "Pomona-Pitzer": {
+   "date": "2026-12-29",
+   "opponent": "Bowdoin",
+   "site": "home"
+  },
+  "Pratt": {
+   "date": "2027-01-06",
+   "opponent": "Keystone",
+   "site": "away"
+  },
+  "Principia": {
+   "date": "2027-01-02",
+   "opponent": "Westminster College",
+   "site": "home"
+  },
+  "Puget Sound": {
+   "date": "2026-12-28",
+   "opponent": "UC Santa Cruz",
+   "site": "away"
+  },
+  "Purchase": {
+   "date": "2027-01-03",
+   "opponent": "Farmingdale St.",
+   "site": "away"
+  },
+  "RIT": {
+   "date": "2027-01-03",
+   "opponent": "Amherst",
+   "site": "away"
+  },
+  "Ramapo": {
+   "date": "2026-12-12",
+   "opponent": "Stockton",
+   "site": "home"
+  },
+  "Randolph": {
+   "date": "2026-12-18",
+   "opponent": "Regent University",
+   "site": "home"
+  },
+  "Randolph-Macon": {
+   "date": "2026-12-13",
+   "opponent": "Mary Washington",
+   "site": "away"
+  },
+  "Redlands": {
+   "date": "2026-12-15",
+   "opponent": "Whittier",
+   "site": "home"
+  },
+  "Regis": {
+   "date": "2027-01-01",
+   "opponent": "Saint Joseph's",
+   "site": "away"
+  },
+  "Rensselaer": {
+   "date": "2026-12-12",
+   "opponent": "Bard",
+   "site": "home"
+  },
+  "Rhode Island College": {
+   "date": "2026-12-29",
+   "opponent": "Rutgers-Camden",
+   "site": "neutral"
+  },
+  "Rhodes": {
+   "date": "2026-12-13",
+   "opponent": "Centre",
+   "site": "home"
+  },
+  "Ripon": {
+   "date": "2026-12-18",
+   "opponent": "Gettysburg",
+   "site": "neutral"
+  },
+  "Rivier": {
+   "date": "2027-01-05",
+   "opponent": "Dean",
+   "site": "home"
+  },
+  "Roanoke": {
+   "date": "2026-12-18",
+   "opponent": "Lebanon Valley",
+   "site": "neutral"
+  },
+  "Rochester": {
+   "date": "2027-01-05",
+   "opponent": "SUNY Cortland",
+   "site": "away"
+  },
+  "Rockford": {
+   "date": "2026-12-16",
+   "opponent": "Aurora",
+   "site": "home"
+  },
+  "Roger Williams": {
+   "date": "2026-12-30",
+   "opponent": "Susquehanna",
+   "site": "neutral"
+  },
+  "Rose-Hulman": {
+   "date": "2026-12-15",
+   "opponent": "Greenville",
+   "site": "away"
+  },
+  "Rowan": {
+   "date": "2026-12-16",
+   "opponent": "TCNJ",
+   "site": "home"
+  },
+  "Rutgers-Camden": {
+   "date": "2026-12-12",
+   "opponent": "SUNY New Paltz",
+   "site": "away"
+  },
+  "Rutgers-Newark": {
+   "date": "2026-12-19",
+   "opponent": "Rutgers-Camden",
+   "site": "away"
+  },
+  "SUNY Brockport": {
+   "date": "2026-12-19",
+   "opponent": "Dominican",
+   "site": "neutral"
+  },
+  "SUNY Canton": {
+   "date": "2026-12-29",
+   "opponent": "Misericordia",
+   "site": "neutral"
+  },
+  "SUNY Cobleskill": {
+   "date": "2027-01-02",
+   "opponent": "VTSU Castleton",
+   "site": "home"
+  },
+  "SUNY Cortland": {
+   "date": "2026-12-20",
+   "opponent": "Messiah",
+   "site": "neutral"
+  },
+  "SUNY Delhi": {
+   "date": "2026-12-12",
+   "opponent": "Cairn",
+   "site": "away"
+  },
+  "SUNY Geneseo": {
+   "date": "2026-12-12",
+   "opponent": "Scranton",
+   "site": "away"
+  },
+  "SUNY Morrisville": {
+   "date": "2026-12-12",
+   "opponent": "Fredonia St.",
+   "site": "away"
+  },
+  "SUNY New Paltz": {
+   "date": "2026-12-16",
+   "opponent": "Montclair St.",
+   "site": "away"
+  },
+  "SUNY Old Westbury": {
+   "date": "2027-01-02",
+   "opponent": "St. Joseph's Brooklyn",
+   "site": "home"
+  },
+  "SUNY Oneonta": {
+   "date": "2026-12-12",
+   "opponent": "Mt. St. Mary",
+   "site": "away"
+  },
+  "SUNY Poly": {
+   "date": "2027-01-03",
+   "opponent": "SUNY Morrisville",
+   "site": "home"
+  },
+  "SUNY Potsdam": {
+   "date": "2026-12-29",
+   "opponent": "Nazareth",
+   "site": "away"
+  },
+  "Sage": {
+   "date": "2027-01-02",
+   "opponent": "SUNY Oswego",
+   "site": "away"
+  },
+  "Salem (NC)": {
+   "date": "2026-12-12",
+   "opponent": "William Peace",
+   "site": "away"
+  },
+  "Salem St.": {
+   "date": "2026-12-12",
+   "opponent": "Endicott",
+   "site": "home"
+  },
+  "Salisbury": {
+   "date": "2026-12-19",
+   "opponent": "Cedar Crest",
+   "site": "away"
+  },
+  "Salve Regina": {
+   "date": "2026-12-19",
+   "opponent": "Lycoming",
+   "site": "neutral"
+  },
+  "Sarah Lawrence": {
+   "date": "2026-12-13",
+   "opponent": "Yeshiva",
+   "site": "away"
+  },
+  "Schreiner": {
+   "date": "2026-12-18",
+   "opponent": "Redlands",
+   "site": "away"
+  },
+  "Scranton": {
+   "date": "2026-12-20",
+   "opponent": "Bethel",
+   "site": "neutral"
+  },
+  "Sewanee": {
+   "date": "2026-12-18",
+   "opponent": "Millsaps",
+   "site": "home"
+  },
+  "Shenandoah": {
+   "date": "2026-12-21",
+   "opponent": "Grove City",
+   "site": "home"
+  },
+  "Simpson": {
+   "date": "2026-12-21",
+   "opponent": "UW-Stout",
+   "site": "neutral"
+  },
+  "Skidmore": {
+   "date": "2027-01-02",
+   "opponent": "Tufts",
+   "site": "home"
+  },
+  "Smith": {
+   "date": "2026-12-30",
+   "opponent": "Bridgewater St.",
+   "site": "home"
+  },
+  "Southern Maine": {
+   "date": "2026-12-12",
+   "opponent": "Albertus Magnus",
+   "site": "home"
+  },
+  "Southern Miss": {
+   "date": "2026-12-16",
+   "opponent": "South Alabama",
+   "site": "home"
+  },
+  "Southern Virginia": {
+   "date": "2026-12-16",
+   "opponent": "Meredith",
+   "site": "away"
+  },
+  "Southwestern": {
+   "date": "2026-12-13",
+   "opponent": "Oglethorpe",
+   "site": "home"
+  },
+  "Spalding": {
+   "date": "2026-12-15",
+   "opponent": "Piedmont",
+   "site": "home"
+  },
+  "Springfield": {
+   "date": "2026-12-31",
+   "opponent": "Stockton",
+   "site": "home"
+  },
+  "St. Benedict": {
+   "date": "2026-12-19",
+   "opponent": "Wooster",
+   "site": "neutral"
+  },
+  "St. Catherine": {
+   "date": "2026-12-30",
+   "opponent": "UW-River Falls",
+   "site": "home"
+  },
+  "St. Elizabeth": {
+   "date": "2026-12-12",
+   "opponent": "Baruch",
+   "site": "home"
+  },
+  "St. John Fisher": {
+   "date": "2027-01-05",
+   "opponent": "Houghton",
+   "site": "home"
+  },
+  "St. Joseph (CT)": {
+   "date": "2027-01-02",
+   "opponent": "Coast Guard",
+   "site": "home"
+  },
+  "St. Joseph's (ME)": {
+   "date": "2027-01-05",
+   "opponent": "Emmanuel",
+   "site": "home"
+  },
+  "St. Joseph's Brooklyn": {
+   "date": "2026-12-12",
+   "opponent": "Manhattanville",
+   "site": "away"
+  },
+  "St. Joseph's Long Island": {
+   "date": "2027-01-02",
+   "opponent": "Mt. St. Mary",
+   "site": "away"
+  },
+  "St. Lawrence": {
+   "date": "2027-01-02",
+   "opponent": "Hamilton",
+   "site": "away"
+  },
+  "St. Mary's (IN)": {
+   "date": "2026-12-19",
+   "opponent": "Earlham",
+   "site": "away"
+  },
+  "St. Mary's (MD)": {
+   "date": "2026-12-12",
+   "opponent": "McDaniel",
+   "site": "away"
+  },
+  "St. Mary's (MN)": {
+   "date": "2026-12-12",
+   "opponent": "Coe",
+   "site": "home"
+  },
+  "St. Norbert": {
+   "date": "2026-12-12",
+   "opponent": "Concordia (WI)",
+   "site": "home"
+  },
+  "St. Olaf": {
+   "date": "2026-12-12",
+   "opponent": "St. Scholastica",
+   "site": "home"
+  },
+  "St. Scholastica": {
+   "date": "2026-12-12",
+   "opponent": "St. Olaf",
+   "site": "away"
+  },
+  "St. Thomas (TX)": {
+   "date": "2026-12-12",
+   "opponent": "Ozarks",
+   "site": "away"
+  },
+  "St. Vincent": {
+   "date": "2026-12-12",
+   "opponent": "Grove City",
+   "site": "away"
+  },
+  "Stevens": {
+   "date": "2026-12-30",
+   "opponent": "St. Joseph's Brooklyn",
+   "site": "home"
+  },
+  "Stevenson": {
+   "date": "2026-12-15",
+   "opponent": "Gettysburg",
+   "site": "away"
+  },
+  "Stockton": {
+   "date": "2026-12-12",
+   "opponent": "Ramapo",
+   "site": "away"
+  },
+  "Suffolk": {
+   "date": "2026-12-12",
+   "opponent": "Emerson",
+   "site": "away"
+  },
+  "Susquehanna": {
+   "date": "2026-12-30",
+   "opponent": "Roger Williams",
+   "site": "neutral"
+  },
+  "Swarthmore": {
+   "date": "2026-12-30",
+   "opponent": "FDU-Florham",
+   "site": "home"
+  },
+  "TCNJ": {
+   "date": "2026-12-16",
+   "opponent": "Rowan",
+   "site": "away"
+  },
+  "Texas Lutheran": {
+   "date": "2026-12-18",
+   "opponent": "Hendrix",
+   "site": "home"
+  },
+  "Thiel": {
+   "date": "2026-12-14",
+   "opponent": "Elmira",
+   "site": "away"
+  },
+  "Thomas": {
+   "date": "2027-01-05",
+   "opponent": "Colby",
+   "site": "home"
+  },
+  "Transylvania": {
+   "date": "2026-12-15",
+   "opponent": "Hanover",
+   "site": "home"
+  },
+  "Trine": {
+   "date": "2026-12-18",
+   "opponent": "Hanover vs Millikin",
+   "site": "home"
+  },
+  "Trinity (CT)": {
+   "date": "2026-12-12",
+   "opponent": "Johnson & Wales University",
+   "site": "away"
+  },
+  "Trinity (TX)": {
+   "date": "2026-12-18",
+   "opponent": "Centre",
+   "site": "away"
+  },
+  "Tufts": {
+   "date": "2026-12-29",
+   "opponent": "St. Mary's (MD)",
+   "site": "neutral"
+  },
+  "UC Santa Cruz": {
+   "date": "2026-12-12",
+   "opponent": "Caltech",
+   "site": "away"
+  },
+  "UMass Boston": {
+   "date": "2026-12-15",
+   "opponent": "Mitchell",
+   "site": "home"
+  },
+  "UMass Dartmouth": {
+   "date": "2026-12-31",
+   "opponent": "Trinity (CT)",
+   "site": "neutral"
+  },
+  "UW-Eau Claire": {
+   "date": "2026-12-13",
+   "opponent": "Buena Vista",
+   "site": "home"
+  },
+  "UW-La Crosse": {
+   "date": "2026-12-12",
+   "opponent": "Dubuque",
+   "site": "home"
+  },
+  "UW-Oshkosh": {
+   "date": "2026-12-12",
+   "opponent": "Wheaton (IL)",
+   "site": "away"
+  },
+  "UW-Platteville": {
+   "date": "2026-12-19",
+   "opponent": "Edgewood",
+   "site": "away"
+  },
+  "UW-River Falls": {
+   "date": "2026-12-19",
+   "opponent": "Augsburg",
+   "site": "away"
+  },
+  "UW-Stevens Point": {
+   "date": "2026-12-18",
+   "opponent": "Rockford",
+   "site": "home"
+  },
+  "UW-Stout": {
+   "date": "2026-12-19",
+   "opponent": "Gustavus Adolphus",
+   "site": "away"
+  },
+  "UW-Superior": {
+   "date": "2026-12-16",
+   "opponent": "Northwestern (MN)",
+   "site": "home"
+  },
+  "UW-Whitewater": {
+   "date": "2026-12-20",
+   "opponent": "Whitworth",
+   "site": "neutral"
+  },
+  "Union": {
+   "date": "2027-01-05",
+   "opponent": "RIT",
+   "site": "home"
+  },
+  "University of New England": {
+   "date": "2027-01-02",
+   "opponent": "Roger Williams",
+   "site": "home"
+  },
+  "Ursinus": {
+   "date": "2026-12-18",
+   "opponent": "Plattsburgh St.",
+   "site": "neutral"
+  },
+  "Utica": {
+   "date": "2027-01-05",
+   "opponent": "SUNY Brockport",
+   "site": "away"
+  },
+  "VTSU Castleton": {
+   "date": "2027-01-02",
+   "opponent": "SUNY Cobleskill",
+   "site": "away"
+  },
+  "VTSU Johnson": {
+   "date": "2026-12-12",
+   "opponent": "MCLA",
+   "site": "home"
+  },
+  "VTSU Lyndon": {
+   "date": "2027-01-05",
+   "opponent": "Gordon",
+   "site": "away"
+  },
+  "Vassar": {
+   "date": "2026-12-29",
+   "opponent": "Montclair St.",
+   "site": "neutral"
+  },
+  "WPI": {
+   "date": "2026-12-29",
+   "opponent": "Connecticut College",
+   "site": "home"
+  },
+  "Warren Wilson": {
+   "date": "2026-12-13",
+   "opponent": "Lynchburg",
+   "site": "away"
+  },
+  "Wartburg": {
+   "date": "2026-12-21",
+   "opponent": "Carroll",
+   "site": "home"
+  },
+  "WashU": {
+   "date": "2026-12-17",
+   "opponent": "Westminster College",
+   "site": "away"
+  },
+  "Washington & Jefferson": {
+   "date": "2026-12-15",
+   "opponent": "Franciscan",
+   "site": "away"
+  },
+  "Washington & Lee": {
+   "date": "2026-12-13",
+   "opponent": "Averett",
+   "site": "away"
+  },
+  "Washington College": {
+   "date": "2026-12-15",
+   "opponent": "Immaculata",
+   "site": "away"
+  },
+  "Waynesburg": {
+   "date": "2026-12-15",
+   "opponent": "Allegheny",
+   "site": "home"
+  },
+  "Webster": {
+   "date": "2026-12-18",
+   "opponent": "Rose-Hulman",
+   "site": "home"
+  },
+  "Wellesley": {
+   "date": "2027-01-02",
+   "opponent": "Regis",
+   "site": "away"
+  },
+  "Wentworth": {
+   "date": "2026-12-12",
+   "opponent": "Vermont State University - Lyndon",
+   "site": "home"
+  },
+  "Wesleyan (CT)": {
+   "date": "2026-12-12",
+   "opponent": "Williams",
+   "site": "home"
+  },
+  "Western Connecticut St.": {
+   "date": "2027-01-05",
+   "opponent": "UMass Boston",
+   "site": "home"
+  },
+  "Western New England": {
+   "date": "2027-01-02",
+   "opponent": "Curry",
+   "site": "home"
+  },
+  "Westfield St.": {
+   "date": "2026-12-12",
+   "opponent": "Nichols",
+   "site": "home"
+  },
+  "Westminster (MO)": {
+   "date": "2026-12-15",
+   "opponent": "Loras",
+   "site": "home"
+  },
+  "Westminster (PA)": {
+   "date": "2026-12-19",
+   "opponent": "Juniata",
+   "site": "away"
+  },
+  "Wheaton (IL)": {
+   "date": "2026-12-12",
+   "opponent": "UW-Oshkosh",
+   "site": "home"
+  },
+  "Wheaton (MA)": {
+   "date": "2026-12-30",
+   "opponent": "Elms",
+   "site": "away"
+  },
+  "Whitman": {
+   "date": "2026-12-12",
+   "opponent": "Bushnell University",
+   "site": "home"
+  },
+  "Whittier": {
+   "date": "2026-12-15",
+   "opponent": "Redlands",
+   "site": "away"
+  },
+  "Whitworth": {
+   "date": "2026-12-13",
+   "opponent": "Northwest",
+   "site": "home"
+  },
+  "Widener": {
+   "date": "2026-12-15",
+   "opponent": "Elizabethtown",
+   "site": "away"
+  },
+  "Wilkes": {
+   "date": "2026-12-30",
+   "opponent": "Penn St. Altoona",
+   "site": "away"
+  },
+  "Willamette": {
+   "date": "2026-12-19",
+   "opponent": "Hardin-Simmons",
+   "site": "away"
+  },
+  "William Paterson": {
+   "date": "2026-12-12",
+   "opponent": "Kean",
+   "site": "away"
+  },
+  "William Peace": {
+   "date": "2026-12-12",
+   "opponent": "Salem College",
+   "site": "home"
+  },
+  "William Smith": {
+   "date": "2026-12-29",
+   "opponent": "Marian",
+   "site": "neutral"
+  },
+  "Williams": {
+   "date": "2026-12-29",
+   "opponent": "Puget Sound",
+   "site": "neutral"
+  },
+  "Wilmington": {
+   "date": "2026-12-13",
+   "opponent": "Wright State University",
+   "site": "away"
+  },
+  "Wilson": {
+   "date": "2027-01-04",
+   "opponent": "St. Elizabeth",
+   "site": "home"
+  },
+  "Wisconsin Lutheran": {
+   "date": "2026-12-12",
+   "opponent": "Concordia (IL)",
+   "site": "home"
+  },
+  "Wittenberg": {
+   "date": "2026-12-14",
+   "opponent": "Adrian",
+   "site": "home"
+  },
+  "Wooster": {
+   "date": "2026-12-15",
+   "opponent": "Geneva",
+   "site": "home"
+  },
+  "Worcester St.": {
+   "date": "2026-12-29",
+   "opponent": "East Texas Baptist",
+   "site": "away"
+  },
+  "Yeshiva": {
+   "date": "2026-12-13",
+   "opponent": "Sarah Lawrence",
+   "site": "home"
+  },
+  "York (NY)": {
+   "date": "2027-01-06",
+   "opponent": "John Jay",
+   "site": "home"
+  },
+  "York (PA)": {
+   "date": "2026-12-16",
+   "opponent": "Alvernia",
+   "site": "away"
+  }
  },
  "notes": []
 }
