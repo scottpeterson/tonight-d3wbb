@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-12T19:54:43+00:00",
+ "fetched_at": "2026-12-12T20:02:42+00:00",
  "errors": [
+  "Trinity (CT) at Johnson & Wales Providence feed: Remote end closed connection without response",
+  "Knox at Lake Forest feed: IncompleteRead(16033 bytes read, 170402 more expected)",
   "Asbury at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')"
  ],
  "stale": {},
