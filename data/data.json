@@ -1,8 +1,7 @@
 {
- "fetched_at": "2026-12-12T20:34:02+00:00",
+ "fetched_at": "2026-12-12T20:42:41+00:00",
  "errors": [
-  "Pfeiffer at Greensboro feed: IncompleteRead(16033 bytes read, 326248 more expected)",
-  "William Paterson at Kean feed: Remote end closed connection without response",
+  "Huntingdon schedule: HTTP Error 405: Not Allowed",
   "Asbury at Spalding feed: URL can't contain control characters. '/Golden Eagles/wbball/game.json?detail=full' (found at least ' ')"
  ],
  "stale": {},
