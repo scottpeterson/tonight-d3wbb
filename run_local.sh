@@ -1,5 +1,5 @@
 #!/bin/bash
-# Entry point for launchd on the Mac.
+# Entry point for `launchd` on the Mac.
 # With a GitHub remote, the Actions workflow fetches, builds, and commits, so this
 # job only pulls the latest build. Without a remote, it fetches and builds here.
 set -u

@@ -92,7 +92,7 @@ def test_published_slates_carry_the_class_on_old_lines_and_the_rosters(tmp_path,
     out = json.loads((tmp_path / "docs" / "slates" / "2026-11-06.json").read_text())
     g = out["games"][0]
     assert [(x["name"], x["class"]) for x in g["top_lines"]] == [("Ava Jones", "SR"), ("Bianca Lee", "FR")]
-    assert [x["class"] for x in g["newcomer_games"]] == ["FR", "JR"]  # the stored JR stays
+    assert [x["class"] for x in g["newcomer_games"]] == ["FR", "JR"]  # the stored "JR" stays
     assert g["home_classes"] == [{"name": "Ava Jones", "class": "SR"}] and g["away_classes"] == [{"name": "Bianca Lee", "class": "FR"}]
     assert b.load_slate("2026-11-06")["games"][0]["top_lines"][0]["class"] == "SR"
 
@@ -174,9 +174,9 @@ def test_short_handed_lists_teams_with_off_games_or_few_players():
         (d("2026-11-21"), {"games": [short_game("Penn St. Berks", "Centenary (NJ)", off="Postponed")]}),
         (d("2026-12-01"), {"games": [short_game("Centenary (NJ)", "York (NY)", home_n=6, away_n=9)]}),
         (d("2026-12-04"), {"games": [short_game("Franklin & Marshall", "Centenary (NJ)", off="Postponed")]}),
-        # Old enough that the 21-day window leaves it out.
+        # Old enough that the 21-day window omits it.
         (d("2026-11-10"), {"games": [short_game("Lakeland", "Elmhurst", off="Canceled")]}),
-        # 7 players two games back still lists the team; a 3-line side lost its lines and counts for nothing.
+        # 7 players two games back still lists the team. A 3-line side lost its lines and counts for nothing.
         (d("2026-12-05"), {"games": [short_game("Cairn", "Pratt", home_n=6, away_n=3)]}),
         (d("2026-12-06"), {"games": [short_game("Cairn", "Wilson", home_n=9)]}),
         (d("2026-12-20"), {"games": [short_game("Wilson", "Cairn", off="Postponed")]}),

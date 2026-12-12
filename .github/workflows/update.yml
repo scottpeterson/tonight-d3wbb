@@ -10,8 +10,8 @@ on:
     - cron: "*/20 0-5 * 11,12,1,2,3 *"
     # Weekend afternoons, November to March: tournaments tip off from noon Eastern (2026-11-07).
     - cron: "*/20 17-22 * 11,12,1,2,3 0,6"
-    # GitHub starts scheduled runs late on busy nights (3 h 44 min on 2026-11-06), so the Mac also starts the
-    # game-night runs by dispatch: tools/dispatch_finals.sh, run by launchd every 20 minutes.
+    # GitHub starts scheduled runs late on busy nights (3 h 44 min on 2026-11-06). So the Mac also starts the
+    # game-night runs by dispatch through tools/dispatch_finals.sh, which `launchd` runs every 5 minutes.
   workflow_dispatch:
     inputs:
       mode:
@@ -22,7 +22,7 @@ on:
 permissions:
   contents: write
 
-# One writer at a time. The Mac never commits generated files; it only pulls.
+# One writer at a time. The Mac never commits generated files. It only pulls.
 concurrency:
   group: update
   cancel-in-progress: false

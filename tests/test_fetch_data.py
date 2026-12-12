@@ -101,7 +101,7 @@ def test_sidearm_component_page_reads_the_json_and_the_text_schedule(monkeypatch
     assert saa["neutral"] and saa["time"] is None
     # A postponed game's result comes from the text.
     assert f.find_row(rows, date(2026, 11, 7), "Hendrix")["result"] == "Postponed"
-    # The text alone, without the JSON, gives nothing: the JSON is what marks the layout.
+    # The text alone, without the JSON, gives nothing. The JSON identifies the layout.
     assert f.sidearm_component_rows("<html></html>", "https://rhodeslynx.com/x", "America/Chicago") == []
 
 
@@ -231,7 +231,7 @@ def test_refresh_feed_takes_a_link_a_page_added_on_game_day(monkeypatch):
     # A game with no feed takes the first link a page offers.
     bare = {k: v for k, v in game.items() if k not in ("link", "feed")}
     assert f.refresh_feed(bare, own) and bare["feed"]["url"] == "https://sidearmstats.com/owu/wbball/game.json"
-    # A feed the finals pass passed over, because it showed another game, is not taken back.
+    # A feed that the finals pass skipped for showing another game is not taken back.
     back = {"UW-Platteville": [f.row(day, (12, 0, "America/Chicago"), False, True, "Ohio Wesleyan",
                                      {"live_stats": "https://athletics.hope.edu/sidearmstats/wbball/summary"}, "", "")]}
     passed = dict(game, passed_over=["https://sidearmstats.com/hopecollege/wbball/game.json"])
@@ -873,7 +873,7 @@ def test_players_outrank_names():
 
 
 # Eastern Connecticut St. 95, Lasell 72 (2026-11-06): a Presto box score page. The first visiting row is rewritten
-# in Eureka's template ("25 - Nudd,Marissa - F", name marked .player-name).
+# in Eureka's template ("25 - Nudd,Marissa - F", with the name in a .player-name element).
 PRESTO_URL = "https://laserpride.lasell.edu/sports/wbkb/2026-27/boxscores/20261106_h03q.xml"
 
 
@@ -1316,7 +1316,7 @@ def test_the_finals_pass_tries_the_alternative_feeds(monkeypatch):
 
 
 def test_the_finals_pass_tries_the_home_schools_own_feed_last(monkeypatch):
-    # TCNJ's schedule linked sidearmstats/wbb, which held a 2021 game. The crew ran the game on wbball (2026-12-12).
+    # TCNJ's schedule linked sidearmstats/wbb, which showed a 2021 game. The crew ran the game on wbball (2026-12-12).
     game = {"home": "TCNJ", "away": "Montclair St.", "date": "2026-12-12", "neutral": False,
             "feed": {"type": "sidearm", "url": "https://sidearmstats.com/tcnj/wbb/game.json"}, "alt_feeds": []}
     live = {"Game": {"HasStarted": True, "Date": "12/12/2026", "HomeTeam": {"Name": "TCNJ"},
@@ -1653,7 +1653,7 @@ def test_conferences_and_tournament_chance_read_the_simulation_rows():
 
 
 def test_a_home_page_linking_statbroadcast_keeps_the_house_feed_as_an_alternative(monkeypatch):
-    # Texas Lutheran at Millsaps, 2026-11-20: Millsaps's page linked StatBroadcast, and its Sidearm feed still held
+    # Texas Lutheran at Millsaps, 2026-11-20: Millsaps's page linked StatBroadcast, and its Sidearm feed still showed
     # the 2026-02-21 game against Oglethorpe.
     f._feed_cache.clear()
     monkeypatch.setattr(f, "get", lambda url, **k: 'var client_shortname = "millsaps";')
@@ -1733,7 +1733,7 @@ def test_a_streak_counts_earlier_games_with_no_minutes_and_stops_at_an_unread_bo
     night("2026-11-10", True, ["Ana Boyd"])
     night("2026-11-12", False, [])                   # unread box: the count stops here
     night("2026-11-14", True, ["Ana Boyd", "Bea Cole"])
-    night("2026-11-15", False, [], final=None)       # never played: left out
+    night("2026-11-15", False, [], final=None)       # never played: omitted
     night("2026-11-16", True, ["Ana Boyd"])
     night("2026-11-20", True, ["Ana Boyd"])          # this night and later: not history
     history = f.team_history(date(2026, 11, 20))

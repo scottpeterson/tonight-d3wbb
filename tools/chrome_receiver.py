@@ -2,11 +2,11 @@
 
 Presto and StatBroadcast refuse scripted requests, but they serve Scott's own Chrome once he passes any challenge.
 The extension sends each open box score tab here once a minute. This server parses the page with the fetcher's own
-readers. It writes logs/chrome_reads.json. tools/dispatch_finals.sh copies that file into the runner clone as
+readers. It writes logs/chrome_reads.json. The script tools/dispatch_finals.sh copies that file into the runner clone as
 data/chrome_reads.json and pushes it with the Presto cache.
 
 Run: uv run --with beautifulsoup4 python3 tools/chrome_receiver.py
-launchd runs it at login (tools/com.scottpeterson.tonight-d3wbb-reader.plist).
+The `launchd` job runs it at login (tools/com.scottpeterson.tonight-d3wbb-reader.plist).
 
 The server listens on 127.0.0.1 only. It takes a POST to /read only with the X-Tonight-Reader header and a JSON
 body. A web page cannot send that header to another address without a preflight request. The server answers no
@@ -38,7 +38,7 @@ _lock = Lock()
 
 
 def parse(read):
-    """(key, entry) for one read from the extension, or None when the page holds no box score yet."""
+    """(key, entry) for one read from the extension, or None when the tab shows no box score yet."""
     url = read.get("url") or ""
     if f.STATBROADCAST.search(url):
         box = f.statbroadcast_box(read.get("title") or "", read.get("text") or "")
@@ -58,10 +58,11 @@ def parse(read):
 def store(key, entry, path=OUT, follow=None):
     """Write the read into the file, drop reads older than KEEP, and replace the file in one step.
 
-    "seen" gets the time of every post from a tab, with or without a box. tools/open_game_tabs.py reads it to
-    tell an open tab that shows no box, such as a Presto rate-limit page, from a closed tab. entry is None for
-    a post with no box. follow is {'to', 'date'}: the game page the extension found on a StatBroadcast events
-    page, kept under "follow" by the events page's key.
+    The "seen" map gets the time of every post from a tab, with or without a box. The script
+    tools/open_game_tabs.py reads it to tell a closed tab from an open tab that shows no box. A Presto rate-limit
+    page is one such open tab. The `entry` argument is None for a post with no box. The `follow` argument is {'to', 'date'}, the
+    game page that the extension found on a StatBroadcast events page. The file keeps it under "follow" by the
+    events page's key.
     """
     with _lock:
         try:
@@ -136,7 +137,7 @@ class Handler(BaseHTTPRequestHandler):
         return self.answer(200, {"ok": True})
 
     def log_request(self, code="-", size="-"):
-        if str(code) != "200":  # a read prints its own line; a refused or failed request prints this one
+        if str(code) != "200":  # a read prints its own line. A refused or failed request prints this one
             super().log_request(code, size)
 
     def log_message(self, fmt, *args):

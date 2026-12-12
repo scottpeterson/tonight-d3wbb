@@ -78,8 +78,8 @@ EXTRA = DATA / "extra_games.json"
 # The Mac's copy of what Presto sites refuse the runner. Tools/dispatch_finals.sh runs `fetch_data.py --presto` to write it.
 PRESTO_CACHE = DATA / "presto_cache.json"
 PRESTO_CACHE_LIVE = timedelta(hours=2)
-# Box scores that Scott's Chrome read from open Presto and StatBroadcast tabs. tools/chrome_reader sends each tab to
-# tools/chrome_receiver.py. tools/dispatch_finals.sh pushes the file. A read of a game in progress counts as a
+# Box scores that Scott's Chrome read from open Presto and StatBroadcast tabs. The extension in tools/chrome_reader
+# sends each tab to tools/chrome_receiver.py. The script tools/dispatch_finals.sh pushes the file. A read of a game in progress counts as a
 # snapshot for CHROME_LIVE. A final counts at any age.
 CHROME_READS = DATA / "chrome_reads.json"
 CHROME_LIVE = timedelta(minutes=15)
@@ -111,7 +111,7 @@ MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", 
 SEASON_START_YEAR = 2026
 SLATE_DAYS_AHEAD = 1  # today and tomorrow
 FINALS_DAYS_BACK = 3  # schools post a box score link hours or a day late
-BOX_PAGE_AFTER = timedelta(hours=2, minutes=30)  # a game this long past tipoff is over; its box score page is the record
+BOX_PAGE_AFTER = timedelta(hours=2, minutes=30)  # past this, the game is over and its box score page is the record
 FINAL_EARLIEST = timedelta(minutes=45)  # no game ends sooner after tipoff, so a final before that is not this game's
 
 
@@ -329,7 +329,7 @@ FIRST_OUT = 9  # at-large places past the last bid that still get a tag
 
 
 def pct(value):
-    """'95.4%' -> 95.4; '-' or a blank -> 0.0."""
+    """'95.4%' -> 95.4. '-' or a blank -> 0.0."""
     value = str(value or "").strip()
     return 0.0 if value in ("", "-") else float(value.rstrip("%"))
 
@@ -337,9 +337,11 @@ def pct(value):
 def field_tags(rows):
     """{"bids": at-large bids, "tags": team -> "AQ" or "AL-NN"} from seasonSimulations.json rows.
 
-    The same rules as at_large_order() in d3-bball-npi (myapp/data_access/at_large.py), so the tags match the
-    field infographic and the at-large pages. The team with the best AQ% in its conference is "AQ"; a tie goes
-    to the better ALWYNI. Every other team takes an at-large place in ALWYNI order, best first; a tie goes to the
+    These are the rules of at_large_order() in d3-bball-npi (myapp/data_access/at_large.py). The tags then match
+    the field infographic and the at-large pages.
+
+    The team with the best AQ% in its conference is "AQ". A tie goes
+    to the better ALWYNI. Every other team takes an at-large place in ALWYNI order, best first. A tie goes to the
     team name. The bids are the field size minus the AQ teams. Places past the last bid plus FIRST_OUT get no tag.
     """
     rows = [(r["Team"], r["Conf"], pct(r["AQ%"]), pct(r["ALWYNI%"])) for r in rows]
@@ -360,9 +362,9 @@ def field_tags(rows):
 def quality_chance(rows):
     """Team -> chance, 0 to 1, that its final NPI ends above QUALITY_LINE, from seasonSimulations.json rows.
 
-    The rows give the median, smallest, and largest final NPI of 10,000 simulations. The estimate takes a normal
-    curve around the median with a standard deviation of (largest - smallest) / 7.4, because 10,000 draws reach
-    about 3.7 standard deviations each way.
+    seasonSimulations.json gives the median, smallest, and largest final NPI of 10,000 simulations. 10,000 draws reach about 3.7
+    standard deviations each way. So the estimate takes a normal curve around the median with a standard deviation
+    of (largest - smallest) / 7.4.
     """
     out = {}
     for r in rows:
@@ -398,7 +400,7 @@ def regulars_by_team():
 
 
 def team_history(day):
-    """{team: [(box read, {the regulars who sat out, by norm(name)}), ...]} for the team's games before `day`. The list
+    """`{team: [(box read, {the regulars who sat out, by norm(name)}), ...]}` for the team's games before `day`. The list
     is newest first, from the stored slates. A game with no final did not happen (or not yet), so the result omits
     it.
     """
@@ -472,7 +474,7 @@ LINK_KEYS = {"live stats": "live_stats", "live stats live stats": "live_stats", 
 def link_key(label, keys):
     """The link type for a schedule link label, or None. Schools add a note in parentheses to a label: "Watch ($)",
     "Watch (S)", "Watch (Paid)", "FloSports ($)". The label matches with or without that note. Hope's men's page
-    used "FloSports ($)" on 2026-12-11; exact matching missed it."""
+    used "FloSports ($)" on 2026-12-11. Exact matching missed it."""
     return keys.get(label) or keys.get(re.sub(r"\s*\([^)]*\)\s*$", "", label))
 
 
@@ -639,9 +641,10 @@ CARD_LINKS = {"live stats": "live_stats", "stats": "live_stats", "watch": "video
 
 
 def sidearm_card_rows(page, url, tz):
-    """Rows of Sidearm's newer layout (many Division I sites). Each game has one game card. A card has a "vs" or
-    "at" stamp, a date such as "Oct 28 (Wed) 7:00 PM", and the opponent linked as "<name> Website". It also has
-    Live stats, Stats, and Watch links.
+    """Return the rows of Sidearm's newer layout (many Division I sites), with one game card per game.
+
+    From each card, the parser reads the "vs" or "at" stamp, a date such as "Oct 28 (Wed) 7:00 PM", and the
+    opponent link "<name> Website". It also reads the Live stats, Stats, and Watch links.
     """
     soup = BeautifulSoup(page, "html.parser")
     out = []
@@ -792,7 +795,7 @@ def cached_rows(team):
 
 
 def cached_box(url):
-    """The newest copy of a box score page that the Mac or Scott's Chrome read. A final counts at any age. A score in
+    """Return the newest copy of a box score page that the Mac or Scott's Chrome read. A final counts at any age. A score in
     progress counts only while it is fresh. A read of Presto's live view is never complete, so a final comes before a
     newer score in progress."""
     def usable(entry, live):
@@ -832,7 +835,7 @@ SB_EVENTS = re.compile(r"statbroadcast\.com/events/[^?#]*\?(?:[^#]*&)?gid=\w+", 
 
 def sb_followed(link, day):
     """The StatBroadcast game page that the extension found on the events page `link` for the game on `day`, or
-    None. Concordia (MN) links its events page (?gid=ccmm), which lists every sport; Hamline at Concordia on
+    None. Concordia (MN) links its events page (?gid=ccmm), which lists every sport. Hamline at Concordia on
     2026-12-12 was broadcast 685260. tools/chrome_receiver.py records the link under "follow"."""
     if not SB_EVENTS.search(link or ""):
         return None
@@ -865,7 +868,7 @@ def statbroadcast_box(title, text):
     if not m:
         return None
     lines = [ln for ln in (text or "").splitlines() if SB_TEAMS.match(ln)]
-    # The page shows the line twice, once in capitals. The mixed-case copy keeps the school's own spelling.
+    # StatBroadcast prints the line twice, once in capitals. The mixed-case copy keeps the school's own spelling.
     names = SB_TEAMS.match(next((ln for ln in lines if not ln.isupper()), lines[0] if lines else "")) if lines else None
     visitor, home = (names.group(1), names.group(2)) if names else (m.group(1), m.group(3))
     status = sb_status(m.group(5))
@@ -1074,8 +1077,10 @@ def site_of(url):
 
 
 def plain_name(raw):
-    """'#12 The College of New Jersey (Exhibition)' -> 'College of New Jersey': the marks go, "University" and
-    "College" stay."""
+    """'#12 The College of New Jersey (Exhibition)' -> 'College of New Jersey'.
+
+    The function drops text in parentheses, a rank number, a leading "vs" or "at", and a leading "The".
+    "University" and "College" stay."""
     name = re.sub(r"\([^)]*\)|#\d+|\bNo\. \d+\b", " ", raw or "")
     name = re.sub(r"^\s*(?:vs\.?|at)\s+", "", name, flags=re.I)
     name = re.sub(r"^\s*The\s+", "", name.strip())
@@ -1410,8 +1415,8 @@ def find_sibling(game, day):
     """The host's other feed, an alternative feed the pages gave, or a school's own wbball feed, that shows this game
     today, or None. Reads each candidate's game.json (about 4 KB).
 
-    The own feed covers a schedule link to an old folder. TCNJ's page linked sidearmstats/wbb, which still held a
-    2021 game, while the crew ran Montclair St. at TCNJ on wbball (2026-12-12)."""
+    The own feed covers a schedule link to an old folder. TCNJ's page linked sidearmstats/wbb, which still showed
+    a 2021 game. The crew ran Montclair St. at TCNJ on wbball (2026-12-12)."""
     global _SCHOOLS
     if _SCHOOLS is None:
         _SCHOOLS = load_schools()
@@ -1588,8 +1593,8 @@ def hub_teams(h, sites, keys, others=frozenset(), by_name=True):
 
 
 def hub_name(raw):
-    """A hub team name for matching: exhibition marks and "University" or "College" go, a state qualifier stays,
-    so "Bethel University (Ind.)" stays apart from Bethel in Minnesota."""
+    """Return a hub team name for matching. The function drops an "(exhibition)" note and "University" or "College". A state
+    qualifier stays, so "Bethel University (Ind.)" stays apart from Bethel in Minnesota."""
     name = re.sub(r"\((?:exhibition|exh?\.?)\)", "", raw or "", flags=re.I)
     return " ".join(re.sub(r"\b(?:University|College)\b", "", name).split())
 
@@ -1634,10 +1639,10 @@ def espn_confirmed(g, day, schools, pages):
 def listed_games(day, hub, espn, schools, members, ranks, taken, blocked):
     """Games against Division I and II teams that no D3 schedule page gave. D3 pages often omit an exhibition at a
     Division I school (Spalding at Bellarmine). So games come from the hub, with the D3 team found by its site
-    only. They come from ESPN only for a team in `blocked`, whose page could not be read. Those are marked "espn"
-    for collect() to check against the host's page.
+    only. They come from ESPN only for a team in `blocked`, whose page could not be read. Those games get the source
+    "espn", and collect() checks them against the host's page.
 
-    `taken` holds the D3 teams that already have a game that day. Like other_games(), it returns the games and host
+    `taken` is the set of D3 teams that already have a game that day. Like other_games(), it returns the games and host
     entries for opponents outside schools.csv.
     """
     sites, keys, games, hosts = team_sites(schools), d3_keys(schools), [], {}
@@ -1697,12 +1702,13 @@ def game_score(s):
             + s["stl"] + 0.7 * s["ast"] + 0.7 * s["blk"] - 0.4 * s["pf"] - s["to"])
 
 
-TOP_N = 15  # the page shows the 15 best game scores of the night; one team can supply all 15
+TOP_N = 15  # the page shows the 15 best game scores of the night. One team can supply all 15
 
 
 def line_name(line):
-    """Return 'First Last' for one player's name. Feeds give first and last, 'LAST,FIRST', or 'Last, First'. All-caps words
-    soften.
+    """Return 'First Last' for one player's name. Feeds give first and last, 'LAST,FIRST', or 'Last, First'.
+
+    An all-caps word becomes capitalized: 'SMITH' becomes 'Smith'.
     """
     if line.get("first") and line.get("last"):
         name = f'{line["first"]} {line["last"]}'
@@ -1843,8 +1849,10 @@ def sum_totals(rows):
 
 
 def hope_section(day, games):
-    """The Hope comparison for a slate game on `day`: summed totals for 2025-26, 2026-27 before `day`, and both, plus
-    this game's totals once its box score is posted."""
+    """Return the Hope comparison for a slate game on `day`.
+
+    It returns summed totals for 2025-26, for 2026-27 before `day`, and for both. It also returns this game's totals once
+    its box score is posted."""
     groups = {
         "2025-26": [g for g in games if g["season"] == "2025-26"],
         "2026-27": [g for g in games if g["season"] == "2026-27" and g["date"] < day.isoformat()],
@@ -1962,7 +1970,7 @@ def presto_live_box(page):
     the score. A fetched copy goes through pt3_source() instead. The status takes the box score's form ("05:30 Q2").
 
     The box has no player lines and is never complete. The final comes from the live update JSON or the box score
-    layout. None when the page has no scoreboard with two scores."""
+    layout. None when the rendered view shows no scoreboard with two scores."""
     soup = BeautifulSoup(page, "html.parser")
     board = soup.select_one(".pt-match-scoreboard")
     names = [soup.select_one(f".{side}-team-name") for side in ("visitor", "home")]
@@ -1989,7 +1997,7 @@ def presto_box_date(url):
 
 
 def espn_lines(summary):
-    """{'H'|'V': [...]} from an ESPN summary. Each team's statistics list names its columns (MIN, PTS, FG as
+    """{'H'|'V': [...]} from an ESPN summary. Each team's statistics list names its columns (`MIN`, `PTS`, `FG` as
     "made-attempted", and so on). The header says which team is home."""
     side = {c["team"]["id"]: "H" if c["homeAway"] == "home" else "V" for c in summary["header"]["competitions"][0]["competitors"]}
     out = {}
@@ -2056,7 +2064,8 @@ def feed_date_matches(feed_date, day):
 
 def sidearm_date_matches(feed_date, day):
     """True when a Sidearm feed's date is `day`, or has the right month and day with a wrong year. The CMS crew set
-    11/27/1926 for SUNY Canton vs Pomona-Pitzer (2026-11-27). The callers also check the teams, as the page does."""
+    11/27/1926 for SUNY Canton vs Pomona-Pitzer (2026-11-27). The callers also check the teams. LIVE_JS checks
+    them in the browser too."""
     if feed_date_matches(feed_date, day):
         return True
     m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/\d{4}", feed_date or "")
@@ -2121,7 +2130,7 @@ def tip_time(r, day):
 
 
 def box_result(game, home_score, away_score, sides, lines):
-    """The stored final, oriented to the schedule's home and away. It holds the score, the newcomer lines, and each team's 15
+    """The stored final, oriented to the schedule's home and away. It has the score, the newcomer lines, and each team's 15
     best lines.
     """
     # The feed's home side follows the stat crew, and so do its labels. Flip when the evidence says so.
@@ -2193,7 +2202,7 @@ PT3_STATS = {"fgm": "fgm", "fga": "fga", "ftm": "ftm", "fta": "fta", "min": "min
 
 def pt3_source(page, url):
     """The live update URL a new-template Presto box score page loads its numbers from, or None. The page itself
-    holds empty tables and a `conf` block with the event hash (SUNY Delhi, Curry, Eureka, 2026-11-08). The JSON
+    has empty tables and a `conf` block with the event hash (SUNY Delhi, Curry, Eureka, 2026-11-08). The JSON
     is on the school's own site at /action/sports/liveupdate?e=<event>&h=<hash>.
     """
     h, e = PT3_HASH.search(page or ""), PT3_ENTRY.search(page or "")
@@ -2340,7 +2349,7 @@ def refresh_feed(game, pages, links=None):
         if not url or url == old:
             continue
         # A host's stats page replaces a team's own page. SUNY Canton's page linked the host's page for its game
-        # against Pomona-Pitzer at Claremont-Mudd-Scripps after the last full run, and the card kept
+        # against Pomona-Pitzer at Claremont-Mudd-Scripps after the last full run. The card still used
         # Pomona-Pitzer's idle feed (2026-11-27).
         host_over_own = site_of(old) in own and site_of(url) not in own
         if not old or not game.get("feed") or site_of(url) == site_of(old) or host_over_own:
@@ -2395,9 +2404,9 @@ def off_status(r):
 
 
 def game_off_status(home_row, away_row):
-    """The game's off status from both schedule rows. When one page says Postponed and the other says Canceled,
-    the game shows Postponed (Centenary (NJ) at Franklin & Marshall, 2026-12-04: F&M's page said Canceled, while
-    Centenary's page and F&M's own story said postponed)."""
+    """Return the game's off status, read from the home and away schedule rows. When one page says Postponed and the other says Canceled,
+    the game shows Postponed. For Centenary (NJ) at Franklin & Marshall on 2026-12-04, F&M's page said Canceled.
+    Centenary's page and F&M's own story said postponed."""
     states = {off_status(home_row), off_status(away_row)} - {None}
     return "Postponed" if "Postponed" in states else "Canceled" if states else None
 
@@ -2461,8 +2470,8 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
             feed, link = live_feed(home_link), home_link
         if not feed and hub_link and hub_home:
             feed, link = live_feed(hub_link), link or hub_link
-        # A home page that links StatBroadcast says the crew is not on Sidearm tonight. The house feed then holds an
-        # older game. For Texas Lutheran at Millsaps (2026-11-20), Millsaps's feed held its 2026-02-21 game against
+        # A home page that links StatBroadcast says the crew is not on Sidearm tonight. The house feed then shows an
+        # older game. For Texas Lutheran at Millsaps (2026-11-20), Millsaps's feed showed its 2026-02-21 game against
         # Oglethorpe. So the house feed is kept only as an alternative.
         if not feed and not g["neutral"] and not STATBROADCAST.search(home_link or ""):
             feed = house_feed(schools.get(g["home"]))
@@ -2512,10 +2521,11 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
             "top_lines": old.get("top_lines", []), "sat": old.get("sat", []), "box_read": old.get("box_read", False),
             "newcomers_home": newcomers.get(g["home"], []), "newcomers_away": newcomers.get(g["away"], []),
             "regulars_home": regulars.get(g["home"], []), "regulars_away": regulars.get(g["away"], []),
-            # Every name sources use and the full roster, so a feed showing another game can be told apart.
+            # The names the sources use for each team, and its full roster. LIVE_JS uses them to detect a feed that
+            # shows another game.
             "home_names": names.get(g["home"], [g["home"]]), "away_names": names.get(g["away"], [g["away"]]),
             "home_roster": rosters.get(g["home"], []), "away_roster": rosters.get(g["away"], []),
-            # Each roster with its class year, for the class beside a box line.
+            # Both rosters with class years. The page shows the class beside a box line.
             "home_classes": classes.get(g["home"], []), "away_classes": classes.get(g["away"], []),
         }
         if off or (entry["final"] and not final_can_exist(entry)):
@@ -2664,9 +2674,9 @@ def restamp_defense(defense, written):
 def stamp_records(games):
     """Write each team's Division III wins and losses before the slate's date into every stored slate.
 
-    The records come from the finals in gameLeverages.json, which holds only games between two Division
-    III teams: the games NPI counts. A game gets ``home_wl`` and ``away_wl`` as [wins, losses], or None
-    for a team with no final before that date. A slate is rewritten only when a record changes.
+    The records come from the finals in gameLeverages.json, which lists only games between two Division
+    III teams: the games NPI counts. A game gets ``home_wl`` and ``away_wl`` as [wins, losses]. The value is
+    None for a team with no final before that date. A slate is rewritten only when a record changes.
     """
     finals = sorted((g["date"], g["home"], g["away"], g["final"]) for g in games if g.get("final"))
     for path in sorted(SLATES.glob("*.json")):
@@ -2700,8 +2710,8 @@ def read_json(path, default=None):
 
 
 def next_games(pages, today, resolve, previous=None):
-    """{team: {'date', 'opponent', 'site'}} from each schedule page: the first row on or after `today` with no
-    result and no exhibition. The opponent is the D3 team the row names, else the name as the page writes it. A
+    """{team: {'date', 'opponent', 'site'}} from each schedule page: the first row on or after `today` that has
+    no result and is not an exhibition. The opponent is the D3 team the row names, else the name as the page writes it. A
     team whose page failed this run keeps its entry from `previous`. The short-handed list shows these."""
     out = {}
     for team, rows in pages.items():
@@ -2800,7 +2810,7 @@ def collect(previous):
     out["next_games"] = next_games(pages, today, resolve, previous.get("next_games"))
     out["notes"] = []
     placed = place_games(games, window, pages, resolve, out["notes"])
-    hope = None  # Hope's box score totals, read once when the window holds a Hope game
+    hope = None  # Hope's box score totals, read once when the window has a Hope game
     for d in window:
         hub = listing("Sidearm hub", hub_games, d)
         known = placed[d]

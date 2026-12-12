@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Render docs/index.html from site.json, data/data.json, and data/slates/*.json.
+"""Render `docs/index.html` from `site.json`, `data/data.json`, and `data/slates/*.json`.
 
-Project-specific code lives in the section renderers near the bottom
-(`sections()`) and in LIVE_JS. Everything above them is shared page furniture:
-tokens, theme and time zone controls, tables, twisties, footer.
+Project-specific code is in the section renderers near the bottom
+(`sections()`) and in LIVE_JS. The code above them builds the generic page
+parts. These are the design tokens, the theme and time zone controls, the
+tables, the twisties, and the footer.
 
 The page embeds the default night's slate and fetches other nights from
-docs/slates/. LIVE_JS reads each game's live stats feed in the browser at a
-pace set by the game's interest score (see PLAN.md and README.md).
+docs/slates/. In the browser, LIVE_JS reads each game's live stats feed. The
+game's interest score sets how often (see PLAN.md and README.md).
 """
 import csv
 import html
@@ -53,9 +54,9 @@ STAR_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
             'stroke-linejoin="round" vector-effect="non-scaling-stroke" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>')
 
 
-# Card symbols: Lucide icons (ISC license, lucide-static 0.468.0) except "quiet", inline SVG so each one sits at the size and
-# height the CSS sets on every platform. Emoji fonts differ: Android's Noto Color Emoji drew the TV half a pixel
-# below the text (2026-12-10). "live" is a filled dot in --live.
+# Card symbols: Lucide icons (ISC license, lucide-static 0.468.0), except "quiet". Each one is inline SVG, so it
+# renders at the size and height the CSS sets on every platform. Emoji fonts differ: Android's Noto Color Emoji drew
+# the TV half a pixel below the text (2026-12-10). "live" is a dot in the --live color.
 ICONS = {
     "live": '<circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/>',
     "upset": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>",
@@ -71,13 +72,13 @@ ICONS = {
 
 
 def icon(name):
-    """The inline SVG for a card symbol. CSS (.ic) sizes it to the text and centers it on the capitals."""
+    """Return the inline SVG for a card symbol. CSS (.ic) sizes it to the text and centers it on the capitals."""
     return ('<svg class="ic ic-' + name + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
             ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS[name] + '</svg>')
 
 
 def chevron(path):
-    """A line chevron for a round step button. CSS sizes it to 55% of the circle."""
+    """Return a line chevron for a round step button. CSS sizes it to 55% of the circle."""
     return ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + path +
             '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"'
             ' stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>')
@@ -222,7 +223,7 @@ dl.terms{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:var(--s2
 JS = r"""
 (function(){
 const root=document.documentElement,KEY='SITE_KEY';
-// Theme: the viewer's choice wins; otherwise follow the device. Dark Reader is locked out in <head>.
+// Theme: the viewer's choice wins. With no choice, the page follows the device. Dark Reader is locked out in <head>.
 const savedTheme=(()=>{try{return localStorage.getItem(KEY+'-theme')}catch(e){return null}})();
 if(savedTheme==='dark'||savedTheme==='light')root.setAttribute('data-theme',savedTheme);
 function isDark(){const t=root.getAttribute('data-theme');return t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches)}
@@ -250,7 +251,7 @@ renderTimes();
 // Countdowns: any element with data-until.
 function tick(){const now=Date.now();document.querySelectorAll('[data-until]').forEach(el=>{const ms=new Date(el.dataset.until)-now;if(ms<=0){el.textContent='';return}const m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor((m%1440)/60),mm=m%60;el.textContent='in '+(d?d+'d ':'')+(d||h?h+'h ':'')+(d?'':mm+'m');});}
 tick();setInterval(tick,60000);
-// Sortable tables: click a header to sort by that column; click again to reverse.
+// Sortable tables: click a header to sort by that column. Click it again to reverse the order.
 function cellKey(td){const raw=td.dataset.sort!==undefined?td.dataset.sort:td.textContent.trim();const n=parseFloat(raw.replace(/[,%#$]/g,''));return isNaN(n)||!/^[-+#$]?[\d.,]+%?$/.test(raw.replace(/\s/g,''))?raw.toLowerCase():n;}
 function bindSort(t){
   if(t.dataset.sortBound)return;t.dataset.sortBound='1';
@@ -311,7 +312,7 @@ def head():
 
 def footer():
     # The update line follows the approved format "Updated November 12, 2026, 7:14 AM ET". It reports when the
-    # data was fetched, because that is the age of what the reader sees; the build time adds nothing for a reader.
+    # data was fetched. That time is the age of what the reader sees. The build time means nothing to a reader.
     # HOME_TZ is America/New_York (site.json), so the zone is written as ET.
     fetched = stamp(DATA["fetched_at"])
     credit = SITE.get("footer_credit", "")
@@ -325,7 +326,7 @@ def footer():
 # ---------------------------------------------------------------------------
 
 def default_night(dates):
-    """Tonight in Eastern time when it has games; otherwise the next night with games, else the last one.
+    """Return tonight in Eastern time when it has games. Otherwise return the next night with games, else the last one.
 
     This only picks which slate the page embeds. The browser makes the same choice from the device clock on
     every load, so a page built yesterday still opens on tonight.
@@ -374,8 +375,8 @@ def roster_player(team, name, rosters):
 
 
 def fill_classes(slate, rosters):
-    """Give every stored line in a slate its roster name and class year, and every game its rosters with classes,
-    when the fetcher stored them without (slates built before 2026-11-11). The page reads both from the line."""
+    """Give every stored line in a slate its roster name and class year. Give every game its rosters with classes.
+    Slates built before 2026-11-11 do not have them. The page reads both from the line."""
     for g in slate.get("games", []):
         for key in ("home", "away"):
             if not g.get(f"{key}_classes"):
@@ -388,9 +389,11 @@ def fill_classes(slate, rosters):
 
 
 def season_lines():
-    """The SEASON_N best stored box lines of the season by adjusted game score, three ways: every player ("top"),
-    newcomers ("nc"), and freshmen ("fr"). Reads only the lines each slate already stores (at most 15 per team per
-    game) and keeps a running cut at the fifteenth score, so a line below it costs one comparison."""
+    """Return the SEASON_N best stored box lines of the season by adjusted game score, in three lists.
+
+    "top" lists every player, "nc" lists newcomers, and "fr" lists freshmen. The function reads only the lines each slate
+    already stores (at most 15 per team per game). It keeps a running cut at the fifteenth score, so a line below
+    the cut costs one comparison."""
     lists = {"top": [], "nc": [], "fr": []}
 
     def offer(key, x):
@@ -421,14 +424,16 @@ def season_lines():
 
 
 def reason_text(reason):
-    """The newcomer reason as a reader sees it. The newcomer source says "Freshman"; prose uses "First-year"
-    (TERMINOLOGY.md formats). LIVE_JS has the same mapping in reasonText()."""
+    """Return the newcomer reason as a reader sees it. The newcomer source says "Freshman". Prose uses
+    "First-year" (TERMINOLOGY.md formats). LIVE_JS has the same mapping in reasonText()."""
     return "First-year" if reason == "Freshman" else reason
 
 
 def line_row(x, repeats=None):
-    """One row of a season list, in the shape LIVE_JS draws for the nightly lists (td.m is the phone layout's one-line stats).
-    repeats counts each (team, name) in the list; a player with more than one line shows the count beside her name."""
+    """Return one row of a season list in the shape LIVE_JS draws for the nightly lists.
+
+    td.m is the one-line stats cell of the phone layout. `repeats` counts each (team, name) in the list. A player
+    with more than one line shows the count beside her name."""
     l, g, cls = x["line"], x["game"], x.get("class") or ""
     when = datetime.fromisoformat(x["date"]).strftime("%b %-d")
     times = (repeats or {}).get((x["team"], x["name"]), 1)
@@ -466,8 +471,9 @@ SHORT_FLOOR = 5  # a team side with fewer played lines lost its lines in the box
 
 def hand_reports(today=None):
     """{team: [{'date', 'note', 'url'}]} from short_handed in data/extra_games.json, the entries dated in the last
-    SHORT_DAYS days. A school story is the only source for some teams: Lakeland postponed Elmhurst on 2026-11-24
-    because it might not have enough players, after one off game and 9 or more players in every box score."""
+    SHORT_DAYS days. For some teams a school story is the only source. Lakeland postponed Elmhurst on 2026-11-24
+    because Lakeland might not have enough players. At that time Lakeland had one off game and 9 or more players
+    in every box score."""
     today = today or datetime.now(ZoneInfo("America/New_York")).date()
     path = BASE / "data" / "extra_games.json"
     out = {}
@@ -478,9 +484,13 @@ def hand_reports(today=None):
 
 
 def short_handed(today=None, slates=None, teams=None, reports=None):
-    """Teams with SHORT_OFF or more postponed or canceled games in the last SHORT_DAYS days, or SHORT_PLAYERS
-    or fewer players with minutes in either of their last two box scores, or a school story in `reports`. Centenary (NJ), 2026-12-12: four games
-    off since November 21, and 6 players in each of its last two games. The players come from the stored lines
+    """Return the short-handed teams. A team is on the list when it has one of these:
+
+    - SHORT_OFF or more postponed or canceled games in the last SHORT_DAYS days.
+    - SHORT_PLAYERS or fewer players with minutes in either of its last two box scores.
+    - `reports` has a school story about it.
+
+    Centenary (NJ) on 2026-12-12 had four games off since November 21, and 6 players in each of its last two games. The players come from the stored lines
     (top_lines keeps up to 15 played lines a team). An off game counts for both teams.
     Returns rows sorted by off games, then by fewest players in the last game."""
     today = today or datetime.now(ZoneInfo("America/New_York")).date()
@@ -568,7 +578,7 @@ def sections():
                '<button type="button" class="mine" id="mine" aria-pressed="false" aria-label="Show only My Watchlist">' + STAR_SVG + '<span>My Watchlist</span></button>'
                '<button type="button" class="flt" id="ripplef" aria-pressed="false" aria-label="Show only ripple games">' + icon("ripple") + '<span>Ripple</span></button></div>')
     def rank_bar(list_id):
-        # Both lists share one rank cut; the two button rows stay in step.
+        # Both lists share one rank cut, so the two button rows stay in step.
         buttons = "".join(f'<button type="button" class="cut" data-cut="{n}">{label}</button>'
                           for n, label in ((0, "All teams"), (200, "Top 200"), (100, "Top 100")))
         return (f'<div class="sortbar ctl"><span class="seglabel caption" id="lbl-cut-{list_id}">Teams</span>'
@@ -778,12 +788,12 @@ const BOOT=JSON.parse(document.getElementById('boot').textContent);
 const KEY='SITE_KEY';
 const BUDGET_PER_MIN=40;           // feed reads per minute for the whole page
 const GAME_MS=2*3600000;           // tipoff to expected final
-// The card symbols from ICONS in build_site.py; icon() there writes the same markup.
+// The card symbols from ICONS in build_site.py. icon() there writes the same markup.
 const ICONS=ICONS_JSON;
 function icon(n){return '<svg class="ic ic-'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+ICONS[n]+'</svg>';}
 // NCAA women's basketball halftime is 15 minutes (NCAA Women's Basketball Playing Rules History, 2015-16 entry, in
-// force through 2026-27). Feed plays carry no wall-clock time, so halftime starts at the first read that shows it,
-// when this browser read the period before it running within HALF_SEEN_MS. Near the end of that period and at the
+// force through 2026-27). Feed plays have no wall-clock time. So halftime starts at the first read that shows it.
+// That read must come within HALF_SEEN_MS of a read with the clock running in the period before halftime. Near the end of that period and at the
 // end of halftime, checks come every HALF_POLL_MS.
 const HALF_MS=15*60000,HALF_SEEN_MS=3*60000,HALF_POLL_MS=30000,HALF_NEAR_SEC=120;
 const SD=11;                       // points, full-game spread of the final margin
@@ -805,19 +815,20 @@ const tokens=[];                   // timestamps of recent feed reads, for the b
 
 // ---------- model
 function phi(z){const t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2);const p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p;}
-// Home team's chance to win. lead is home minus away; progress is the share of regulation played.
-// The chance the leader holds on from the score and clock alone, with no pregame line. "Decided" needs both the
-// model (line and score) under 2% and this under SCORE_DECIDED: Haverford trailed #2 NYU by one after a quarter
-// (2026-11-08) and the line alone said 99%.
+// scoreWp() is the home team's chance to win from the score and clock alone, with no pregame line. `lead` is home
+// minus away. `progress` is the share of regulation played. "Decided" needs the model (line and score) under 2% and
+// scoreWp() under SCORE_DECIDED. Haverford trailed #2 NYU by one after a quarter (2026-11-08), and the line alone
+// said 99%.
 const SCORE_DECIDED=0.2;
 function scoreWp(lead,progress){
   const left=Math.max(0,1-progress);
   if(left<=0)return lead>0?1:lead<0?0:0.5;
   return phi(lead/(SD*Math.sqrt(left)));
 }
-// Live win probability. The pregame line is a prior on the true margin worth one game of evidence (LINE_SD), and the
-// score so far is `progress` of a game of evidence, so a quarter played at even terms pulls a 35-point line toward
-// the scoreboard (#2 NYU led Haverford by one after a quarter, 2026-11-08: 99.8% as a certain line, 97% here).
+// Live win probability. The pregame line is a prior on the true margin, worth one game of evidence (LINE_SD). The
+// score so far is worth `progress` of a game of evidence. So a quarter played at even terms pulls a 35-point line
+// toward the scoreboard. #2 NYU led Haverford by one after a quarter (2026-11-08). A certain line gave 99.8%. This
+// model gives 97%.
 const LINE_SD=SD;
 function winProb(g,lead,progress){
   const left=Math.max(0,1-progress);
@@ -826,10 +837,10 @@ function winProb(g,lead,progress){
   const margin=(g.pregame_margin/(LINE_SD*LINE_SD)+lead/(SD*SD))/precision;
   return phi((lead+margin*left)/Math.sqrt(SD*SD*left+left*left/precision));
 }
-// Team quality: a team outside Division III has no season rank; it counts as an average team. The better team counts
-// more. The curve is cubic, so a rank near the top counts far more than one in the middle: 13th against 39th is a
-// gap of 0.17, 213th against 239th a gap of 0.04. On a linear scale Concordia (MN) at Wartburg (22 at 13, leverage
-// 23) ranked below RIT at Rochester (39 at 54) on 2026-11-07 because the second game was a little closer.
+// Team quality: a team outside Division III has no season rank, so it counts as an average team. The better team
+// counts more. The curve is cubic, so a rank near the top counts far more than one in the middle. 13th against 39th
+// is a gap of 0.17, while 213th against 239th is a gap of 0.04. On a linear scale, Concordia (MN) at Wartburg (22 at 13,
+// leverage 23) ranked below RIT at Rochester (39 at 54) on 2026-11-07. The second game was a little closer.
 function teamQuality(r){return r?Math.pow(1-(r-1)/409,3):0.125;}
 function quality(g){const q1=teamQuality(g.home_rank),q2=teamQuality(g.away_rank);return 0.6*Math.max(q1,q2)+0.4*Math.min(q1,q2);}
 function stakes(g){return 1-Math.exp(-(Math.abs(g.home_lev)+Math.abs(g.away_lev))/12);}
@@ -840,10 +851,10 @@ function dogSurprise(g,score){
   const z=Math.max(0,(dogMargin+Math.abs(g.pregame_margin))/SD);
   return (1-Math.exp(-z))*(dogMargin>0?1:0.6);
 }
-// A finished game: team quality, the upset or near upset, how close it ended, and leverage. Tournament chances
-// scale it down only halfway, so a good game between two long shots still ranks above a blowout. The upset and
-// closeness terms scale with team quality: a one-point upset of #86 by #208 (Albright over Rutgers-Camden,
-// 2026-11-07) scored 53, level with a top-ten game, and now scores 38.
+// A finished game scores on team quality, the upset or near upset, how close it ended, and leverage. A game
+// between two long shots keeps at least half its score, so a good one still ranks above a blowout. The upset and
+// closeness terms grow with team quality. Albright, ranked 208th, beat 86th-ranked Rutgers-Camden by one point on
+// 2026-11-07. That game scored 53, level with a top-ten game. It now scores 38.
 const QUALITY_GATE=0.35;
 function finalInterest(g,st){
   const T=Math.max(g.home_tourn,g.away_tourn),S=T/(T+0.01),Q=quality(g);
@@ -859,29 +870,28 @@ function interest(g,st){
   const P=st.progress||0,wp=st.wp;
   const C=1-Math.abs(2*wp-1);
   const homeDog=g.pregame_wp<0.5;
-  // A game against a Division I or II team has no pregame model, so it has no upset term.
+  // A game against a Division I or II team has no pregame model. It also gets no upset term.
   const U=g.division||g.modeled===false?0:Math.max(0,homeDog?wp-g.pregame_wp:(1-wp)-(1-g.pregame_wp));
   // Rank and leverage fade as the result becomes certain: at the final whistle of a blowout they count for little.
   const settled=1-P*(1-Math.sqrt(C));
-  // A close game counts by the quality of the two teams, and an upset by the quality of the team being upset:
-  // #327 Curry leading #254 Elmira by 14 in the third quarter scored 9, above every decided game between ranked
-  // teams (2026-11-08), because the upset term alone carried it.
+  // A close game counts by the quality of the two teams. An upset counts by the quality of the team being upset.
+  // #327 Curry led #254 Elmira by 14 in the third quarter on 2026-11-08. The upset term alone gave that game a score
+  // of 9. That score was above every decided game between ranked teams.
   const favorite=teamQuality(homeDog?g.away_rank:g.home_rank);
-  // Quality carries most of the score, so a game between two top teams reads high before tipoff whatever the
-  // leverage: #5 UW-Oshkosh vs #12 Wartburg scored 49 on 2026-11-13 with leverage 2.8 (quality 0.30, leverage 0.25,
-  // closeness 0.20 before tipoff), and scores 84 now. Leverage is small for every team in November.
+  // Quality is most of the score. So a game between two top teams scores high before tipoff, whatever the leverage.
+  // On 2026-11-13, #5 UW-Oshkosh vs #12 Wartburg scored 49 (quality 0.30, leverage 0.25, closeness 0.20 before
+  // tipoff). Its leverage was 2.8. It scores 84 now. Leverage is small for every team in November.
   const base=Math.min(100,100*S*((0.60*Q+0.10*L)*settled+(0.30+0.10*P)*C*Q+0.25*U*favorite));
-  // The finish: a game within reach late moves toward 100, so it outranks a good game that has just tipped off.
-  // "Within reach" reads the margin against the time left, with no pregame line: the line made #159 Bethany Lutheran,
-  // down 2 to #30 St. Mary's (MN) with 3:07 left, a 23% chance and the game scored 40 (2026-11-18). The lift grows
-  // with the square of the share played and with team quality, in full once quality reaches 0.5, so a blowout or a
-  // game between two low-ranked teams gains almost nothing in the fourth quarter.
+  // The finish: a game within reach late moves toward 100, so it outranks a good game that tipped off minutes ago.
+  // "Within reach" compares the margin to the time left, with no pregame line. With the line, #159 Bethany Lutheran,
+  // down 2 to #30 St. Mary's (MN) with 3:07 left, had a 23% chance, and the game scored 40 (2026-11-18). The lift
+  // grows with the square of the share played and with team quality, in full once quality reaches 0.5. So a blowout, or a game between two low-ranked teams, gains almost nothing in the fourth quarter.
   const lead=st.score?st.score[0]-st.score[1]:null,left=Math.max(0.02,1-P);
   const reach=lead==null?C:Math.exp(-Math.pow(lead/(SD*Math.sqrt(left)),2)/4);
   return base+(100-base)*P*P*reach*Math.min(1,2*Q)*S;
 }
-// Minutes to wait before the next check: 60^((1 - I/100)^WAIT_CURVE), so 1 at interest 100 and 60 at interest 0,
-// stretched by the leader's margin, (0.5/p)^MARGIN_STRETCH with p the trailing team's chance.
+// Minutes to wait before the next check: 60^((1 - I/100)^WAIT_CURVE). That is 1 at interest 100 and 60 at
+// interest 0. The leader's margin stretches the wait by (0.5/p)^MARGIN_STRETCH, where p is the trailing team's chance.
 const WAIT_CURVE=2,MARGIN_STRETCH=0.35;
 function waitMs(g,st){
   const base=Math.pow(60,Math.pow(1-st.interest/100,WAIT_CURVE));
@@ -889,18 +899,18 @@ function waitMs(g,st){
   return base*Math.pow(0.5/p,MARGIN_STRETCH)*60000;
 }
 function tipMs(g){return g.tip?new Date(g.tip).getTime():null;}
-// A feed that has not shown tonight's game this long after tipoff is not covering it: the crew posts elsewhere
+// A feed that does not show tonight's game this long after tipoff is not covering it. The crew posts elsewhere
 // or not at all. Checks stop there.
 const GIVE_UP_MS=45*60000,RETRY_MS=10*60000,EARLY_RETRY_MS=5*60000,LAST_LOOK_MS=4*3600000,FINAL_EARLIEST_MS=45*60000;
 const SIBLING_FEEDS=2;
 // A win by a team given more than this before tipoff is no upset. Scott set 42% on 2026-11-20, so Colby's win over
 // Keene St. at 40.2% counts and Bates over Babson at 46.6% does not.
 const UPSET_MAX_DOG=0.42;
-// A game with a pregame line: the Stat Lab's games. One the schedule pages added sits at 50% with no line.
+// A game with a pregame line is one of the Stat Lab's games. A game the schedule pages added has no line and stays at 50%.
 function modeled(g){return !g.division&&g.modeled!==false;}
 function dogChance(g){return Math.min(g.pregame_wp,1-g.pregame_wp);}
-// A tournament host runs its own game on wbball and the other game on wbball2 (Hope, 2026-11-07), and the schools'
-// pages can link either folder until the crews settle which game is on which. When a Sidearm feed shows another
+// A tournament host runs its own game on wbball and the other game on wbball2 (Hope, 2026-11-07). Until the crews
+// settle which game is on which, the schools' pages can link either folder. When a Sidearm feed shows another
 // game after tipoff, the host's other feeds get a look.
 function siblingFeeds(f){
   const m=f&&f.type==='sidearm'?/^(https:\/\/sidearmstats\.com\/[^/]+\/)([a-z]+?)(\d*)\/game\.json$/.exec(f.url):null;
@@ -908,44 +918,45 @@ function siblingFeeds(f){
   const folders=[m[2]];for(let n=2;n<=SIBLING_FEEDS+1;n++)folders.push(m[2]+n);
   return folders.filter(x=>x!==m[2]+m[3]).map(x=>({type:'sidearm',url:m[1]+x+'/game.json'}));
 }
-// Feeds to try when the main feed has not shown the game after tipoff: the host's other courts, then the other
-// feeds the schedule pages gave (a school's own idle feed sat first for Christopher Newport at Susquehanna, 2026-11-07).
+// Feeds to try when the main feed does not show the game after tipoff. First come the host's other courts, then the
+// other feeds the schedule pages gave. For Christopher Newport at Susquehanna (2026-11-07), a school's own idle feed
+// was first in the list.
 function probeFeeds(g){
   const out=siblingFeeds(g.feed).map(f=>({feed:f,link:siblingLink(g.link,f)}));
   (g.alt_feeds||[]).forEach(a=>{if(a.feed&&a.feed.url!==(g.feed||{}).url&&!out.some(o=>o.feed.url===a.feed.url))out.push({feed:a.feed,link:a.link||g.link});});
-  // Last, the same school's wbball feed. TCNJ's page linked sidearmstats/wbb, which held a 2021 game, while the crew ran
+  // Last, the same school's wbball feed. TCNJ's page linked sidearmstats/wbb, which showed a 2021 game. The crew ran
   // Montclair St. at TCNJ on wbball (2026-12-12). find_sibling() in fetch_data.py tries the same feed.
   const m=g.feed&&g.feed.type==='sidearm'?/^(https:\/\/sidearmstats\.com\/[^/]+\/)([a-z]+\d*)\/game\.json$/.exec(g.feed.url):null;
   if(m&&m[2]!=='wbball'){const f={type:'sidearm',url:m[1]+'wbball/game.json'};if(!out.some(o=>o.feed.url===f.url))out.push({feed:f,link:siblingLink(g.link,f)});}
   return out;
 }
 function siblingLink(link,f){const m=/\/([a-z]+?\d*)\/game\.json$/.exec(f.url);return link&&m?link.replace(/\/sidearmstats\/[a-z]+?\d*\//,'/sidearmstats/'+m[1]+'/'):link;}
-// No game ends within 45 minutes of tipoff, so a final before that (in the slate, in this browser's memory, or on a
-// feed showing the host's earlier game) is not this game's.
+// No game ends within 45 minutes of tipoff, so a final before that is not this game's. Such a final can come from
+// the slate, from this browser's memory, or from a feed that shows the host's earlier game.
 function canBeFinal(g){const t=tipMs(g);return t?Date.now()>=t+FINAL_EARLIEST_MS:g.date<=todayET();}
-// A StatBroadcast page cannot be read (Cloudflare blocks scripted requests, the data calls need per-session tokens),
-// so a game whose stats link goes there says so from the start instead of waiting 45 minutes to say "no live stats"
-// (McMurry at Trinity (TX), 2026-11-08). The team names link to the page.
+// The browser cannot read a StatBroadcast page. Cloudflare blocks scripted requests. The data calls also need
+// per-session tokens. A game whose stats link goes there says so from the start. It does not wait 45 minutes to say
+// "no live stats" (McMurry at Trinity (TX), 2026-11-08). The team names link to the page.
 function statsLabel(g,st){
   if(st.seen||st.final||st.ended||st.snap||g.off)return null;
   if(/statbroadcast\.com/i.test(g.link||''))return 'stats on StatBroadcast';
-  // A Presto box score page (or a Presto short link the Mac has not resolved yet) has no CORS, so the browser cannot
-  // read it; its score arrives as a snapshot from the Mac's run, which clears this label. A Presto game with a
-  // prestolivestats.com feed has g.feed and is read live, so it never gets here.
+  // A Presto box score page has no CORS, so the browser cannot read it. The same is true of a Presto short link
+  // that the Mac did not resolve yet. The score arrives as a snapshot from the Mac's run, which clears this label.
+  // A Presto game with a prestolivestats.com feed has g.feed and is read live, so it never gets here.
   if(!g.feed&&/\/sports\/wbkb\/[^/]+\/boxscores\/|^https?:\/\/[^/]+\/links\/[A-Za-z0-9]+\/?$/i.test(g.link||''))return 'stats on Presto';
   return !g.feed||st.noStats?'no live stats':null;
 }
 function nextCheck(g,st,now){
   if(st.final||!g.feed||g.off)return null;
-  // A feed that has not shown this game by GIVE_UP_MS gets a look every RETRY_MS until LAST_LOOK_MS: a tournament
-  // host's feed shows the earlier game first, and some crews start late. A feed that moved on gets the same looks,
+  // A feed that does not show this game by GIVE_UP_MS gets a look every RETRY_MS until LAST_LOOK_MS. A tournament
+  // host's feed shows the earlier game first. Some crews also start late. A feed that moved on gets the same looks,
   // so a game ended by one bad read comes back when the feed shows it again.
   if(st.noStats||st.ended){const tip=tipMs(g);return tip&&now<tip+LAST_LOOK_MS?now+RETRY_MS:null;}
   const tip=tipMs(g);
   if(tip&&now<tip+5*60000&&!st.live)return tip+5*60000;
   const end=(tip||now)+GAME_MS;
   if(now>=end)return now+15*60000;                 // past the expected end: look for the final every 15 minutes
-  // A feed that has not shown the game yet: every EARLY_RETRY_MS until GIVE_UP_MS, whatever the interest. Crews
+  // A feed that does not show the game yet gets a look every EARLY_RETRY_MS until GIVE_UP_MS, whatever the interest. Crews
   // start the feed late (La Verne, UMass Dartmouth, Hollins, Smith: nothing 9 minutes after tipoff, 2026-11-08).
   if(tip&&!st.seen&&now<tip+GIVE_UP_MS)return Math.min(now+EARLY_RETRY_MS,tip+GIVE_UP_MS);
   let next=now+waitMs(g,st);
@@ -959,9 +970,10 @@ function nextCheck(g,st,now){
 // ---------- feeds
 function teamTokens(n){return new Set(String(n||'').toLowerCase().match(/[a-z]+/g)||[]);}
 function overlap(a,b){const B=teamTokens(b);let n=0;teamTokens(a).forEach(t=>{if(B.has(t)&&!['college','university','of','the','state'].includes(t))n++;});return n;}
-// Orienting a feed to the schedule. Crews sometimes type the team names on the wrong sides (Medgar Evers vs
-// St. Joseph's Long Island, 2026-11-06: the side coded MEDGAR, with Medgar Evers' players and score, was named
-// St. Joseph's Long Island). So the box score's players count most, then the team code, then the typed name.
+// Orienting a feed to the schedule: crews sometimes type the team names on the wrong sides. In Medgar Evers vs
+// St. Joseph's Long Island (2026-11-06), the side with team code "MEDGAR" had Medgar Evers' players and score. The
+// crew named that side St. Joseph's Long Island. So the box score's players count most, then the team code, then the
+// typed name.
 function initials(n){return (String(n||'').replace(/['\u2019]/g,'').match(/[A-Za-z]+/g)||[]).map(w=>w[0]).join('').toLowerCase();}
 function codeHit(code,team){
   const c=String(code||'').toLowerCase().replace(/[^a-z]/g,''),t=String(team||'').toLowerCase().replace(/[^a-z]/g,'');
@@ -977,25 +989,25 @@ function namesTeam(side,g,t){
   const w=nameWords(side.name);
   return (g[t+'_names']||[g[t]]).some(n=>{const v=nameWords(n);return codeHit(side.id,n)||(w.size&&v.size&&([...w].every(x=>v.has(x))||[...v].every(x=>w.has(x))));});
 }
-// A host's crew can run one feed for every game of its tournament (St. Joseph's Brooklyn, 2026-11-06), so a feed
-// counts only when it shows this game: two of our teams' players in the box score make it ours, none make it
-// another game's; without players, one feed side has to match one of our teams by name or code.
+// A host's crew can run one feed for every game of its tournament (St. Joseph's Brooklyn, 2026-11-06). So a feed
+// counts only when it shows this game. Two or more players from our teams' rosters in the box score make it ours.
+// None make it another game's. Without players, one feed side must match one of our teams by name or code.
 function feedIsGame(g,s){
   const L=s.lines||{},S=s.sides||{},known=['home','away'].filter(t=>rosterOf(g,t));
   if(known.length&&(L.H||[]).length+(L.V||[]).length>=MIN_ROSTER){
     const hits=known.map(t=>['H','V'].reduce((n,k)=>n+rosterHits(L[k],rosterOf(g,t)),0)),total=hits.reduce((a,b)=>a+b,0);
     if(total===0)return false;
-    // Both rosters known and both sides listed: a team with no player in the box score is not playing (Principia's
-    // tournament feed showed Aurora vs Westminster; Aurora's players alone must not make it Aurora at Principia).
+    // Both rosters known and both sides listed: a team with no player in the box score is not playing. Principia's
+    // tournament feed showed Aurora vs Westminster. Aurora's players alone must not make it Aurora at Principia.
     if(known.length===2&&(L.H||[]).length&&(L.V||[]).length&&Math.min(...hits)===0)return false;
     if(total>=2)return true;
   }
   if(!Object.values(S).some(x=>x&&(x.name||x.id)))return true;
   return ['H','V'].some(k=>S[k]&&['home','away'].some(t=>namesTeam(S[k],g,t)));
 }
-// The host's feed has moved on to another game only when a feed side names a team that is not ours. A feed that
-// names our two teams but lists strangers in the box score is a bad read (York (PA)'s feed alternated between Mary
-// Washington at York and a 97-51 game with other players, 2026-11-13), so the card keeps its last score and waits.
+// The host's feed moved on to another game only when a feed side names a team that is not ours. A feed that names
+// our two teams but lists strangers in the box score is a bad read. The card then keeps its last score and waits.
+// York (PA)'s feed alternated between Mary Washington at York and a 97-51 game with other players (2026-11-13).
 function otherGame(g,s){
   const S=s.sides||{};
   return ['H','V'].filter(k=>S[k]&&(S[k].name||S[k].id)).some(k=>!['home','away'].some(t=>namesTeam(S[k],g,t)));
@@ -1062,7 +1074,7 @@ function prestoLines(x){
 function espnState(j){
   const c=(j.header||j).competitions[0],st=c.status||j.status||{},type=st.type||{};
   if(type.state==='pre'||/POSTPONED|CANCELED/.test(type.name||'')||(type.state==='post'&&!type.completed))return null;
-  // The summary carries only displayClock; the light feed carries clock in seconds.
+  // The summary has only displayClock. The light feed has clock in seconds.
   const side=h=>c.competitors.find(x=>x.homeAway===h)||{},regulation=4,period=num(st.period),
     clock=typeof st.clock==='number'?Math.round(st.clock):clockToSec(st.displayClock||'0:00');
   const complete=!!type.completed;
@@ -1082,7 +1094,7 @@ function espnLines(j){
   });
   return out;
 }
-// One read of a game's feed. Returns null when the feed shows a different game or has not started.
+// One read of a game's feed. Returns null when the feed shows a different game or did not start yet.
 async function readFeed(g,full){
   const f=g.feed;tokens.push(Date.now());
   const url=f.type==='espn'?(full?f.full:f.url):f.type==='sidearm'&&full?f.url+'?detail=full':f.url;
@@ -1094,7 +1106,7 @@ async function readFeed(g,full){
     const j=await r.json(),G=j.Game;
     if(!G)return null;
     // Stat crews sometimes leave the feed's date unset or stale (1/1/0001). Then the feed counts when one of its teams
-    // is one of ours and the game is not over, or when this page already read it live.
+    // is ours and the game is not over. It also counts when this browser already read it live.
     const ours=overlap(G.HomeTeam.Name,g.home)+overlap(G.HomeTeam.Name,g.away)+overlap(G.VisitingTeam.Name,g.home)+overlap(G.VisitingTeam.Name,g.away)>0;
     // A host's feed already configured for its next game today (Susquehanna's doubleheader, 2026-11-07) says ours is over.
     if(G.Date===mdy(g.date)&&!ours)g.st.other=true;
@@ -1118,14 +1130,14 @@ async function readFeed(g,full){
        progress:complete?1:progressOf(period,clock,regulation),status:statusText(period,clock,regulation),lines:prestoLines(x)};
   }
   if(f.type!=='espn'&&!feedIsGame(g,s)){if(otherGame(g,s))g.st.other=true;return null;}
-  // The stat crew's home side can differ from the schedule's, and so can its labels; flip when the evidence says so.
+  // The stat crew's home side can differ from the schedule's, and so can its labels. Flip the sides when the evidence says so.
   if(orientFit(g,s,true)>orientFit(g,s,false)){[s.home,s.away]=[s.away,s.home];if(s.lines)s.lines={H:s.lines.V||[],V:s.lines.H||[]};if(s.totals)s.totals={H:s.totals.V,V:s.totals.H};}
   return s;
 }
 
 // ---------- newcomers
 function gameScore(l){return l.pts+0.4*l.fgm-0.7*l.fga-0.4*(l.fta-l.ftm)+0.7*l.oreb+0.3*l.dreb+l.stl+0.7*l.ast+0.7*l.blk-0.4*l.pf-l.to;}
-// A newcomer who saw the floor; some crews leave minutes blank, so any counting stat also counts.
+// True for a newcomer who saw the floor. Some crews leave minutes blank, so any counting stat also counts.
 function played(l){return (+l.min||0)>0||['pts','reb','ast','stl','blk','fga','fta','to','pf'].some(k=>(+l[k]||0)>0);}
 const TOP_N=15;
 const boxLine=l=>({min:l.min,pts:l.pts,reb:l.reb,ast:l.ast,stl:l.stl,blk:l.blk,fgm:l.fgm,fga:l.fga});
@@ -1148,7 +1160,8 @@ function topLines(g,s,when){
 function lineRank(x){return (x.team===x.game.home?x.game.home_rank:x.team===x.game.away?x.game.away_rank:null)||Infinity;}
 const norm=n=>String(n||'').toLowerCase().replace(/[^a-z]/g,'');
 const words=n=>String(n||'').split(/\s+/).map(norm).filter(Boolean);
-// A box line's name words when the feed gives a first name; [] for an initial ("F. Last"), which goes by initial and last name.
+// A box line's name words when the feed gives a first name. For an initial ("F. Last") it returns [], and the
+// line goes by initial and last name.
 function lineWords(l){
   if(l.first&&l.last)return words(l.first+' '+l.last);
   const a=String(l.abbr||'');
@@ -1171,8 +1184,9 @@ function matchNewcomer(l,roster){
 }
 // The class year of the roster player a box line belongs to, or '' when no one fits.
 function classOf(l,roster){const who=matchNewcomer(l,roster||[]);return (who&&who.class)||'';}
-// The newcomer a line belongs to: matched against the whole roster first, so a teammate who is not a newcomer still
-// counts as a candidate (Jaydn Pingree's 34 points went to her sister Jazmine, the only newcomer named Pingree, 2026-11-14).
+// The newcomer a line belongs to. The match runs against the whole roster first, so a teammate who is not a
+// newcomer still counts as a candidate. Jaydn Pingree's 34 points went to her sister Jazmine, the only newcomer named
+// Pingree (2026-11-14).
 function newcomerOf(l,newcomers,roster){
   if(roster&&roster.length){const who=matchNewcomer(l,roster);if(who)return newcomers.find(n=>norm(n.name)===norm(who.name))||null;}
   return matchNewcomer(l,newcomers);
@@ -1190,22 +1204,23 @@ function newcomerLines(g,s,when){
 function initState(g){
   const st={wp:g.pregame_wp,progress:0,live:false,final:false,score:null,status:null,finalRead:!!g.box_read,nc:(g.newcomer_games||[]).map(x=>Object.assign({when:'final'},x)),
     top:(g.top_lines||[]).map(x=>Object.assign({when:'final'},x)),sat:(g.sat||[]).map(x=>Object.assign({when:'final'},x)),hope:null};
-  // A final this browser read from the feed counts until the slate has one: the feed moves on to the host's next game,
-  // and a reload must not put a finished game back under Not started.
+  // A final this browser read from the feed counts until the slate has one. The feed moves on to the host's next
+  // game. After a reload, a finished game must not go back under Not started.
   const possible=canBeFinal(g),slateFinal=possible?g.final:null,seenFinal=slateFinal||!possible?null:remembered()[g.id];
   if(seenFinal)st.status=seenFinal.status;
   const fin=slateFinal||(seenFinal&&seenFinal.score);
   if(fin){st.final=true;st.score=fin;const lead=fin[0]-fin[1];st.wp=lead>0?1:lead<0?0:0.5;st.progress=1;}
-  // A score the fetcher read from a box score page during the game, or the last score this browser read from the feed
-  // before a reload, whichever is newer. Without it a reload forgot a game the page had seen live, and when the host's
-  // crew reset the feed for its next game the card said "no live stats" (Hardin-Simmons vs CMS at UCSC, 2026-11-08).
+  // Use the score the fetcher read from a box score page during the game. If this browser read a newer score from
+  // the feed before a reload, use that one. Without it, a reload forgot a game this browser saw live. Then the host's
+  // crew reset the feed for its next game, and the card said "no live stats" (Hardin-Simmons vs CMS at UCSC,
+  // 2026-11-08).
   else{const snap=newerSnap(g.snapshot,possible?liveSeen()[g.id]:null);if(snap)snapState(g,st,snap);}
   if(!fin&&st.status==='Halftime')st.halfAt=halfSeen()[g.id]||null;
   st.interest=interest(g,st);
   return st;
 }
 function newerSnap(a,b){if(!a||!b)return a||b||null;return Date.parse(b.at)>Date.parse(a.at)?b:a;}
-// The last live score this browser read from a feed, by game id, kept the same way as finals.
+// The last live score this browser read from a feed, by game id. Like finals, it stays in localStorage for 4 days.
 function liveSeen(){try{return JSON.parse(localStorage.getItem(KEY+'-live'))||{}}catch(e){return {}}}
 function rememberLive(id,snap){
   try{
@@ -1214,7 +1229,7 @@ function rememberLive(id,snap){
     keep[id]=snap;localStorage.setItem(KEY+'-live',JSON.stringify(keep));
   }catch(e){}
 }
-// When this browser saw each game reach halftime (halfUpdate()), kept the same way as live scores.
+// When this browser saw each game reach halftime (halfUpdate()). Like live scores, it stays in localStorage for 4 days.
 function halfSeen(){try{return JSON.parse(localStorage.getItem(KEY+'-half'))||{}}catch(e){return {}}}
 function rememberHalf(id,at){
   try{
@@ -1223,15 +1238,15 @@ function rememberHalf(id,at){
     keep[id]=at;localStorage.setItem(KEY+'-half',JSON.stringify(keep));
   }catch(e){}
 }
-// st.q2At: the last read with the clock running in the period before halftime. st.halfAt: the first read at halftime,
-// set only when q2At is within HALF_SEEN_MS of it. Any read past halftime clears both.
+// st.q2At is the last read with the clock running in the period before halftime. st.halfAt is the first read at
+// halftime. It is set only when q2At is within HALF_SEEN_MS of it. Any read past halftime clears both.
 function halfUpdate(st,s,now){
   st.period=s.period;st.clock=s.clock;st.regulation=s.regulation;
   if(s.complete){st.halfAt=null;st.q2At=null;return;}
   if(s.status==='Halftime'){if(!st.halfAt&&st.q2At&&now-st.q2At<=HALF_SEEN_MS)st.halfAt=now;return;}
   st.halfAt=null;st.q2At=s.period===s.regulation/2?now:null;
 }
-// "9 min left" while the 15 minutes run, rounded up; nothing once they are over.
+// "9 min left" while the 15 minutes run, rounded up. Nothing once they are over.
 function halfLeft(st,now){if(!st.halfAt||st.status!=='Halftime')return '';const ms=st.halfAt+HALF_MS-now;return ms>0?Math.ceil(ms/60000)+' min left':'';}
 // Finals this browser read from feeds, by game id. Ids start with the date, so entries older than 4 days drop out.
 function remembered(){try{return JSON.parse(localStorage.getItem(KEY+'-finals'))||{}}catch(e){return {}}}
@@ -1244,7 +1259,7 @@ function remember(id,score,status){
 }
 // The regulars with no minutes in one team's box lines (sat_out() in fetch_data.py has the same steps). A side with
 // fewer than MIN_ROSTER players on the floor lists no one. A played line that fits no one keeps a regular with its
-// last name off the list, because the line may be hers under another spelling.
+// last name off the list. The line may be hers under another spelling.
 function satOut(team,regulars,lines,roster,when){
   const on=(lines||[]).filter(played);if(on.length<MIN_ROSTER)return [];
   const seen=new Set(),loose=new Set();
@@ -1259,15 +1274,15 @@ function readBox(g,s,when){
   g.st.sat=[['H',g.home,g.regulars_home,g.home_classes],['V',g.away,g.regulars_away,g.away_classes]]
     .flatMap(([side,team,regs,classes])=>satOut(team,regs||[],(s.lines||{})[side],classes,when));
 }
-// The host's feed has moved on to another game today: ours is over when this page saw it live (before or since a
-// reload), or once its expected end has passed. The box score follows through the slate.
+// The host's feed moved on to another game today. Our game is over when this browser saw it live (before or since
+// a reload), or once its expected end passed. The box score comes later through the slate.
 function feedMovedOn(g,st,now){const tip=tipMs(g);return !!st.other&&((st.seen&&st.live)||snapLive(st,now)||(!!tip&&now>=tip+GAME_MS));}
 async function check(g){
   const st=g.st;let s=null;st.other=false;
-  // Every check of an unfinished game reads the full box, so both top 15 lists move with the score.
+  // A check of an unfinished game reads the full box. Both top 15 lists then change with the score.
   try{s=await readFeed(g,!st.final);}catch(e){s=null;}
   const other=st.other;
-  // A feed that has never shown this game, after tipoff: the host's other courts, once every RETRY_MS.
+  // After tipoff, when a feed never showed this game, try the host's other courts once every RETRY_MS.
   if(!s&&!st.seen&&tipMs(g)&&Date.now()>=tipMs(g)&&!(st.probed&&Date.now()-st.probed<RETRY_MS)){
     st.probed=Date.now();
     for(const p of probeFeeds(g)){
@@ -1312,8 +1327,8 @@ function addNewcomers(g,list){
 function todayET(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());}
 function isToday(){const t=todayET();return night===t||night===prevDay(t);}
 function prevDay(d){const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()-1);return x.toISOString().slice(0,10);}
-// The fetcher reads box score pages every 20 minutes on game nights, so an open page rereads its slate for finals,
-// box score lines, and scores it cannot read itself.
+// The fetcher reads box score pages every 20 minutes on game nights. So an open page rereads its slate for finals,
+// box score lines, and the scores it cannot read itself.
 const SLATE_MS=10*60000;let slateAt=Date.now();
 async function refreshSlate(){
   slateAt=Date.now();
@@ -1322,7 +1337,7 @@ async function refreshSlate(){
   const byId=new Map(fresh.games.map(x=>[x.id,x]));
   games.forEach(g=>{
     const x=byId.get(g.id);if(!x||g.st.final)return;
-    // A feed this page has seen the game on stays, even when the slate still names the host's other court.
+    // Keep a feed that showed this game in this browser, even when the slate still names the host's other court.
     ['feed','link','alt_feeds'].forEach(k=>{if(x[k]&&!g.st.seen)g[k]=x[k];});
     ['boxscore','snapshot'].forEach(k=>{if(x[k])g[k]=x[k];});
     // A tipoff the fetcher learned after this page loaded (Capital at Wooster went from TBA to 6 PM on 2026-11-24)
@@ -1354,22 +1369,22 @@ async function tick(){
 }
 
 // ---------- render
-// Rank tiers: top 25 filled, 26 to 100 outlined, the rest plain. The shape carries the tier, not only the color.
+// Rank tiers: a top-25 rank is filled. Ranks 26 to 100 are outlined. Other ranks are plain. Shape and color both show the tier.
 function rank(r){return r?'<span class="rk'+(r<=25?' top':r<=100?' mid':'')+'">#'+r+'</span>':'';}
 // A Division I or II opponent gets its division badge where a D3 team shows its season rank.
 function sideTag(g,side){return g.division&&g[side]!==g.d3?'<span class="dv">D'+g.division+'</span>':rank(g[side+'_rank']);}
 // The projected field from the published simulations (field_tags() in fetch_data.py): AQ, or the at-large place.
 function fieldTag(g,side){const t=((BOOT.field||{}).tags||{})[g[side]];if(!t||(g.division&&g[side]!==g.d3))return '';
   return '<span class="dv">'+esc(t)+'</span>';}
-// A team with no losses, or no wins, against Division III teams before the game's date (stamp_records() in fetch_data.py).
+// A team that is unbeaten or winless against Division III teams before the game's date (stamp_records() in fetch_data.py).
 function wlTag(g,side){const r=g[side+'_wl'];if(!r||(g.division&&g[side]!==g.d3))return '';
   const rec=r[0]+'-'+r[1];
   return r[1]===0&&r[0]>0?'<span class="wl up" title="Undefeated">'+rec+'</span>':r[0]===0&&r[1]>0?'<span class="wl down" title="Winless">'+rec+'</span>':'';}
-// tools/make_logos.py writes the files, and its slug() must match this.
+// tools/make_logos.py writes the files. Its slug() must match this one.
 function logoSlug(n){return String(n||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 function logo(n){const f=logoSlug(n);return LOGOS.has(f)?'<img class="lg" src="logos/'+f+'.webp" alt="" width="20" height="20" loading="lazy" decoding="async">':'<span class="lg none" aria-hidden="true">'+esc(String(n||'?')[0])+'</span>';}
 function fmtTime(iso){return '<time datetime="'+esc(iso)+'" data-fmt="short"></time>';}
-// The newcomer source says "Freshman"; prose uses "First-year". reason_text() in build_site.py matches.
+// The newcomer source says "Freshman". Prose uses "First-year". reason_text() in build_site.py matches.
 function reasonText(r){return r==='Freshman'?'First-year':r;}
 function ago(ms){const m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<1?'just now':m<60?m+'m ago':Math.floor(m/60)+'h '+(m%60)+'m ago';}
 function inMin(ms){const m=Math.max(0,Math.round((ms-Date.now())/60000));return m<1?'now':m<60?'in '+m+'m':'in '+Math.floor(m/60)+'h '+(m%60)+'m';}
@@ -1396,8 +1411,8 @@ function tags(g,st,h){
   const hg=heightGap(g,h);if(hg)out.push(['height','height',hg.team+' +'+hg.inches.toFixed(1)+' in']);
   return out.map(t=>'<span class="tag '+t[0]+'">'+(t[1]?icon(t[1]):'')+esc(t[2])+'</span>').join('');
 }
-// A score the fetcher read from a Presto box score page counts as live while it is fresh (SNAP_LIVE_MS): those
-// games sat under Not started with a score on the card (Bryn Mawr at SUNY Delhi, 2026-11-08).
+// A score the fetcher read from a Presto box score page counts as live while it is fresh (SNAP_LIVE_MS). Before
+// this rule, those games showed under Not started with a score on the card (Bryn Mawr at SUNY Delhi, 2026-11-08).
 const SNAP_LIVE_MS=2*3600000;
 function snapLive(st,now){return !!st.snap&&!st.final&&!st.ended&&(now||Date.now())-Date.parse(st.snap.at)<SNAP_LIVE_MS;}
 // Take a snapshot into the state: the score, and the win probability from the clock when the status reads like "04:55 Q4".
@@ -1458,9 +1473,11 @@ function relSet(team,rel,results,conf){
   return out;
 }
 // Which team in a game the picked team wants to win. A team's NPI averages its game values. Each game value is 80%
-// the opponent's NPI, plus, for a win, a quality bonus of 2/3 of each point the opponent ends above 54. So the picked
-// team gains 0.8 per point a team it played rises, plus 2/3 times that team's chance (BOOT.quality) to end above 54
-// when the picked team won. A team its opponents played counts through those opponents, divided by ROOT_SEASON_GAMES.
+// of the opponent's NPI. A win adds a quality bonus of 2/3 of each point the opponent ends above 54. So the picked
+// team gains 0.8 per point that a team it played rises. After a win, it also gains 2/3 times that team's chance
+// (BOOT.quality) to end above 54. A team its opponents played counts through those opponents, divided by
+// ROOT_SEASON_GAMES.
+//
 // The comparison is for the final NPI, when both teams have about the same game count. Null when the picked team plays
 // in the game, or when neither team ties to it.
 const ROOT_SEASON_GAMES=25,ROOT_EVEN=0.02,QWB=2/3;
@@ -1535,7 +1552,7 @@ function renderNext(){
 }
 // The opponent's defense factor (D3 average adjusted defense / the opponent's). An opponent outside Division III counts as average.
 function defFactor(x){const g=x.game,f=x.team===g.home?g.away_def:x.team===g.away?g.home_def:null;return f||1;}
-// The same columns as the season lists build_site.py renders (NC_HEADERS); a test keeps the two in step.
+// The same columns as the season lists build_site.py renders (NC_HEADERS). A test keeps the two in step.
 const NC_HEAD='<thead><tr>'+['Player','Team','Class','Points','Rebounds','Assists','Steals plus blocks','Field goals','Game score','Adjusted game score','Game'].map((h,i)=>'<th'+(i<2||i===10?' class="lead"':i===2?'':' class="num"')+' role="button" tabindex="0" aria-sort="none">'+h+'</th>').join('')+'</tr></thead>';
 function renderLines(id,box,list,empty){
   if(rankCut){list=list.filter(x=>lineRank(x)<=rankCut);if(list.length===0)empty='No player from a top '+rankCut+' team has a line on this night yet.';}
@@ -1544,7 +1561,7 @@ function renderLines(id,box,list,empty){
   const sec=$('#'+id);sec.querySelector('.count').textContent=list.length;
   if(!list.length){$(box).innerHTML='<p class="empty">'+empty+'</p>';return;}
   const rows=list.map(x=>{const l=x.line,g=x.game;
-    // td.m repeats the five stat cells as one line; the phone layout shows it in their place.
+    // td.m repeats the five stat cells as one line. The phone layout shows it in their place.
     return '<tr><td class="lead p">'+esc(x.name)+(x.reason?'<span class="reason">'+esc(reasonText(x.reason))+'</span>':'')+'</td><td class="lead t">'+esc(x.team)+(x.class?'<span class="cls"> · '+esc(x.class)+'</span>':'')+'</td><td class="n">'+esc(x.class||'')+'</td>'+
       '<td class="n num">'+l.pts+'</td><td class="n num">'+l.reb+'</td><td class="n num">'+l.ast+'</td><td class="n num">'+(l.stl+l.blk)+'</td><td class="n num">'+l.fgm+'-'+l.fga+'</td>'+
       `<td class="m">${l.pts} PTS · ${l.reb} REB · ${l.ast} AST · ${l.stl+l.blk} STL+BLK · ${l.fgm}-${l.fga} FG · ${x.gmsc.toFixed(1)} game score</td>`+
@@ -1566,7 +1583,7 @@ const SAT_N=35;
 // Games in a row with no minutes, this night included: `out` counts the earlier ones (with_streaks() in fetch_data.py).
 function satRun(x){const n=(+x.out||0)+1;return n===1?'1 game with no minutes':n+' games in a row with no minutes';}
 const SAT_HEAD='<thead><tr>'+['Player','Team','Class','Minutes','Points','Rebounds','Assists','Game'].map((h,i)=>'<th'+(i<2||i===7?' class="lead"':i===2?'':' class="num"')+' role="button" tabindex="0" aria-sort="none">'+h+'</th>').join('')+'</tr></thead>';
-// Honorees (All-Americans and All-Region picks) come first and all stay; the rest fill the list to SAT_N.
+// Honorees (All-Americans and All-Region picks) come first, and none of them drop off. The list then adds other players up to SAT_N.
 function satOrder(list){
   const out=list.slice().sort((a,b)=>(b.honors?1:0)-(a.honors?1:0)||b.mpg-a.mpg||b.ppg-a.ppg);
   return out.slice(0,Math.max(SAT_N,out.filter(x=>x.honors).length));
@@ -1588,8 +1605,9 @@ function renderSat(){
   if(window.bindSort)$('#satlist').querySelectorAll('table.sortable').forEach(window.bindSort);
 }
 
-// ---------- Hope compared to its own seasons. hope_section() in fetch_data.py sends Hope's summed box score totals for
-// 2025-26, 2026-27 before this night, and both; this game's totals come from its feed, or from its box score.
+// ---------- Hope compared to its own seasons.
+// The function hope_section() in fetch_data.py sends Hope's summed box score totals for 2025-26, for 2026-27 before this night,
+// and for both. This game's totals come from its feed, or from its box score.
 const HOPE='Hope',FTA_COEF=0.475;
 function teamTotals(lines){
   const t={fgm:0,fga:0,fg3m:0,fg3a:0,ftm:0,fta:0,orb:0,drb:0,to:0,stl:0,pts:0};
@@ -1677,7 +1695,7 @@ async function go(d){
 }
 $('#prev').addEventListener('click',()=>{const i=BOOT.dates.indexOf(night);if(i>0)go(BOOT.dates[i-1]);});
 $('#next').addEventListener('click',()=>{const i=BOOT.dates.indexOf(night);if(i<BOOT.dates.length-1)go(BOOT.dates[i+1]);});
-// The page is built a few times a day, so BOOT.night can be stale by morning: pick tonight from the device clock.
+// The site rebuilds the page a few times a day, so BOOT.night can be stale by morning. Pick tonight from the device clock.
 function defaultNight(){const t=todayET(),ahead=BOOT.dates.filter(d=>d>=t);return ahead[0]||(BOOT.dates.length?BOOT.dates[BOOT.dates.length-1]:BOOT.night);}
 $('#tonight').addEventListener('click',()=>go(defaultNight()));
 document.querySelectorAll('.sorter').forEach(b=>b.addEventListener('click',()=>{sortKey=b.dataset.sort;save('sort',sortKey);render();}));
@@ -1706,7 +1724,7 @@ $('#mine').setAttribute('aria-pressed',onlyMine);
 $('#mine').addEventListener('click',()=>{onlyMine=!onlyMine;save('mine',onlyMine);$('#mine').setAttribute('aria-pressed',onlyMine);render();});
 $('#ripplef').setAttribute('aria-pressed',onlyRipple);
 $('#ripplef').addEventListener('click',()=>{onlyRipple=!onlyRipple;save('ripple',onlyRipple);$('#ripplef').setAttribute('aria-pressed',onlyRipple);render();});
-// One listener for every star, because cards come and go as scores change.
+// Cards come and go as scores change, so one listener on <main> handles every star.
 document.querySelector('main').addEventListener('click',e=>{
   const b=e.target.closest('.star');if(!b)return;
   const id=b.closest('.gc').dataset.id;
@@ -1724,7 +1742,7 @@ tick();timer=setInterval(tick,5000);
 
 
 def copy_slates():
-    """Publish each slate with every line's class year filled in (fill_classes)."""
+    """Publish each slate after fill_classes() adds every line's class year."""
     dest, rosters = OUT.parent / "slates", roster_classes()
     dest.mkdir(parents=True, exist_ok=True)
     for path in SLATES.glob("*.json"):

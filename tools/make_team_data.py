@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Write data/team_names.csv, data/rosters.csv, and data/team_heights.csv. The script fetch_data.py uses them to tell whether a
+"""Write `data/team_names.csv`, `data/rosters.csv`, and `data/team_heights.csv`. The script fetch_data.py uses them to tell whether a
 live stats feed shows the game on the card. The page shows the class year from rosters.csv beside a box
 line. Also write data/other_d3_names.csv with the names of Division III women's teams that play this
 season but do not count. Provisional members such as Johnson & Wales Charlotte are on it. A schedule
 row that names one is then not read as a counting team with a similar name.
 
 Reads ~/projects/d3-bball-npi/myapp/data. `D3 Schools Name Mapping.csv` gives every way a source writes
-a school's name, and 2027/players.csv gives this season's rosters. A host's crew can run one feed for
-every game of its tournament. So a feed that names neither team and holds none of their players belongs
-to another game. data/team_heights.csv gives each team's average player height in inches, weighted by
-minutes played, for the height tag on a game card. Rerun after a roster update or a name change, and each
-week for new minutes.
+a school's name, and 2027/players.csv gives this season's rosters.
+
+A host's crew can run one feed for every game of its tournament. So a feed that names neither team and has
+none of their players belongs to another game.
+
+The file data/team_heights.csv gives each team's average player height in inches, weighted by minutes played.
+The height tag on a game card uses it.
+
+Rerun after a roster update or a name change. Also rerun each week for new minutes.
 """
 import csv
 import re

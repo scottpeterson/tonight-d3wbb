@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start the site's update runs on GitHub Actions from the Mac. launchd runs this every 5 minutes
+# Start the site's update runs on GitHub Actions from the Mac. `launchd` runs this every 5 minutes
 # (com.scottpeterson.tonight-d3wbb-finals). On busy days GitHub's own cron starts hours late or not at all.
 # The 6 a.m. Eastern run never started on 2026-11-07. A dispatched run starts within seconds.
 #
@@ -10,8 +10,9 @@
 #   final. Saturday afternoon tournaments need it (2026-11-07).
 # - Before each run, the runner clone (~/projects/tonight-d3wbb-runner) reads the Presto pages that Presto's
 #   CloudFront refuses to GitHub's runners (`fetch_data.py --presto`). Then it pushes data/presto_cache.json.
-# - It also copies logs/chrome_reads.json, the box scores read from Presto and StatBroadcast tabs in Scott's Chrome
-#   (tools/chrome_receiver.py), into the runner clone as data/chrome_reads.json and pushes it with the cache.
+# - It also copies logs/chrome_reads.json into the runner clone as data/chrome_reads.json and pushes it with the
+#   cache. That file has the box scores read from Presto and StatBroadcast tabs in Scott's Chrome
+#   (tools/chrome_receiver.py).
 # - Before the Presto reads, tools/open_game_tabs.py opens a Chrome tab for each game in progress that has no
 #   fresh score and a Presto or StatBroadcast link.
 set -u
@@ -108,7 +109,7 @@ push_cache() {
 # the next start. Then come 3 more of live pass and about 3 for the run and the Pages deploy. A cycle without the
 # full pass takes about 14.
 #
-# launchd starts this every 5 minutes, but it counts the interval from the end of the last run. So a run that took
+# The `launchd` job starts this every 5 minutes, but it counts the interval from the end of the last run. So a run that took
 # 8.5 minutes made an 18.5-minute cycle (2026-11-24). The full pass therefore runs only when the last one ended at
 # least 15 minutes ago. The lock directory skips a start while a run is still going.
 LOCK="$(dirname "$0")/../logs/dispatch.lock"

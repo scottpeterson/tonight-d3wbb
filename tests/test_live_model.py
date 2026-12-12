@@ -26,7 +26,7 @@ def source(name):
     if LIVE_JS[m.start():].startswith("const"):
         line = LIVE_JS[m.start():LIVE_JS.index("\n", m.start())]
         if not line.rstrip().endswith("{"):
-            return line  # a const statement on one line; SORTS opens a brace and closes it below
+            return line  # a const statement on one line. SORTS opens a brace and closes it below
     depth, i = 0, LIVE_JS.index("{", m.start())
     while True:
         depth += {"{": 1, "}": -1}.get(LIVE_JS[i], 0)
@@ -317,7 +317,7 @@ def test_two_top_25_teams_with_high_leverage_outrank_a_closer_mid_table_game():
 
 
 def test_a_final_read_from_the_feed_survives_a_reload():
-    # The feed moves on to the host's next game, and the slate has no final yet: the browser's own read holds the card.
+    # The feed moves on to the host's next game before the slate has a final. The card shows the browser's own read.
     g = json.dumps(dict(GAME, id="2026-11-06-union-at-catholic", date="2026-11-06", tip="2026-11-06T23:00:00Z"))
     st = run(f"[{STORE},remember('2026-11-06-union-at-catholic',[93,52],'Final'),initState({g})][2]")
     assert st["final"] is True and st["score"] == [93, 52] and st["status"] == "Final"
@@ -439,7 +439,7 @@ def test_a_hosts_feed_on_its_next_game_ends_ours():
 
 
 def test_a_feed_naming_our_teams_with_strangers_in_the_box_is_a_bad_read_not_the_hosts_next_game():
-    # York (PA)'s wbball feed, 2026-11-13: one read named York and Mary Washington but held a 97-51 game with
+    # York (PA)'s wbball feed, 2026-11-13: one read named York and Mary Washington but showed a 97-51 game with
     # players on neither roster. The read is unusable. The host did not move on to another game.
     york, umw = [f"Ann York{c}" for c in "abcdef"], [f"Bea Wash{c}" for c in "abcdef"]
     g = tourney("York (PA)", "Mary Washington", york, umw, ["York (PA)", "York"], ["Mary Washington"])

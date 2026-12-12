@@ -1,4 +1,5 @@
-"""Hope compared to its own seasons: box score totals, the season split, and the rates the page computes."""
+"""Tests for the Hope comparison with its own seasons. They cover box score totals, the season split, and the
+rates the page computes."""
 import json
 import shutil
 import subprocess
@@ -39,7 +40,7 @@ def test_hope_section_counts_2026_27_games_before_the_night_only():
     s = f.hope_section(date(2026, 12, 5), games)
     assert {k: v["n"] for k, v in s["base"].items()} == {"2025-26": 1, "2026-27": 1, "both": 2}
     assert s["base"]["both"]["hope"]["pts"] == 150 and s["base"]["2026-27"]["opp"]["pts"] == 50
-    # The night's own box score is this game, and it stays out of the season columns.
+    # The night's own box score is this game. It stays out of the season columns.
     assert s["game"] == {"hope": games[2]["hope"], "opp": games[2]["opp"]}
     assert f.hope_section(date(2026, 12, 6), games)["base"]["2026-27"]["n"] == 2
 

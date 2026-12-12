@@ -52,15 +52,16 @@ PRESTO_PER_RUN = 1
 
 
 def readable(url):
-    """True for a page the extension reads: a Presto box score, a StatBroadcast game page, or a StatBroadcast
-    events page."""
+    """True for a page the extension reads. The extension reads Presto box scores, StatBroadcast game pages, and
+    StatBroadcast events pages."""
     return bool(url) and ("stats.statbroadcast.com/broadcast/" in url and "id=" in url or bool(f.presto_box_date(url))
                           or bool(f.SB_EVENTS.search(url)))
 
 
 def to_open(games, reads, opened, now, seen=None, follows=None):
-    """The URLs to open for these slate games. seen has the time each page's tab last posted to the receiver.
-    follows has the game page the extension found on each events page, with the game's date. An events page URL
+    """The URLs to open for these slate games. The `seen` argument has the time each page's tab last posted to the
+    receiver. The `follows` argument has the game page the extension found on each events page, with the game's
+    date. An events page URL
     ends in #date=...&teams=..., for the extension."""
     seen, follows = seen or {}, follows or {}
     out = []
