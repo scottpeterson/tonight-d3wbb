@@ -16,7 +16,7 @@ A game gets a tab when all of these are true:
 - No tab sent the page to the receiver in the last FRESH minutes, with or without a box. A tab that shows the
   Presto rate-limit page sends no box, but it is still open. On 2026-12-12 the script opened a second tab for
   two such pages, and the extra reloads kept the limit in force.
-- This script did not open the page in the last REOPEN minutes. A closed tab sends no reads, and a tab can close
+- This script did not open the page in the last REOPEN minutes. A closed tab sends no reads. A tab can close
   before the game ends. On 2026-12-11 the Hendrix tab closed at 8:53 PM with 7:32 left, and the card showed
   that score until 9:47 PM. So the script opens the page again once its reads are stale. If Scott closes a tab
   while the game is on, it comes back.

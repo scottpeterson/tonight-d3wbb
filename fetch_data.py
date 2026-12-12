@@ -16,8 +16,9 @@ Each run has these steps:
    between two teams that count for the NPI. It gives season efficiency ranks,
    pregame win probability, and leverage.
 2. For today and tomorrow (Eastern), read every D3 team's schedule page to find
-   tipoff and the live stats feed. Then write the slate. A page row against another
-   D3 team that gameLeverages.json lacks becomes a game too. It has no win chance
+   tipoff and the live stats feed. Then write the slate.
+
+   A page row against another D3 team that gameLeverages.json lacks becomes a game too. It has no win chance
    or leverage until the next NPI update. An example is a tournament's second-day
    game. The pages show it as TBA (to be announced) until the first day ends. Games against
    Division I and II teams do not appear. Nor do exhibitions, or games against
@@ -85,7 +86,7 @@ CHROME_READS = DATA / "chrome_reads.json"
 CHROME_LIVE = timedelta(minutes=15)
 PRESTO_LIVE_BUDGET = 20  # requests in the live pass (`--presto-live`): box scores of games under way only
 PRESTO_PACE = 10  # seconds between Presto requests: about six a minute from one address trip the WAF challenge
-PRESTO_BUDGET = 20  # Presto requests in the full pass, which runs every 15 minutes after the live pass (tools/dispatch_finals.sh)  # a cached in-progress box score older than this is no snapshot
+PRESTO_BUDGET = 20  # Presto requests in the full pass. The full pass runs every 15 minutes after the live pass (tools/dispatch_finals.sh).  # a cached in-progress box score older than this is no snapshot
 MEMBERS = DATA / "ncaa_members.csv"
 SITE = json.loads((BASE / "site.json").read_text())
 # The bare domain: ESPN answers 403 to this user agent when it names www.tonightind3wbb.com.
@@ -210,10 +211,12 @@ def names_team(side, game, t):
 
 
 def feed_is_game(game, sides, lines):
-    """False when the feed shows another game. A host's crew can run one feed for every game of its tournament
-    (St. Joseph's Brooklyn, 2026-11-06: Pratt's game, then Medgar Evers vs St. Joseph's Long Island). Players
-    decide first: two of our teams' players in the box score make it ours, none make it someone else's. Without
-    them, one feed side has to match one of our teams by name or code."""
+    """Return False when the feed shows another game. A host's crew can run one feed for every game of its tournament.
+    On 2026-11-06, St. Joseph's Brooklyn ran Pratt's game, then Medgar Evers vs St. Joseph's Long Island, on one
+    feed.
+
+    The function checks players first. Two of our teams' players in the box score make it ours. None make it
+    someone else's. Without them, one feed side has to match one of our teams by name or code."""
     known = [t for t in ("home", "away") if roster_of(game, t)]
     if known and sum(len(lines.get(k, [])) for k in "HV") >= MIN_ROSTER:
         hits = {t: sum(roster_hits(lines.get(k, []), roster_of(game, t)) for k in "HV") for t in known}
@@ -242,8 +245,9 @@ def side_fit(side, game, t, lines):
 
 
 def should_flip(game, sides, lines):
-    """Crews sometimes type team names on the wrong sides (Medgar Evers vs St. Joseph's Long Island,
-    2026-11-06), so orient by players and team code before the typed name."""
+    """Return True when the feed's sides are reversed. Crews sometimes type team names on the wrong sides
+    (Medgar Evers vs St. Joseph's Long Island, 2026-11-06). The function orients by players and team code before the
+    typed name."""
     def fit(home, away):
         return side_fit(sides["H"], game, home, lines.get("H", [])) + side_fit(sides["V"], game, away, lines.get("V", []))
     return fit("away", "home") > fit("home", "away")
@@ -2634,7 +2638,7 @@ def record_finals(out, today, pages, links=None):
 
 
 def finals_only(previous):
-    """The game-night run: finals and snapshots only, reading just the schedule pages those games need."""
+    """The game-night run: finals and snapshots only, reading only the schedule pages those games need."""
     out = {**previous, "fetched_at": now().isoformat(timespec="seconds"), "errors": []}
     schools = load_schools()
     extra = read_json(EXTRA, {"schools": {}})

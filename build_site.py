@@ -1472,14 +1472,16 @@ function relSet(team,rel,results,conf){
   opp(team).forEach(o=>opp(o).forEach(x=>{if(x!==team)out.add(x);}));
   return out;
 }
-// Which team in a game the picked team wants to win. A team's NPI averages its game values. Each game value is 80%
-// of the opponent's NPI. A win adds a quality bonus of 2/3 of each point the opponent ends above 54. So the picked
-// team gains 0.8 per point that a team it played rises. After a win, it also gains 2/3 times that team's chance
-// (BOOT.quality) to end above 54. A team its opponents played counts through those opponents, divided by
-// ROOT_SEASON_GAMES.
+// rootFor returns the team in a game that the picked team wants to win. A team's NPI averages its game values.
+// Each game value is 80% of the opponent's NPI. A win adds a quality bonus of 2/3 of each point the opponent ends
+// above 54.
 //
-// The comparison is for the final NPI, when both teams have about the same game count. Null when the picked team plays
-// in the game, or when neither team ties to it.
+// So the picked team gains 0.8 per point that a team it played rises. After a win, it also gains 2/3 times that
+// team's chance (BOOT.quality) to end above 54. A team its opponents played counts through those opponents, divided
+// by ROOT_SEASON_GAMES.
+//
+// The comparison is for the final NPI, when both teams have about the same game count. rootFor returns null when the
+// picked team plays in the game, or when neither team ties to it.
 const ROOT_SEASON_GAMES=25,ROOT_EVEN=0.02,QWB=2/3;
 function rootFor(team,g,results,q){
   if(!team||g.home===team||g.away===team)return null;

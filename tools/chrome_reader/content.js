@@ -4,7 +4,7 @@
 // - StatBroadcast updates its page itself. Its tab title gives the score and status. The page names the teams as
 //   "Visitor vs. Home".
 // - A StatBroadcast events page (statbroadcast.php?gid=ccmm) lists every sport a school broadcasts. When
-//   tools/open_game_tabs.py opens one, its URL carries the game's date and teams. The script finds that game's
+//   tools/open_game_tabs.py opens one, its URL has the game's date and teams. The script finds that game's
 //   women's basketball row, sends the receiver the link to its game page, and goes to that page.
 // - On newer Presto templates, the box score page updates during the game. Older templates stay as served. So the
 //   script reloads a Presto tab every RELOAD_MS until the game is complete. More than about six Presto requests a
