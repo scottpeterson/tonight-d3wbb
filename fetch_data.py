@@ -1426,6 +1426,12 @@ def find_sibling(game, day):
 
 
 def adopt_feed(game, feed):
+    """Switch the game to `feed`, and keep the feed it replaces in "passed_over". refresh_feed() never takes a passed
+    over feed again. For Montclair St. at TCNJ (2026-12-12), each finals run switched back to the schedule's link to
+    sidearmstats/wbb. At 19:50 UTC the search for wbball then failed, and the final waited."""
+    old = (game.get("feed") or {}).get("url")
+    if old and old != feed.get("url") and old not in game.setdefault("passed_over", []):
+        game["passed_over"].append(old)
     alt = next((a for a in game.get("alt_feeds") or [] if a["feed"] == feed), None)
     game["link"] = alt["link"] if alt and alt.get("link") else sibling_link(game.get("link"), feed)
     game["feed"] = feed
@@ -2325,7 +2331,7 @@ def refresh_feed(game, pages, links=None):
         host_over_own = site_of(old) in own and site_of(url) not in own
         if not old or not game.get("feed") or site_of(url) == site_of(old) or host_over_own:
             feed = live_feed(url)
-            if feed and feed != game.get("feed"):
+            if feed and feed != game.get("feed") and feed["url"] not in game.get("passed_over", []):
                 game["feed"], game["link"] = feed, url
                 return True
             # A short link the Mac resolved to StatBroadcast gives no feed. But the card can say so from tipoff

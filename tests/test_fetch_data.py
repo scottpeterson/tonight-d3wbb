@@ -231,6 +231,12 @@ def test_refresh_feed_takes_a_link_a_page_added_on_game_day(monkeypatch):
     # A game with no feed takes the first link a page offers.
     bare = {k: v for k, v in game.items() if k not in ("link", "feed")}
     assert f.refresh_feed(bare, own) and bare["feed"]["url"] == "https://sidearmstats.com/owu/wbball/game.json"
+    # A feed the finals pass passed over, because it showed another game, is not taken back.
+    back = {"UW-Platteville": [f.row(day, (12, 0, "America/Chicago"), False, True, "Ohio Wesleyan",
+                                     {"live_stats": "https://athletics.hope.edu/sidearmstats/wbball/summary"}, "", "")]}
+    passed = dict(game, passed_over=["https://sidearmstats.com/hopecollege/wbball/game.json"])
+    assert not f.refresh_feed(passed, back) and passed["feed"]["url"].endswith("/wbball2/game.json")
+    assert f.refresh_feed(dict(game), back)
     # A link set by hand in extra_games.json stays.
     pinned = {k: v for k, v in game.items() if k != "feed"}
     assert not f.refresh_feed(pinned, moved, {game["id"]: "http://stats.statbroadcast.com/x"})
@@ -1327,6 +1333,8 @@ def test_the_finals_pass_tries_the_home_schools_own_feed_last(monkeypatch):
     monkeypatch.setattr(f, "house_feed", lambda school: house if school and school["team"] == "TCNJ" else None)
     monkeypatch.setattr(f, "_SCHOOLS", {"TCNJ": {"team": "TCNJ", "type": "Sidearm"}})
     assert f.find_sibling(game, date(2026, 12, 12)) == house
+    f.adopt_feed(game, house)
+    assert game["feed"] == house and game["passed_over"] == ["https://sidearmstats.com/tcnj/wbb/game.json"]
     assert seen[-1] == house["url"] and seen[:2] == ["https://sidearmstats.com/tcnj/wbb2/game.json",
                                                      "https://sidearmstats.com/tcnj/wbb3/game.json"]
 
