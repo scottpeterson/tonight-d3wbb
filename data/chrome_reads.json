@@ -1,5 +1,55 @@
 {
  "boxes": {
+  "athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml": {
+   "at": "2026-12-12T18:03:18+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 0,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "name": "Mount Holyoke"
+     },
+     "V": {
+      "name": "Dean College"
+     }
+    },
+    "status": "10:00 Q1"
+   },
+   "source": "presto",
+   "url": "https://athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml#tonight-auto"
+  },
+  "bsubears.com/sports/wbkb/2026-27/boxscores/20261212_6he5.xml": {
+   "at": "2026-12-12T18:03:21+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 0,
+     "V": 7
+    },
+    "sides": {
+     "H": {
+      "name": "Bridgewater St."
+     },
+     "V": {
+      "name": "Eastern Conn. St."
+     }
+    },
+    "status": "08:32 Q1"
+   },
+   "source": "presto",
+   "url": "https://www.bsubears.com/sports/wbkb/2026-27/boxscores/20261212_6he5.xml#tonight-auto"
+  },
   "curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml": {
    "at": "2026-12-12T00:51:57+00:00",
    "box": {
@@ -833,8 +883,8 @@
    "source": "presto",
    "url": "https://gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
   },
-  "salemstatevikings.com/sports/wbkb/2026-27/boxscores/20261212_w5j4.xml": {
-   "at": "2026-12-12T17:55:42+00:00",
+  "goregispride.com/sports/wbkb/2026-27/boxscores/20261212_yssa.xml": {
+   "at": "2026-12-12T18:02:59+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -842,8 +892,33 @@
      "V": []
     },
     "score": {
-     "H": 18,
-     "V": 37
+     "H": 0,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "name": "Regis (Mass.)"
+     },
+     "V": {
+      "name": "Mass.-Boston"
+     }
+    },
+    "status": "10:00 Q1"
+   },
+   "source": "presto",
+   "url": "https://www.goregispride.com/sports/wbkb/2026-27/boxscores/20261212_yssa.xml#tonight-auto"
+  },
+  "salemstatevikings.com/sports/wbkb/2026-27/boxscores/20261212_w5j4.xml": {
+   "at": "2026-12-12T18:03:00+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 20,
+     "V": 43
     },
     "sides": {
      "H": {
@@ -853,7 +928,7 @@
       "name": "Endicott"
      }
     },
-    "status": "08:40 Q3"
+    "status": "04:54 Q3"
    },
    "source": "presto",
    "url": "https://salemstatevikings.com/sports/wbkb/2026-27/boxscores/20261212_w5j4.xml#tonight-auto"
@@ -913,7 +988,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695450#tonight-auto"
   },
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": {
-   "at": "2026-12-12T17:56:21+00:00",
+   "at": "2026-12-12T18:02:44+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -938,7 +1013,7 @@
    "url": "https://vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml#tonight-auto"
   },
   "westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml": {
-   "at": "2026-12-12T17:56:36+00:00",
+   "at": "2026-12-12T18:01:43+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -946,7 +1021,7 @@
      "V": []
     },
     "score": {
-     "H": 46,
+     "H": 49,
      "V": 43
     },
     "sides": {
@@ -957,7 +1032,7 @@
       "name": "Nichols"
      }
     },
-    "status": "10:00 Q3"
+    "status": "08:03 Q3"
    },
    "source": "presto",
    "url": "https://westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml#tonight-auto"
