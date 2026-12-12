@@ -934,7 +934,7 @@
    "url": "https://www.goregispride.com/sports/wbkb/2026-27/boxscores/20261212_yssa.xml#tonight-auto"
   },
   "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": {
-   "at": "2026-12-12T20:08:03+00:00",
+   "at": "2026-12-12T20:13:09+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -942,8 +942,8 @@
      "V": []
     },
     "score": {
-     "H": 12,
-     "V": 6
+     "H": 18,
+     "V": 9
     },
     "sides": {
      "H": {
@@ -953,7 +953,7 @@
       "name": "MUW"
      }
     },
-    "status": "04:02 Q1"
+    "status": "10:00 Q2"
    },
    "source": "presto",
    "url": "https://www.huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml#tonight-auto"
@@ -1483,7 +1483,7 @@
    "url": "https://vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml#tonight-auto"
   },
   "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": {
-   "at": "2026-12-12T20:08:12+00:00",
+   "at": "2026-12-12T20:13:31+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1491,8 +1491,8 @@
      "V": []
     },
     "score": {
-     "H": 31,
-     "V": 25
+     "H": 37,
+     "V": 30
     },
     "sides": {
      "H": {
@@ -1502,7 +1502,7 @@
       "name": "Vermont State University - Lyndon"
      }
     },
-    "status": "08:34 Q3"
+    "status": "04:48 Q3"
    },
    "source": "presto",
    "url": "https://www.wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml#tonight-auto"
@@ -2013,9 +2013,9 @@
  "seen": {
   "athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml": "2026-12-12T18:56:38+00:00",
   "athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml": "2026-12-12T18:56:26+00:00",
-  "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T20:08:03+00:00",
-  "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T20:07:49+00:00",
+  "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T20:13:09+00:00",
+  "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T20:13:10+00:00",
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": "2026-12-12T18:56:50+00:00",
-  "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T20:08:12+00:00"
+  "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T20:13:31+00:00"
  }
 }
