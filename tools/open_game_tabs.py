@@ -9,7 +9,10 @@ A game gets a tab when all of these are true:
 - The slate shows neither a final nor a postponement for it.
 - Its card links a Presto box score or a StatBroadcast game page. The extension reads only those.
 - The slate has no snapshot from the last FRESH minutes, and Chrome has no read of the page from the last FRESH minutes.
-- This script did not open the page before. If Scott closes a tab, it stays closed.
+- This script did not open the page in the last REOPEN minutes. A closed tab sends no reads, and a tab can close
+  before the game ends. On 2026-12-11 the Hendrix tab closed at 8:53 PM with 7:32 left, and the card showed
+  that score until 9:47 PM. So the script opens the page again once its reads are stale. If Scott closes a tab
+  while the game is on, it comes back.
 
 Each URL ends in #tonight-auto. The extension closes a tab with that tag when the receiver says the game is
 complete, and after 4 hours in any case. Tabs that Scott opens himself stay open.
@@ -31,6 +34,7 @@ READS = LOGS / "chrome_reads.json"
 OPENED = LOGS / "opened_tabs.json"
 FRESH = datetime.timedelta(minutes=10)
 WINDOW = datetime.timedelta(hours=4)
+REOPEN = datetime.timedelta(minutes=15)
 TAG = "#tonight-auto"
 
 
@@ -49,7 +53,10 @@ def to_open(games, reads, opened, now):
         if not tip <= now <= tip + WINDOW:
             continue
         url = next((u for u in (g.get("link"), g.get("boxscore")) if readable(u)), None)
-        if not url or f.page_key(url) in opened:
+        if not url:
+            continue
+        last = opened.get(f.page_key(url))
+        if last and now - datetime.datetime.fromisoformat(last) < REOPEN:
             continue
         snap = g.get("snapshot") or {}
         if snap.get("at") and now - datetime.datetime.fromisoformat(snap["at"]) < FRESH:
