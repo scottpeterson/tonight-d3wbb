@@ -35,3 +35,25 @@ def test_store_records_a_post_with_no_box_as_seen_only(tmp_path):
     r.store("blocked", None, out)
     data = json.loads(out.read_text())
     assert data["boxes"] == {} and list(data["seen"]) == ["blocked"]
+
+
+def test_store_keeps_the_game_page_an_events_page_led_to(tmp_path):
+    out = tmp_path / "chrome_reads.json"
+    key = f.page_key("https://www.statbroadcast.com/events/statbroadcast.php?gid=ccmm#tonight-auto&date=2026-12-12")
+    assert key == "statbroadcast.com/events/statbroadcast.php?gid=ccmm"
+    r.store(key, None, out, follow={"to": "https://stats.statbroadcast.com/broadcast/?id=685260", "date": "2026-12-12"})
+    data = json.loads(out.read_text())
+    assert data["follow"][key]["to"].endswith("id=685260") and data["follow"][key]["date"] == "2026-12-12"
+    assert data["boxes"] == {} and key in data["seen"]
+    # A later read keeps the link.
+    r.store("other", None, out)
+    assert key in json.loads(out.read_text())["follow"]
+
+
+def test_followed_accepts_only_an_events_page_and_a_game_page():
+    good = {"url": "https://www.statbroadcast.com/events/statbroadcast.php?gid=ccmm", "date": "2026-12-12",
+            "follow": "https://stats.statbroadcast.com/broadcast/?id=685260"}
+    assert r.GAME_PAGE.match(good["follow"]) and f.SB_EVENTS.search(good["url"]) and r.DAY.match(good["date"])
+    assert not r.GAME_PAGE.match("https://evil.test/?id=1")
+    assert not r.GAME_PAGE.match("https://stats.statbroadcast.com/broadcast/?id=685260&x=1")
+    assert not f.SB_EVENTS.search("https://example.com/events/x.php?gid=ccmm")

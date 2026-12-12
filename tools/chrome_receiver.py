@@ -15,6 +15,7 @@ preflight. So only the extension can post reads.
 
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -31,6 +32,8 @@ KEEP = timedelta(days=4)  # FINALS_DAYS_BACK is 3, so older reads are never used
 NO_BOX = OUT.parent / "last_no_box.html"  # the last page with no box, to read when a parse fails
 MAX_BODY = 8 * 1024 * 1024
 RATE_LIMITED = "temporarily rate limited"  # the text of the Presto page that refuses a request
+GAME_PAGE = re.compile(r"^https://stats\.statbroadcast\.com/broadcast/\?id=\d+$")
+DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _lock = Lock()
 
 
@@ -52,12 +55,13 @@ def parse(read):
     return f.page_key(url), {"at": at, "url": url, "source": source, "box": box}
 
 
-def store(key, entry, path=OUT):
+def store(key, entry, path=OUT, follow=None):
     """Write the read into the file, drop reads older than KEEP, and replace the file in one step.
 
     "seen" gets the time of every post from a tab, with or without a box. tools/open_game_tabs.py reads it to
     tell an open tab that shows no box, such as a Presto rate-limit page, from a closed tab. entry is None for
-    a post with no box.
+    a post with no box. follow is {'to', 'date'}: the game page the extension found on a StatBroadcast events
+    page, kept under "follow" by the events page's key.
     """
     with _lock:
         try:
@@ -67,16 +71,20 @@ def store(key, entry, path=OUT):
         now = datetime.now(timezone.utc)
         boxes = data.get("boxes", {})
         seen = data.get("seen", {})
+        follows = data.get("follow", {})
+        if follow:
+            follows[key] = {**follow, "at": now.isoformat(timespec="seconds")}
         if entry:
             boxes[key] = entry
         seen[key] = now.isoformat(timespec="seconds")
         cutoff = now - KEEP
         boxes = {k: v for k, v in boxes.items() if datetime.fromisoformat(v["at"]) >= cutoff}
         seen = {k: v for k, v in seen.items() if datetime.fromisoformat(v) >= cutoff}
+        follows = {k: v for k, v in follows.items() if datetime.fromisoformat(v["at"]) >= cutoff}
         path.parent.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".chrome_reads.")
         with os.fdopen(fd, "w") as out:
-            json.dump({"boxes": boxes, "seen": seen}, out, indent=1, sort_keys=True)
+            json.dump({"boxes": boxes, "seen": seen, "follow": follows}, out, indent=1, sort_keys=True)
         os.replace(tmp, path)
 
 
@@ -98,6 +106,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.answer(413, {"ok": False, "error": "body size"})
         try:
             read = json.loads(self.rfile.read(size))
+            if read.get("follow") is not None:
+                return self.followed(read)
             parsed = parse(read)
         except Exception as exc:  # one odd page must not stop the server
             return self.answer(400, {"ok": False, "error": repr(exc)})
@@ -115,6 +125,15 @@ class Handler(BaseHTTPRequestHandler):
         print(f'{entry["at"]} {entry["source"]} {box["sides"]["V"].get("name")} {box["score"]["V"]}, '
               f'{box["sides"]["H"].get("name")} {box["score"]["H"]} ({box["status"]})', flush=True)
         return self.answer(200, {"ok": True, "complete": box["complete"], "box": True})
+
+    def followed(self, read):
+        """An events page tab found its game's page: record the link. The tab then goes to that page."""
+        url, to, day = read.get("url") or "", read.get("follow") or "", read.get("date") or ""
+        if not f.SB_EVENTS.search(url) or not GAME_PAGE.match(to) or not DAY.match(day):
+            return self.answer(400, {"ok": False, "error": "not a StatBroadcast events page and game page"})
+        store(f.page_key(url), None, follow={"to": to, "date": day})
+        print(f"followed {url} to {to} for {day}", flush=True)
+        return self.answer(200, {"ok": True})
 
     def log_request(self, code="-", size="-"):
         if str(code) != "200":  # a read prints its own line; a refused or failed request prints this one

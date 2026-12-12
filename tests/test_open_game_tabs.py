@@ -19,9 +19,24 @@ def ago(minutes):
 
 
 def test_opens_presto_and_statbroadcast_games_under_way_with_no_score():
-    games = [game(PRESTO), game(SB), game("https://www.statbroadcast.com/events/schedule.php?live=1&gid=msap"),
-             game("https://example.edu/sports/womens-basketball/stats/2026-27/x/boxscore/1")]
+    games = [game(PRESTO), game(SB), game("https://example.edu/sports/womens-basketball/stats/2026-27/x/boxscore/1")]
     assert o.to_open(games, {}, {}, NOW) == [PRESTO, SB]
+
+
+EVENTS = "https://www.statbroadcast.com/events/statbroadcast.php?gid=ccmm"
+
+
+def test_opens_an_events_page_with_the_game_date_and_teams_until_the_game_page_is_known():
+    g = game(EVENTS, date="2026-12-11", home="Concordia (MN)", away="Hamline")
+    assert o.to_open([g], {}, {}, NOW) == [EVENTS + "#date=2026-12-11&teams=Hamline%7CConcordia+%28MN%29"]
+    follows = {"statbroadcast.com/events/statbroadcast.php?gid=ccmm": {"to": SB, "date": "2026-12-11"}}
+    assert o.to_open([g], {}, {}, NOW, follows=follows) == [SB]
+    # A link found for another day's game is not this game's.
+    follows["statbroadcast.com/events/statbroadcast.php?gid=ccmm"]["date"] = "2026-12-07"
+    assert o.to_open([g], {}, {}, NOW, follows=follows)[0].startswith(EVENTS + "#date=2026-12-11")
+    # A fresh read of the game page found there means no tab.
+    follows["statbroadcast.com/events/statbroadcast.php?gid=ccmm"]["date"] = "2026-12-11"
+    assert o.to_open([g], {"stats.statbroadcast.com/broadcast?id=686014": {"at": ago(2)}}, {}, NOW, follows=follows) == []
 
 
 def test_opens_one_presto_page_per_run():

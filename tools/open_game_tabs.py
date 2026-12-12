@@ -7,7 +7,11 @@ A game gets a tab when all of these are true:
 
 - It tipped off less than 4 hours ago.
 - The slate shows neither a final nor a postponement for it.
-- Its card links a Presto box score or a StatBroadcast game page. The extension reads only those.
+- Its card links a Presto box score, a StatBroadcast game page, or a StatBroadcast events page. An events page
+  (?gid=ccmm) lists every sport a school broadcasts. The URL then carries the game's date and teams after the tag.
+  The extension finds the game's row, sends the receiver the game page's link, and goes to that page. Once the
+  receiver has that link, this script uses the game page. Concordia (MN) linked its events page for Hamline on
+  2026-12-12, and before this no tab opened.
 - The slate has no snapshot from the last FRESH minutes, and Chrome has no read of the page from the last FRESH minutes.
 - No tab sent the page to the receiver in the last FRESH minutes, with or without a box. A tab that shows the
   Presto rate-limit page sends no box, but it is still open. On 2026-12-12 the script opened a second tab for
@@ -31,6 +35,7 @@ import datetime
 import json
 import subprocess
 import sys
+import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -47,13 +52,17 @@ PRESTO_PER_RUN = 1
 
 
 def readable(url):
-    """True for a page the extension reads: a Presto box score or a StatBroadcast game page."""
-    return bool(url) and ("stats.statbroadcast.com/broadcast/" in url and "id=" in url or bool(f.presto_box_date(url)))
+    """True for a page the extension reads: a Presto box score, a StatBroadcast game page, or a StatBroadcast
+    events page."""
+    return bool(url) and ("stats.statbroadcast.com/broadcast/" in url and "id=" in url or bool(f.presto_box_date(url))
+                          or bool(f.SB_EVENTS.search(url)))
 
 
-def to_open(games, reads, opened, now, seen=None):
-    """The URLs to open for these slate games. seen has the time each page's tab last posted to the receiver."""
-    seen = seen or {}
+def to_open(games, reads, opened, now, seen=None, follows=None):
+    """The URLs to open for these slate games. seen has the time each page's tab last posted to the receiver.
+    follows has the game page the extension found on each events page, with the game's date. An events page URL
+    ends in #date=...&teams=..., for the extension."""
+    seen, follows = seen or {}, follows or {}
     out = []
     presto = 0
     for g in games:
@@ -65,6 +74,12 @@ def to_open(games, reads, opened, now, seen=None):
         url = next((u for u in (g.get("link"), g.get("boxscore")) if readable(u)), None)
         if not url:
             continue
+        if f.SB_EVENTS.search(url):
+            hit = follows.get(f.page_key(url)) or {}
+            if hit.get("date") == g.get("date"):
+                url = hit["to"]
+            else:
+                url = url.split("#")[0] + "#" + urllib.parse.urlencode({"date": g.get("date"), "teams": f'{g["away"]}|{g["home"]}'})
         last = opened.get(f.page_key(url))
         if last and now - datetime.datetime.fromisoformat(last) < REOPEN:
             continue
@@ -100,11 +115,12 @@ def main():
     for day in (today - datetime.timedelta(days=1), today):
         games += load(runner / "data" / "slates" / f"{day}.json", {}).get("games", [])
     data = load(READS, {})
-    reads, seen = data.get("boxes", {}), data.get("seen", {})
+    reads, seen, follows = data.get("boxes", {}), data.get("seen", {}), data.get("follow", {})
     opened = {k: v for k, v in load(OPENED, {}).items()
               if now - datetime.datetime.fromisoformat(v) < datetime.timedelta(days=2)}
-    for url in to_open(games, reads, opened, now, seen):
-        subprocess.run(["/usr/bin/open", "-g", "-a", "Google Chrome", url.split("#")[0] + TAG], check=False)
+    for url in to_open(games, reads, opened, now, seen, follows):
+        base, _, extra = url.partition("#")
+        subprocess.run(["/usr/bin/open", "-g", "-a", "Google Chrome", base + TAG + ("&" + extra if extra else "")], check=False)
         opened[f.page_key(url)] = now.isoformat(timespec="seconds")
         print(f"{now:%F %T} opened {url}")
     OPENED.write_text(json.dumps(opened, indent=1, sort_keys=True))

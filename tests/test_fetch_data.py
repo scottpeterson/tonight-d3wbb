@@ -1817,6 +1817,23 @@ def test_page_key_drops_scheme_www_query_and_keeps_the_statbroadcast_event():
     assert f.page_key("https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261108_pykt.xml?view=box#t") \
         == "curryathletics.com/sports/wbkb/2026-27/boxscores/20261108_pykt.xml"
     assert f.page_key(SB_URL + "&t=1#main") == "stats.statbroadcast.com/broadcast?id=695450"
+    assert f.page_key("https://www.statbroadcast.com/events/statbroadcast.php?gid=agns#main") \
+        == "statbroadcast.com/events/statbroadcast.php?gid=agns"
+
+
+def test_statbroadcast_read_uses_the_game_page_found_on_an_events_page(monkeypatch):
+    events = "https://www.statbroadcast.com/events/statbroadcast.php?gid=ttu"
+    game = {**SB_GAME, "link": events}
+    entry = {"at": "2026-12-12T00:30:00+00:00", "url": SB_URL, "source": "statbroadcast",
+             "box": {"complete": False, "sides": {"V": {"name": "X", "id": "X"}, "H": {"name": "Y", "id": "Y"}},
+                     "score": {"V": 10, "H": 12}, "lines": {"V": [], "H": []}}}
+    monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 12, 0, 35, tzinfo=timezone.utc))
+    monkeypatch.setattr(f, "_chrome_reads", {"boxes": {f.page_key(SB_URL): entry},
+                                             "follow": {f.page_key(events): {"to": SB_URL, "date": "2026-12-11"}}})
+    # The read's team names fit neither team, so only the recorded link ties it to the game.
+    assert f.statbroadcast_read(game)["score"] == {"V": 10, "H": 12}
+    f._chrome_reads["follow"][f.page_key(events)]["date"] = "2026-12-10"
+    assert f.statbroadcast_read(game) is None
 
 
 def test_statbroadcast_box_reads_the_title_and_the_full_names():

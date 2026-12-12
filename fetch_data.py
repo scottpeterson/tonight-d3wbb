@@ -821,9 +821,23 @@ def page_key(url):
     if not m:
         return url
     query = m.group(3) or ""
-    # StatBroadcast names the game only in the query (?id=695450).
-    keep = re.search(r"[?&](id=\d+)", query) if "statbroadcast" in m.group(1).lower() else None
+    # StatBroadcast names the game only in the query (?id=695450), and a school's events page only by its account
+    # (?gid=ccmm).
+    keep = re.search(r"[?&]((?:g)?id=\w+)", query) if "statbroadcast" in m.group(1).lower() else None
     return m.group(1).lower() + m.group(2).rstrip("/") + ("?" + keep.group(1) if keep else "")
+
+
+SB_EVENTS = re.compile(r"statbroadcast\.com/events/[^?#]*\?(?:[^#]*&)?gid=\w+", re.I)
+
+
+def sb_followed(link, day):
+    """The StatBroadcast game page that the extension found on the events page `link` for the game on `day`, or
+    None. Concordia (MN) links its events page (?gid=ccmm), which lists every sport; Hamline at Concordia on
+    2026-12-12 was broadcast 685260. tools/chrome_receiver.py records the link under "follow"."""
+    if not SB_EVENTS.search(link or ""):
+        return None
+    e = chrome_reads().get("follow", {}).get(page_key(link)) or {}
+    return e.get("to") if e.get("date") == day else None
 
 
 SB_TITLE = re.compile(r"^\s*(.+?)\s+(\d{1,3}),\s+(.+?)\s+(\d{1,3})\s+-\s+(.+?)\s*$")
@@ -864,7 +878,7 @@ def statbroadcast_read(game):
     """The newest StatBroadcast read for this game: the event its card links, or a page whose two teams are this
     game's teams. A read before tipoff, a read in progress older than CHROME_LIVE, and a final before
     FINAL_EARLIEST are not this game's."""
-    want = page_key(game.get("link") or "")
+    want = page_key(sb_followed(game.get("link"), game.get("date")) or game.get("link") or "")
     want = want if "?id=" in want else None
     tip = datetime.fromisoformat(game["tip"].replace("Z", "+00:00")) if game.get("tip") else None
     best = None
