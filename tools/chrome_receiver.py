@@ -30,6 +30,7 @@ OUT = Path(__file__).resolve().parent.parent / "logs" / "chrome_reads.json"
 KEEP = timedelta(days=4)  # FINALS_DAYS_BACK is 3, so older reads are never used
 NO_BOX = OUT.parent / "last_no_box.html"  # the last page with no box, to read when a parse fails
 MAX_BODY = 8 * 1024 * 1024
+RATE_LIMITED = "temporarily rate limited"  # the text of the Presto page that refuses a request
 _lock = Lock()
 
 
@@ -52,20 +53,30 @@ def parse(read):
 
 
 def store(key, entry, path=OUT):
-    """Write the read into the file, drop reads older than KEEP, and replace the file in one step."""
+    """Write the read into the file, drop reads older than KEEP, and replace the file in one step.
+
+    "seen" gets the time of every post from a tab, with or without a box. tools/open_game_tabs.py reads it to
+    tell an open tab that shows no box, such as a Presto rate-limit page, from a closed tab. entry is None for
+    a post with no box.
+    """
     with _lock:
         try:
             data = json.loads(path.read_text())
         except (OSError, ValueError):
             data = {}
+        now = datetime.now(timezone.utc)
         boxes = data.get("boxes", {})
-        boxes[key] = entry
-        cutoff = datetime.now(timezone.utc) - KEEP
+        seen = data.get("seen", {})
+        if entry:
+            boxes[key] = entry
+        seen[key] = now.isoformat(timespec="seconds")
+        cutoff = now - KEEP
         boxes = {k: v for k, v in boxes.items() if datetime.fromisoformat(v["at"]) >= cutoff}
+        seen = {k: v for k, v in seen.items() if datetime.fromisoformat(v) >= cutoff}
         path.parent.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".chrome_reads.")
         with os.fdopen(fd, "w") as out:
-            json.dump({"boxes": boxes}, out, indent=1, sort_keys=True)
+            json.dump({"boxes": boxes, "seen": seen}, out, indent=1, sort_keys=True)
         os.replace(tmp, path)
 
 
@@ -93,8 +104,11 @@ class Handler(BaseHTTPRequestHandler):
         if not parsed:
             print(f'no box: {read.get("url")} title {read.get("title")!r} '
                   f'html {len(read.get("html") or "")} text {len(read.get("text") or "")}', flush=True)
-            NO_BOX.write_text(read.get("html") or read.get("text") or "")
-            return self.answer(200, {"ok": True, "complete": False, "box": False})
+            page = read.get("html") or read.get("text") or ""
+            NO_BOX.write_text(page)
+            if f.presto_box_date(read.get("url") or "") or f.STATBROADCAST.search(read.get("url") or ""):
+                store(f.page_key(read["url"]), None)
+            return self.answer(200, {"ok": True, "complete": False, "box": False, "blocked": RATE_LIMITED in page})
         key, entry = parsed
         store(key, entry)
         box = entry["box"]

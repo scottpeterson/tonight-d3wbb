@@ -24,6 +24,17 @@ def test_opens_presto_and_statbroadcast_games_under_way_with_no_score():
     assert o.to_open(games, {}, {}, NOW) == [PRESTO, SB]
 
 
+def test_opens_one_presto_page_per_run():
+    other = "https://westfieldstateowls.com/sports/wbkb/2026-27/boxscores/20261212_7uus.xml"
+    assert o.to_open([game(PRESTO), game(other), game(SB)], {}, {}, NOW) == [PRESTO, SB]
+
+
+def test_skips_a_page_whose_tab_sent_no_box_lately():
+    key = "gocentenary.com/sports/wbkb/2026-27/boxscores/20261211_lck6.xml"
+    assert o.to_open([game(PRESTO)], {key: {"at": ago(40)}}, {key: ago(19)}, NOW, {key: ago(1)}) == []
+    assert o.to_open([game(PRESTO)], {key: {"at": ago(40)}}, {key: ago(19)}, NOW, {key: ago(12)}) == [PRESTO]
+
+
 def test_skips_games_not_under_way_final_off_or_opened_lately():
     games = [game(PRESTO, tip="2026-12-12T01:00:00Z"), game(PRESTO, tip="2026-12-11T19:00:00Z"),
              game(PRESTO, final={"home": 60, "away": 50}), game(PRESTO, off="Postponed"), game(SB)]

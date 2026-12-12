@@ -9,10 +9,17 @@ A game gets a tab when all of these are true:
 - The slate shows neither a final nor a postponement for it.
 - Its card links a Presto box score or a StatBroadcast game page. The extension reads only those.
 - The slate has no snapshot from the last FRESH minutes, and Chrome has no read of the page from the last FRESH minutes.
+- No tab sent the page to the receiver in the last FRESH minutes, with or without a box. A tab that shows the
+  Presto rate-limit page sends no box, but it is still open. On 2026-12-12 the script opened a second tab for
+  two such pages, and the extra reloads kept the limit in force.
 - This script did not open the page in the last REOPEN minutes. A closed tab sends no reads, and a tab can close
   before the game ends. On 2026-12-11 the Hendrix tab closed at 8:53 PM with 7:32 left, and the card showed
   that score until 9:47 PM. So the script opens the page again once its reads are stale. If Scott closes a tab
   while the game is on, it comes back.
+
+Each run opens at most PRESTO_PER_RUN Presto pages. Presto refuses requests for a while when one address sends
+more than about six a minute. On 2026-12-12 the script opened four Presto pages at 12:01 PM, and Presto then
+refused the Westfield St. and Anderson pages.
 
 Each URL ends in #tonight-auto. The extension closes a tab with that tag when the receiver says the game is
 complete, and after 4 hours in any case. Tabs that Scott opens himself stay open.
@@ -36,6 +43,7 @@ FRESH = datetime.timedelta(minutes=10)
 WINDOW = datetime.timedelta(hours=4)
 REOPEN = datetime.timedelta(minutes=15)
 TAG = "#tonight-auto"
+PRESTO_PER_RUN = 1
 
 
 def readable(url):
@@ -43,9 +51,11 @@ def readable(url):
     return bool(url) and ("stats.statbroadcast.com/broadcast/" in url and "id=" in url or bool(f.presto_box_date(url)))
 
 
-def to_open(games, reads, opened, now):
-    """The URLs to open for these slate games, given Chrome's reads and the pages opened before."""
+def to_open(games, reads, opened, now, seen=None):
+    """The URLs to open for these slate games. seen has the time each page's tab last posted to the receiver."""
+    seen = seen or {}
     out = []
+    presto = 0
     for g in games:
         if g.get("final") or g.get("off") or not g.get("tip"):
             continue
@@ -64,6 +74,13 @@ def to_open(games, reads, opened, now):
         read = reads.get(f.page_key(url))
         if read and now - datetime.datetime.fromisoformat(read["at"]) < FRESH:
             continue
+        alive = seen.get(f.page_key(url))
+        if alive and now - datetime.datetime.fromisoformat(alive) < FRESH:
+            continue
+        if f.presto_box_date(url):
+            if presto >= PRESTO_PER_RUN:
+                continue
+            presto += 1
         out.append(url)
     return out
 
@@ -82,10 +99,11 @@ def main():
     games = []
     for day in (today - datetime.timedelta(days=1), today):
         games += load(runner / "data" / "slates" / f"{day}.json", {}).get("games", [])
-    reads = load(READS, {}).get("boxes", {})
+    data = load(READS, {})
+    reads, seen = data.get("boxes", {}), data.get("seen", {})
     opened = {k: v for k, v in load(OPENED, {}).items()
               if now - datetime.datetime.fromisoformat(v) < datetime.timedelta(days=2)}
-    for url in to_open(games, reads, opened, now):
+    for url in to_open(games, reads, opened, now, seen):
         subprocess.run(["/usr/bin/open", "-g", "-a", "Google Chrome", url.split("#")[0] + TAG], check=False)
         opened[f.page_key(url)] = now.isoformat(timespec="seconds")
         print(f"{now:%F %T} opened {url}")

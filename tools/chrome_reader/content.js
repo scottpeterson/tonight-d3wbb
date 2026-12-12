@@ -8,6 +8,9 @@
 //   minute from one address get a bot challenge, so keep RELOAD_MS at 3 minutes or more.
 const READ_MS = 60 * 1000;
 const RELOAD_MS = 3 * 60 * 1000;
+// If Presto serves its rate-limit page, the script waits BLOCKED_MS before the next reload. Each reload of a
+// blocked page counts against the limit.
+const BLOCKED_MS = 10 * 60 * 1000;
 const STATBROADCAST = location.hostname === 'stats.statbroadcast.com';
 // tools/open_game_tabs.py tags the tabs it opens. Those close when the game is complete, or after AUTO_MS.
 const AUTO = location.hash === '#tonight-auto';
@@ -16,6 +19,7 @@ const opened = Number(sessionStorage.getItem('tonight-opened')) || Date.now();
 sessionStorage.setItem('tonight-opened', String(opened));
 let timer = null;
 let reload = null;
+let blocked = false;
 
 function read() {
   const msg = {url: location.href, title: document.title, at: new Date().toISOString()};
@@ -24,6 +28,10 @@ function read() {
   chrome.runtime.sendMessage(msg, answer => {
     if (chrome.runtime.lastError || !answer || !answer.ok) {
       console.log('[tonight reader] not read', chrome.runtime.lastError || answer);
+    } else if (answer.blocked && !STATBROADCAST && !blocked) {
+      blocked = true;
+      clearTimeout(reload);
+      reload = setTimeout(() => location.reload(), BLOCKED_MS);
     } else if (answer.complete) {
       clearInterval(timer);
       clearTimeout(reload);

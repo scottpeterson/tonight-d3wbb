@@ -26,4 +26,12 @@ def test_store_keeps_the_newest_read_and_drops_old_ones(tmp_path):
     out.write_text(json.dumps({"boxes": {"old": old}}))
     entry = {"at": f.now().isoformat(timespec="seconds"), "url": "u2", "source": "presto", "box": {"complete": False}}
     r.store("new", entry, out)
-    assert json.loads(out.read_text()) == {"boxes": {"new": entry}}
+    data = json.loads(out.read_text())
+    assert data["boxes"] == {"new": entry} and list(data["seen"]) == ["new"]
+
+
+def test_store_records_a_post_with_no_box_as_seen_only(tmp_path):
+    out = tmp_path / "chrome_reads.json"
+    r.store("blocked", None, out)
+    data = json.loads(out.read_text())
+    assert data["boxes"] == {} and list(data["seen"]) == ["blocked"]
