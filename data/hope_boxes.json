@@ -1207,5 +1207,36 @@
    "stl": 12,
    "pts": 87
   }
+ },
+ "https://athletics.hope.edu/sports/womens-basketball/stats/2026-27/alma-college/boxscore/18674": {
+  "date": "12/12/2026",
+  "V": {
+   "name": "Hope",
+   "fgm": 29,
+   "fga": 57,
+   "fg3m": 6,
+   "fg3a": 16,
+   "ftm": 14,
+   "fta": 21,
+   "orb": 7,
+   "drb": 28,
+   "to": 10,
+   "stl": 15,
+   "pts": 78
+  },
+  "H": {
+   "name": "Alma",
+   "fgm": 17,
+   "fga": 54,
+   "fg3m": 0,
+   "fg3a": 15,
+   "ftm": 7,
+   "fta": 9,
+   "orb": 11,
+   "drb": 25,
+   "to": 23,
+   "stl": 7,
+   "pts": 41
+  }
  }
 }
