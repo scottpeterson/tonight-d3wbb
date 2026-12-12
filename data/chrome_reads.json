@@ -934,7 +934,7 @@
    "url": "https://www.goregispride.com/sports/wbkb/2026-27/boxscores/20261212_yssa.xml#tonight-auto"
   },
   "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": {
-   "at": "2026-12-12T20:42:17+00:00",
+   "at": "2026-12-12T20:47:23+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1431,7 +1431,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=686014#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=693499": {
-   "at": "2026-12-12T20:42:10+00:00",
+   "at": "2026-12-12T20:47:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1448,7 +1448,7 @@
       "name": "HENDRIX"
      },
      "V": {
-      "id": "CC",
+      "id": "[Paused] CC",
       "name": "COLORADO COLLEGE"
      }
     },
@@ -1510,7 +1510,7 @@
    "url": "https://vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml#tonight-auto"
   },
   "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": {
-   "at": "2026-12-12T20:41:59+00:00",
+   "at": "2026-12-12T20:47:19+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1529,7 +1529,7 @@
       "name": "Vermont State University - Lyndon"
      }
     },
-    "status": "01:13 Q4"
+    "status": "00:21 Q4"
    },
    "source": "presto",
    "url": "https://www.wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml#tonight-auto"
@@ -2040,9 +2040,9 @@
  "seen": {
   "athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml": "2026-12-12T18:56:38+00:00",
   "athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml": "2026-12-12T18:56:26+00:00",
-  "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T20:42:17+00:00",
-  "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T20:42:10+00:00",
+  "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T20:47:23+00:00",
+  "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T20:47:10+00:00",
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": "2026-12-12T18:56:50+00:00",
-  "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T20:41:59+00:00"
+  "wentworthathletics.com/sports/wbkb/2026-27/boxscores/20261212_k70r.xml": "2026-12-12T20:47:19+00:00"
  }
 }
