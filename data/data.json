@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-13T20:11:52+00:00",
- "errors": [],
+ "fetched_at": "2026-12-13T20:20:56+00:00",
+ "errors": [
+  "Randolph-Macon at Mary Washington feed: HTTP Error 500: Internal Server Error"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
