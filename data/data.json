@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T20:59:07+00:00",
+ "fetched_at": "2026-12-13T21:04:22+00:00",
  "errors": [],
  "stale": {},
  "conferences": {
@@ -831,49 +831,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Nazareth": "AQ",
-   "Messiah": "AQ",
-   "Immaculata": "AQ",
-   "DeSales": "AQ",
-   "Johnson & Wales Providence": "AQ",
-   "Amherst": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "NYU": "AQ",
+   "East Texas Baptist": "AQ",
+   "Washington & Jefferson": "AQ",
    "Transylvania": "AQ",
-   "SUNY Cortland": "AQ",
-   "Ripon": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Webster": "AQ",
-   "Ozarks": "AQ",
-   "UW-Oshkosh": "AQ",
-   "Denison": "AQ",
-   "Emmanuel": "AQ",
+   "Maine Maritime": "AQ",
    "Whitman": "AQ",
+   "Christopher Newport": "AQ",
+   "Babson": "AQ",
+   "Nazareth": "AQ",
+   "Emmanuel": "AQ",
+   "SUNY Cortland": "AQ",
+   "Gettysburg": "AQ",
+   "St. Joseph's Long Island": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Immaculata": "AQ",
+   "Wartburg": "AQ",
+   "Ozarks": "AQ",
+   "Rowan": "AQ",
+   "Pfeiffer": "AQ",
+   "Redlands": "AQ",
+   "Northwestern (MN)": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Bridgewater St.": "AQ",
+   "Scranton": "AQ",
+   "Amherst": "AQ",
+   "Messiah": "AQ",
+   "Brooklyn": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Otterbein": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Webster": "AQ",
+   "NYU": "AQ",
+   "St. Lawrence": "AQ",
+   "DeSales": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "Denison": "AQ",
+   "Illinois Wesleyan": "AQ",
    "Trine": "AQ",
    "Keene St.": "AQ",
-   "Northwestern (MN)": "AQ",
    "Randolph-Macon": "AQ",
-   "St. Lawrence": "AQ",
-   "East Texas Baptist": "AQ",
-   "Rowan": "AQ",
-   "Maine Maritime": "AQ",
-   "Babson": "AQ",
-   "Christopher Newport": "AQ",
-   "Gettysburg": "AQ",
-   "Berry": "AQ",
-   "Redlands": "AQ",
-   "Illinois Wesleyan": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Brooklyn": "AQ",
-   "Piedmont": "AQ",
    "Penn St. Abington": "AQ",
-   "Pfeiffer": "AQ",
-   "Scranton": "AQ",
-   "Otterbein": "AQ",
-   "Bridgewater St.": "AQ",
-   "Wartburg": "AQ",
-   "Wisconsin Lutheran": "AQ",
+   "Piedmont": "AQ",
+   "Ripon": "AQ",
+   "Berry": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1109,9 +1109,9 @@
    "site": "home"
   },
   "Averett": {
-   "date": "2026-12-13",
-   "opponent": "Washington & Lee",
-   "site": "home"
+   "date": "2026-12-16",
+   "opponent": "Greensboro",
+   "site": "away"
   },
   "Babson": {
    "date": "2026-12-30",
@@ -1324,9 +1324,9 @@
    "site": "away"
   },
   "Centre": {
-   "date": "2026-12-13",
-   "opponent": "Rhodes",
-   "site": "away"
+   "date": "2026-12-18",
+   "opponent": "Trinity (TX)",
+   "site": "home"
   },
   "Chapman": {
    "date": "2026-12-13",
@@ -1429,9 +1429,9 @@
    "site": "away"
   },
   "Curry": {
-   "date": "2026-12-13",
-   "opponent": "Mitchell",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Colby-Sawyer",
+   "site": "home"
   },
   "Dallas": {
    "date": "2026-12-18",
@@ -2019,9 +2019,9 @@
    "site": "away"
   },
   "Mary Washington": {
-   "date": "2026-12-13",
-   "opponent": "Randolph-Macon",
-   "site": "home"
+   "date": "2026-12-16",
+   "opponent": "Washington & Lee",
+   "site": "away"
   },
   "Marymount": {
    "date": "2026-12-20",
@@ -2029,9 +2029,9 @@
    "site": "neutral"
   },
   "Maryville": {
-   "date": "2026-12-13",
-   "opponent": "Millsaps",
-   "site": "away"
+   "date": "2026-12-18",
+   "opponent": "Southwestern",
+   "site": "home"
   },
   "Marywood": {
    "date": "2026-12-18",
@@ -2084,9 +2084,9 @@
    "site": "neutral"
   },
   "Millsaps": {
-   "date": "2026-12-13",
-   "opponent": "Maryville",
-   "site": "home"
+   "date": "2026-12-18",
+   "opponent": "Sewanee",
+   "site": "away"
   },
   "Minnesota Morris": {
    "date": "2026-12-16",
@@ -2099,9 +2099,9 @@
    "site": "neutral"
   },
   "Mitchell": {
-   "date": "2026-12-13",
-   "opponent": "Curry",
-   "site": "home"
+   "date": "2026-12-15",
+   "opponent": "UMass Boston",
+   "site": "away"
   },
   "Monmouth": {
    "date": "2026-12-19",
@@ -2234,9 +2234,9 @@
    "site": "home"
   },
   "Oglethorpe": {
-   "date": "2026-12-13",
-   "opponent": "Southwestern",
-   "site": "away"
+   "date": "2026-12-17",
+   "opponent": "Asbury vs. Guilford",
+   "site": "neutral"
   },
   "Ohio Northern": {
    "date": "2026-12-20",
@@ -2384,9 +2384,9 @@
    "site": "home"
   },
   "Randolph-Macon": {
-   "date": "2026-12-13",
-   "opponent": "Mary Washington",
-   "site": "away"
+   "date": "2026-12-29",
+   "opponent": "Amherst",
+   "site": "neutral"
   },
   "Redlands": {
    "date": "2026-12-15",
@@ -2409,9 +2409,9 @@
    "site": "neutral"
   },
   "Rhodes": {
-   "date": "2026-12-13",
-   "opponent": "Centre",
-   "site": "home"
+   "date": "2026-12-18",
+   "opponent": "Berry",
+   "site": "away"
   },
   "Ripon": {
    "date": "2026-12-18",
@@ -2549,8 +2549,8 @@
    "site": "neutral"
   },
   "Sarah Lawrence": {
-   "date": "2026-12-13",
-   "opponent": "Yeshiva",
+   "date": "2026-12-15",
+   "opponent": "Farmingdale St.",
    "site": "away"
   },
   "Schreiner": {
@@ -2604,9 +2604,9 @@
    "site": "away"
   },
   "Southwestern": {
-   "date": "2026-12-13",
-   "opponent": "Oglethorpe",
-   "site": "home"
+   "date": "2026-12-18",
+   "opponent": "Maryville",
+   "site": "away"
   },
   "Spalding": {
    "date": "2026-12-15",
@@ -2904,9 +2904,9 @@
    "site": "away"
   },
   "Washington & Lee": {
-   "date": "2026-12-13",
-   "opponent": "Averett",
-   "site": "away"
+   "date": "2026-12-16",
+   "opponent": "Mary Washington",
+   "site": "home"
   },
   "Washington College": {
    "date": "2026-12-15",
