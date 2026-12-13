@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-13T23:47:50+00:00",
- "errors": [
-  "UC Santa Cruz at La Verne feed: IncompleteRead(32417 bytes read, 206482 more expected)"
- ],
+ "fetched_at": "2026-12-13T23:52:58+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
