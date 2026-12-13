@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T02:46:27+00:00",
+ "fetched_at": "2026-12-13T02:47:38+00:00",
  "errors": [],
  "stale": {},
  "conferences": {
@@ -831,49 +831,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Penn St. Abington": "AQ",
-   "Gettysburg": "AQ",
-   "Keene St.": "AQ",
-   "Christopher Newport": "AQ",
-   "Trine": "AQ",
-   "UW-Oshkosh": "AQ",
-   "NYU": "AQ",
-   "Transylvania": "AQ",
-   "Maine Maritime": "AQ",
-   "Denison": "AQ",
-   "Pfeiffer": "AQ",
-   "SUNY Cortland": "AQ",
-   "Ripon": "AQ",
-   "Mt. Aloysius": "AQ",
    "Emmanuel": "AQ",
    "Scranton": "AQ",
-   "DeSales": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Ozarks": "AQ",
-   "Nazareth": "AQ",
-   "Randolph-Macon": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Amherst": "AQ",
-   "Redlands": "AQ",
-   "East Texas Baptist": "AQ",
-   "Wartburg": "AQ",
-   "Berry": "AQ",
-   "Piedmont": "AQ",
-   "Johnson & Wales Providence": "AQ",
-   "Bridgewater St.": "AQ",
-   "Northwestern (MN)": "AQ",
-   "Rowan": "AQ",
    "Babson": "AQ",
-   "Immaculata": "AQ",
-   "Brooklyn": "AQ",
-   "Webster": "AQ",
-   "Whitman": "AQ",
-   "Otterbein": "AQ",
-   "Illinois Wesleyan": "AQ",
    "Wisconsin Lutheran": "AQ",
-   "Washington & Jefferson": "AQ",
+   "Christopher Newport": "AQ",
+   "Redlands": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "NYU": "AQ",
+   "Amherst": "AQ",
+   "Trine": "AQ",
+   "Pfeiffer": "AQ",
+   "Otterbein": "AQ",
+   "Ripon": "AQ",
+   "Penn St. Abington": "AQ",
    "St. Lawrence": "AQ",
+   "Brooklyn": "AQ",
+   "Piedmont": "AQ",
    "Messiah": "AQ",
+   "East Texas Baptist": "AQ",
+   "Gettysburg": "AQ",
+   "Nazareth": "AQ",
+   "DeSales": "AQ",
+   "Bridgewater St.": "AQ",
+   "Rowan": "AQ",
+   "Whitman": "AQ",
+   "Illinois Wesleyan": "AQ",
+   "Denison": "AQ",
+   "Maine Maritime": "AQ",
+   "St. Joseph's Long Island": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Wartburg": "AQ",
+   "Transylvania": "AQ",
+   "Ozarks": "AQ",
+   "Mt. Aloysius": "AQ",
+   "SUNY Cortland": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Randolph-Macon": "AQ",
+   "Northwestern (MN)": "AQ",
+   "Berry": "AQ",
+   "Keene St.": "AQ",
+   "Webster": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Immaculata": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1044,9 +1044,9 @@
    "site": "away"
   },
   "Alfred St.": {
-   "date": "2026-12-12",
-   "opponent": "SUNY Canton",
-   "site": "away"
+   "date": "2027-01-08",
+   "opponent": "Fredonia St.",
+   "site": "home"
   },
   "Allegheny": {
    "date": "2026-12-15",
@@ -1124,9 +1124,9 @@
    "site": "home"
   },
   "Bard": {
-   "date": "2026-12-12",
+   "date": "2027-01-04",
    "opponent": "Rensselaer",
-   "site": "away"
+   "site": "home"
   },
   "Baruch": {
    "date": "2026-12-30",
@@ -1144,19 +1144,19 @@
    "site": "away"
   },
   "Belhaven": {
-   "date": "2026-12-12",
-   "opponent": "Southeastern Baptist",
-   "site": "away"
+   "date": "2026-12-15",
+   "opponent": "MUW",
+   "site": "home"
   },
   "Beloit": {
-   "date": "2026-12-12",
-   "opponent": "Illinois College",
+   "date": "2026-12-15",
+   "opponent": "North Park",
    "site": "away"
   },
   "Benedictine": {
-   "date": "2026-12-12",
-   "opponent": "Marian",
-   "site": "away"
+   "date": "2026-12-15",
+   "opponent": "Concordia (IL)",
+   "site": "home"
   },
   "Berea": {
    "date": "2026-12-14",
@@ -1169,9 +1169,9 @@
    "site": "home"
   },
   "Bethany": {
-   "date": "2026-12-12",
-   "opponent": "Geneva",
-   "site": "home"
+   "date": "2026-12-17",
+   "opponent": "Case Western",
+   "site": "away"
   },
   "Bethany Lutheran": {
    "date": "2026-12-16",
@@ -1254,8 +1254,8 @@
    "site": "home"
   },
   "Caltech": {
-   "date": "2026-12-12",
-   "opponent": "UC Santa Cruz",
+   "date": "2026-12-17",
+   "opponent": "Emerson",
    "site": "home"
   },
   "Calvin": {
@@ -1349,8 +1349,8 @@
    "site": "away"
   },
   "Claremont-Mudd-Scripps": {
-   "date": "2026-12-12",
-   "opponent": "Azusa Pacific University",
+   "date": "2026-12-28",
+   "opponent": "Haverford",
    "site": "home"
   },
   "Clark": {
@@ -1369,9 +1369,9 @@
    "site": "away"
   },
   "Coe": {
-   "date": "2026-12-12",
-   "opponent": "St. Mary's (MN)",
-   "site": "away"
+   "date": "2026-12-20",
+   "opponent": "Dominican",
+   "site": "neutral"
   },
   "Colby": {
    "date": "2026-12-29",
@@ -1469,9 +1469,9 @@
    "site": "home"
   },
   "Dominican": {
-   "date": "2026-12-12",
-   "opponent": "Lakeland",
-   "site": "away"
+   "date": "2026-12-16",
+   "opponent": "Edgewood",
+   "site": "home"
   },
   "Drew": {
    "date": "2026-12-20",
@@ -1514,14 +1514,14 @@
    "site": "away"
   },
   "Elizabethtown": {
-   "date": "2026-12-12",
-   "opponent": "Dickinson",
-   "site": "away"
+   "date": "2026-12-15",
+   "opponent": "Widener",
+   "site": "home"
   },
   "Elmhurst": {
-   "date": "2026-12-12",
-   "opponent": "Carthage",
-   "site": "home"
+   "date": "2026-12-19",
+   "opponent": "Adrian",
+   "site": "away"
   },
   "Elmira": {
    "date": "2026-12-14",
@@ -1604,8 +1604,8 @@
    "site": "home"
   },
   "Geneva": {
-   "date": "2026-12-12",
-   "opponent": "Bethany",
+   "date": "2026-12-15",
+   "opponent": "Wooster",
    "site": "away"
   },
   "George Fox": {
@@ -1644,9 +1644,9 @@
    "site": "away"
   },
   "Grove City": {
-   "date": "2026-12-12",
-   "opponent": "St. Vincent",
-   "site": "home"
+   "date": "2026-12-19",
+   "opponent": "Gallaudet",
+   "site": "away"
   },
   "Guilford": {
    "date": "2026-12-17",
@@ -1669,9 +1669,9 @@
    "site": "away"
   },
   "Hamline": {
-   "date": "2026-12-12",
-   "opponent": "Concordia (MN)",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Bethany Lutheran",
+   "site": "home"
   },
   "Hanover": {
    "date": "2026-12-15",
@@ -1724,8 +1724,8 @@
    "site": "home"
   },
   "Hood": {
-   "date": "2026-12-12",
-   "opponent": "Widener",
+   "date": "2026-12-15",
+   "opponent": "McDaniel",
    "site": "away"
   },
   "Hope": {
@@ -1864,8 +1864,8 @@
    "site": "neutral"
   },
   "Lakeland": {
-   "date": "2026-12-12",
-   "opponent": "Dominican",
+   "date": "2026-12-16",
+   "opponent": "Marian",
    "site": "home"
   },
   "Lancaster Bible": {
@@ -1874,8 +1874,8 @@
    "site": "away"
   },
   "Lasell": {
-   "date": "2026-12-12",
-   "opponent": "Gordon",
+   "date": "2027-01-05",
+   "opponent": "Brandeis",
    "site": "away"
   },
   "Lawrence": {
@@ -1939,9 +1939,9 @@
    "site": "away"
   },
   "MCLA": {
-   "date": "2026-12-12",
-   "opponent": "Vermont State Johnson",
-   "site": "away"
+   "date": "2027-01-02",
+   "opponent": "Colby-Sawyer",
+   "site": "home"
   },
   "MIT": {
    "date": "2027-01-04",
@@ -1954,8 +1954,8 @@
    "site": "away"
   },
   "MUW": {
-   "date": "2026-12-12",
-   "opponent": "Huntingdon",
+   "date": "2026-12-15",
+   "opponent": "Belhaven",
    "site": "away"
   },
   "Macalester": {
@@ -2154,9 +2154,9 @@
    "site": "home"
   },
   "Muskingum": {
-   "date": "2026-12-12",
-   "opponent": "Mt. Union",
-   "site": "away"
+   "date": "2026-12-15",
+   "opponent": "Kalamazoo",
+   "site": "home"
   },
   "NC Wesleyan": {
    "date": "2026-12-15",
@@ -2214,9 +2214,9 @@
    "site": "away"
   },
   "Norwich": {
-   "date": "2026-12-12",
-   "opponent": "Babson",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Endicott",
+   "site": "home"
   },
   "Notre Dame (MD)": {
    "date": "2026-12-19",
@@ -2249,13 +2249,13 @@
    "site": "away"
   },
   "Olivet": {
-   "date": "2026-12-12",
-   "opponent": "Trine",
-   "site": "away"
+   "date": "2026-12-16",
+   "opponent": "Heidelberg",
+   "site": "home"
   },
   "Oswego St.": {
-   "date": "2026-12-12",
-   "opponent": "Buffalo St.",
+   "date": "2026-12-31",
+   "opponent": "Clarkson",
    "site": "away"
   },
   "Otterbein": {
@@ -2264,13 +2264,13 @@
    "site": "home"
   },
   "Ozarks": {
-   "date": "2026-12-12",
-   "opponent": "St. Thomas (TX)",
-   "site": "home"
+   "date": "2026-12-18",
+   "opponent": "Concordia (TX)",
+   "site": "away"
   },
   "Pacific": {
-   "date": "2026-12-12",
-   "opponent": "Warner Pacific University",
+   "date": "2026-12-17",
+   "opponent": "Azusa Pacific University",
    "site": "home"
   },
   "Pacific Lutheran": {
@@ -2399,9 +2399,9 @@
    "site": "away"
   },
   "Rensselaer": {
-   "date": "2026-12-12",
-   "opponent": "Bard",
-   "site": "home"
+   "date": "2026-12-29",
+   "opponent": "Salve Regina",
+   "site": "neutral"
   },
   "Rhode Island College": {
    "date": "2026-12-29",
@@ -2454,9 +2454,9 @@
    "site": "home"
   },
   "Rutgers-Camden": {
-   "date": "2026-12-12",
-   "opponent": "SUNY New Paltz",
-   "site": "away"
+   "date": "2026-12-19",
+   "opponent": "Rutgers-Newark",
+   "site": "home"
   },
   "Rutgers-Newark": {
    "date": "2026-12-19",
@@ -2489,8 +2489,8 @@
    "site": "away"
   },
   "SUNY Geneseo": {
-   "date": "2026-12-12",
-   "opponent": "Scranton",
+   "date": "2026-12-28",
+   "opponent": "Montclair St.",
    "site": "away"
   },
   "SUNY Morrisville": {
@@ -2589,8 +2589,8 @@
    "site": "home"
   },
   "Southern Maine": {
-   "date": "2026-12-12",
-   "opponent": "Albertus Magnus",
+   "date": "2026-12-30",
+   "opponent": "Maine Maritime",
    "site": "home"
   },
   "Southern Miss": {
@@ -2629,8 +2629,8 @@
    "site": "home"
   },
   "St. Elizabeth": {
-   "date": "2026-12-12",
-   "opponent": "Baruch",
+   "date": "2026-12-18",
+   "opponent": "Cairn",
    "site": "home"
   },
   "St. John Fisher": {
@@ -2669,9 +2669,9 @@
    "site": "away"
   },
   "St. Mary's (MD)": {
-   "date": "2026-12-12",
-   "opponent": "McDaniel",
-   "site": "away"
+   "date": "2026-12-19",
+   "opponent": "Goucher",
+   "site": "home"
   },
   "St. Mary's (MN)": {
    "date": "2026-12-29",
@@ -2689,9 +2689,9 @@
    "site": "home"
   },
   "St. Scholastica": {
-   "date": "2026-12-12",
-   "opponent": "St. Olaf",
-   "site": "away"
+   "date": "2027-01-02",
+   "opponent": "Concordia (MN)",
+   "site": "home"
   },
   "St. Thomas (TX)": {
    "date": "2026-12-12",
@@ -2699,9 +2699,9 @@
    "site": "away"
   },
   "St. Vincent": {
-   "date": "2026-12-12",
-   "opponent": "Grove City",
-   "site": "away"
+   "date": "2026-12-29",
+   "opponent": "Catholic University of America",
+   "site": "neutral"
   },
   "Stevens": {
    "date": "2026-12-30",
@@ -2779,8 +2779,8 @@
    "site": "neutral"
   },
   "UC Santa Cruz": {
-   "date": "2026-12-12",
-   "opponent": "Caltech",
+   "date": "2026-12-13",
+   "opponent": "La Verne",
    "site": "away"
   },
   "UMass Boston": {
@@ -2974,9 +2974,9 @@
    "site": "away"
   },
   "Whitman": {
-   "date": "2026-12-12",
-   "opponent": "Bushnell University",
-   "site": "home"
+   "date": "2026-12-21",
+   "opponent": "Emerson",
+   "site": "neutral"
   },
   "Whittier": {
    "date": "2026-12-15",
