@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-13T02:07:42+00:00",
- "errors": [],
+ "fetched_at": "2026-12-13T02:12:50+00:00",
+ "errors": [
+  "Concordia (IL) at Wisconsin Lutheran feed: IncompleteRead(16033 bytes read, 137063 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
