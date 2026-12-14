@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-14T02:22:58+00:00",
- "errors": [],
+ "fetched_at": "2026-12-14T02:26:28+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Scranton": "AQ",
    "Johnson & Wales Providence": "AQ",
-   "East Texas Baptist": "AQ",
-   "Denison": "AQ",
-   "Pfeiffer": "AQ",
-   "Webster": "AQ",
-   "Penn St. Abington": "AQ",
-   "Gettysburg": "AQ",
-   "Babson": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Rowan": "AQ",
-   "Northwestern (MN)": "AQ",
-   "Nazareth": "AQ",
-   "DeSales": "AQ",
    "Trine": "AQ",
-   "Messiah": "AQ",
-   "Ripon": "AQ",
    "St. Lawrence": "AQ",
-   "Amherst": "AQ",
-   "Randolph-Macon": "AQ",
-   "Otterbein": "AQ",
-   "Piedmont": "AQ",
-   "Bridgewater St.": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "UW-Oshkosh": "AQ",
-   "Christopher Newport": "AQ",
    "Ozarks": "AQ",
    "Gustavus Adolphus": "AQ",
-   "NYU": "AQ",
-   "Whitman": "AQ",
-   "Redlands": "AQ",
-   "Brooklyn": "AQ",
-   "SUNY Cortland": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Immaculata": "AQ",
    "Illinois Wesleyan": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Transylvania": "AQ",
-   "Berry": "AQ",
-   "Maine Maritime": "AQ",
+   "Brooklyn": "AQ",
+   "East Texas Baptist": "AQ",
+   "Bridgewater St.": "AQ",
    "Emmanuel": "AQ",
-   "Wartburg": "AQ",
+   "Gettysburg": "AQ",
+   "Pfeiffer": "AQ",
+   "Transylvania": "AQ",
+   "Piedmont": "AQ",
+   "Amherst": "AQ",
+   "Christopher Newport": "AQ",
+   "Maine Maritime": "AQ",
+   "Otterbein": "AQ",
+   "Messiah": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Berry": "AQ",
+   "Rowan": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Babson": "AQ",
+   "Ripon": "AQ",
+   "Whitman": "AQ",
+   "Denison": "AQ",
+   "Redlands": "AQ",
+   "Scranton": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "Randolph-Macon": "AQ",
+   "Nazareth": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Northwestern (MN)": "AQ",
+   "DeSales": "AQ",
+   "SUNY Cortland": "AQ",
+   "NYU": "AQ",
+   "Webster": "AQ",
    "Keene St.": "AQ",
+   "Penn St. Abington": "AQ",
+   "Wartburg": "AQ",
+   "Immaculata": "AQ",
+   "St. Joseph's Long Island": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1249,8 +1251,8 @@
    "site": "away"
   },
   "Cal Lutheran": {
-   "date": "2026-12-13",
-   "opponent": "McMurry",
+   "date": "2026-12-15",
+   "opponent": "UC Santa Cruz",
    "site": "home"
   },
   "Caltech": {
@@ -1329,9 +1331,9 @@
    "site": "home"
   },
   "Chapman": {
-   "date": "2026-12-13",
-   "opponent": "Occidental",
-   "site": "away"
+   "date": "2026-12-15",
+   "opponent": "McMurry",
+   "site": "home"
   },
   "Chatham": {
    "date": "2026-12-14",
@@ -1344,9 +1346,9 @@
    "site": "away"
   },
   "Christopher Newport": {
-   "date": "2026-12-13",
-   "opponent": "Catholic",
-   "site": "away"
+   "date": "2026-12-15",
+   "opponent": "Batten",
+   "site": "home"
   },
   "Claremont-Mudd-Scripps": {
    "date": "2026-12-28",
@@ -1849,9 +1851,9 @@
    "site": "home"
   },
   "La Verne": {
-   "date": "2026-12-13",
-   "opponent": "UC Santa Cruz",
-   "site": "home"
+   "date": "2026-12-19",
+   "opponent": "East Texas Baptist",
+   "site": "neutral"
   },
   "LaGrange": {
    "date": "2026-12-16",
@@ -2044,8 +2046,8 @@
    "site": "home"
   },
   "McMurry": {
-   "date": "2026-12-13",
-   "opponent": "Cal Lutheran",
+   "date": "2026-12-15",
+   "opponent": "Chapman",
    "site": "away"
   },
   "Medgar Evers": {
@@ -2229,8 +2231,8 @@
    "site": "away"
   },
   "Occidental": {
-   "date": "2026-12-13",
-   "opponent": "Chapman",
+   "date": "2026-12-16",
+   "opponent": "McMurry",
    "site": "home"
   },
   "Oglethorpe": {
@@ -2779,8 +2781,8 @@
    "site": "neutral"
   },
   "UC Santa Cruz": {
-   "date": "2026-12-13",
-   "opponent": "La Verne",
+   "date": "2026-12-15",
+   "opponent": "Cal Lutheran",
    "site": "away"
   },
   "UMass Boston": {
@@ -2884,8 +2886,8 @@
    "site": "home"
   },
   "Warren Wilson": {
-   "date": "2026-12-13",
-   "opponent": "Lynchburg",
+   "date": "2026-12-16",
+   "opponent": "Brevard",
    "site": "away"
   },
   "Wartburg": {
@@ -2984,9 +2986,9 @@
    "site": "away"
   },
   "Whitworth": {
-   "date": "2026-12-13",
-   "opponent": "Northwest",
-   "site": "home"
+   "date": "2026-12-20",
+   "opponent": "UW-Whitewater",
+   "site": "neutral"
   },
   "Widener": {
    "date": "2026-12-15",
