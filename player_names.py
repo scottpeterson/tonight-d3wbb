@@ -5,11 +5,15 @@ Marti" is "Judith Vila", "Jean Sierra" is "Sierra Jean", and "B. BATCHELOR" is "
 the roster lacks stays as written until the roster lists it. fetch_data.py and build_site.py share this module.
 """
 import re
+import unicodedata
 
 
 def norm(name):
-    """Letters only, lowercase: "O'Brien" -> "obrien"."""
-    return re.sub(r"[^a-z]", "", str(name or "").lower())
+    """Letters only, lowercase, accents removed: "O'Brien" -> "obrien", "Peña" -> "pena". A roster that wrote "Peña"
+    and a box score that wrote "Pena" missed each other on 2026-12-14, when the ñ was dropped as a non-letter.
+    """
+    plain = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z]", "", plain.lower())
 
 
 def words(name):

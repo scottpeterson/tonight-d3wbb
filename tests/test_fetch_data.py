@@ -1703,6 +1703,15 @@ def test_an_unmatched_line_with_her_last_name_keeps_a_regular_off_the_list():
     assert f.sat_out("Hope", regs, lines, SAT_ROSTER) == []
 
 
+def test_an_accented_roster_name_matches_its_unaccented_box_line():
+    # Johnson & Wales Providence, 2026-12-14: the roster wrote "Tahlia Peña", the box score "Tahlia Pena".
+    roster = SAT_ROSTER + [{"name": "Tahlia Peña"}]
+    regs = [regular("Tahlia Peña", 15.8)]
+    lines = [floor_line(*p["name"].split()) for p in SAT_ROSTER[2:6]] + [floor_line("Tahlia", "Pena")]
+    assert f.sat_out("Johnson & Wales Providence", regs, lines, roster) == []
+    assert f.norm("Tahlia Peña") == f.norm("TAHLIA PENA") == "tahliapena"
+
+
 def test_a_side_with_fewer_than_five_players_on_the_floor_lists_no_one():
     lines = [floor_line(*p["name"].split()) for p in SAT_ROSTER[2:6]]
     assert f.sat_out("Hope", [regular("Ana Boyd", 32.0)], lines, SAT_ROSTER) == []

@@ -981,10 +981,12 @@ function codeHit(code,team){
 }
 const GENERIC_WORDS=new Set(['university','college','of','the','at','vs','state','st','saint','s','institute','inst']),MIN_ROSTER=5;
 // Distinctive words of a team name: "St. Joseph's (LI)" -> josephs, li.
-function nameWords(n){return new Set((String(n||'').toLowerCase().replace(/['\u2019]/g,'').match(/[a-z]+/g)||[]).filter(w=>!GENERIC_WORDS.has(w)));}
-function lineLast(l){const a=String(l.abbr||'').trim();return String(String(l.last||'').trim()||(a.includes(',')?a.split(',')[0]:a.split(/\s+/).pop())).toLowerCase().replace(/[^a-z]/g,'');}
+// Lowercase with accents removed, so the roster's "Pe\u00f1a" and a box score's "Pena" agree (norm() in player_names.py).
+function unaccent(n){return String(n||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function nameWords(n){return new Set((unaccent(n).replace(/['\u2019]/g,'').match(/[a-z]+/g)||[]).filter(w=>!GENERIC_WORDS.has(w)));}
+function lineLast(l){const a=String(l.abbr||'').trim();return unaccent(String(l.last||'').trim()||(a.includes(',')?a.split(',')[0]:a.split(/\s+/).pop())).replace(/[^a-z]/g,'');}
 function rosterOf(g,t){const r=g[t+'_roster']||[];return r.length>=MIN_ROSTER?r:null;}
-function rosterHits(lines,roster){const last=new Set((roster||[]).map(n=>String(n).trim().split(/\s+/).pop().toLowerCase().replace(/[^a-z]/g,'')));return (lines||[]).filter(l=>last.has(lineLast(l))).length;}
+function rosterHits(lines,roster){const last=new Set((roster||[]).map(n=>unaccent(String(n).trim().split(/\s+/).pop()).replace(/[^a-z]/g,'')));return (lines||[]).filter(l=>last.has(lineLast(l))).length;}
 function namesTeam(side,g,t){
   const w=nameWords(side.name);
   return (g[t+'_names']||[g[t]]).some(n=>{const v=nameWords(n);return codeHit(side.id,n)||(w.size&&v.size&&([...w].every(x=>v.has(x))||[...v].every(x=>w.has(x))));});
@@ -1158,7 +1160,7 @@ function topLines(g,s,when){
 }
 // A line's team rank, for the rank filter. A team with no rank (Division I or II) is outside every cut.
 function lineRank(x){return (x.team===x.game.home?x.game.home_rank:x.team===x.game.away?x.game.away_rank:null)||Infinity;}
-const norm=n=>String(n||'').toLowerCase().replace(/[^a-z]/g,'');
+const norm=n=>unaccent(n).replace(/[^a-z]/g,'');
 const words=n=>String(n||'').split(/\s+/).map(norm).filter(Boolean);
 // A box line's name words when the feed gives a first name. For an initial ("F. Last") it returns [], and the
 // line goes by initial and last name.

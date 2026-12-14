@@ -70,6 +70,7 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 
 from player_names import match_player
+from player_names import norm as player_norm
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
@@ -2028,7 +2029,7 @@ def espn_lines(summary):
 
 
 def norm(name):
-    return re.sub(r"[^a-z]", "", (name or "").lower())
+    return player_norm(name)
 
 
 def match_newcomer(line, roster):
