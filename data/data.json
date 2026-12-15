@@ -1,6 +1,10 @@
 {
- "fetched_at": "2026-12-15T21:20:14+00:00",
- "errors": [],
+ "fetched_at": "2026-12-15T21:25:18+00:00",
+ "errors": [
+  "Blackburn at Maranatha Baptist feed: IncompleteRead(16034 bytes read, 91992 more expected)",
+  "Beloit at North Park feed: Remote end closed connection without response",
+  "Hanover at Transylvania feed: HTTP Error 404: Not Found"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
