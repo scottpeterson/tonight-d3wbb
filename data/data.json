@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-15T03:57:56+00:00",
- "errors": [],
+ "fetched_at": "2026-12-15T03:59:13+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "St. Lawrence": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Otterbein": "AQ",
-   "NYU": "AQ",
-   "East Texas Baptist": "AQ",
-   "SUNY Cortland": "AQ",
-   "Piedmont": "AQ",
-   "Bridgewater St.": "AQ",
-   "Immaculata": "AQ",
-   "Emmanuel": "AQ",
-   "UW-Oshkosh": "AQ",
-   "Messiah": "AQ",
-   "Webster": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Nazareth": "AQ",
    "Ripon": "AQ",
-   "Amherst": "AQ",
-   "Illinois Wesleyan": "AQ",
-   "DeSales": "AQ",
-   "Wartburg": "AQ",
-   "Whitman": "AQ",
-   "Ozarks": "AQ",
-   "Johnson & Wales Providence": "AQ",
-   "Transylvania": "AQ",
-   "Maine Maritime": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Christopher Newport": "AQ",
-   "Keene St.": "AQ",
-   "Rowan": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Pfeiffer": "AQ",
-   "Redlands": "AQ",
-   "Cedar Crest": "AQ",
-   "Denison": "AQ",
+   "Messiah": "AQ",
+   "St. Joseph's Long Island": "AQ",
    "Babson": "AQ",
-   "Scranton": "AQ",
-   "Gettysburg": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Northwestern (MN)": "AQ",
-   "Berry": "AQ",
-   "Hope": "AQ",
+   "Whitman": "AQ",
+   "Immaculata": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Illinois Wesleyan": "AQ",
    "Randolph-Macon": "AQ",
+   "Northwestern (MN)": "AQ",
+   "Otterbein": "AQ",
+   "East Texas Baptist": "AQ",
+   "Scranton": "AQ",
+   "St. Lawrence": "AQ",
+   "Piedmont": "AQ",
+   "Cedar Crest": "AQ",
+   "Christopher Newport": "AQ",
+   "Berry": "AQ",
+   "Ozarks": "AQ",
+   "Washington & Jefferson": "AQ",
    "Brooklyn": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Keene St.": "AQ",
+   "Amherst": "AQ",
+   "Gettysburg": "AQ",
+   "Webster": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "NYU": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "Pfeiffer": "AQ",
+   "Hope": "AQ",
+   "DeSales": "AQ",
+   "SUNY Cortland": "AQ",
+   "Maine Maritime": "AQ",
+   "Redlands": "AQ",
+   "Bridgewater St.": "AQ",
+   "Emmanuel": "AQ",
+   "Transylvania": "AQ",
+   "Nazareth": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Denison": "AQ",
+   "Wartburg": "AQ",
+   "Rowan": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1014,8 +1016,8 @@
  },
  "next_games": {
   "Adrian": {
-   "date": "2026-12-14",
-   "opponent": "Wittenberg",
+   "date": "2026-12-16",
+   "opponent": "Hiram",
    "site": "away"
   },
   "Agnes Scott": {
@@ -1064,9 +1066,9 @@
    "site": "home"
   },
   "Alverno": {
-   "date": "2026-12-14",
-   "opponent": "North Central (MN)",
-   "site": "away"
+   "date": "2026-12-16",
+   "opponent": "Mount Mary",
+   "site": "home"
   },
   "Amherst": {
    "date": "2026-12-28",
@@ -1399,8 +1401,8 @@
    "site": "away"
   },
   "Concordia (TX)": {
-   "date": "2026-12-14",
-   "opponent": "Mary Hardin-Baylor",
+   "date": "2026-12-18",
+   "opponent": "Ozarks",
    "site": "home"
   },
   "Concordia (WI)": {
@@ -1409,8 +1411,8 @@
    "site": "neutral"
   },
   "Connecticut College": {
-   "date": "2026-12-14",
-   "opponent": "Johnson & Wales University",
+   "date": "2026-12-29",
+   "opponent": "WPI",
    "site": "away"
   },
   "Cornell": {
@@ -1794,9 +1796,9 @@
    "site": "neutral"
   },
   "Johnson & Wales Providence": {
-   "date": "2026-12-14",
-   "opponent": "Connecticut College",
-   "site": "home"
+   "date": "2026-12-30",
+   "opponent": "Salem St.",
+   "site": "away"
   },
   "Juniata": {
    "date": "2026-12-19",
@@ -2014,8 +2016,8 @@
    "site": "home"
   },
   "Mary Hardin-Baylor": {
-   "date": "2026-12-14",
-   "opponent": "Concordia (TX)",
+   "date": "2026-12-17",
+   "opponent": "College of Biblical Studies",
    "site": "away"
   },
   "Mary Washington": {
@@ -2164,8 +2166,8 @@
    "site": "home"
   },
   "NYU": {
-   "date": "2026-12-14",
-   "opponent": "Yeshiva",
+   "date": "2026-12-29",
+   "opponent": "Hartford",
    "site": "home"
   },
   "Nazareth": {
@@ -2199,8 +2201,8 @@
    "site": "neutral"
   },
   "North Central (MN)": {
-   "date": "2026-12-14",
-   "opponent": "Alverno",
+   "date": "2026-12-16",
+   "opponent": "Bethany Lutheran",
    "site": "home"
   },
   "North Park": {
@@ -3054,8 +3056,8 @@
    "site": "away"
   },
   "Yeshiva": {
-   "date": "2026-12-14",
-   "opponent": "NYU",
+   "date": "2027-01-03",
+   "opponent": "University of Mount Saint Vincent",
    "site": "away"
   },
   "York (NY)": {
