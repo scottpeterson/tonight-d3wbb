@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-15T22:09:57+00:00",
- "errors": [],
+ "fetched_at": "2026-12-15T22:18:46+00:00",
+ "errors": [
+  "Piedmont at Spalding feed: HTTP Error 404: Not Found"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
