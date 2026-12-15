@@ -71,6 +71,7 @@ from bs4 import BeautifulSoup
 
 from player_names import match_player
 from player_names import norm as player_norm
+from player_names import repair, repair_all
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
@@ -150,11 +151,12 @@ def get(url, as_json=False, timeout=30):
             if attempt == 2 or isinstance(exc, urllib.error.HTTPError):
                 raise
     text = body.decode("utf-8", "replace")
-    return json.loads(text) if as_json else text
+    # A feed can send double-encoded strings (Sidearm, 2026-12-14: "DedÃ³s"). repair_all fixes every string.
+    return repair_all(json.loads(text)) if as_json else text
 
 
 def text(fragment):
-    return re.sub(r"\s+", " ", html.unescape(TAG.sub(" ", fragment or ""))).strip()
+    return repair(re.sub(r"\s+", " ", html.unescape(TAG.sub(" ", fragment or ""))).strip())
 
 
 def absolute(url, base):
@@ -1903,7 +1905,7 @@ def sidearm_box(page):
                 continue
             for jersey in who.select(".mobile-jersey-number"):
                 jersey.decompose()
-            abbr = re.sub(r"\s*,\s*", ", ", who.get_text(" ", strip=True))
+            abbr = repair(re.sub(r"\s*,\s*", ", ", who.get_text(" ", strip=True)))
             if not abbr or abbr.upper() == "TEAM":
                 continue
             last, _, first = abbr.partition(", ")
@@ -2222,7 +2224,7 @@ def pt3_box(data):
     team[].linescore, totals, player.
     """
     if isinstance(data.get("data"), str):
-        data = json.loads(data["data"])
+        data = repair_all(json.loads(data["data"]))
 
     def one(v):
         return num(v[0] if isinstance(v, list) else v)

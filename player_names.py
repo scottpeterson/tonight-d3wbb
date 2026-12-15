@@ -8,11 +8,45 @@ import re
 import unicodedata
 
 
+def repair(value):
+    """A string whose UTF-8 bytes a feed sent as Latin-1 or Windows-1252 characters, decoded correctly.
+    Sidearm's feed for Connecticut College at Johnson & Wales Providence, 2026-12-14, sent "Santiago DedÃ³s" for
+    "Santiago Dedós". A string changes only when its characters, written back as bytes, are valid UTF-8, so a
+    correct "José" stays as it is.
+    """
+    if not isinstance(value, str) or not re.search(r"[Â-ô]", value):
+        return value
+    raw = bytearray()
+    for ch in value:
+        # A character below 256 is its own byte (Latin-1). Above, it must be one of Windows-1252's 27 extra characters.
+        if ord(ch) < 256:
+            raw.append(ord(ch))
+            continue
+        try:
+            raw += ch.encode("cp1252")
+        except UnicodeError:
+            return value
+    try:
+        return raw.decode("utf-8")
+    except UnicodeError:
+        return value
+
+
+def repair_all(data):
+    """`data` from a parsed JSON feed with repair() applied to every string, keys included."""
+    if isinstance(data, dict):
+        return {repair(k): repair_all(v) for k, v in data.items()}
+    if isinstance(data, list):
+        return [repair_all(v) for v in data]
+    return repair(data)
+
+
 def norm(name):
     """Letters only, lowercase, accents removed: "O'Brien" -> "obrien", "Peña" -> "pena". A roster that wrote "Peña"
-    and a box score that wrote "Pena" missed each other on 2026-12-14, when the ñ was dropped as a non-letter.
+    and a box score that wrote "Pena" missed each other on 2026-12-14, when the ñ was dropped as a non-letter. A
+    double-encoded name ("DedÃ³s") is repaired first.
     """
-    plain = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode()
+    plain = unicodedata.normalize("NFKD", repair(str(name or ""))).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z]", "", plain.lower())
 
 

@@ -1712,6 +1712,48 @@ def test_an_accented_roster_name_matches_its_unaccented_box_line():
     assert f.norm("Tahlia Peña") == f.norm("TAHLIA PENA") == "tahliapena"
 
 
+def test_a_double_encoded_box_name_matches_its_roster_player():
+    # Sidearm, Connecticut College at Johnson & Wales Providence, 2026-12-14: "Santiago DedÃ³s" for "Santiago Dedós".
+    roster = SAT_ROSTER + [{"name": "Valeria Santiago Dedós"}]
+    regs = [regular("Valeria Santiago Dedós", 31.9)]
+    lines = [floor_line(*p["name"].split()) for p in SAT_ROSTER[2:6]] + [floor_line("Valeria", "Santiago DedÃ³s")]
+    assert f.sat_out("Connecticut College", regs, lines, roster) == []
+
+
+def test_repair_fixes_double_encoded_text_and_leaves_correct_text_alone():
+    from player_names import repair, repair_all
+    assert repair("Santiago DedÃ³s") == "Santiago Dedós"
+    assert repair("Adriana HernÃ¡ndez Feliciano") == "Adriana Hernández Feliciano"
+    assert repair("Itâ€™s") == "It’s"
+    for good in ("José", "Peña", "Zoë", "Ana Boyd", "", None, 7):
+        assert repair(good) == good
+    feed = {"Players": [{"FirstName": "Valeria", "LastName": "Santiago DedÃ³s", "Minutes": 24}]}
+    assert repair_all(feed) == {"Players": [{"FirstName": "Valeria", "LastName": "Santiago Dedós", "Minutes": 24}]}
+
+
+def test_get_repairs_every_string_in_a_json_feed(monkeypatch):
+    class Response:
+        headers = {}
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def read(self):
+            return '{"Game":{"VisitingTeam":{"Players":[{"LastName":"Santiago DedÃ³s"}]}}}'.encode()
+
+        def getheader(self, *args):
+            return None
+
+    monkeypatch.setattr(f.urllib.request, "urlopen", lambda *a, **k: Response())
+    monkeypatch.setattr(f, "waf_challenged", lambda *a: False)
+    data = f.get("https://sidearmstats.com/jowa/wbball/game.json?detail=full", as_json=True)
+    assert data["Game"]["VisitingTeam"]["Players"][0]["LastName"] == "Santiago Dedós"
+
+
 def test_a_side_with_fewer_than_five_players_on_the_floor_lists_no_one():
     lines = [floor_line(*p["name"].split()) for p in SAT_ROSTER[2:6]]
     assert f.sat_out("Hope", [regular("Ana Boyd", 32.0)], lines, SAT_ROSTER) == []

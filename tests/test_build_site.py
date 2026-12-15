@@ -152,26 +152,6 @@ def test_root_for_names_the_team_the_picked_team_wants_to_win(tmp_path):
     assert out == [c[4] for c in cases]
 
 
-def test_page_name_matching_removes_accents(tmp_path):
-    # The roster's "Peña" and the box score's "Pena" missed each other on 2026-12-14, so a playing regular was
-    # listed with no minutes.
-    import shutil
-    import subprocess
-
-    import pytest
-
-    node = shutil.which("node")
-    if node is None:
-        pytest.skip("node is not installed")
-    fns = "\n".join(re.search(pattern, b.LIVE_JS).group(0) for pattern in (
-        r"function unaccent\(n\)\{.*?\}\n", r"function lineLast\(l\)\{.*?\}\n", r"const norm=n=>.*?;\n"))
-    script = tmp_path / "names.js"
-    script.write_text(fns + "console.log(JSON.stringify([norm('Tahlia Peña'),lineLast({last:'PEÑA'}),"
-                            "lineLast({abbr:'T. Pena'})]));")
-    out = json.loads(subprocess.run([node, str(script)], capture_output=True, text=True, check=True).stdout)
-    assert out == ["tahliapena", "pena", "pena"]
-
-
 def test_card_symbols_are_svg_icons_not_emoji():
     # Emoji fonts place glyphs differently per platform (Android drew the TV low, 2026-12-10).
     for ch in ("\U0001F534", "\U0001F525", "\U0001F6A8", "\U0001F30A", "\U0001F512", "\U0001F4A4", "⚡", "\U0001F4CF", "\U0001F4FA"):

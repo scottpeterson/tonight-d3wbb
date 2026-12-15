@@ -981,8 +981,18 @@ function codeHit(code,team){
 }
 const GENERIC_WORDS=new Set(['university','college','of','the','at','vs','state','st','saint','s','institute','inst']),MIN_ROSTER=5;
 // Distinctive words of a team name: "St. Joseph's (LI)" -> josephs, li.
+// A string whose UTF-8 bytes a feed sent as Latin-1 or Windows-1252 characters, decoded correctly (repair() in
+// player_names.py). Sidearm sent "Santiago Ded\u00c3\u00b3s" for "Santiago Ded\u00f3s" on 2026-12-14. A correct "Jos\u00e9" stays as it is.
+const CP1252={0x20ac:0x80,0x201a:0x82,0x192:0x83,0x201e:0x84,0x2026:0x85,0x2020:0x86,0x2021:0x87,0x2c6:0x88,0x2030:0x89,0x160:0x8a,0x2039:0x8b,0x152:0x8c,0x17d:0x8e,0x2018:0x91,0x2019:0x92,0x201c:0x93,0x201d:0x94,0x2022:0x95,0x2013:0x96,0x2014:0x97,0x2dc:0x98,0x2122:0x99,0x161:0x9a,0x203a:0x9b,0x153:0x9c,0x17e:0x9e,0x178:0x9f};
+function repair(s){
+  if(typeof s!=='string'||!/[\u00c2-\u00f4]/.test(s))return s;
+  const b=[];for(const ch of s){const c=ch.codePointAt(0);if(c<256)b.push(c);else if(CP1252[c]!==undefined)b.push(CP1252[c]);else return s;}
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(b));}catch(e){return s;}
+}
+// A feed's JSON with repair() applied to every string.
+async function feedJson(r){return JSON.parse(await r.text(),(k,v)=>repair(v));}
 // Lowercase with accents removed, so the roster's "Pe\u00f1a" and a box score's "Pena" agree (norm() in player_names.py).
-function unaccent(n){return String(n||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function unaccent(n){return repair(String(n||'')).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function nameWords(n){return new Set((unaccent(n).replace(/['\u2019]/g,'').match(/[a-z]+/g)||[]).filter(w=>!GENERIC_WORDS.has(w)));}
 function lineLast(l){const a=String(l.abbr||'').trim();return unaccent(String(l.last||'').trim()||(a.includes(',')?a.split(',')[0]:a.split(/\s+/).pop())).replace(/[^a-z]/g,'');}
 function rosterOf(g,t){const r=g[t+'_roster']||[];return r.length>=MIN_ROSTER?r:null;}
@@ -1103,9 +1113,9 @@ async function readFeed(g,full){
   const r=await fetch(url,{cache:'no-store'});if(!r.ok)return null;
   let s;
   if(f.type==='espn'){
-    s=espnState(await r.json());if(!s)return null;
+    s=espnState(await feedJson(r));if(!s)return null;
   }else if(f.type==='sidearm'){
-    const j=await r.json(),G=j.Game;
+    const j=await feedJson(r),G=j.Game;
     if(!G)return null;
     // Stat crews sometimes leave the feed's date unset or stale (1/1/0001). Then the feed counts when one of its teams
     // is ours and the game is not over. It also counts when this browser already read it live.
@@ -1120,7 +1130,7 @@ async function readFeed(g,full){
     s={home:num(G.HomeTeam.Score),away:num(G.VisitingTeam.Score),sides:{H:{name:G.HomeTeam.Name,id:G.HomeTeam.Id},V:{name:G.VisitingTeam.Name,id:G.VisitingTeam.Id}},complete,period,regulation,clock,
        progress:complete?1:progressOf(period,clock,regulation),status:statusText(period,clock,regulation),lines:full?sidearmLines(j):null,totals:full?sidearmTotals(j):null};
   }else{
-    const x=new DOMParser().parseFromString(await r.text(),'application/xml');
+    const x=new DOMParser().parseFromString(repair(await r.text()),'application/xml');
     const venue=x.querySelector('venue'),st=x.querySelector('status'),rules=x.querySelector('rules');
     if(!venue||!st||venue.getAttribute('date')!==mdy(g.date)||!x.querySelector('play'))return null;
     const regulation=+(rules&&rules.getAttribute('prds'))||4,period=num(st.getAttribute('period')),clock=clockToSec(st.getAttribute('clock'));

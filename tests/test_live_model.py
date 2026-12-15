@@ -11,9 +11,9 @@ from build_site import LIVE_JS
 
 FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rank", "sideTag", "winCell",
-         "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
+         "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "heightGap", "halfUpdate", "halfLeft", "icon"]
-CONSTS = ["KEY", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "LINE_SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
+CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "LINE_SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
           "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HEIGHT_GAP", "HALF_MS", "ICONS"]
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
@@ -634,3 +634,26 @@ def test_halftime_count_and_checks():
     assert run(f"nextCheck({g},{json.dumps(dict(st, seen=True))},851000)") == 881000
     near = dict(st, halfAt=None, status="1:40 Q2", clock=100, seen=True, interest=0)
     assert run(f"nextCheck({g},{json.dumps(near)},3000000)") == 3030000
+
+
+# Names a feed sent on 2026-12-14 against the roster's spelling. Sidearm sent "Santiago DedÃ³s" (UTF-8 read as
+# Latin-1) and a box score sent "Pena" for "Peña".
+FEED_NAMES = [("Valeria", "Santiago DedÃ³s", "Valeria Santiago Dedós"), ("Tahlia", "Pena", "Tahlia Peña"),
+              ("ZoÃ«", "Thompson", "Zoë Thompson"), ("Gabby", "PeÃ±a-Hilzen", "Gabby Peña-Hilzen")]
+
+
+def test_page_repairs_double_encoded_text_and_leaves_correct_text_alone():
+    assert run("repair('Santiago DedÃ³s')") == "Santiago Dedós"
+    assert run("repair('Adriana HernÃ¡ndez Feliciano')") == "Adriana Hernández Feliciano"
+    assert run("repair('Itâ€™s')") == "It’s"
+    for good in ("José", "Peña", "Zoë", "Ana Boyd"):
+        assert run(f"repair({json.dumps(good)})") == good
+
+
+def test_page_matches_garbled_and_unaccented_box_names_to_the_roster():
+    for first, last, roster_name in FEED_NAMES:
+        line = {"first": first, "last": last, "abbr": f"{first} {last}"}
+        roster = [{"name": roster_name}, {"name": "Ana Boyd"}]
+        assert run(f"(matchNewcomer({json.dumps(line)},{json.dumps(roster)})||{{}}).name") == roster_name
+    assert run("[norm('Tahlia Peña'),lineLast({last:'PEÑA'}),lineLast({abbr:'T. Pena'}),lineLast({last:'DedÃ³s'})]") == [
+        "tahliapena", "pena", "pena", "dedos"]
