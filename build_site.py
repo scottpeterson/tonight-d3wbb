@@ -739,7 +739,7 @@ HOW = f"""<dl class="terms">
 <dt>Status words</dt><dd>
 <ul>
 <li><b>Postponed</b> or <b>Canceled</b> replaces the tipoff time when a schedule page says so.</li>
-<li><b>Halftime</b> shows the minutes left in the 15-minute halftime, the NCAA rule. The live feeds give no time of day for each play. The page starts the count at its first read that shows halftime. It checks every 30 seconds in the last two minutes of the second quarter, so the count runs at most about half a minute long. When the page first reads a game at halftime, or reloads without its earlier reads, the card shows Halftime with no count.</li>
+<li><b>Halftime</b> shows the minutes since halftime began and the minutes left in the 15-minute halftime, the NCAA rule. The live feeds give no time of day for each play. The page starts the count at its first read that shows halftime. It checks every 30 seconds in the last two minutes of the second quarter, so the count runs at most about half a minute long. A page loaded during halftime counts from the first update run that read the game at halftime. Those runs come every 5 minutes, so the card says \u201cabout\u201d.</li>
 <li><b>Final pending</b> means the host's feed moved on to its next game before the host posted a box score. The last score the page read stays on the card. The page looks at the feed every 10 minutes for four hours after tipoff in case it shows the game again. The score follows once a schedule page links the box score.</li>
 </ul>
 <p>The page remembers the last live score it read for each game, so a reload keeps it.</p>
@@ -1260,8 +1260,23 @@ function halfUpdate(st,s,now){
   if(s.status==='Halftime'){if(!st.halfAt&&st.q2At&&now-st.q2At<=HALF_SEEN_MS)st.halfAt=now;return;}
   st.halfAt=null;st.q2At=s.period===s.regulation/2?now:null;
 }
-// "9 min left" while the 15 minutes run, rounded up. Nothing once they are over.
-function halfLeft(st,now){if(!st.halfAt||st.status!=='Halftime')return '';const ms=st.halfAt+HALF_MS-now;return ms>0?Math.ceil(ms/60000)+' min left':'';}
+// A snapshot from the Mac's Chrome reads (Presto, StatBroadcast) shows halftime as "00:00 Q2".
+function atHalf(st){return st.live?st.status==='Halftime':!!(st.snap&&/^0?0:00\s+Q2$|^half/i.test((st.snap.status||'').trim()));}
+// When halftime began. This browser's own read comes first. Then the Mac's Chrome read, which is exact when it saw the
+// second quarter a few minutes before. Then the first finals pass that read the feed at halftime, up to 5 minutes late.
+function halfStart(g,st){
+  if(st.halfAt)return {at:st.halfAt,rough:false};
+  const s=st.snap;if(!st.live&&s&&s.half_at)return {at:Date.parse(s.half_at),rough:!!s.half_rough};
+  if(g.half_at)return {at:Date.parse(g.half_at),rough:true};
+  return null;
+}
+// "6 min in · 9 min left", rounded so the two add up to 15. "about" when the start can be minutes late. After the
+// 15 minutes, only the minutes in.
+function halfText(g,st,now){
+  if(!atHalf(st))return '';const h=halfStart(g,st);if(!h||isNaN(h.at))return '';
+  const gone=Math.max(0,Math.floor((now-h.at)/60000)),left=15-gone;
+  return (h.rough?'about ':'')+gone+' min in'+(left>0?' \u00b7 '+left+' min left':'');
+}
 // Finals this browser read from feeds, by game id. Ids start with the date, so entries older than 4 days drop out.
 function remembered(){try{return JSON.parse(localStorage.getItem(KEY+'-finals'))||{}}catch(e){return {}}}
 function remember(id,score,status){
@@ -1377,7 +1392,7 @@ async function tick(){
   const due=games.filter(g=>g.feed&&g.st.nextAt&&g.st.nextAt<=now).sort((a,b)=>(a.st.seen?1:0)-(b.st.seen?1:0)||b.st.interest-a.st.interest);
   const room=Math.max(0,BUDGET_PER_MIN-tokens.length);
   const batch=due.slice(0,room);
-  if(!batch.length){if(games.some(g=>halfLeft(g.st,now)))render();else renderNext();return;}
+  if(!batch.length){if(games.some(g=>halfText(g,g.st,now)))render();else renderNext();return;}
   await Promise.all(batch.map(check));
   render();
 }
@@ -1449,7 +1464,8 @@ function card(g){
   if(g.off)state=esc(g.off);
   else if(st.final)state=esc(st.status||'Final');
   else if(st.ended)state='Final pending';
-  else if(st.live){const left=halfLeft(st,Date.now());state=icon('live')+esc(st.status)+(left?' \u00b7 '+left:'');}
+  else if(st.live){const half=halfText(g,st,Date.now());state=icon('live')+esc(st.status)+(half?' \u00b7 '+half:'');}
+  else if(st.snap&&atHalf(st)){const half=halfText(g,st,Date.now());state=(snapLive(st)?icon('live'):'')+'Halftime \u00b7 '+(half||ago(Date.parse(st.snap.at)));}
   else if(st.snap)state=(snapLive(st)?icon('live'):'')+esc(st.snap.status)+' \u00b7 '+ago(Date.parse(st.snap.at));
   else state=g.tip?fmtTime(g.tip):'Time TBA';
   const teams=line(g,'away',1)+line(g,'home',0);

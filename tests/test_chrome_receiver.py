@@ -57,3 +57,22 @@ def test_followed_accepts_only_an_events_page_and_a_game_page():
     assert not r.GAME_PAGE.match("https://evil.test/?id=1")
     assert not r.GAME_PAGE.match("https://stats.statbroadcast.com/broadcast/?id=685260&x=1")
     assert not f.SB_EVENTS.search("https://example.com/events/x.php?gid=ccmm")
+
+
+def test_store_records_when_halftime_began(tmp_path):
+    out = tmp_path / "chrome_reads.json"
+    read = lambda at, status: {"at": f"2026-12-15T23:{at}+00:00", "url": "u", "source": "presto", "box": {"complete": False, "status": status}}
+    # A second-quarter read a minute before: the first halftime read's time is exact.
+    r.store("k", read("40:00", "00:12 Q2"), out)
+    r.store("k", read("41:00", "00:00 Q2"), out)
+    box = json.loads(out.read_text())["boxes"]["k"]["box"]
+    assert (box["half_at"], box["half_rough"]) == ("2026-12-15T23:41:00+00:00", False)
+    # Later halftime reads keep that time.
+    r.store("k", read("44:00", "00:00 Q2"), out)
+    assert json.loads(out.read_text())["boxes"]["k"]["box"]["half_at"] == "2026-12-15T23:41:00+00:00"
+    # The third quarter drops it.
+    r.store("k", read("57:00", "09:40 Q3"), out)
+    assert "half_at" not in json.loads(out.read_text())["boxes"]["k"]["box"]
+    # A tab opened at halftime: the start can be minutes early, so it is rough.
+    r.store("j", read("45:00", "00:00 Q2"), out)
+    assert json.loads(out.read_text())["boxes"]["j"]["box"]["half_rough"] is True

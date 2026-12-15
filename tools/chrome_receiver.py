@@ -55,6 +55,26 @@ def parse(read):
     return f.page_key(url), {"at": at, "url": url, "source": source, "box": box}
 
 
+HALF_FRESH = timedelta(minutes=3)  # the page's HALF_SEEN_MS: a second-quarter read this recent makes the start exact
+SECOND_QUARTER = re.compile(r"\bQ2$")
+
+
+def half_start(entry, old):
+    """Set box["half_at"] on a read at halftime: when halftime began, for the card's 15-minute count. A read that
+    follows a halftime read keeps its time. A first halftime read is exact (half_rough false) when the read before
+    it was in the second quarter at most HALF_FRESH earlier. The tabs post once a minute."""
+    box = entry["box"]
+    if not f.at_half(box.get("status")):
+        return
+    prev = (old or {}).get("box") or {}
+    if f.at_half(prev.get("status")) and prev.get("half_at"):
+        box["half_at"], box["half_rough"] = prev["half_at"], bool(prev.get("half_rough"))
+        return
+    fresh = bool(old) and not f.at_half(prev.get("status")) and SECOND_QUARTER.search((prev.get("status") or "").strip()) \
+        and datetime.fromisoformat(entry["at"]) - datetime.fromisoformat(old["at"]) <= HALF_FRESH
+    box["half_at"], box["half_rough"] = entry["at"], not fresh
+
+
 def store(key, entry, path=OUT, follow=None):
     """Write the read into the file, drop reads older than KEEP, and replace the file in one step.
 
@@ -76,6 +96,7 @@ def store(key, entry, path=OUT, follow=None):
         if follow:
             follows[key] = {**follow, "at": now.isoformat(timespec="seconds")}
         if entry:
+            half_start(entry, boxes.get(key))
             boxes[key] = entry
         seen[key] = now.isoformat(timespec="seconds")
         cutoff = now - KEEP

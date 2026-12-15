@@ -973,6 +973,27 @@ def test_snapshot_orients_a_live_presto_score(monkeypatch):
     box["status"], box["complete"] = "3rd Quarter", False
     game = {"home": "Lasell", "away": "Eastern Connecticut St.", "newcomers_home": [], "newcomers_away": []}
     assert f.snapshot(game, box) == {"home": 72, "away": 95, "status": "3rd Quarter", "at": "2026-11-07T01:00:00+00:00"}
+    # At halftime the Chrome reader's start comes first. With none, the last halftime snapshot's start stays. With
+    # neither, this pass's time stands, marked rough.
+    box["status"] = "00:00 Q2"
+    assert f.snapshot(game, dict(box, half_at="2026-11-07T00:58:00+00:00", half_rough=False))["half_at"] == "2026-11-07T00:58:00+00:00"
+    first = f.snapshot(game, box)
+    assert (first["half_at"], first["half_rough"]) == ("2026-11-07T01:00:00+00:00", True)
+    monkeypatch.setattr(f, "now", lambda: datetime(2026, 11, 7, 1, 5, tzinfo=timezone.utc))
+    assert f.snapshot(dict(game, snapshot=first), box)["half_at"] == "2026-11-07T01:00:00+00:00"
+
+
+def test_note_half_records_the_first_pass_at_halftime(monkeypatch):
+    monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 15, 23, 50, tzinfo=timezone.utc))
+    game = {}
+    f.note_half(game, {"HasStarted": True, "Period": 2, "ClockSeconds": 0, "Rules": {"PeriodMinutes": 10}})
+    assert game["half_at"] == "2026-12-15T23:50:00+00:00"
+    monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 15, 23, 55, tzinfo=timezone.utc))
+    f.note_half(game, {"HasStarted": True, "Period": 2, "ClockSeconds": 0, "Rules": {"PeriodMinutes": 10}})
+    assert game["half_at"] == "2026-12-15T23:50:00+00:00"
+    other = {}
+    f.note_half(other, {"HasStarted": True, "Period": 2, "ClockSeconds": 40, "Rules": {"PeriodMinutes": 10}})
+    assert other == {}
 
 
 def test_a_cut_off_read_costs_one_game_not_the_finals_pass(monkeypatch, tmp_path):

@@ -12,7 +12,7 @@ from build_site import LIVE_JS
 FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
-         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "heightGap", "halfUpdate", "halfLeft", "icon"]
+         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "LINE_SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
           "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HEIGHT_GAP", "HALF_MS", "ICONS"]
 
@@ -626,10 +626,20 @@ def test_halftime_starts_at_the_first_read_only_after_a_recent_second_quarter_re
 
 def test_halftime_count_and_checks():
     st = {"halfAt": 1000, "status": "Halftime", "live": True, "interest": 50, "wp": 0.5, "period": 2, "clock": 0, "regulation": 4}
-    assert run(f"halfLeft({json.dumps(st)},61000)") == "14 min left"
-    assert run(f"halfLeft({json.dumps(st)},900000)") == "1 min left"
-    assert run(f"halfLeft({json.dumps(st)},901000)") == ""
     g = json.dumps(dict(GAME, tip="1970-01-01T00:00:00Z"))
+    assert run(f"halfText({g},{json.dumps(st)},61000)") == "1 min in · 14 min left"
+    assert run(f"halfText({g},{json.dumps(st)},900000)") == "14 min in · 1 min left"
+    assert run(f"halfText({g},{json.dumps(st)},901000)") == "15 min in"
+    # A page loaded during halftime counts from the finals pass's time, which can be 5 minutes late.
+    cold = dict(st, halfAt=None)
+    late = json.dumps(dict(GAME, tip="1970-01-01T00:00:00Z", half_at="1970-01-01T00:01:00Z"))
+    assert run(f"halfText({late},{json.dumps(cold)},421000)") == "about 6 min in · 9 min left"
+    assert run(f"halfText({g},{json.dumps(cold)},421000)") == ""
+    # A Chrome snapshot at "00:00 Q2" is halftime. Its start is exact when the reader saw the second quarter.
+    snap = {"snap": {"home": 30, "away": 28, "status": "00:00 Q2", "at": "1970-01-01T00:05:00Z",
+                     "half_at": "1970-01-01T00:02:00Z", "half_rough": False}}
+    assert run(f"halfText({g},{json.dumps(snap)},302000)") == "3 min in · 12 min left"
+    assert run(f"halfText({g},{json.dumps({'snap': dict(snap['snap'], status='05:10 Q3')})},302000)") == ""
     assert run(f"nextCheck({g},{json.dumps(dict(st, seen=True))},61000)") == 841000
     assert run(f"nextCheck({g},{json.dumps(dict(st, seen=True))},851000)") == 881000
     near = dict(st, halfAt=None, status="1:40 Q2", clock=100, seen=True, interest=0)

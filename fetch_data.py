@@ -2120,6 +2120,7 @@ def read_final(game):
             full = get(sibling["url"] + "?detail=full", as_json=True)
             g = full["Game"]
         if not sidearm_over(g):
+            note_half(game, g)
             return None
         home_score, away_score = num(g["HomeTeam"]["Score"]), num(g["VisitingTeam"]["Score"])
         feed_sides, lines = sidearm_sides(g), sidearm_lines(full)
@@ -2308,10 +2309,40 @@ def oriented(game, box):
     return (away, home) if should_flip(game, box["sides"], box["lines"]) else (home, away)
 
 
+HALF_STATUS = re.compile(r"^0?0:00\s+Q2$|^half", re.I)
+
+
+def at_half(status):
+    """True for a box status at halftime: '00:00 Q2' from Presto and StatBroadcast, or 'Halftime'."""
+    return bool(HALF_STATUS.match((status or "").strip()))
+
+
 def snapshot(game, box):
-    """A score read from a box score page during the game, oriented to the card, for a game the browser cannot follow."""
+    """A score read from a box score page during the game, oriented to the card, for a game the browser cannot follow.
+
+    At halftime it has `half_at`, when halftime began, so the card can count the 15 minutes. The Chrome reader's
+    time comes first. Else the time stays from the last snapshot at halftime. Else it is this read's time, which can
+    be up to a finals pass (5 minutes) late, so `half_rough` is true."""
     home, away = oriented(game, box)
-    return {"home": home, "away": away, "status": box["status"], "at": now().isoformat(timespec="seconds")}
+    snap = {"home": home, "away": away, "status": box["status"], "at": now().isoformat(timespec="seconds")}
+    if at_half(box["status"]):
+        old = game.get("snapshot") or {}
+        if box.get("half_at"):
+            snap["half_at"], snap["half_rough"] = box["half_at"], bool(box.get("half_rough"))
+        elif old.get("half_at") and at_half(old.get("status")):
+            snap["half_at"], snap["half_rough"] = old["half_at"], bool(old.get("half_rough"))
+        else:
+            snap["half_at"], snap["half_rough"] = snap["at"], True
+    return snap
+
+
+def note_half(game, g):
+    """Record in `half_at` the first finals pass that reads a Sidearm feed at halftime. A card loaded during
+    halftime has no read of its own from the end of the second quarter. It counts from this time, which can be up
+    to a finals pass (5 minutes) late."""
+    regulation = 2 if num((g.get("Rules") or {}).get("PeriodMinutes")) >= 20 else 4
+    if g.get("HasStarted") and num(g.get("Period")) == regulation // 2 and g.get("ClockSeconds") == 0:
+        game.setdefault("half_at", now().isoformat(timespec="seconds"))
 
 
 def is_over(game, today):
