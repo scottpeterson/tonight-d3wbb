@@ -944,6 +944,8 @@ function statsLabel(g,st){
   // that the Mac did not resolve yet. The score arrives as a snapshot from the Mac's run, which clears this label.
   // A Presto game with a prestolivestats.com feed has g.feed and is read live, so it never gets here.
   if(!g.feed&&/\/sports\/wbkb\/[^/]+\/boxscores\/|^https?:\/\/[^/]+\/links\/[A-Za-z0-9]+\/?$/i.test(g.link||''))return 'stats on Presto';
+  // The Mac's finals pass says why, from both schedule pages and the feed (Piedmont at Spalding, 2026-12-15).
+  if(g.no_stats&&!st.live)return g.no_stats;
   return !g.feed||st.noStats?'no live stats':null;
 }
 function nextCheck(g,st,now){

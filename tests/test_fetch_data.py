@@ -210,6 +210,69 @@ def test_read_final_adopts_the_hosts_other_feed(monkeypatch):
     assert f.read_final(game) is None and game["feed"]["url"].endswith("/wbball/game.json")
 
 
+def not_found(url):
+    import urllib.error
+    return urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+
+
+def test_read_final_looks_past_a_feed_that_answers_404(monkeypatch):
+    # Piedmont at Spalding, 2026-12-15: Spalding's wbball answered 404 after tipoff. A 404 now gets the same search
+    # as a feed that shows another game: the host's other courts, then the alternative feeds.
+    full = json.loads((FIX / "sidearm_full_nyu.json").read_text())
+
+    def get(url, as_json=False, timeout=30):
+        if "/wbball/" in url:
+            raise not_found(url)
+        return full
+
+    monkeypatch.setattr(f, "get", get)
+    game = nyu_game()
+    out = f.read_final(game)
+    assert (out["home"], out["away"]) == (80, 58)
+    assert game["feed"]["url"] == "https://sidearmstats.com/nyu/wbball2/game.json"
+    assert "feed_404" not in game
+
+    # No folder has the game: the pass records the 404 and returns nothing.
+    def none(url, as_json=False, timeout=30):
+        raise not_found(url)
+
+    monkeypatch.setattr(f, "get", none)
+    monkeypatch.setattr(f, "house_feed", lambda school: None)
+    game = nyu_game()
+    assert f.read_final(game) is None and game["feed_404"] is True
+
+    # Another HTTP error is still an error.
+    import urllib.error
+
+    def busy(url, as_json=False, timeout=30):
+        raise urllib.error.HTTPError(url, 500, "Server Error", {}, None)
+
+    monkeypatch.setattr(f, "get", busy)
+    with pytest.raises(urllib.error.HTTPError):
+        f.read_final(nyu_game())
+
+
+def test_no_stats_reason_reads_both_schedule_pages_and_the_feed(monkeypatch):
+    monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 15, 23, 46, tzinfo=timezone.utc))
+    row = lambda links: {"day": date(2026, 12, 15), "exhibition": False, "opponent": "x", "links": links}
+    bare = {"Spalding": [row({"video": "v"})], "Piedmont": [row({"video": "v"})]}
+    linked = {"Spalding": [row({"live_stats": "https://spaldingathletics.com/sidearmstats/wbball/summary"})], "Piedmont": []}
+    game = lambda **over: {"date": "2026-12-15", "tip": "2026-12-15T22:00:00Z", "home": "Spalding", "away": "Piedmont",
+                           "feed": {"type": "sidearm", "url": "https://sidearmstats.com/spalding/wbball/game.json"},
+                           "feed_404": True, **over}
+    assert f.no_stats_reason(game(), bare, False) == "no live stats link on either schedule page"
+    assert f.no_stats_reason(game(feed=None, feed_404=None), bare, False) == "no live stats link on either schedule page"
+    assert f.no_stats_reason(game(), linked, False) == "live stats feed not started"
+    # A feed that answers, a score, a final, a postponement, or a StatBroadcast link: no reason.
+    assert f.no_stats_reason(game(feed_404=None), bare, False) is None
+    assert f.no_stats_reason(game(), bare, True) is None
+    assert f.no_stats_reason(game(final=[60, 50]), bare, False) is None
+    assert f.no_stats_reason(game(off="Postponed"), bare, False) is None
+    assert f.no_stats_reason(game(feed=None, link="https://stats.statbroadcast.com/broadcast/?id=1"), bare, False) is None
+    # Before 20 minutes past tipoff a late crew can still start.
+    assert f.no_stats_reason(game(tip="2026-12-15T23:30:00Z"), bare, False) is None
+
+
 def test_refresh_feed_takes_a_link_a_page_added_on_game_day(monkeypatch):
     f._feed_cache.clear()
     f._client_cache.clear()

@@ -2098,14 +2098,25 @@ def read_final(game):
                       for k, h in (("H", "home"), ("V", "away"))}
         lines = espn_lines(summary)
     elif feed["type"] == "sidearm":
-        full = get(feed["url"] + "?detail=full", as_json=True)
-        g = full["Game"]
-        if not sidearm_date_matches(g.get("Date"), day) or not feed_is_game(game, sidearm_sides(g), sidearm_lines(full)):
-            # The feed shows another game. A tournament host runs the other game on another court's feed.
+        game.pop("feed_404", None)
+        try:
+            full = get(feed["url"] + "?detail=full", as_json=True)
+        except urllib.error.HTTPError as exc:
+            # A folder answers 404 until its crew starts a game there. The slate can name a school's own wbball folder
+            # with no link on either schedule page, and the crew can run the game in another folder. Spalding's wbball
+            # still answered 404 at 6:46 PM for Piedmont at Spalding, tipoff 5:00 PM (2026-12-15).
+            if exc.code != 404:
+                raise
+            full = None
+            game["feed_404"] = True
+        g = full["Game"] if full else {}
+        if not full or not sidearm_date_matches(g.get("Date"), day) or not feed_is_game(game, sidearm_sides(g), sidearm_lines(full)):
+            # The feed shows another game, or none. A tournament host runs the other game on another court's feed.
             sibling = find_sibling(game, day)
             if not sibling:
                 return None
             adopt_feed(game, sibling)
+            game.pop("feed_404", None)
             full = get(sibling["url"] + "?detail=full", as_json=True)
             g = full["Game"]
         if not sidearm_over(g):
@@ -2561,6 +2572,29 @@ class SchedulePages(dict):
         return self[team] or default
 
 
+NO_STATS_AFTER = timedelta(minutes=20)
+
+
+def no_stats_reason(g, pages, scored):
+    """Why a game in progress has no live stats, from both schedule pages and the feed, or None. The card shows it
+    in place of "no live stats". It is set 20 minutes after tipoff, when a late crew has had time to start.
+    A game whose link goes to StatBroadcast or a Presto box score has its own label, so it gets no reason."""
+    if scored or g.get("final") or g.get("off") or not g.get("tip"):
+        return None
+    if now() < datetime.fromisoformat(g["tip"].replace("Z", "+00:00")) + NO_STATS_AFTER:
+        return None
+    if g.get("feed") and not g.get("feed_404"):
+        return None
+    if not g.get("feed") and (STATBROADCAST.search(g.get("link") or "") or presto_box_date(g.get("link"))):
+        return None
+    day = date.fromisoformat(g["date"])
+    exhibition = None if g.get("division") else g.get("label") == "Exhibition"
+    rows = [find_row(pages.get(t, []), day, opp, exhibition) for t, opp in ((g["home"], g["away"]), (g["away"], g["home"]))]
+    if any(r and r["links"].get("live_stats") for r in rows):
+        return "live stats feed not started" if g.get("feed_404") else None
+    return "no live stats link on either schedule page"
+
+
 def record_finals(out, today, pages, links=None):
     """For the last FINALS_DAYS_BACK days, read each game without a box score. An unfinished game first takes any
     live stats link its schedule pages added or changed since the last full run. The live feed comes first. A crew
@@ -2612,6 +2646,7 @@ def record_finals(out, today, pages, links=None):
                 snap = snapshot(g, box)
         if result and posted:
             result["home"], result["away"] = posted
+        g["no_stats"] = no_stats_reason(g, pages, bool(result or posted or snap))
         return g, result, posted, link, snap, errors
 
     for d in (today - timedelta(days=i) for i in range(FINALS_DAYS_BACK + 1)):
