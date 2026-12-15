@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-15T20:52:30+00:00",
- "errors": [],
+ "fetched_at": "2026-12-15T21:01:23+00:00",
+ "errors": [
+  "Hanover at Transylvania feed: HTTP Error 404: Not Found"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Berry": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Webster": "AQ",
-   "Whitman": "AQ",
-   "Johnson & Wales Providence": "AQ",
-   "Gettysburg": "AQ",
-   "Illinois Wesleyan": "AQ",
-   "Christopher Newport": "AQ",
-   "East Texas Baptist": "AQ",
-   "Piedmont": "AQ",
-   "Ozarks": "AQ",
-   "Messiah": "AQ",
    "Babson": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Brooklyn": "AQ",
-   "Transylvania": "AQ",
-   "Nazareth": "AQ",
-   "Penn St. Abington": "AQ",
-   "SUNY Cortland": "AQ",
-   "St. Lawrence": "AQ",
-   "DeSales": "AQ",
-   "Keene St.": "AQ",
-   "Scranton": "AQ",
-   "Emmanuel": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Wartburg": "AQ",
-   "St. Joseph's Long Island": "AQ",
+   "Illinois Wesleyan": "AQ",
    "Hope": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Pfeiffer": "AQ",
-   "Otterbein": "AQ",
-   "Rowan": "AQ",
-   "Ripon": "AQ",
-   "Redlands": "AQ",
-   "Amherst": "AQ",
-   "UW-Oshkosh": "AQ",
-   "Randolph-Macon": "AQ",
-   "Bridgewater St.": "AQ",
-   "Immaculata": "AQ",
-   "NYU": "AQ",
-   "Maine Maritime": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Wartburg": "AQ",
+   "Messiah": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "Transylvania": "AQ",
+   "Gustavus Adolphus": "AQ",
    "Northwestern (MN)": "AQ",
+   "DeSales": "AQ",
+   "East Texas Baptist": "AQ",
+   "Ozarks": "AQ",
+   "St. Lawrence": "AQ",
+   "Piedmont": "AQ",
+   "Ripon": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Gettysburg": "AQ",
+   "Scranton": "AQ",
    "Denison": "AQ",
+   "Rowan": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Penn St. Abington": "AQ",
+   "Otterbein": "AQ",
+   "Webster": "AQ",
+   "Immaculata": "AQ",
+   "Keene St.": "AQ",
+   "Maine Maritime": "AQ",
+   "Bridgewater St.": "AQ",
+   "Redlands": "AQ",
+   "Emmanuel": "AQ",
+   "Brooklyn": "AQ",
+   "St. Joseph's Long Island": "AQ",
+   "Pfeiffer": "AQ",
+   "Christopher Newport": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Berry": "AQ",
+   "Amherst": "AQ",
+   "Whitman": "AQ",
+   "NYU": "AQ",
+   "SUNY Cortland": "AQ",
+   "Nazareth": "AQ",
+   "Randolph-Macon": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1184,9 +1186,9 @@
    "site": "neutral"
   },
   "Blackburn": {
-   "date": "2026-12-18",
-   "opponent": "Beloit",
-   "site": "home"
+   "date": "2026-12-15",
+   "opponent": "Maranatha Baptist",
+   "site": "away"
   },
   "Bluffton": {
    "date": "2026-12-16",
@@ -1839,9 +1841,9 @@
    "site": "away"
   },
   "Knox": {
-   "date": "2026-12-15",
-   "opponent": "Lawrence",
-   "site": "home"
+   "date": "2026-12-19",
+   "opponent": "Webster",
+   "site": "away"
   },
   "La Roche": {
    "date": "2026-12-28",
@@ -1914,9 +1916,9 @@
    "site": "home"
   },
   "Loras": {
-   "date": "2026-12-15",
-   "opponent": "Westminster College",
-   "site": "away"
+   "date": "2026-12-18",
+   "opponent": "Wheaton (IL)",
+   "site": "home"
   },
   "Luther": {
    "date": "2026-12-28",
@@ -2784,9 +2786,9 @@
    "site": "away"
   },
   "UMass Boston": {
-   "date": "2026-12-15",
-   "opponent": "Mitchell",
-   "site": "home"
+   "date": "2026-12-19",
+   "opponent": "Ripon",
+   "site": "neutral"
   },
   "UMass Dartmouth": {
    "date": "2026-12-31",
@@ -2954,8 +2956,8 @@
    "site": "neutral"
   },
   "Westminster (MO)": {
-   "date": "2026-12-15",
-   "opponent": "Loras",
+   "date": "2026-12-17",
+   "opponent": "WashU",
    "site": "home"
   },
   "Westminster (PA)": {
