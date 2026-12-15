@@ -464,7 +464,7 @@
    "url": "https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261211_s58e.xml"
   },
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": {
-   "at": "2026-12-15T23:25:52+00:00",
+   "at": "2026-12-15T23:30:07+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -472,8 +472,8 @@
      "V": []
     },
     "score": {
-     "H": 23,
-     "V": 17
+     "H": 35,
+     "V": 19
     },
     "sides": {
      "H": {
@@ -483,7 +483,7 @@
       "name": "Kalamazoo"
      }
     },
-    "status": "10:00 Q2"
+    "status": "06:01 Q2"
    },
    "source": "presto",
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml#tonight-auto"
@@ -2332,7 +2332,7 @@
    "url": "https://salemstatevikings.com/sports/wbkb/2026-27/boxscores/20261212_w5j4.xml#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=678430": {
-   "at": "2026-12-15T23:25:56+00:00",
+   "at": "2026-12-15T23:29:56+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2340,8 +2340,8 @@
      "V": []
     },
     "score": {
-     "H": 18,
-     "V": 20
+     "H": 21,
+     "V": 25
     },
     "sides": {
      "H": {
@@ -2353,7 +2353,7 @@
       "name": "MUW"
      }
     },
-    "status": "08:42 Q2"
+    "status": "06:11 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=678430#tonight-auto"
@@ -3698,10 +3698,10 @@
  "seen": {
   "athletics.anderson.edu/sports/wbkb/2026-27/boxscores/20261212_drjw.xml": "2026-12-12T18:56:38+00:00",
   "athletics.mtholyoke.edu/sports/wbkb/2026-27/boxscores/20261212_vhji.xml": "2026-12-12T18:56:26+00:00",
-  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-15T23:25:52+00:00",
+  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-15T23:30:07+00:00",
   "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T21:36:27+00:00",
   "mitchellathletics.com/sports/wbkb/2026-27/boxscores/20261213_zg7g.xml": "2026-12-13T18:48:17+00:00",
-  "stats.statbroadcast.com/broadcast?id=678430": "2026-12-15T23:25:56+00:00",
+  "stats.statbroadcast.com/broadcast?id=678430": "2026-12-15T23:29:56+00:00",
   "stats.statbroadcast.com/broadcast?id=685260": "2026-12-12T22:51:20+00:00",
   "stats.statbroadcast.com/broadcast?id=693499": "2026-12-12T21:45:53+00:00",
   "vtsubadgers.com/sports/wbkb/2026-27/boxscores/20261212_xvbd.xml": "2026-12-12T18:56:50+00:00",
