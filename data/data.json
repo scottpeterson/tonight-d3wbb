@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-15T21:30:28+00:00",
- "errors": [],
+ "fetched_at": "2026-12-15T21:40:34+00:00",
+ "errors": [
+  "Hanover at Transylvania feed: HTTP Error 404: Not Found"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
