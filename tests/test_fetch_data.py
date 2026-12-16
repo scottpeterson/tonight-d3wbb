@@ -1928,13 +1928,13 @@ def test_field_tags_follow_the_at_large_rules():
     assert out["tags"] == {"A": "AQ", "D": "AQ", "B": "AL-01", "E": "AL-02", "C": "AL-03", "F": "AL-04"}
 
 
-def test_field_tags_stop_nine_places_past_the_last_bid(monkeypatch):
+def test_field_tags_call_teams_outside_the_field_bubble_from_5_percent(monkeypatch):
     monkeypatch.setattr(f, "FIELD_SIZE", 3)
-    rows = [{"Team": f"T{i:02d}", "Conf": "X", "AQ%": "100.0%" if i == 0 else "0.0%", "ALWYNI%": f"{50 - i}.0%"}
-            for i in range(20)]
+    alwyni = [90, 80, 70, 40, 5, 4.9, 0]
+    rows = [{"Team": f"T{i}", "Conf": "X", "AQ%": "100.0%" if i == 0 else "0.0%", "ALWYNI%": f"{a}%"}
+            for i, a in enumerate(alwyni)]
     tags = f.field_tags(rows)["tags"]
-    assert tags["T00"] == "AQ"
-    assert tags["T11"] == "AL-11" and "T12" not in tags   # 2 bids + 9 first out
+    assert tags == {"T0": "AQ", "T1": "AL-01", "T2": "AL-02", "T3": "Bubble", "T4": "Bubble"}   # 2 bids; 4.9% and 0% get none
 
 
 # ---------------------------------------------------------------- reads from Scott's Chrome

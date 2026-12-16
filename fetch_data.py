@@ -334,7 +334,7 @@ QUALITY_LINE = 54.0  # NPI baseline for the quality win bonus (CLAUDE.md NPI for
 
 
 FIELD_SIZE = 64  # NCAA Division III women's basketball tournament field
-FIRST_OUT = 9  # at-large places past the last bid that still get a tag
+BUBBLE_MIN = 5.0  # ALWYNI%, at or above it a team outside the projected field is "Bubble" (Scott, 2026-12-15)
 
 
 def pct(value):
@@ -344,14 +344,15 @@ def pct(value):
 
 
 def field_tags(rows):
-    """{"bids": at-large bids, "tags": team -> "AQ" or "AL-NN"} from seasonSimulations.json rows.
+    """{"bids": at-large bids, "tags": team -> "AQ", "AL-NN", or "Bubble"} from seasonSimulations.json rows.
 
     These are the rules of at_large_order() in d3-bball-npi (myapp/data_access/at_large.py). The tags then match
     the field infographic and the at-large pages.
 
     The team with the best AQ% in its conference is "AQ". A tie goes
     to the better ALWYNI. Every other team takes an at-large place in ALWYNI order, best first. A tie goes to the
-    team name. The bids are the field size minus the AQ teams. Places past the last bid plus FIRST_OUT get no tag.
+    team name. The bids are the field size minus the AQ teams. A team past the last bid is "Bubble" when its ALWYNI is
+    BUBBLE_MIN or more, and has no tag below that.
     """
     rows = [(r["Team"], r["Conf"], pct(r["AQ%"]), pct(r["ALWYNI%"])) for r in rows]
     favorite = {}
@@ -363,8 +364,11 @@ def field_tags(rows):
     bids = FIELD_SIZE - len(aq_teams)
     tags = dict.fromkeys(aq_teams, "AQ")
     others = sorted((r for r in rows if r[0] not in aq_teams), key=lambda r: (-r[3], r[0]))
-    for place, (team, *_) in enumerate(others[: bids + FIRST_OUT], 1):
-        tags[team] = f"AL-{place:02d}"
+    for place, (team, _, _, alwyni) in enumerate(others, 1):
+        if place <= bids:
+            tags[team] = f"AL-{place:02d}"
+        elif alwyni >= BUBBLE_MIN:
+            tags[team] = "Bubble"
     return {"bids": bids, "tags": tags}
 
 

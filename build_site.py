@@ -192,7 +192,7 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .lg{flex:0 0 20px;width:20px;height:20px;object-fit:contain;filter:var(--logo-edge)}.lg.none{display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:5px;color:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em;font-weight:600;filter:none}
 .nm{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s1)}.team{font-weight:600;min-width:0;overflow-wrap:break-word}.rk{flex:none;color:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em}.rk.top{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:4px;padding:0 4px;font-weight:600}
 .wl.up{border-color:transparent;background:color-mix(in srgb,var(--pos) 16%,var(--surface));color:var(--pos-ink)}.wl.down{border-color:transparent;background:color-mix(in srgb,var(--neg) 16%,var(--surface));color:var(--neg-ink)}.rk.mid{border:1px solid var(--ctl-line);border-radius:4px;padding:0 3px}
-.dv,.wl{flex:none;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:var(--fs-caption);letter-spacing:.027em;font-weight:600;color:var(--muted);line-height:1.35}
+.dv,.wl{flex:none;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:var(--fs-caption);letter-spacing:.027em;font-weight:600;color:var(--muted);line-height:1.35}.dv.bub{border-style:dashed;font-weight:500}
 .pts{flex:none;margin-left:auto;padding-left:var(--s2);font-variant-numeric:tabular-nums;font-weight:600;font-size:var(--fs-h2);line-height:1}
 .gc.final .team{font-weight:400;color:var(--muted)}.gc.final .pts{font-weight:400;color:var(--muted)}.gc.final .team.win{font-weight:600;color:var(--ink)}.gc.final .pts.win{font-weight:600;color:var(--pos)}
 .side{grid-area:side;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);min-width:0;min-height:24px;font-size:var(--fs-caption);letter-spacing:.027em;color:var(--muted)}.side>span{white-space:nowrap}.side>.state,.side>.wc{white-space:normal;min-width:0}.side .wc{display:flex;flex-wrap:wrap;gap:0 .3em}.state{font-size:var(--fs-small);font-weight:600;color:var(--ink)}.gc.live .state{color:var(--live);font-weight:600}.gc.final .state{color:var(--muted)}
@@ -624,7 +624,13 @@ HOW = f"""<dl class="terms">
 <dt>Reading a card</dt><dd>
 <p>The number in the left column is the game's interest score.</p>
 <p>A number before a team is its season efficiency rank among Division III teams. The top 25 teams have a filled badge. Teams ranked 26 to 100 have an outlined badge. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
-<p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations. <b>AQ</b> (automatic qualifier) goes to the team with the best chance at its conference's automatic bid. <b>AL-01</b> and the numbers after it rank the other teams for an at-large bid. The order is each team's chance to have the NCAA Power Index (NPI) for one. The field takes {FIELD_BIDS} at-large teams, so AL-{FIELD_BIDS:02d} is the last team in. A team past AL-{FIELD_BIDS + 9:02d} has no badge.</p>
+<p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations.</p>
+<ul>
+<li><b>AQ</b> (automatic qualifier): the team with the best chance at its conference's automatic bid.</li>
+<li><b>AL-01</b> to <b>AL-{FIELD_BIDS:02d}</b>: the {FIELD_BIDS} at-large teams in the field, best first, by At Large When You Need It (ALWYNI).</li>
+<li>ALWYNI: the share of simulations without the automatic bid that end with an at-large bid.</li>
+<li><span class="dv bub">Bubble</span>: a team outside the field with an ALWYNI of 5% or more.</li>
+</ul>
 <p>A green record badge, such as <span class="wl up">6-0</span>, means the team had no losses to Division III teams before the game's date. A red record badge, such as <span class="wl down">0-5</span>, means the team had no wins against Division III teams before that date. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
 <p>The line under the teams shows the favorite's win probability and the Game Leverage (Lev).</p>
 <p><span class="sym" aria-hidden="true">★</span>Click the star to add a game to My Watchlist at the top of the page. The game also stays in its usual group, starred in both places. This browser remembers your stars.</p>
@@ -1402,9 +1408,9 @@ async function tick(){
 function rank(r){return r?'<span class="rk'+(r<=25?' top':r<=100?' mid':'')+'">#'+r+'</span>':'';}
 // A Division I or II opponent gets its division badge where a D3 team shows its season rank.
 function sideTag(g,side){return g.division&&g[side]!==g.d3?'<span class="dv">D'+g.division+'</span>':rank(g[side+'_rank']);}
-// The projected field from the published simulations (field_tags() in fetch_data.py): AQ, or the at-large place.
+// The projected field from the published simulations (field_tags() in fetch_data.py): AQ, the at-large place, or Bubble.
 function fieldTag(g,side){const t=((BOOT.field||{}).tags||{})[g[side]];if(!t||(g.division&&g[side]!==g.d3))return '';
-  return '<span class="dv">'+esc(t)+'</span>';}
+  return '<span class="dv'+(t==='Bubble'?' bub':'')+'">'+esc(t)+'</span>';}
 // A team that is unbeaten or winless against Division III teams before the game's date (stamp_records() in fetch_data.py).
 function wlTag(g,side){const r=g[side+'_wl'];if(!r||(g.division&&g[side]!==g.d3))return '';
   const rec=r[0]+'-'+r[1];
