@@ -12,7 +12,7 @@ from build_site import LIVE_JS
 FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
-         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon"]
+         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "LINE_SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
           "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HEIGHT_GAP", "HALF_MS", "ICONS"]
 
@@ -597,6 +597,14 @@ def test_honorees_lead_the_sat_out_list_and_all_stay_past_the_cap():
     assert out[:3] == ["Star", "Hurt", "P0"] and len(out) == 35
     many = [dict(stars[0], name=f"S{i}") for i in range(37)]
     assert len(run(f"satOrder({json.dumps(many + plain)})")) == 37
+
+
+def test_a_returning_regular_sorts_by_last_seasons_minutes():
+    plain = [{"name": f"P{i}", "mpg": 30 - i * 0.1, "ppg": 10} for i in range(40)]
+    back = {"name": "Virginia Johnson", "mpg": 0.0, "ppg": 0, "last": {"mpg": 27.2, "ppg": 12.5}}
+    out = run(f"satOrder({json.dumps(plain + [back])}).map(x=>x.name)")
+    # 27.2 minutes per game last season places her after P28 (27.2) and before P29 (27.1).
+    assert out.index("Virginia Johnson") == 29 and len(out) == 35
 
 
 def test_height_tag_names_the_taller_team_at_two_inches():

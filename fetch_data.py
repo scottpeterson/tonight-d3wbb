@@ -399,7 +399,9 @@ def newcomers_by_team():
 
 def regulars_by_team():
     """{team: [player, ...]} from regulars.json. Each team's list has its top 8 players by 2026-27 minutes per game,
-    plus its All-American and All-Region honorees with their `honors` list. Each player has per-game stats. If The
+    plus its All-American and All-Region honorees with their `honors` list, plus its 2025-26 regulars who returned
+    and are outside the 2026-27 top 8, with `last` (their 2025-26 minutes and points per game). Each player has
+    per-game stats. If The
     D3 Stat Lab did not publish the file yet, the result is {}, so the rest of the page still builds.
     """
     try:
@@ -408,7 +410,7 @@ def regulars_by_team():
         return {}
     out = {}
     for p in players:
-        out.setdefault(p["team"], []).append({k: p[k] for k in ("name", "class", "mpg", "ppg", "rpg", "apg", "honors") if k in p})
+        out.setdefault(p["team"], []).append({k: p[k] for k in ("name", "class", "mpg", "ppg", "rpg", "apg", "honors", "last") if k in p})
     return out
 
 
