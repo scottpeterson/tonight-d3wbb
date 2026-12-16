@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-16T00:52:52+00:00",
- "errors": [],
+ "fetched_at": "2026-12-16T00:57:12+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "UW-Oshkosh": "AQ",
-   "Transylvania": "AQ",
+   "St. Joseph's Long Island": "AQ",
    "Penn St. Abington": "AQ",
-   "DeSales": "AQ",
-   "Emmanuel": "AQ",
-   "Webster": "AQ",
-   "Messiah": "AQ",
+   "Babson": "AQ",
+   "Bridgewater St.": "AQ",
+   "Rowan": "AQ",
    "Pfeiffer": "AQ",
-   "Scranton": "AQ",
+   "Redlands": "AQ",
+   "Berry": "AQ",
+   "DeSales": "AQ",
+   "Ripon": "AQ",
+   "NYU": "AQ",
+   "Transylvania": "AQ",
+   "Amherst": "AQ",
+   "Nazareth": "AQ",
+   "Brooklyn": "AQ",
+   "Maine Maritime": "AQ",
+   "Webster": "AQ",
+   "Ozarks": "AQ",
    "Whitman": "AQ",
+   "SUNY Cortland": "AQ",
    "Hope": "AQ",
+   "Denison": "AQ",
+   "Emmanuel": "AQ",
+   "Keene St.": "AQ",
+   "Northwestern (MN)": "AQ",
+   "Mt. Aloysius": "AQ",
    "Gustavus Adolphus": "AQ",
    "Immaculata": "AQ",
-   "Randolph-Macon": "AQ",
-   "Brooklyn": "AQ",
    "Piedmont": "AQ",
    "East Texas Baptist": "AQ",
-   "Ripon": "AQ",
-   "Redlands": "AQ",
-   "Northwestern (MN)": "AQ",
-   "Babson": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "St. Lawrence": "AQ",
+   "Wartburg": "AQ",
    "Otterbein": "AQ",
+   "Gettysburg": "AQ",
+   "Christopher Newport": "AQ",
+   "Scranton": "AQ",
    "Washington & Jefferson": "AQ",
    "Illinois Wesleyan": "AQ",
-   "Nazareth": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Rowan": "AQ",
-   "Wartburg": "AQ",
-   "Gettysburg": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Ozarks": "AQ",
-   "NYU": "AQ",
-   "Maine Maritime": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Messiah": "AQ",
    "Johnson & Wales Providence": "AQ",
-   "Keene St.": "AQ",
-   "Christopher Newport": "AQ",
-   "Berry": "AQ",
-   "St. Lawrence": "AQ",
-   "Bridgewater St.": "AQ",
-   "SUNY Cortland": "AQ",
-   "Amherst": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Denison": "AQ",
+   "Randolph-Macon": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1157,9 +1159,9 @@
    "site": "away"
   },
   "Belhaven": {
-   "date": "2026-12-15",
-   "opponent": "MUW",
-   "site": "home"
+   "date": "2026-12-18",
+   "opponent": "Hardin-Simmons",
+   "site": "away"
   },
   "Beloit": {
    "date": "2026-12-18",
@@ -1357,9 +1359,9 @@
    "site": "away"
   },
   "Christopher Newport": {
-   "date": "2026-12-15",
-   "opponent": "Batten",
-   "site": "home"
+   "date": "2026-12-18",
+   "opponent": "Bates vs. Bridgewater",
+   "site": "neutral"
   },
   "Claremont-Mudd-Scripps": {
    "date": "2026-12-28",
@@ -1967,8 +1969,8 @@
    "site": "away"
   },
   "MUW": {
-   "date": "2026-12-15",
-   "opponent": "Belhaven",
+   "date": "2026-12-16",
+   "opponent": "Southeastern Baptist College",
    "site": "away"
   },
   "Macalester": {
