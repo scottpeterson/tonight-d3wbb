@@ -541,7 +541,7 @@
    "url": "https://athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml?view=boxscore"
   },
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": {
-   "at": "2026-12-16T23:46:51+00:00",
+   "at": "2026-12-16T23:52:07+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -566,7 +566,7 @@
    "url": "https://athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml#tonight-auto"
   },
   "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": {
-   "at": "2026-12-16T23:46:47+00:00",
+   "at": "2026-12-16T23:52:01+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -575,7 +575,7 @@
     },
     "score": {
      "H": 21,
-     "V": 19
+     "V": 21
     },
     "sides": {
      "H": {
@@ -585,7 +585,7 @@
       "name": "Mt. St. Joseph"
      }
     },
-    "status": "10:00 Q3"
+    "status": "08:53 Q3"
    },
    "source": "presto",
    "url": "https://blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml#tonight-auto"
@@ -1747,8 +1747,8 @@
  "follow": {},
  "seen": {
   "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": "2026-12-16T20:36:22+00:00",
-  "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:46:51+00:00",
-  "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-16T23:46:47+00:00",
+  "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:52:07+00:00",
+  "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-16T23:52:01+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
   "mitchellathletics.com/sports/wbkb/2026-27/boxscores/20261213_zg7g.xml": "2026-12-13T18:48:17+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
