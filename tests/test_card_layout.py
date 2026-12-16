@@ -39,7 +39,7 @@ MEASURE = """
     if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') return;
     // A button with no fill, border, or shadow shows only its label, which the text pass measures. Its tap area is
     // not drawn, so it running past the label is not text running into text.
-    const cs = getComputedStyle(el), bare = ['BUTTON', 'A'].includes(el.tagName) && /rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)
+    const cs = getComputedStyle(el), bare = ['BUTTON', 'A'].includes(el.tagName) && /rgba\\(0, 0, 0, 0\\)|transparent/.test(cs.backgroundColor)
       && !parseFloat(cs.borderTopWidth) && !parseFloat(cs.borderBottomWidth) && cs.boxShadow === 'none';
     if (shown(el) && !bare) boxes.push({ el, kind: 'control', r: el.getBoundingClientRect(), text: name(el) });
   });
