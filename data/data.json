@@ -1,7 +1,8 @@
 {
- "fetched_at": "2026-12-16T18:12:06+00:00",
+ "fetched_at": "2026-12-16T18:17:12+00:00",
  "errors": [
-  "Heidelberg at Olivet feed: not well-formed (invalid token): line 1, column 0"
+  "Heidelberg at Olivet feed: not well-formed (invalid token): line 1, column 0",
+  "Aurora at Rockford feed: Remote end closed connection without response"
  ],
  "stale": {},
  "conferences": {
