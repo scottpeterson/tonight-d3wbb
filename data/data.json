@@ -1,6 +1,9 @@
 {
- "fetched_at": "2026-12-16T23:41:37+00:00",
- "errors": [],
+ "fetched_at": "2026-12-16T23:47:08+00:00",
+ "errors": [
+  "TCNJ at Rowan feed: IncompleteRead(16033 bytes read, 172565 more expected)",
+  "Case Western at Thiel feed: Remote end closed connection without response"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
