@@ -541,7 +541,7 @@
    "url": "https://athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml?view=boxscore"
   },
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": {
-   "at": "2026-12-16T23:26:00+00:00",
+   "at": "2026-12-16T23:31:09+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -549,8 +549,8 @@
      "V": []
     },
     "score": {
-     "H": 25,
-     "V": 92
+     "H": 29,
+     "V": 96
     },
     "sides": {
      "H": {
@@ -560,13 +560,13 @@
       "name": "Chatham"
      }
     },
-    "status": "05:31 Q4"
+    "status": "02:58 Q4"
    },
    "source": "presto",
    "url": "https://athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml#tonight-auto"
   },
   "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": {
-   "at": "2026-12-16T23:26:04+00:00",
+   "at": "2026-12-16T23:31:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -574,8 +574,8 @@
      "V": []
     },
     "score": {
-     "H": 15,
-     "V": 15
+     "H": 17,
+     "V": 17
     },
     "sides": {
      "H": {
@@ -585,7 +585,7 @@
       "name": "Mt. St. Joseph"
      }
     },
-    "status": "04:49 Q2"
+    "status": "01:49 Q2"
    },
    "source": "presto",
    "url": "https://blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml#tonight-auto"
@@ -1747,8 +1747,8 @@
  "follow": {},
  "seen": {
   "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": "2026-12-16T20:36:22+00:00",
-  "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:26:00+00:00",
-  "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-16T23:26:04+00:00",
+  "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:31:09+00:00",
+  "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-16T23:31:10+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
   "mitchellathletics.com/sports/wbkb/2026-27/boxscores/20261213_zg7g.xml": "2026-12-13T18:48:17+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
