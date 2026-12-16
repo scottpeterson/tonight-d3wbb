@@ -541,7 +541,7 @@
    "url": "https://athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml?view=boxscore"
   },
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": {
-   "at": "2026-12-16T22:55:38+00:00",
+   "at": "2026-12-16T23:00:53+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -550,7 +550,7 @@
     },
     "score": {
      "H": 15,
-     "V": 53
+     "V": 55
     },
     "sides": {
      "H": {
@@ -560,10 +560,35 @@
       "name": "Chatham"
      }
     },
-    "status": "10:00 Q3"
+    "status": "09:08 Q3"
    },
    "source": "presto",
    "url": "https://athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml#tonight-auto"
+  },
+  "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": {
+   "at": "2026-12-16T23:01:10+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 2,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "name": "Bluffton"
+     },
+     "V": {
+      "name": "Mt. St. Joseph"
+     }
+    },
+    "status": "07:52 Q1"
+   },
+   "source": "presto",
+   "url": "https://blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml#tonight-auto"
   },
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": {
    "at": "2026-12-16T01:01:20+00:00",
@@ -1722,7 +1747,8 @@
  "follow": {},
  "seen": {
   "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": "2026-12-16T20:36:22+00:00",
-  "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T22:55:38+00:00",
+  "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:00:53+00:00",
+  "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-16T23:01:10+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
   "mitchellathletics.com/sports/wbkb/2026-27/boxscores/20261213_zg7g.xml": "2026-12-13T18:48:17+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
