@@ -1,7 +1,7 @@
 {
- "fetched_at": "2026-12-16T01:41:27+00:00",
+ "fetched_at": "2026-12-16T01:50:32+00:00",
  "errors": [
-  "Whittier at Redlands feed: HTTP Error 500: Internal Server Error"
+  "Whittier at Redlands feed: IncompleteRead(16034 bytes read, 119395 more expected)"
  ],
  "stale": {},
  "conferences": {
