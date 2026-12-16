@@ -1,7 +1,7 @@
 {
  "boxes": {
   "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": {
-   "at": "2026-12-16T19:13:36+00:00",
+   "at": "2026-12-16T19:18:48+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -10,7 +10,7 @@
     },
     "score": {
      "H": 11,
-     "V": 12
+     "V": 15
     },
     "sides": {
      "H": {
@@ -20,7 +20,7 @@
       "name": "Mount Union"
      }
     },
-    "status": "02:52 Q1"
+    "status": "00:00 Q1"
    },
    "source": "presto",
    "url": "https://athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml#tonight-auto"
@@ -2049,7 +2049,7 @@
  },
  "follow": {},
  "seen": {
-  "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": "2026-12-16T19:13:36+00:00",
+  "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": "2026-12-16T19:18:48+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
   "huntingdonhawks.com/sports/wbkb/2026-27/boxscores/20261212_k01r.xml": "2026-12-12T21:36:27+00:00",
   "mitchellathletics.com/sports/wbkb/2026-27/boxscores/20261213_zg7g.xml": "2026-12-13T18:48:17+00:00",
