@@ -1,10 +1,6 @@
 {
- "fetched_at": "2026-12-16T00:33:34+00:00",
- "errors": [
-  "Lyon at East Texas Baptist feed: Remote end closed connection without response",
-  "Hood at McDaniel feed: IncompleteRead(48801 bytes read, 204750 more expected)",
-  "Marietta at Otterbein feed: IncompleteRead(48801 bytes read, 105125 more expected)"
- ],
+ "fetched_at": "2026-12-16T00:38:51+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
