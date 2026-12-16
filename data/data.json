@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-16T01:36:17+00:00",
- "errors": [],
+ "fetched_at": "2026-12-16T01:41:27+00:00",
+ "errors": [
+  "Whittier at Redlands feed: HTTP Error 500: Internal Server Error"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
