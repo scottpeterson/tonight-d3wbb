@@ -399,8 +399,8 @@ def newcomers_by_team():
 
 def regulars_by_team():
     """{team: [player, ...]} from regulars.json. Each team's list has its top 8 players by 2026-27 minutes per game,
-    plus its All-American and All-Region honorees with their `honors` list, plus its 2025-26 regulars who returned
-    and are outside the 2026-27 top 8, with `last` (their 2025-26 minutes and points per game). Each player has
+    plus its All-American and All-Region honorees with their `honors` list, plus its returners whose 2025-26 share of
+    team minutes meets the team's threshold (export_scoreboard_inputs.py in d3-bball-npi), with `last` (their 2025-26 minutes and points per game). Each player has
     per-game stats. If The
     D3 Stat Lab did not publish the file yet, the result is {}, so the rest of the page still builds.
     """

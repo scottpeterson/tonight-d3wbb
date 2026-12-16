@@ -768,7 +768,7 @@ HOW = f"""<dl class="terms">
 <li>2025-26 All-Region picks</li>
 </ul>
 <p>An honoree counts even outside her team's top 8 and even with no 2026-27 minutes. A 2025-26 honor follows a player who transferred.</p>
-<p>A player who was one of her team's 8 regulars in 2025-26 and is on the same team now also counts, even with no 2026-27 minutes. Under her name are her 2025-26 minutes and points per game. She sorts by the larger of her 2025-26 and 2026-27 minutes per game.</p>
+<p>A returner also counts, even with no 2026-27 minutes, when her share of her team's 2025-26 minutes meets her team's threshold. The threshold starts at 50% of a starter's minutes. A team that was stronger in 2025-26 gets up to 20 points off it, and a team whose adjEm fell this season gets up to 20 more off, to a floor of 10%. Smith, #6 in 2025-26 and down 16.7, has a threshold of 13%. Under her name are her 2025-26 minutes and points per game. She sorts by the larger of her 2025-26 and 2026-27 minutes per game.</p>
 <p>Under each name is her count of team games in a row with no minutes, this night included. The count goes back only through games whose box score this site read, so it can be short.</p>
 <p>A box score with fewer than 5 players on the floor for a team lists no one from that team. A box line can spell a regular's name another way. So when a line with her last name matches no roster player, she stays off the list.</p>
 </dd>
