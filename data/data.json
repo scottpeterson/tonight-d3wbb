@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-16T00:44:11+00:00",
- "errors": [],
+ "fetched_at": "2026-12-16T00:51:36+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Babson": "AQ",
-   "Illinois Wesleyan": "AQ",
-   "Hope": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Wartburg": "AQ",
-   "Messiah": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Transylvania": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Northwestern (MN)": "AQ",
-   "DeSales": "AQ",
-   "East Texas Baptist": "AQ",
-   "Ozarks": "AQ",
-   "St. Lawrence": "AQ",
-   "Piedmont": "AQ",
-   "Ripon": "AQ",
    "UW-Oshkosh": "AQ",
-   "Gettysburg": "AQ",
-   "Scranton": "AQ",
-   "Denison": "AQ",
-   "Rowan": "AQ",
-   "Johnson & Wales Providence": "AQ",
+   "Transylvania": "AQ",
    "Penn St. Abington": "AQ",
-   "Otterbein": "AQ",
-   "Webster": "AQ",
-   "Immaculata": "AQ",
-   "Keene St.": "AQ",
-   "Maine Maritime": "AQ",
-   "Bridgewater St.": "AQ",
-   "Redlands": "AQ",
+   "DeSales": "AQ",
    "Emmanuel": "AQ",
-   "Brooklyn": "AQ",
-   "St. Joseph's Long Island": "AQ",
+   "Webster": "AQ",
+   "Messiah": "AQ",
    "Pfeiffer": "AQ",
-   "Christopher Newport": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Berry": "AQ",
-   "Amherst": "AQ",
+   "Scranton": "AQ",
    "Whitman": "AQ",
-   "NYU": "AQ",
-   "SUNY Cortland": "AQ",
-   "Nazareth": "AQ",
+   "Hope": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Immaculata": "AQ",
    "Randolph-Macon": "AQ",
+   "Brooklyn": "AQ",
+   "Piedmont": "AQ",
+   "East Texas Baptist": "AQ",
+   "Ripon": "AQ",
+   "Redlands": "AQ",
+   "Northwestern (MN)": "AQ",
+   "Babson": "AQ",
+   "Otterbein": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Illinois Wesleyan": "AQ",
+   "Nazareth": "AQ",
+   "St. Joseph's Long Island": "AQ",
+   "Rowan": "AQ",
+   "Wartburg": "AQ",
+   "Gettysburg": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "Ozarks": "AQ",
+   "NYU": "AQ",
+   "Maine Maritime": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Keene St.": "AQ",
+   "Christopher Newport": "AQ",
+   "Berry": "AQ",
+   "St. Lawrence": "AQ",
+   "Bridgewater St.": "AQ",
+   "SUNY Cortland": "AQ",
+   "Amherst": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Denison": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -895,15 +897,28 @@
    "St. Mary's (MN)": "AL-19",
    "University of New England": "AL-20",
    "Rochester": "AL-21",
-   "Hollins": "AL-22",
-   "McDaniel": "AL-23",
-   "Colby": "AL-24",
-   "Connecticut College": "AL-25",
-   "Hamilton": "AL-26",
-   "Tufts": "AL-27",
-   "SUNY Cobleskill": "AL-28",
-   "Batten": "AL-29",
-   "Hardin-Simmons": "AL-30"
+   "Hollins": "Bubble",
+   "McDaniel": "Bubble",
+   "Colby": "Bubble",
+   "Connecticut College": "Bubble",
+   "Hamilton": "Bubble",
+   "Tufts": "Bubble",
+   "SUNY Cobleskill": "Bubble",
+   "Batten": "Bubble",
+   "Hardin-Simmons": "Bubble",
+   "UW-Stevens Point": "Bubble",
+   "Ohio Wesleyan": "Bubble",
+   "Drew": "Bubble",
+   "Endicott": "Bubble",
+   "Montclair St.": "Bubble",
+   "Trinity (TX)": "Bubble",
+   "Carnegie Mellon": "Bubble",
+   "William Paterson": "Bubble",
+   "Concordia (MN)": "Bubble",
+   "Ursinus": "Bubble",
+   "TCNJ": "Bubble",
+   "Hamline": "Bubble",
+   "Chapman": "Bubble"
   }
  },
  "dates": {
@@ -1149,8 +1164,8 @@
    "site": "home"
   },
   "Beloit": {
-   "date": "2026-12-15",
-   "opponent": "North Park",
+   "date": "2026-12-18",
+   "opponent": "Blackburn",
    "site": "away"
   },
   "Benedictine": {
@@ -1439,9 +1454,9 @@
    "site": "away"
   },
   "DePauw": {
-   "date": "2026-12-15",
-   "opponent": "Albion",
-   "site": "home"
+   "date": "2026-12-20",
+   "opponent": "Emory",
+   "site": "neutral"
   },
   "DeSales": {
    "date": "2026-12-30",
@@ -1514,9 +1529,9 @@
    "site": "away"
   },
   "Elizabethtown": {
-   "date": "2026-12-15",
-   "opponent": "Widener",
-   "site": "home"
+   "date": "2027-01-02",
+   "opponent": "Shenandoah",
+   "site": "away"
   },
   "Elmhurst": {
    "date": "2026-12-19",
@@ -1564,8 +1579,8 @@
    "site": "away"
   },
   "Farmingdale St.": {
-   "date": "2026-12-15",
-   "opponent": "Sarah Lawrence",
+   "date": "2027-01-03",
+   "opponent": "Purchase",
    "site": "home"
   },
   "Fitchburg St.": {
@@ -1604,9 +1619,9 @@
    "site": "home"
   },
   "Geneva": {
-   "date": "2026-12-15",
-   "opponent": "Wooster",
-   "site": "away"
+   "date": "2026-12-19",
+   "opponent": "Case Western",
+   "site": "home"
   },
   "George Fox": {
    "date": "2026-12-19",
@@ -1614,9 +1629,9 @@
    "site": "home"
   },
   "Gettysburg": {
-   "date": "2026-12-15",
-   "opponent": "Stevenson",
-   "site": "home"
+   "date": "2026-12-18",
+   "opponent": "Ripon",
+   "site": "neutral"
   },
   "Gordon": {
    "date": "2027-01-02",
@@ -1674,9 +1689,9 @@
    "site": "home"
   },
   "Hanover": {
-   "date": "2026-12-15",
-   "opponent": "Transylvania",
-   "site": "away"
+   "date": "2026-12-18",
+   "opponent": "Millikin",
+   "site": "neutral"
   },
   "Hardin-Simmons": {
    "date": "2026-12-18",
@@ -1724,8 +1739,8 @@
    "site": "home"
   },
   "Hood": {
-   "date": "2026-12-15",
-   "opponent": "McDaniel",
+   "date": "2026-12-18",
+   "opponent": "Stevenson",
    "site": "away"
   },
   "Hope": {
@@ -1769,9 +1784,9 @@
    "site": "home"
   },
   "Immaculata": {
-   "date": "2026-12-15",
-   "opponent": "Washington College",
-   "site": "home"
+   "date": "2026-12-29",
+   "opponent": "Ithaca",
+   "site": "neutral"
   },
   "Ithaca": {
    "date": "2026-12-29",
@@ -1804,8 +1819,8 @@
    "site": "home"
   },
   "Kalamazoo": {
-   "date": "2026-12-15",
-   "opponent": "Muskingum",
+   "date": "2026-12-16",
+   "opponent": "Capital",
    "site": "away"
   },
   "Kean": {
@@ -1834,8 +1849,8 @@
    "site": "away"
   },
   "King's": {
-   "date": "2026-12-15",
-   "opponent": "Lebanon Valley",
+   "date": "2026-12-30",
+   "opponent": "Centenary (NJ)",
    "site": "away"
   },
   "Knox": {
@@ -1879,8 +1894,8 @@
    "site": "away"
   },
   "Lawrence": {
-   "date": "2026-12-15",
-   "opponent": "Knox",
+   "date": "2026-12-19",
+   "opponent": "Redlands",
    "site": "away"
   },
   "LeTourneau": {
@@ -1889,9 +1904,9 @@
    "site": "away"
   },
   "Lebanon Valley": {
-   "date": "2026-12-15",
-   "opponent": "King's",
-   "site": "home"
+   "date": "2026-12-18",
+   "opponent": "Roanoke",
+   "site": "neutral"
   },
   "Lehman": {
    "date": "2026-12-29",
@@ -1989,9 +2004,9 @@
    "site": "home"
   },
   "Maranatha Baptist": {
-   "date": "2026-12-15",
-   "opponent": "Blackburn",
-   "site": "home"
+   "date": "2027-01-09",
+   "opponent": "Rockford",
+   "site": "away"
   },
   "Marian": {
    "date": "2026-12-16",
@@ -2039,8 +2054,8 @@
    "site": "away"
   },
   "McDaniel": {
-   "date": "2026-12-15",
-   "opponent": "Hood",
+   "date": "2027-01-02",
+   "opponent": "Mt. Aloysius",
    "site": "home"
   },
   "McMurry": {
@@ -2069,8 +2084,8 @@
    "site": "neutral"
   },
   "Methodist": {
-   "date": "2026-12-15",
-   "opponent": "North Carolina Wesleyan University",
+   "date": "2026-12-19",
+   "opponent": "Lynchburg",
    "site": "away"
   },
   "Middlebury": {
@@ -2139,8 +2154,8 @@
    "site": "home"
   },
   "Mt. St. Vincent": {
-   "date": "2026-12-15",
-   "opponent": "Albertus Magnus",
+   "date": "2026-12-28",
+   "opponent": "Medgar Evers",
    "site": "home"
   },
   "Mt. Union": {
@@ -2159,9 +2174,9 @@
    "site": "home"
   },
   "NC Wesleyan": {
-   "date": "2026-12-15",
-   "opponent": "Methodist",
-   "site": "home"
+   "date": "2026-12-29",
+   "opponent": "Elon University",
+   "site": "away"
   },
   "NYU": {
    "date": "2026-12-29",
@@ -2204,8 +2219,8 @@
    "site": "home"
   },
   "North Park": {
-   "date": "2026-12-15",
-   "opponent": "Beloit",
+   "date": "2026-12-18",
+   "opponent": "Alverno",
    "site": "home"
   },
   "Northwestern (MN)": {
@@ -2319,8 +2334,8 @@
    "site": "home"
   },
   "Piedmont": {
-   "date": "2026-12-15",
-   "opponent": "Spalding",
+   "date": "2026-12-18",
+   "opponent": "FDU-Florham",
    "site": "away"
   },
   "Pitt-Bradford": {
@@ -2609,9 +2624,9 @@
    "site": "away"
   },
   "Spalding": {
-   "date": "2026-12-15",
-   "opponent": "Piedmont",
-   "site": "home"
+   "date": "2026-12-29",
+   "opponent": "Centre",
+   "site": "neutral"
   },
   "Springfield": {
    "date": "2026-12-31",
@@ -2709,9 +2724,9 @@
    "site": "home"
   },
   "Stevenson": {
-   "date": "2026-12-15",
-   "opponent": "Gettysburg",
-   "site": "away"
+   "date": "2026-12-18",
+   "opponent": "Hood",
+   "site": "home"
   },
   "Stockton": {
    "date": "2026-12-16",
@@ -2754,8 +2769,8 @@
    "site": "home"
   },
   "Transylvania": {
-   "date": "2026-12-15",
-   "opponent": "Hanover",
+   "date": "2026-12-29",
+   "opponent": "Asbury",
    "site": "home"
   },
   "Trine": {
@@ -2779,9 +2794,9 @@
    "site": "neutral"
   },
   "UC Santa Cruz": {
-   "date": "2026-12-15",
-   "opponent": "Cal Lutheran",
-   "site": "away"
+   "date": "2026-12-19",
+   "opponent": "Occidental",
+   "site": "home"
   },
   "UMass Boston": {
    "date": "2026-12-19",
@@ -2899,9 +2914,9 @@
    "site": "away"
   },
   "Washington & Jefferson": {
-   "date": "2026-12-15",
-   "opponent": "Franciscan",
-   "site": "away"
+   "date": "2026-12-18",
+   "opponent": "Alma",
+   "site": "neutral"
   },
   "Washington & Lee": {
    "date": "2026-12-16",
@@ -2909,8 +2924,8 @@
    "site": "home"
   },
   "Washington College": {
-   "date": "2026-12-15",
-   "opponent": "Immaculata",
+   "date": "2026-12-17",
+   "opponent": "Centenary (NJ)",
    "site": "away"
   },
   "Waynesburg": {
@@ -2989,8 +3004,8 @@
    "site": "neutral"
   },
   "Widener": {
-   "date": "2026-12-15",
-   "opponent": "Elizabethtown",
+   "date": "2026-12-18",
+   "opponent": "Christopher Newport",
    "site": "away"
   },
   "Wilkes": {
@@ -3044,9 +3059,9 @@
    "site": "home"
   },
   "Wooster": {
-   "date": "2026-12-15",
-   "opponent": "Geneva",
-   "site": "home"
+   "date": "2026-12-19",
+   "opponent": "St. Benedict",
+   "site": "neutral"
   },
   "Worcester St.": {
    "date": "2026-12-29",
