@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-16T18:03:18+00:00",
- "errors": [],
+ "fetched_at": "2026-12-16T18:12:06+00:00",
+ "errors": [
+  "Heidelberg at Olivet feed: not well-formed (invalid token): line 1, column 0"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
