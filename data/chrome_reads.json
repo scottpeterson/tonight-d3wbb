@@ -1,7 +1,7 @@
 {
  "boxes": {
   "acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml": {
-   "at": "2026-12-17T00:00:49+00:00",
+   "at": "2026-12-17T00:05:58+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -9,7 +9,7 @@
      "V": []
     },
     "score": {
-     "H": 0,
+     "H": 2,
      "V": 0
     },
     "sides": {
@@ -20,10 +20,35 @@
       "name": "Howard Payne"
      }
     },
-    "status": "10:00 Q1"
+    "status": "09:11 Q1"
    },
    "source": "presto",
    "url": "https://acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml#tonight-auto"
+  },
+  "athletics.carlow.edu/sports/wbkb/2026-27/boxscores/20261216_e5a0.xml": {
+   "at": "2026-12-17T00:06:19+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 6,
+     "V": 2
+    },
+    "sides": {
+     "H": {
+      "name": "Carlow"
+     },
+     "V": {
+      "name": "Penn College"
+     }
+    },
+    "status": "05:42 Q1"
+   },
+   "source": "presto",
+   "url": "https://athletics.carlow.edu/sports/wbkb/2026-27/boxscores/20261216_e5a0.xml#tonight-auto"
   },
   "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": {
    "at": "2026-12-16T20:36:22+00:00",
@@ -1030,7 +1055,7 @@
    "url": "https://athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml?view=boxscore"
   },
   "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": {
-   "at": "2026-12-17T00:00:21+00:00",
+   "at": "2026-12-17T00:06:39+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1038,8 +1063,8 @@
      "V": []
     },
     "score": {
-     "H": 27,
-     "V": 32
+     "H": 35,
+     "V": 40
     },
     "sides": {
      "H": {
@@ -1049,7 +1074,7 @@
       "name": "Mt. St. Joseph"
      }
     },
-    "status": "04:24 Q3"
+    "status": "01:15 Q3"
    },
    "source": "presto",
    "url": "https://blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml#tonight-auto"
@@ -2210,10 +2235,11 @@
  },
  "follow": {},
  "seen": {
-  "acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml": "2026-12-17T00:00:49+00:00",
+  "acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml": "2026-12-17T00:05:58+00:00",
+  "athletics.carlow.edu/sports/wbkb/2026-27/boxscores/20261216_e5a0.xml": "2026-12-17T00:06:19+00:00",
   "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": "2026-12-16T20:36:22+00:00",
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:57:24+00:00",
-  "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-17T00:00:21+00:00",
+  "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-17T00:06:39+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
   "mitchellathletics.com/sports/wbkb/2026-27/boxscores/20261213_zg7g.xml": "2026-12-13T18:48:17+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
