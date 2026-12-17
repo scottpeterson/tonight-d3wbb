@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-17T00:28:36+00:00",
- "errors": [
-  "Chicago at Illinois Wesleyan feed: IncompleteRead(16034 bytes read, 117543 more expected)"
- ],
+ "fetched_at": "2026-12-17T00:34:31+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
