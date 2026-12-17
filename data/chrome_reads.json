@@ -1,7 +1,7 @@
 {
  "boxes": {
   "acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml": {
-   "at": "2026-12-17T01:28:06+00:00",
+   "at": "2026-12-17T01:32:27+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -10,7 +10,7 @@
     },
     "score": {
      "H": 40,
-     "V": 41
+     "V": 46
     },
     "sides": {
      "H": {
@@ -20,13 +20,13 @@
       "name": "Howard Payne"
      }
     },
-    "status": "05:41 Q4"
+    "status": "04:09 Q4"
    },
    "source": "presto",
    "url": "https://acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml#tonight-auto"
   },
   "athletics.carlow.edu/sports/wbkb/2026-27/boxscores/20261216_e5a0.xml": {
-   "at": "2026-12-17T01:27:14+00:00",
+   "at": "2026-12-17T01:32:28+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -34,8 +34,8 @@
      "V": []
     },
     "score": {
-     "H": 40,
-     "V": 43
+     "H": 44,
+     "V": 50
     },
     "sides": {
      "H": {
@@ -45,7 +45,7 @@
       "name": "Penn College"
      }
     },
-    "status": "08:21 Q4"
+    "status": "04:47 Q4"
    },
    "source": "presto",
    "url": "https://athletics.carlow.edu/sports/wbkb/2026-27/boxscores/20261216_e5a0.xml#tonight-auto"
@@ -2674,8 +2674,8 @@
  },
  "follow": {},
  "seen": {
-  "acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml": "2026-12-17T01:28:06+00:00",
-  "athletics.carlow.edu/sports/wbkb/2026-27/boxscores/20261216_e5a0.xml": "2026-12-17T01:27:14+00:00",
+  "acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml": "2026-12-17T01:32:27+00:00",
+  "athletics.carlow.edu/sports/wbkb/2026-27/boxscores/20261216_e5a0.xml": "2026-12-17T01:32:28+00:00",
   "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": "2026-12-16T20:36:22+00:00",
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:57:24+00:00",
   "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-17T00:41:16+00:00",
