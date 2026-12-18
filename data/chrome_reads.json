@@ -2744,16 +2744,16 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695454"
   },
   "stats.statbroadcast.com/broadcast?id=695456": {
-   "at": "2026-12-18T21:19:51+00:00",
+   "at": "2026-12-18T21:45:15+00:00",
    "box": {
-    "complete": false,
+    "complete": true,
     "lines": {
      "H": [],
      "V": []
     },
     "score": {
-     "H": 56,
-     "V": 73
+     "H": 57,
+     "V": 85
     },
     "sides": {
      "H": {
@@ -2765,10 +2765,10 @@
       "name": "Carthage"
      }
     },
-    "status": "05:45 Q4"
+    "status": "FINAL"
    },
    "source": "statbroadcast",
-   "url": "https://stats.statbroadcast.com/broadcast/?id=695456"
+   "url": "https://stats.statbroadcast.com/broadcast/?id=695456#tonight-auto"
   },
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261214_lt0j.xml": {
    "at": "2026-12-15T02:32:11+00:00",
@@ -3178,7 +3178,7 @@
    "url": "https://www.wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261214_lt0j.xml#tonight-auto"
   },
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": {
-   "at": "2026-12-18T21:39:13+00:00",
+   "at": "2026-12-18T21:45:29+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3186,8 +3186,8 @@
      "V": []
     },
     "score": {
-     "H": 41,
-     "V": 20
+     "H": 45,
+     "V": 22
     },
     "sides": {
      "H": {
@@ -3197,7 +3197,7 @@
       "name": "Anderson (Ind.)"
      }
     },
-    "status": "03:15 Q2"
+    "status": "00:01 Q2"
    },
    "source": "presto",
    "url": "https://www.wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml#tonight-auto"
@@ -3220,8 +3220,8 @@
   "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-18T20:14:45+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
-  "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:19:51+00:00",
+  "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261214_lt0j.xml": "2026-12-15T02:32:11+00:00",
-  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T21:39:13+00:00"
+  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T21:45:29+00:00"
  }
 }
