@@ -1,8 +1,7 @@
 {
- "fetched_at": "2026-12-18T21:16:06+00:00",
+ "fetched_at": "2026-12-18T21:25:25+00:00",
  "errors": [
-  "Beloit at Blackburn feed: HTTP Error 404: Not Found",
-  "Anderson at Wittenberg box score: HTTP Error 405: Not Allowed"
+  "Beloit at Blackburn feed: HTTP Error 404: Not Found"
  ],
  "stale": {},
  "conferences": {
