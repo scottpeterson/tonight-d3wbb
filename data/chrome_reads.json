@@ -2690,7 +2690,7 @@
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml#tonight-auto"
   },
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml": {
-   "at": "2026-12-18T23:24:04+00:00",
+   "at": "2026-12-18T23:29:14+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2699,7 +2699,7 @@
     },
     "score": {
      "H": 16,
-     "V": 10
+     "V": 15
     },
     "sides": {
      "H": {
@@ -2709,7 +2709,7 @@
       "name": "Albright College"
      }
     },
-    "status": "07:38 Q2"
+    "status": "05:05 Q2"
    },
    "source": "presto",
    "url": "https://www.moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml#tonight-auto"
@@ -3795,7 +3795,7 @@
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:57:24+00:00",
   "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-17T00:41:16+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
-  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml": "2026-12-18T23:24:04+00:00",
+  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml": "2026-12-18T23:29:14+00:00",
   "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-18T20:14:45+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
