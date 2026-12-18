@@ -121,7 +121,9 @@ trap 'rmdir "$LOCK"' EXIT
 if [ -d "$RUNNER/.git" ]; then
   FULL_MARK="$(cd "$(dirname "$FULL_MARK")" && pwd)/$(basename "$FULL_MARK")"
   cd "$RUNNER" || exit 1
-  git pull -q --rebase origin main || { echo "$(date -u '+%F %T') runner clone: pull failed"; exit 1; }
+  # A failed pull (GitHub down, 2026-12-18 3:04 and 3:09 PM ET) must not stop the tabs: both 3 PM games opened
+  # 15 minutes late. The tabs and the Presto pass need only the local slate, so the run goes on with it.
+  git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; echo "$(date -u '+%F %T') runner clone: pull failed; using the local slate"; }
   copy_reads
   "$UV" run --quiet --with beautifulsoup4 python3 "$(dirname "$READS")/../tools/open_game_tabs.py" "$RUNNER" 2>&1 | tail -5
   "$UV" run --quiet --with beautifulsoup4 python3 fetch_data.py --presto-live 2>&1 | tail -3
