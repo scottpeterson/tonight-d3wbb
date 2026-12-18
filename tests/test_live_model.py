@@ -14,7 +14,7 @@ FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "sta
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "LINE_SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
-          "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HEIGHT_GAP", "HALF_MS", "ICONS"]
+          "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
 
@@ -607,15 +607,12 @@ def test_a_returning_regular_sorts_by_last_seasons_minutes():
     assert out.index("Virginia Johnson") == 29 and len(out) == 35
 
 
-def test_height_tag_names_the_taller_team_at_two_inches():
-    g = json.dumps(dict(GAME, home="Merchant Marine", away="St. Joseph's Long Island"))
-    tall = {"Merchant Marine": 69.89, "St. Joseph's Long Island": 67.67}
-    assert "Merchant Marine +2.2 in" in run(f"tags({g},{{wp:0.5}},{json.dumps(tall)})")
-    near = {"Merchant Marine": 69.5, "St. Joseph's Long Island": 67.67}
-    assert "height" not in run(f"tags({g},{{wp:0.5}},{json.dumps(near)})")
-    assert "height" not in run(f"tags({g},{{wp:0.5}})")
-    d1 = json.dumps(dict(GAME, home="Merchant Marine", away="St. Joseph's Long Island", division=1))
-    assert run(f"heightGap({d1},{json.dumps(tall)})") is None
+def test_height_tag_shows_the_slate_height_gap():
+    g = dict(GAME, home="Merchant Marine", away="St. Joseph's Long Island")
+    tall = json.dumps(dict(g, height_gap={"team": "Merchant Marine", "inches": 2.2}))
+    assert "Merchant Marine +2.2 in" in run(f"tags({tall},{{wp:0.5}})")
+    assert "height" not in run(f"tags({json.dumps(dict(g, height_gap=None))},{{wp:0.5}})")
+    assert "height" not in run(f"tags({json.dumps(g)},{{wp:0.5}})")
 
 
 def test_halftime_starts_at_the_first_read_only_after_a_recent_second_quarter_read():

@@ -350,15 +350,6 @@ SEASON_N = 20
 NC_HEADERS = ["Player", "Team", "Class", "Points", "Rebounds", "Assists", "Steals plus blocks", "Field goals", "Game score", "Adjusted game score", "Game"]
 
 
-def team_heights():
-    """{team: inches} from data/team_heights.csv (tools/make_team_data.py): average player height, weighted by minutes."""
-    path = BASE / "data" / "team_heights.csv"
-    if not path.exists():
-        return {}
-    with open(path, newline="", encoding="utf-8") as f:
-        return {r["team"]: float(r["inches"]) for r in csv.DictReader(f)}
-
-
 def roster_classes(rows=None):
     """{team: [{'name', 'class'}]} from data/rosters.csv: the canonical names and class years."""
     if rows is None:
@@ -573,7 +564,7 @@ def sections():
             "slates": sorted(p.stem for p in SLATES.glob("*.json")),
             "logos": sorted(p.stem for p in (OUT.parent / "logos").glob("*.webp")),
             "results": season_results(), "conf": DATA.get("conferences", {}), "quality": DATA.get("quality", {}),
-            "field": DATA.get("field", {}), "heights": team_heights()}
+            "field": DATA.get("field", {})}
     toolbar = ('<div class="toolbar" role="group" aria-label="Night and filters">'
                f'<button type="button" class="step" id="prev" aria-label="Previous night">{chevron("M15 5l-7 7 7 7")}</button>'
                '<span class="label" id="nightlabel"></span>'
@@ -1437,11 +1428,9 @@ function winCell(g,st){
   // p is at least 0.5 here. A chance that rounds to 100 shows as >99% because the game is not over.
   return esc(team)+' '+(p>=0.995?'>99':Math.round(p*100))+'%';
 }
-// The taller team and the gap when the minutes-weighted heights (team_heights() in build_site.py) differ by HEIGHT_GAP or more.
-const HEIGHT_GAP=2;
-function heightGap(g,h){const a=(h||{})[g.away],b=(h||{})[g.home];if(g.division||a==null||b==null||Math.abs(a-b)<HEIGHT_GAP)return null;
-  return {team:a>b?g.away:g.home,inches:Math.abs(a-b)};}
-function tags(g,st,h){
+// The taller team and the gap, from the slate's height_gap (height_gap() in fetch_data.py decides it).
+function heightGap(g){return g.height_gap||null;}
+function tags(g,st){
   // Each tag: [class, symbol, words]. Red is a live game, green a winner, amber an upset, gray a game with nothing left to decide.
   const out=g.label?[['quiet','',g.label.toLowerCase()]]:[];
   const dogWp=g.pregame_wp<0.5?st.wp-g.pregame_wp:(1-st.wp)-(1-g.pregame_wp);
@@ -1451,7 +1440,7 @@ function tags(g,st,h){
   if(st.live&&Math.min(st.wp,1-st.wp)<0.02&&Math.min(sw,1-sw)<SCORE_DECIDED)out.push(['quiet','decided','decided']);
   if((g.ripple||[]).length)out.push(['ripple','ripple','ripple']);
   if(!g.division&&Math.max(g.home_tourn,g.away_tourn)<0.005)out.push(['quiet','quiet','no tournament stakes']);
-  const hg=heightGap(g,h);if(hg)out.push(['height','height',hg.team+' +'+hg.inches.toFixed(1)+' in']);
+  const hg=heightGap(g);if(hg)out.push(['height','height',hg.team+' +'+hg.inches.toFixed(1)+' in']);
   return out.map(t=>'<span class="tag '+t[0]+'">'+(t[1]?icon(t[1]):'')+esc(t[2])+'</span>').join('');
 }
 // A score the fetcher read from a Presto box score page counts as live while it is fresh (SNAP_LIVE_MS). Before
@@ -1486,7 +1475,7 @@ function card(g){
   const wc=winCell(g,st),lev=leverage(g),side=['<span class="state">'+state+'</span>'],meta=[];
   if(wc!=='-'){const m=/^(.*) (\S+%)$/.exec(wc);side.push('<span class="wc" title="'+wc+'"><span class="who">'+m[1]+'</span><span class="pct">'+m[2]+'</span></span>');};
   if(!g.division&&lev>0)meta.push('<span class="lv" title="Game Leverage">'+(lev>=15?icon('lev'):'')+'Lev '+lev.toFixed(1)+'</span>');
-  const w=tags(g,st,BOOT.heights);if(w)meta.push(w);
+  const w=tags(g,st);if(w)meta.push(w);
   const label=statsLabel(g,st);if(label)meta.push('<span class="tag quiet">'+esc(label)+'</span>');
   if(g.video&&!st.final)meta.push('<a class="watch" href="'+esc(g.video)+'" target="_blank" rel="noopener">'+icon('watch')+'Watch</a>');
   const root=st.final?null:rootFor(focusTeam,g,BOOT.results||[],BOOT.quality||{});

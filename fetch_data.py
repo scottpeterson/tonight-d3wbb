@@ -77,6 +77,9 @@ BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
 SLATES = DATA / "slates"
 OUT = DATA / "data.json"
+# A game gets a height gap when the two teams' minutes-weighted heights
+# (data/team_heights.csv, tools/make_team_data.py) differ by this many inches or more.
+HEIGHT_GAP_INCHES = 2.0
 EXTRA = DATA / "extra_games.json"
 # The Mac's copy of what Presto sites refuse the runner. Tools/dispatch_finals.sh runs `fetch_data.py --presto` to write it.
 PRESTO_CACHE = DATA / "presto_cache.json"
@@ -2479,11 +2482,33 @@ def result_score(r, page_is_home):
     return (mine, theirs) if page_is_home else (theirs, mine)
 
 
+def team_heights():
+    """{team: inches} from data/team_heights.csv (tools/make_team_data.py): average player height, weighted by minutes."""
+    path = DATA / "team_heights.csv"
+    if not path.exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as f:
+        return {r["team"]: float(r["inches"]) for r in csv.DictReader(f)}
+
+
+def height_gap(home, away, heights, division=None):
+    """{"team": taller team, "inches": gap} when the gap is HEIGHT_GAP_INCHES or more, else None.
+
+    The slate is the one place this is decided: the page and the Stat Lab's daily
+    schedule report both read the slate's height_gap.
+    """
+    a, b = heights.get(away), heights.get(home)
+    if division or a is None or b is None or abs(a - b) < HEIGHT_GAP_INCHES:
+        return None
+    return {"team": away if a > b else home, "inches": round(abs(a - b), 1)}
+
+
 def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=None, hub=(), espn=(), others=frozenset(),
                 names=None, rosters=None, hosted=None, classes=None, regulars=None):
     prev = {g["id"]: g for g in (previous or {}).get("games", [])}
     names, rosters, hosted, classes, regulars = names or {}, rosters or {}, hosted or {}, classes or {}, regulars or {}
     keys = d3_keys(schools)
+    heights = team_heights()
     out = []
     for g in games:
         # Games against Division I and II teams stay off the page. extra_games.json can still list them.
@@ -2570,6 +2595,7 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
             "home_lev": g.get("home_lev") or 0, "away_lev": g.get("away_lev") or 0,
             # The teams for which this is a ripple game, from gameLeverages.json (export_scoreboard_inputs.py).
             "ripple": g.get("ripple") or [],
+            "height_gap": height_gap(g["home"], g["away"], heights, g.get("division")),
             "home_tourn": round(tourn.get(g["home"], 0.0), 4), "away_tourn": round(tourn.get(g["away"], 0.0), 4),
             "feed": feed or old.get("feed"), "link": link or old.get("link"), "alt_feeds": alternatives,
             "video": video or old.get("video"),

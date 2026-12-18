@@ -2094,3 +2094,12 @@ def test_next_games_takes_the_first_unplayed_row_and_keeps_a_failed_page():
     assert out["Centenary (NJ)"] == {"date": "2026-12-17", "opponent": "Washington College", "site": "away"}
     assert out["Eureka"] == {"date": "2026-12-19", "opponent": "Monmouth (IL)", "site": "home"}
     assert out["Lakeland"]["opponent"] == "Carroll"
+
+
+def test_height_gap_names_the_taller_team_at_two_inches():
+    tall = {"Merchant Marine": 69.89, "St. Joseph's Long Island": 67.67}
+    assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", tall) == {"team": "Merchant Marine", "inches": 2.2}
+    near = {"Merchant Marine": 69.5, "St. Joseph's Long Island": 67.67}
+    assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", near) is None
+    assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", {}) is None
+    assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", tall, division=1) is None
