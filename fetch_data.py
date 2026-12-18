@@ -79,7 +79,7 @@ SLATES = DATA / "slates"
 OUT = DATA / "data.json"
 # A game gets a height gap when the two teams' minutes-weighted heights
 # (data/team_heights.csv, tools/make_team_data.py) differ by this many inches or more.
-HEIGHT_GAP_INCHES = 2.0
+HEIGHT_GAP_INCHES = 1.75
 EXTRA = DATA / "extra_games.json"
 # The Mac's copy of what Presto sites refuse the runner. Tools/dispatch_finals.sh runs `fetch_data.py --presto` to write it.
 PRESTO_CACHE = DATA / "presto_cache.json"

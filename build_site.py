@@ -734,7 +734,7 @@ HOW = f"""<dl class="terms">
 <li><span class="sym" aria-hidden="true">{icon("decided")}</span>Decided: the trailing team has under a 2% chance.</li>
 <li><span class="sym" aria-hidden="true">{icon("quiet")}</span>Neither team has a tournament chance.</li>
 <li><span class="sym" aria-hidden="true">{icon("lev")}</span>Game Leverage of 15 or more.</li>
-<li><span class="sym" aria-hidden="true">{icon("height")}</span>Height gap: the named team is taller by the inches shown. A team's height is the average height of its players, weighted by minutes played. The tag appears when the gap is 2.0 inches or more.</li>
+<li><span class="sym" aria-hidden="true">{icon("height")}</span>Height gap: the named team is taller by the inches shown. A team's height is the average height of its players, weighted by minutes played. The tag appears when the gap is 1.75 inches or more.</li>
 <li><span class="sym" aria-hidden="true">{icon("watch")}</span>Watch opens the video stream. It appears when the schedule page lists one.</li>
 <li><span class="sym" aria-hidden="true">★</span>The game is on My Watchlist.</li>
 </ul>

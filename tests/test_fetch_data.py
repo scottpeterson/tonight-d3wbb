@@ -2096,10 +2096,13 @@ def test_next_games_takes_the_first_unplayed_row_and_keeps_a_failed_page():
     assert out["Lakeland"]["opponent"] == "Carroll"
 
 
-def test_height_gap_names_the_taller_team_at_two_inches():
+def test_height_gap_names_the_taller_team_at_1_75_inches():
     tall = {"Merchant Marine": 69.89, "St. Joseph's Long Island": 67.67}
     assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", tall) == {"team": "Merchant Marine", "inches": 2.2}
-    near = {"Merchant Marine": 69.5, "St. Joseph's Long Island": 67.67}
+    near = {"Merchant Marine": 69.3, "St. Joseph's Long Island": 67.67}
     assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", near) is None
+    # 1.8 inches clears the 1.75-inch threshold.
+    just = {"Merchant Marine": 69.47, "St. Joseph's Long Island": 67.67}
+    assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", just) == {"team": "Merchant Marine", "inches": 1.8}
     assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", {}) is None
     assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", tall, division=1) is None
