@@ -2717,9 +2717,11 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=678430#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695454": {
-   "at": "2026-12-18T16:41:35+00:00",
+   "at": "2026-12-18T16:46:35+00:00",
    "box": {
     "complete": false,
+    "half_at": "2026-12-18T16:43:35+00:00",
+    "half_rough": false,
     "lines": {
      "H": [],
      "V": []
@@ -2738,7 +2740,7 @@
       "name": "DIII ORLANDO CLASSIC: MARIETTA"
      }
     },
-    "status": "00:01 Q2"
+    "status": "00:00 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695454"
@@ -3160,7 +3162,7 @@
   "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-17T00:41:16+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
-  "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T16:41:35+00:00",
+  "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T16:46:35+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261214_lt0j.xml": "2026-12-15T02:32:11+00:00"
  }
 }
