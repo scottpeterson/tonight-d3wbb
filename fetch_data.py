@@ -878,6 +878,13 @@ def sb_status(status):
     return f"{clock} " + (f"Q{period}" if period <= 4 else "OT" if period == 5 else f"OT{period - 4}")
 
 
+def sb_code_fits(code, name):
+    """True when a StatBroadcast title code ("MAR", "OGLE", "UNT") is the start, initials, or a word of a name."""
+    c = re.sub(r"[^a-z]", "", (code or "").lower())
+    words = re.findall(r"[a-z]+", re.sub(r"['\u2019]", "", (name or "").lower()))
+    return len(c) >= 2 and ("".join(words).startswith(c) or c == "".join(w[0] for w in words) or c in words)
+
+
 def statbroadcast_box(title, text):
     """A StatBroadcast game page as a box without player lines, or None before the game starts. The tab title gives
     the score and status, visitor first ("UNT 38, UTSA 39 - FINAL", North Texas at UTSA, 2026-12-05). The page names
@@ -885,10 +892,18 @@ def statbroadcast_box(title, text):
     m = SB_TITLE.match(title or "")
     if not m:
         return None
-    lines = [ln for ln in (text or "").splitlines() if SB_TEAMS.match(ln)]
-    # StatBroadcast prints the line twice, once in capitals. The mixed-case copy keeps the school's own spelling.
-    names = SB_TEAMS.match(next((ln for ln in lines if not ln.isupper()), lines[0] if lines else "")) if lines else None
-    visitor, home = (names.group(1), names.group(2)) if names else (m.group(1), m.group(3))
+    v_code, h_code = m.group(1), m.group(3)
+    # StatBroadcast prints the line twice, once in capitals. The mixed-case copy keeps the school's own spelling, so
+    # it is tried first. A tournament page also has a header line, "DIII Orlando Classic: Marietta vs. Waynesburg"
+    # (Waynesburg at Marietta, 2026-12-18), that names the home team first. So the text before a colon is dropped,
+    # and the title's codes, which are in visitor-home order, decide which name is which side.
+    pairs = [SB_TEAMS.match(ln.rsplit(":", 1)[-1]) for ln in sorted((text or "").splitlines(), key=str.isupper)]
+    pairs = [(p.group(1), p.group(2)) for p in pairs if p]
+    visitor, home = next(
+        ((a, b) if sb_code_fits(v_code, a) and sb_code_fits(h_code, b) else (b, a)
+         for a, b in pairs
+         if (sb_code_fits(v_code, a) and sb_code_fits(h_code, b)) or (sb_code_fits(v_code, b) and sb_code_fits(h_code, a))),
+        pairs[0] if pairs else (v_code, h_code))
     status = sb_status(m.group(5))
     return {"status": status, "complete": status.lower().startswith("final"),
             "sides": {"V": {"name": visitor, "id": m.group(1)}, "H": {"name": home, "id": m.group(3)}},

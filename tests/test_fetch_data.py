@@ -1981,6 +1981,15 @@ def test_statbroadcast_box_reads_the_title_and_the_full_names():
     assert f.statbroadcast_box("Oglethorpe vs. Trinity Univ.", "") is None
 
 
+def test_statbroadcast_box_takes_the_sides_from_the_title_codes_not_a_tournament_header():
+    # Waynesburg at Marietta, 2026-12-18: the header names the home team first. Marietta won 74-48.
+    box = f.statbroadcast_box("WAY 48, MAR 74 - FINAL",
+                              "DIII Orlando Classic: Marietta vs. Waynesburg\nWAYNESBURG VS. MARIETTA\nWaynesburg vs. Marietta")
+    assert box["sides"] == {"V": {"name": "Waynesburg", "id": "WAY"}, "H": {"name": "Marietta", "id": "MAR"}}
+    header_only = f.statbroadcast_box("WAY 48, MAR 74 - FINAL", "DIII Orlando Classic: Marietta vs. Waynesburg")
+    assert header_only["sides"]["H"]["name"] == "Marietta" and header_only["score"]["H"] == 74
+
+
 def test_statbroadcast_read_takes_a_fresh_read_of_this_game_only(monkeypatch):
     monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 12, 1, 0, tzinfo=timezone.utc))
     box = f.statbroadcast_box("OGLE 41, TRIN 38 - 2nd 4:12", "Oglethorpe vs. Trinity Univ.")
