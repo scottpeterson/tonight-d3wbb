@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-18T00:22:35+00:00",
+ "fetched_at": "2026-12-18T00:27:17+00:00",
  "errors": [],
  "stale": {},
  "conferences": {
@@ -831,49 +831,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Gustavus Adolphus": "AQ",
-   "Northwestern (MN)": "AQ",
-   "Babson": "AQ",
+   "Rowan": "AQ",
    "Redlands": "AQ",
+   "Emmanuel": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Washington & Jefferson": "AQ",
+   "DeSales": "AQ",
+   "Northwestern (MN)": "AQ",
+   "SUNY Cortland": "AQ",
+   "Messiah": "AQ",
+   "Babson": "AQ",
+   "Hope": "AQ",
+   "East Texas Baptist": "AQ",
+   "Immaculata": "AQ",
+   "Brooklyn": "AQ",
+   "Piedmont": "AQ",
+   "Berry": "AQ",
+   "Pfeiffer": "AQ",
+   "NYU": "AQ",
    "Amherst": "AQ",
    "Whitman": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Rowan": "AQ",
-   "Hope": "AQ",
-   "UW-Oshkosh": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Nazareth": "AQ",
+   "Ripon": "AQ",
+   "Wartburg": "AQ",
+   "Scranton": "AQ",
+   "Illinois Wesleyan": "AQ",
+   "Webster": "AQ",
+   "Denison": "AQ",
+   "Penn St. Abington": "AQ",
+   "Ozarks": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Randolph-Macon": "AQ",
+   "Gettysburg": "AQ",
    "Maine Maritime": "AQ",
    "St. Lawrence": "AQ",
-   "Randolph-Macon": "AQ",
-   "DeSales": "AQ",
-   "Ozarks": "AQ",
    "UMass Boston": "AQ",
-   "Berry": "AQ",
-   "Johnson & Wales Providence": "AQ",
-   "SUNY Cortland": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Pfeiffer": "AQ",
-   "Webster": "AQ",
-   "St. Joseph's Long Island": "AQ",
    "Transylvania": "AQ",
-   "Otterbein": "AQ",
-   "Denison": "AQ",
-   "Piedmont": "AQ",
    "Bridgewater St.": "AQ",
-   "Penn St. Abington": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Nazareth": "AQ",
-   "Scranton": "AQ",
-   "Ripon": "AQ",
-   "NYU": "AQ",
-   "Illinois Wesleyan": "AQ",
-   "Immaculata": "AQ",
-   "Emmanuel": "AQ",
-   "Brooklyn": "AQ",
-   "Gettysburg": "AQ",
-   "Messiah": "AQ",
-   "East Texas Baptist": "AQ",
-   "Wartburg": "AQ",
    "Christopher Newport": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "Otterbein": "AQ",
+   "St. Joseph's Long Island": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1098,9 +1098,9 @@
    "site": "away"
   },
   "Asbury": {
-   "date": "2026-12-17",
-   "opponent": "Guilford",
-   "site": "neutral"
+   "date": "2026-12-18",
+   "opponent": "Oglethorpe",
+   "site": "away"
   },
   "Augsburg": {
    "date": "2026-12-19",
@@ -1268,8 +1268,8 @@
    "site": "home"
   },
   "Caltech": {
-   "date": "2026-12-17",
-   "opponent": "Emerson",
+   "date": "2026-12-19",
+   "opponent": "Illinois College",
    "site": "home"
   },
   "Calvin": {
@@ -1318,9 +1318,9 @@
    "site": "neutral"
   },
   "Cedar Crest": {
-   "date": "2026-12-17",
-   "opponent": "Delaware Valley",
-   "site": "away"
+   "date": "2026-12-19",
+   "opponent": "Salisbury",
+   "site": "home"
   },
   "Centenary (LA)": {
    "date": "2026-12-18",
@@ -1428,9 +1428,9 @@
    "site": "away"
   },
   "Cornell": {
-   "date": "2026-12-17",
-   "opponent": "Eureka",
-   "site": "home"
+   "date": "2027-01-06",
+   "opponent": "Knox",
+   "site": "away"
   },
   "Covenant": {
    "date": "2026-12-29",
@@ -1468,9 +1468,9 @@
    "site": "away"
   },
   "Delaware Valley": {
-   "date": "2026-12-17",
-   "opponent": "Cedar Crest",
-   "site": "home"
+   "date": "2026-12-19",
+   "opponent": "Gwynedd Mercy",
+   "site": "away"
   },
   "Denison": {
    "date": "2026-12-18",
@@ -1548,9 +1548,9 @@
    "site": "home"
   },
   "Emerson": {
-   "date": "2026-12-17",
-   "opponent": "Caltech",
-   "site": "away"
+   "date": "2026-12-21",
+   "opponent": "Whitman",
+   "site": "neutral"
   },
   "Emmanuel": {
    "date": "2026-12-21",
@@ -1568,8 +1568,8 @@
    "site": "away"
   },
   "Eureka": {
-   "date": "2026-12-17",
-   "opponent": "Cornell College",
+   "date": "2026-12-19",
+   "opponent": "Monmouth",
    "site": "away"
   },
   "FDU-Florham": {
@@ -1663,8 +1663,8 @@
    "site": "away"
   },
   "Guilford": {
-   "date": "2026-12-17",
-   "opponent": "Asbury",
+   "date": "2026-12-18",
+   "opponent": "LaGrange",
    "site": "neutral"
   },
   "Gustavus Adolphus": {
@@ -2249,8 +2249,8 @@
   },
   "Oglethorpe": {
    "date": "2026-12-17",
-   "opponent": "Asbury vs. Guilford",
-   "site": "neutral"
+   "opponent": "LaGrange",
+   "site": "home"
   },
   "Ohio Northern": {
    "date": "2026-12-20",
@@ -2908,9 +2908,9 @@
    "site": "home"
   },
   "WashU": {
-   "date": "2026-12-17",
-   "opponent": "Westminster College",
-   "site": "away"
+   "date": "2026-12-29",
+   "opponent": "Redlands",
+   "site": "neutral"
   },
   "Washington & Jefferson": {
    "date": "2026-12-18",
@@ -2968,9 +2968,9 @@
    "site": "neutral"
   },
   "Westminster (MO)": {
-   "date": "2026-12-17",
-   "opponent": "WashU",
-   "site": "home"
+   "date": "2026-12-19",
+   "opponent": "Lincoln",
+   "site": "away"
   },
   "Westminster (PA)": {
    "date": "2026-12-19",
