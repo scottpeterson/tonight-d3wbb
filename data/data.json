@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-18T00:42:13+00:00",
- "errors": [
-  "Washington College at Centenary (NJ) feed: Remote end closed connection without response"
- ],
+ "fetched_at": "2026-12-18T00:46:56+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
