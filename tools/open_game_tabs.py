@@ -25,8 +25,9 @@ Each run opens at most PRESTO_PER_RUN Presto pages. Presto refuses requests for 
 more than about six a minute. On 2026-12-12 the script opened four Presto pages at 12:01 PM, and Presto then
 refused the Westfield St. and Anderson pages.
 
-Each URL ends in #tonight-auto. The extension closes a tab with that tag when the receiver says the game is
-complete, and after 4 hours in any case. Tabs that Scott opens himself stay open.
+Each URL ends in #tonight-auto. The extension's background worker records a tab with that tag by its tab id, and
+closes it when the receiver says the game is complete, after 30 minutes with no answer from the receiver, or after
+4 hours (tools/chrome_reader/background.js). Tabs that Scott opens himself stay open.
 
 Usage: open_game_tabs.py <runner clone>
 """

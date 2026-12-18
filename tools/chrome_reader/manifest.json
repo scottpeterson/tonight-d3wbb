@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Tonight in D3 WBB reader",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Sends the score on open Presto and StatBroadcast box score tabs to the tonightind3wbb.com receiver on this Mac.",
+  "permissions": ["alarms", "storage"],
   "host_permissions": ["http://127.0.0.1:8787/*"],
   "background": {"service_worker": "background.js"},
   "content_scripts": [

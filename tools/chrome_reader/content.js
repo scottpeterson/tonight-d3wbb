@@ -16,18 +16,16 @@ const RELOAD_MS = 3 * 60 * 1000;
 const BLOCKED_MS = 10 * 60 * 1000;
 const STATBROADCAST = location.hostname === 'stats.statbroadcast.com';
 const EVENTS = /(^|\.)statbroadcast\.com$/.test(location.hostname) && location.pathname.startsWith('/events/');
-// tools/open_game_tabs.py tags the tabs it opens. Those close when the game is complete, or after AUTO_MS.
+// tools/open_game_tabs.py tags the tabs it opens. Each message says so in `auto`, and background.js records the
+// tab by its id and closes it. The tag can drop off the URL later, so only the first message needs it.
 const params = new URLSearchParams(location.hash.slice(1));
 const AUTO = params.has('tonight-auto');
-const AUTO_MS = 4 * 60 * 60 * 1000;
-const opened = Number(sessionStorage.getItem('tonight-opened')) || Date.now();
-sessionStorage.setItem('tonight-opened', String(opened));
 let timer = null;
 let reload = null;
 let blocked = false;
 
 function read() {
-  const msg = {url: location.href, title: document.title, at: new Date().toISOString()};
+  const msg = {url: location.href, title: document.title, at: new Date().toISOString(), auto: AUTO};
   if (STATBROADCAST) msg.text = (document.body ? document.body.innerText : '').slice(0, 4000);
   else msg.html = document.documentElement.outerHTML;
   chrome.runtime.sendMessage(msg, answer => {
@@ -40,9 +38,7 @@ function read() {
     } else if (answer.complete) {
       clearInterval(timer);
       clearTimeout(reload);
-      if (AUTO) chrome.runtime.sendMessage({close: true});
     }
-    if (AUTO && Date.now() - opened > AUTO_MS) chrome.runtime.sendMessage({close: true});
   });
 }
 
@@ -78,14 +74,14 @@ function findGame() {
 function follow(tries) {
   const href = findGame();
   if (href) {
-    chrome.runtime.sendMessage({url: location.href, follow: href, date: params.get('date')}, () => {
+    chrome.runtime.sendMessage({url: location.href, follow: href, date: params.get('date'), auto: AUTO}, () => {
       location.href = href + (AUTO ? '#tonight-auto' : '');
     });
   } else if (tries > 0) {
     setTimeout(() => follow(tries - 1), 3000);
   } else if (AUTO) {
     console.log('[tonight reader] no game row on', location.href);
-    chrome.runtime.sendMessage({close: true});
+    chrome.runtime.sendMessage({close: true, auto: AUTO});
   }
 }
 
