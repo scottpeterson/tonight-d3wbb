@@ -118,6 +118,20 @@ if ! mkdir "$LOCK" 2>/dev/null; then
   if [ -n "$(find "$LOCK" -maxdepth 0 -mmin +30)" ]; then rmdir "$LOCK"; mkdir "$LOCK"; else exit 0; fi
 fi
 trap 'rmdir "$LOCK"' EXIT
+# The reader service imports fetch_data.py once, when it starts. It ran 3 days on old code and reversed the
+# Allegheny-Carthage score on 2026-12-18. Restart it when its code is newer than the running process.
+restart_stale_reader() {
+  local label=com.scottpeterson.tonight-d3wbb-reader repo pid started newest
+  repo="$(cd "$(dirname "$0")/.." && pwd)"
+  pid=$(launchctl list | awk -v l="$label" '$3 == l && $1 ~ /^[0-9]+$/ {print $1}')
+  [ -n "$pid" ] || return 0
+  started=$(date -j -f "%a %b %d %T %Y" "$(ps -o lstart= -p "$pid" | sed 's/  */ /g; s/^ //; s/ $//')" +%s 2>/dev/null) || return 0
+  newest=$(stat -f %m "$repo/fetch_data.py" "$repo/tools/chrome_receiver.py" | sort -n | tail -1)
+  if [ "$newest" -gt "$started" ]; then
+    launchctl kickstart -k "gui/$(id -u)/$label" && echo "$(date -u '+%F %T') restarted the reader: its code changed"
+  fi
+}
+restart_stale_reader
 if [ -d "$RUNNER/.git" ]; then
   FULL_MARK="$(cd "$(dirname "$FULL_MARK")" && pwd)/$(basename "$FULL_MARK")"
   cd "$RUNNER" || exit 1
