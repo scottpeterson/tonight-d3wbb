@@ -861,7 +861,9 @@ def sb_followed(link, day):
     return e.get("to") if e.get("date") == day else None
 
 
-SB_TITLE = re.compile(r"^\s*(.+?)\s+(\d{1,3}),\s+(.+?)\s+(\d{1,3})\s+-\s+(.+?)\s*$")
+# StatBroadcast puts "[Paused] " before the title during a break ("[Paused] CAR 50, ALL 24 - 00:00 (PRD 2)", Carthage
+# vs. Allegheny at halftime, 2026-12-18). The bracket is not part of the visitor's code.
+SB_TITLE = re.compile(r"^\s*(?:\[[^\]]*\]\s*)*(.+?)\s+(\d{1,3}),\s+(.+?)\s+(\d{1,3})\s+-\s+(.+?)\s*$")
 SB_TEAMS = re.compile(r"^\s*(.+?)\s+vs\.?\s+(.+?)\s*$", re.I)
 
 

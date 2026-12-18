@@ -1990,6 +1990,14 @@ def test_statbroadcast_box_takes_the_sides_from_the_title_codes_not_a_tournament
     assert header_only["sides"]["H"]["name"] == "Marietta" and header_only["score"]["H"] == 74
 
 
+def test_statbroadcast_box_drops_the_paused_mark_from_the_title():
+    text = "DIII ORLANDO CLASSIC: ALLEGHENY VS. CARTHAGE\nCarthage\n50\nAllegheny\n24\n"
+    box = f.statbroadcast_box("[Paused] CAR 50, ALL 24 - 00:00 (PRD 2)", text)
+    assert box["sides"]["V"] == {"name": "CARTHAGE", "id": "CAR"}
+    assert box["sides"]["H"] == {"name": "ALLEGHENY", "id": "ALL"}
+    assert f.oriented({"home": "Allegheny", "away": "Carthage"}, box) == (24, 50)
+
+
 def test_statbroadcast_read_takes_a_fresh_read_of_this_game_only(monkeypatch):
     monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 12, 1, 0, tzinfo=timezone.utc))
     box = f.statbroadcast_box("OGLE 41, TRIN 38 - 2nd 4:12", "Oglethorpe vs. Trinity Univ.")
