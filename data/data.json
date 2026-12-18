@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-18T05:55:06+00:00",
- "errors": [],
+ "fetched_at": "2026-12-18T07:04:34+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Maine Maritime": "AQ",
-   "Scranton": "AQ",
-   "Hope": "AQ",
-   "Gettysburg": "AQ",
-   "Whitman": "AQ",
-   "Piedmont": "AQ",
-   "Northwestern (MN)": "AQ",
-   "Transylvania": "AQ",
-   "Immaculata": "AQ",
-   "St. Lawrence": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Rowan": "AQ",
-   "Brooklyn": "AQ",
-   "Illinois Wesleyan": "AQ",
-   "Ozarks": "AQ",
-   "DeSales": "AQ",
    "UW-Oshkosh": "AQ",
-   "NYU": "AQ",
-   "Otterbein": "AQ",
-   "Christopher Newport": "AQ",
-   "Redlands": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "East Texas Baptist": "AQ",
-   "Messiah": "AQ",
-   "Webster": "AQ",
-   "Denison": "AQ",
-   "Penn St. Abington": "AQ",
-   "Berry": "AQ",
-   "Pfeiffer": "AQ",
-   "Amherst": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Bridgewater St.": "AQ",
-   "Ripon": "AQ",
-   "Wartburg": "AQ",
    "Johnson & Wales Providence": "AQ",
+   "DeSales": "AQ",
    "Emmanuel": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Babson": "AQ",
-   "Nazareth": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Randolph-Macon": "AQ",
-   "UMass Boston": "AQ",
+   "Wartburg": "AQ",
+   "Rowan": "AQ",
+   "Ripon": "AQ",
+   "NYU": "AQ",
    "SUNY Cortland": "AQ",
+   "Piedmont": "AQ",
+   "Denison": "AQ",
+   "Ozarks": "AQ",
+   "Scranton": "AQ",
+   "St. Lawrence": "AQ",
+   "Webster": "AQ",
+   "East Texas Baptist": "AQ",
+   "Redlands": "AQ",
+   "Maine Maritime": "AQ",
+   "Christopher Newport": "AQ",
+   "Whitman": "AQ",
+   "Gettysburg": "AQ",
+   "Messiah": "AQ",
+   "Brooklyn": "AQ",
+   "Penn St. Abington": "AQ",
+   "Immaculata": "AQ",
+   "Otterbein": "AQ",
+   "UMass Boston": "AQ",
+   "St. Joseph's Long Island": "AQ",
+   "Pfeiffer": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Randolph-Macon": "AQ",
+   "Nazareth": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Transylvania": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "Amherst": "AQ",
+   "Hope": "AQ",
+   "Berry": "AQ",
+   "Northwestern (MN)": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Babson": "AQ",
+   "Illinois Wesleyan": "AQ",
+   "Bridgewater St.": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1183,8 +1185,8 @@
    "site": "home"
   },
   "Bethany": {
-   "date": "2026-12-17",
-   "opponent": "Case Western",
+   "date": "2027-01-02",
+   "opponent": "Allegheny",
    "site": "away"
   },
   "Bethany Lutheran": {
@@ -1308,9 +1310,9 @@
    "site": "neutral"
   },
   "Case Western": {
-   "date": "2026-12-17",
-   "opponent": "Bethany",
-   "site": "home"
+   "date": "2026-12-19",
+   "opponent": "Geneva",
+   "site": "away"
   },
   "Catholic": {
    "date": "2026-12-29",
@@ -1328,8 +1330,8 @@
    "site": "away"
   },
   "Centenary (NJ)": {
-   "date": "2026-12-17",
-   "opponent": "Washington College",
+   "date": "2026-12-30",
+   "opponent": "King's",
    "site": "home"
   },
   "Central": {
@@ -1748,8 +1750,8 @@
    "site": "neutral"
   },
   "Houghton": {
-   "date": "2026-12-17",
-   "opponent": "Marywood",
+   "date": "2026-12-19",
+   "opponent": "Lancaster Bible",
    "site": "home"
   },
   "Howard Payne": {
@@ -1868,9 +1870,9 @@
    "site": "neutral"
   },
   "LaGrange": {
-   "date": "2026-12-17",
-   "opponent": "Oglethorpe",
-   "site": "away"
+   "date": "2026-12-18",
+   "opponent": "Guilford",
+   "site": "neutral"
   },
   "Lake Forest": {
    "date": "2026-12-21",
@@ -2028,9 +2030,9 @@
    "site": "home"
   },
   "Mary Hardin-Baylor": {
-   "date": "2026-12-17",
-   "opponent": "College of Biblical Studies",
-   "site": "away"
+   "date": "2026-12-29",
+   "opponent": "Washington & Lee",
+   "site": "neutral"
   },
   "Mary Washington": {
    "date": "2026-12-29",
@@ -2048,8 +2050,8 @@
    "site": "home"
   },
   "Marywood": {
-   "date": "2026-12-17",
-   "opponent": "Houghton",
+   "date": "2026-12-30",
+   "opponent": "Le Moyne College",
    "site": "away"
   },
   "McDaniel": {
@@ -2248,9 +2250,9 @@
    "site": "away"
   },
   "Oglethorpe": {
-   "date": "2026-12-17",
-   "opponent": "LaGrange",
-   "site": "home"
+   "date": "2026-12-18",
+   "opponent": "Guilford vs. LaGrange",
+   "site": "neutral"
   },
   "Ohio Northern": {
    "date": "2026-12-20",
@@ -2283,8 +2285,8 @@
    "site": "away"
   },
   "Pacific": {
-   "date": "2026-12-17",
-   "opponent": "Azusa Pacific University",
+   "date": "2026-12-30",
+   "opponent": "Lewis & Clark",
    "site": "home"
   },
   "Pacific Lutheran": {
@@ -2318,8 +2320,8 @@
    "site": "home"
   },
   "Penn St. Brandywine": {
-   "date": "2026-12-17",
-   "opponent": "Lafayette College",
+   "date": "2027-01-02",
+   "opponent": "Haverford",
    "site": "away"
   },
   "Penn St. Harrisburg": {
@@ -2923,9 +2925,9 @@
    "site": "neutral"
   },
   "Washington College": {
-   "date": "2026-12-17",
-   "opponent": "Centenary (NJ)",
-   "site": "away"
+   "date": "2027-01-04",
+   "opponent": "Lancaster Bible",
+   "site": "home"
   },
   "Waynesburg": {
    "date": "2026-12-18",
