@@ -2744,30 +2744,28 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695454"
   },
   "stats.statbroadcast.com/broadcast?id=695456": {
-   "at": "2026-12-18T20:47:26+00:00",
+   "at": "2026-12-18T20:52:26+00:00",
    "box": {
     "complete": false,
-    "half_at": "2026-12-18T20:35:23+00:00",
-    "half_rough": false,
     "lines": {
      "H": [],
      "V": []
     },
     "score": {
-     "H": 24,
-     "V": 50
+     "H": 30,
+     "V": 52
     },
     "sides": {
      "H": {
       "id": "ALL",
-      "name": "CARTHAGE"
+      "name": "ALLEGHENY"
      },
      "V": {
-      "id": "[Paused] CAR",
-      "name": "ALLEGHENY"
+      "id": "CAR",
+      "name": "CARTHAGE"
      }
     },
-    "status": "00:00 Q2"
+    "status": "08:40 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695456#tonight-auto"
@@ -3197,7 +3195,7 @@
   "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-18T20:14:45+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
-  "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T20:47:26+00:00",
+  "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T20:52:26+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261214_lt0j.xml": "2026-12-15T02:32:11+00:00"
  }
 }
