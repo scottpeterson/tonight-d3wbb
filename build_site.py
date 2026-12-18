@@ -95,7 +95,7 @@ def table(headers, rows, lead_cols=1, caption=None, sortable=True, text_cols=())
     def cls(i):
         return " class=lead" if i < lead_cols else (" class=txt" if i in text_cols else " class=num")
 
-    th = "".join(f'<th{cls(i)}{" role=button tabindex=0 aria-sort=none" if sortable else ""}>{h}</th>' for i, h in enumerate(headers))
+    th = "".join(f'<th{cls(i)}{" tabindex=0 aria-sort=none" if sortable else ""}>{h}</th>' for i, h in enumerate(headers))
     body = []
     for row in rows:
         td = "".join(f'<td{cls(i)} data-sort="{esc(c[1])}">{c[0]}</td>' if isinstance(c, tuple) else f"<td{cls(i)}>{c}</td>"
@@ -103,6 +103,11 @@ def table(headers, rows, lead_cols=1, caption=None, sortable=True, text_cols=())
         body.append(f"<tr>{td}</tr>")
     cap = f"<caption>{esc(caption)}</caption>" if caption else ""
     return f'<div class="tablewrap"><table{" class=sortable" if sortable else ""}>{cap}<thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+
+
+def seg_button(cls, attrs, label):
+    """One segmented-control button. data-label holds a hidden bold copy of the label, so the selected button keeps its width."""
+    return f'<button type="button" class="{cls}" {attrs} data-label="{esc(label)}"><span>{esc(label)}</span></button>'
 
 
 def twisty(title, inner, count=None, open_=True, id_=None, hidden=False):
@@ -135,17 +140,17 @@ CSS = r"""
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--pill:36px;--fs-sm:.875rem;--fs-md:1rem;--fs-base:1rem;
 --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 --fs-caption:.75rem;--fs-small:.875rem;--fs-body:1rem;--fs-h3:1.25rem;--fs-h2:1.5rem;--fs-h1:2rem;--control-h:36px;--control-gap:8px}
-:root[data-theme="dark"]{color-scheme:dark;--edge:rgba(255,255,255,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a7adb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#15181d;--surface:#1d2128;--surface2:#252a32;--line:#363c46;--ink:#e7e9ec;--muted:#a7adb7;--faint:#969da8;--ctl-line:#6f7682;--link:#8ab8e6;--pos:#5fc08a;--neg:#e2807c;--pos-ink:#8fdcae;--neg-ink:#f2a5a1;--live:#ff6b6b;--warn:#e8b04b;--i-close:#fb923c;--i-ripple:#2dd4bf;--i-height:#a78bfa;--accent:ACCENT_DARK;--on-accent:#15181d;--chip:#2e343d;--gray:#252a32;--logo-edge:drop-shadow(0 0 .6px rgba(255,255,255,.85)) drop-shadow(0 0 .6px rgba(255,255,255,.55));--lift:0 1px 2px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.35)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--edge:rgba(255,255,255,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a7adb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#15181d;--surface:#1d2128;--surface2:#252a32;--line:#363c46;--ink:#e7e9ec;--muted:#a7adb7;--faint:#969da8;--ctl-line:#6f7682;--link:#8ab8e6;--pos:#5fc08a;--neg:#e2807c;--pos-ink:#8fdcae;--neg-ink:#f2a5a1;--live:#ff6b6b;--warn:#e8b04b;--i-close:#fb923c;--i-ripple:#2dd4bf;--i-height:#a78bfa;--accent:ACCENT_DARK;--on-accent:#15181d;--chip:#2e343d;--gray:#252a32;--logo-edge:drop-shadow(0 0 .6px rgba(255,255,255,.85)) drop-shadow(0 0 .6px rgba(255,255,255,.55));--lift:0 1px 2px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--edge:rgba(255,255,255,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a7adb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#15181d;--surface:#1d2128;--surface2:#252a32;--line:#363c46;--ink:#e7e9ec;--muted:#a7adb7;--faint:#a7adb7;--ctl-line:#6f7682;--link:#8ab8e6;--pos:#5fc08a;--neg:#e2807c;--pos-ink:#8fdcae;--neg-ink:#f2a5a1;--live:#ff6b6b;--warn:#e8b04b;--i-close:#fb923c;--i-ripple:#2dd4bf;--i-height:#a78bfa;--accent:ACCENT_DARK;--on-accent:#15181d;--chip:#2e343d;--gray:#252a32;--logo-edge:drop-shadow(0 0 .6px rgba(255,255,255,.85)) drop-shadow(0 0 .6px rgba(255,255,255,.55));--lift:0 1px 2px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--edge:rgba(255,255,255,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a7adb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#15181d;--surface:#1d2128;--surface2:#252a32;--line:#363c46;--ink:#e7e9ec;--muted:#a7adb7;--faint:#a7adb7;--ctl-line:#6f7682;--link:#8ab8e6;--pos:#5fc08a;--neg:#e2807c;--pos-ink:#8fdcae;--neg-ink:#f2a5a1;--live:#ff6b6b;--warn:#e8b04b;--i-close:#fb923c;--i-ripple:#2dd4bf;--i-height:#a78bfa;--accent:ACCENT_DARK;--on-accent:#15181d;--chip:#2e343d;--gray:#252a32;--logo-edge:drop-shadow(0 0 .6px rgba(255,255,255,.85)) drop-shadow(0 0 .6px rgba(255,255,255,.55));--lift:0 1px 2px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-sans)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--font-sans)}
 code,kbd,samp,pre{font-family:var(--font-mono);font-weight:400}:not(pre)>code{font-size:.875em}
 h1,h2,h3,h4,strong,b,th{font-weight:600}h1,h2{letter-spacing:-.01em}
 a{color:var(--link)}img{max-width:100%}button{font:inherit;cursor:pointer}
 main{max-width:2200px;margin:0 auto;padding:var(--s3) var(--s4) 64px}
 h1{font-size:var(--fs-h2);line-height:1.2;margin:0}
-h2{font-size:var(--fs-h3);font-weight:600;margin:var(--s4) 0 var(--s2)}
-h3{font-size:var(--fs-h3);margin:var(--s5) 0 var(--s2)}
+h2{font-size:var(--fs-h3);font-weight:600;line-height:1.2;margin:var(--s4) 0 var(--s2)}
+h3{font-size:var(--fs-h3);line-height:1.2;margin:var(--s5) 0 var(--s2)}
 p{margin:0 0 var(--s3)}.sub{color:var(--muted);max-width:760px}.small{font-size:var(--fs-sm);color:var(--muted)}
 .muted{color:var(--muted)}.pos{color:var(--pos)}.neg{color:var(--neg)}
 .top{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}.top .how{margin-left:auto;font-size:var(--fs-sm)}
@@ -153,9 +158,9 @@ p{margin:0 0 var(--s3)}.sub{color:var(--muted);max-width:760px}.small{font-size:
 .settings-panel{flex-basis:100%;order:3}.top:has(.settings[open]) .settings-panel{display:block}.settings-panel{display:none;padding:var(--s2) 0}
 .controls{display:flex;gap:var(--s4);align-items:flex-start;flex-wrap:wrap}.ctl{display:flex;flex-direction:column;gap:var(--s1)}
 .seglabel{font-size:var(--fs-caption);letter-spacing:.027em;font-weight:500;color:var(--muted);padding-left:2px}
-.seg{display:inline-flex;align-items:stretch;border:1px solid var(--ctl-line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg{display:inline-flex;max-width:100%;align-items:stretch;border:1px solid var(--ctl-line);border-radius:999px;overflow:hidden;background:var(--surface)}
 .seg button{border:0;background:transparent;color:var(--muted);min-height:calc(var(--control-h) - 2px);padding:var(--s2) var(--s3);line-height:1.2;font-size:var(--fs-md);min-width:min-content}.seg button+button{border-left:1px solid var(--line)}
-.seg button.active{background:var(--accent);color:#fff;font-weight:600}.seg button.active::before{content:"\2713\00a0"}
+.seg button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center}.seg button::after{content:"\2713\00a0" attr(data-label);font-weight:600;height:0;overflow:hidden;visibility:hidden}.seg button.active{background:var(--accent);color:#fff;font-weight:600}.seg button.active>span::before{content:"\2713\00a0"}
 :root[data-theme="dark"] .seg button.active{color:#15181d}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.active{color:#15181d}}
 .toggles{display:flex;gap:var(--s2)}.toggles button{height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 var(--s4);font-size:var(--fs-md)}
 .group summary{list-style:none;cursor:pointer;width:fit-content}.group summary::-webkit-details-marker{display:none}.group summary h2{display:inline-block}
@@ -171,7 +176,7 @@ th,td{padding:var(--s2) var(--s3);border-top:1px solid var(--line);text-align:le
 thead th{border-top:0;background:var(--surface2);font-weight:600;color:var(--muted)}
 th.num,td.num{text-align:right}td.lead{font-weight:600}
 .tablewrap.fit{width:fit-content;max-width:100%}.fit table{width:auto}
-.hopet tr.grp th{text-align:left;background:var(--surface2);color:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em}.hopet td.lead{font-weight:400}.hopet td.now{font-weight:600}.hopet td.better{color:var(--pos-ink);font-weight:600}.hopet td.worse{color:var(--neg-ink);font-weight:600}.hopet td.num{font-variant-numeric:tabular-nums}
+.hopet tr.grp th{text-align:left;background:var(--surface2);color:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em}.hopet td.lead{font-weight:400}.hopet td.now{font-weight:600}.hopet td.better{color:var(--pos-ink);background:color-mix(in srgb,var(--pos) 14%,transparent);font-weight:600}.hopet td.worse{color:var(--neg-ink);background:color-mix(in srgb,var(--neg) 14%,transparent);font-weight:600}.hopet td.num{font-variant-numeric:tabular-nums}
 .sortable th{cursor:pointer;user-select:none}.sortable th::after{content:"";display:inline-block;width:.9em;color:var(--faint)}.sortable th[aria-sort="ascending"]::after{content:"\25B4"}.sortable th[aria-sort="descending"]::after{content:"\25BE"}.sortable th.num::before{content:"";display:inline-block;width:.9em;color:var(--faint)}.sortable th.num[aria-sort="ascending"]::before{content:"\25B4"}.sortable th.num[aria-sort="descending"]::before{content:"\25BE"}.sortable th.num::after{content:none}
 .opinion{margin-top:var(--s6);padding:var(--s4) var(--s5);border-radius:12px;background:var(--gray)}
 .opinion h2{margin:0 0 var(--s2);border:0;padding:0;font-size:var(--fs-h3)}.opinion .note{margin:0 0 var(--s3);font-size:var(--fs-sm);font-weight:600;color:var(--muted)}
@@ -182,15 +187,15 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .toolbar button:disabled{color:var(--faint);cursor:default}.toolbar .step{padding:0;width:var(--pill);display:inline-flex;align-items:center;justify-content:center}.toolbar .step svg{width:min(calc(var(--pill) * .55),calc(var(--pill) - 18px));height:min(calc(var(--pill) * .55),calc(var(--pill) - 18px))}.toolbar .label{font-weight:600;white-space:nowrap;text-align:center;min-width:5.6em}
 .toolbar input{flex:0 1 220px;min-width:0;width:100%;height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 var(--s3);font:inherit}.toolbar input::placeholder{color:var(--muted)}
 .relrow{display:flex;flex-wrap:wrap;gap:var(--s2);width:100%}.relrow select{-webkit-appearance:none;appearance:none;flex:0 1 300px;text-overflow:ellipsis;min-width:0;height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface) var(--chev) no-repeat right var(--s4) center/12px 8px;color:var(--ink);border-radius:999px;padding:0 calc(var(--s4) + 12px + var(--s3)) 0 var(--s4);font:inherit;font-size:var(--fs-md)}.relrow select:disabled{color:var(--faint)}.relrow button{height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 var(--s4);font:inherit;font-size:var(--fs-md);white-space:nowrap}.relrow button:disabled{color:var(--faint);cursor:default}
-.toolbar .mine{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:.35em}.toolbar .mine svg{width:1.1em;height:1.1em;flex:none}.toolbar .mine[aria-pressed="true"] svg path{fill:currentColor}.toolbar .mine[aria-pressed="true"],.toolbar .flt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
-.sortbar{margin:var(--s3) 0;align-items:flex-start}.sortbar .caption{width:100%}.sortbar .caption{display:flex;justify-content:space-between;gap:var(--s3)}.sortbar .checked{font-size:var(--fs-caption);letter-spacing:.027em;color:var(--muted)}
+.toolbar .mine{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:.35em}.toolbar .mine svg{width:1.1em;height:1.1em;flex:none}.toolbar .mine[aria-pressed="true"] svg path{fill:currentColor}.toolbar .mine[aria-pressed="true"],.toolbar .flt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.sortbar{margin:var(--s3) 0;align-items:flex-start;container-type:inline-size}@container (max-width:22rem){.sortbar .seg{flex-wrap:wrap;gap:1px;border-radius:12px;background:var(--line)}.sortbar .seg button{flex:1 1 auto}.sortbar .seg button+button{border-left:0}.sortbar .seg button:not(.active){background:var(--surface)}}.sortbar .caption{width:100%}.sortbar .caption{display:flex;justify-content:space-between;gap:var(--s3)}.sortbar .checked{font-size:var(--fs-caption);letter-spacing:.027em;color:var(--muted)}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));grid-auto-rows:1fr;gap:var(--s3);padding-bottom:var(--s1)}
 .gc{display:grid;grid-template-columns:36px minmax(0,1fr) 32px;grid-template-rows:auto auto 1fr;grid-template-areas:"ix teams teams" ". side star" ". meta meta";gap:0 var(--s1);align-items:start;padding:var(--s2) var(--s2) var(--s1) var(--s2);background:var(--surface);border:1px solid transparent;border-radius:12px;box-shadow:0 0 0 1px var(--edge),var(--lift);font-size:var(--fs-small);line-height:1.25}
 .ix{grid-area:ix;padding-top:2px}.int{display:block;font-variant-numeric:tabular-nums;font-weight:600;font-size:var(--fs-h3);line-height:1.2}.bar{display:block;height:4px;border-radius:2px;background:var(--surface2);margin-top:3px}.bar i{display:block;height:4px;border-radius:2px;background:var(--accent)}
 .teams{grid-area:teams;display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}a.teams:hover .team{text-decoration:underline}
-.ln{display:flex;align-items:center;gap:var(--s1);min-height:22px}.at{flex:0 0 16px;color:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em}
+.ln{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1);min-height:22px}.at{flex:0 0 16px;color:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em}
 .lg{flex:0 0 20px;width:20px;height:20px;object-fit:contain;filter:var(--logo-edge)}.lg.none{display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:5px;color:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em;font-weight:600;filter:none}
-.nm{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s1)}.team{font-weight:600;min-width:0;overflow-wrap:break-word}.rk{flex:none;color:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em}.rk.top{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:4px;padding:0 4px;font-weight:600}
+.nm{flex:1 1 0;min-width:min-content;display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s1)}.team{font-weight:600;min-width:0;overflow-wrap:break-word}.rk{flex:none;color:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em}.rk.top{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:4px;padding:0 4px;font-weight:600}
 .wl.up{border-color:transparent;background:color-mix(in srgb,var(--pos) 16%,var(--surface));color:var(--pos-ink)}.wl.down{border-color:transparent;background:color-mix(in srgb,var(--neg) 16%,var(--surface));color:var(--neg-ink)}.rk.mid{border:1px solid var(--ctl-line);border-radius:4px;padding:0 3px}
 .dv,.wl{flex:none;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:var(--fs-caption);letter-spacing:.027em;font-weight:600;color:var(--muted);line-height:1.35}.dv{border-color:var(--link);color:var(--link)}.dv.bub{border-style:dashed;border-color:var(--warn);color:var(--warn)}
 .pts{flex:none;margin-left:auto;padding-left:var(--s2);font-variant-numeric:tabular-nums;font-weight:600;font-size:var(--fs-h2);line-height:1}
@@ -216,7 +221,7 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 dl.terms{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:var(--s2) var(--s4);margin:0}dl.terms dt{font-weight:600}dl.terms dd{margin:0;color:var(--muted)}dl.terms dd p{margin:0 0 var(--s2)}dl.terms ul{margin:0 0 var(--s2);padding-left:1.2em}dl.terms li{margin:0 0 var(--s1)}dl.terms dd>:last-child{margin-bottom:0}dl.terms b{font-weight:600;color:var(--ink)}dl.terms .sym{display:inline-block;width:1.7em}dl.terms ul.legend{list-style:none;padding-left:0}dl.terms ul.legend li{padding-left:1.7em;text-indent:-1.7em}dl.terms ul.legend .sym{text-indent:0}
 @media (max-width:600px){:root{--pill:44px;--control-h:44px}.seg button{min-height:44px}.toolbar .step{flex:none;min-width:44px}.star{width:44px;height:44px;margin:-10px -10px -10px 0}}
 @media (max-width:640px){.board{grid-auto-rows:auto;gap:var(--s2)}main{padding:var(--s2) var(--s4) 48px}h1{font-size:var(--fs-h3)}.controls{width:100%}th,td{padding:var(--s2)}.toolbar .mine span,.toolbar .flt span{display:none}.toolbar{flex-wrap:wrap}.toolbar input{flex:1 1 120px;min-width:120px;order:1;padding:0 var(--s3)}.toolbar .label{flex:none}.toolbar button{padding:0 var(--s2)}.toolbar .step{padding:0}.toolbar .mine{margin-left:auto;flex:none;width:var(--pill);padding:0}.toolbar .mine svg{width:calc(var(--pill) * .5);height:calc(var(--pill) * .5)}.toolbar .flt .ic{width:calc(var(--pill) * .5);height:calc(var(--pill) * .5)}.toolbar .flt{flex:none;width:var(--pill);padding:0;order:2}.toolbar button,.toolbar input,.settings summary{font-size:var(--fs-sm)}dl.terms{grid-template-columns:1fr}dl.terms dd{margin-bottom:var(--s2)}}
-@media (max-width:380px){.seg button{padding:var(--s2)}}
+@media (max-width:600px){.seg button{padding:var(--s2)}}
 @media (max-width:350px){.seg button{font-size:var(--fs-sm)}}
 """
 
@@ -277,13 +282,13 @@ document.querySelectorAll('details.group').forEach(d=>{
 
 
 def controls():
-    zones = "".join(f'<button type="button" class="tz" data-tz="{esc(z["id"])}">{esc(z["label"])}</button>' for z in SITE["timezones"])
-    zones += '<button type="button" class="tz" data-tz="local">Device</button>'
+    zones = "".join(seg_button("tz", f'data-tz="{esc(z["id"])}"', z["label"]) for z in SITE["timezones"])
+    zones += seg_button("tz", 'data-tz="local"', "Device")
     return (f'<div class="controls"><div class="ctl"><span class="seglabel" id="lbl-times">Times</span>'
             f'<div class="seg" role="group" aria-labelledby="lbl-times">{zones}</div></div>'
             f'<div class="ctl"><span class="seglabel" id="lbl-theme">Theme</span>'
-            f'<div class="seg" role="group" aria-labelledby="lbl-theme"><button type="button" class="th" data-theme="light">Light</button>'
-            f'<button type="button" class="th" data-theme="dark">Dark</button></div></div>'
+            f'<div class="seg" role="group" aria-labelledby="lbl-theme">{seg_button("th", 'data-theme="light"', "Light")}'
+            f'{seg_button("th", 'data-theme="dark"', "Dark")}</div></div>'
             f'<div class="ctl"><span class="seglabel">Sections</span><div class="toggles"><button type="button" onclick="setAll(true)">Expand all</button>'
             f'<button type="button" onclick="setAll(false)">Collapse all</button></div></div></div>')
 
@@ -298,7 +303,7 @@ def head():
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock">
-<meta name="ste-allow" content="leverage,SUNY,NPI,WBB,D1,D2,D3,OT,NAIA,NCAA,II,III,PTS,REB,AST,STL,BLK,FG,FGM,FGA,FTM,FTA,OREB,DREB,PF,TO,FR,SO,JR,SR,GR,ET">
+<meta name="ste-allow" content="AQ,NYU,TCNJ,UC,VTSU,leverage,SUNY,NPI,WBB,D1,D2,D3,OT,NAIA,NCAA,II,III,PTS,REB,AST,STL,BLK,FG,FGM,FGA,FTM,FTA,OREB,DREB,PF,TO,FR,SO,JR,SR,GR,ET">
 <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
 <title>{esc(SITE["title"])}</title>
@@ -449,7 +454,7 @@ def line_row(x, repeats=None):
 def nc_table(rows, empty):
     if not rows:
         return f'<p class="empty">{esc(empty)}</p>'
-    th = "".join(f'<th{" class=lead" if i in (0, 1, len(NC_HEADERS) - 1) else "" if i == 2 else " class=num"} role=button tabindex=0 aria-sort=none>{h}</th>' for i, h in enumerate(NC_HEADERS))
+    th = "".join(f'<th{" class=lead" if i in (0, 1, len(NC_HEADERS) - 1) else "" if i == 2 else " class=num"} tabindex=0 aria-sort=none>{h}</th>' for i, h in enumerate(NC_HEADERS))
     repeats = Counter((x["team"], x["name"]) for x in rows)
     return f'<div class="tablewrap"><table class="nc sortable"><thead><tr>{th}</tr></thead><tbody>{"".join(line_row(x, repeats) for x in rows)}</tbody></table></div>'
 
@@ -579,7 +584,7 @@ def sections():
                '<button type="button" class="flt" id="ripplef" aria-pressed="false" aria-label="Show only ripple games">' + icon("ripple") + '<span>Ripple</span></button></div>')
     def rank_bar(list_id):
         # Both lists share one rank cut, so the two button rows stay in step.
-        buttons = "".join(f'<button type="button" class="cut" data-cut="{n}">{label}</button>'
+        buttons = "".join(seg_button("cut", f'data-cut="{n}"', label)
                           for n, label in ((0, "All teams"), (200, "Top 200"), (100, "Top 100")))
         return (f'<div class="sortbar ctl"><span class="seglabel caption" id="lbl-cut-{list_id}">Teams</span>'
                 f'<div class="seg" role="group" aria-labelledby="lbl-cut-{list_id}">{buttons}</div></div>')
@@ -591,23 +596,23 @@ def sections():
     sat = twisty("Key players with no minutes", '<p class="small">Players whose box score on this night shows no minutes. All-Americans and All-Region picks come first, then the players with the most 2026-27 minutes per game, up to 35 in all. '
                  'Minutes, points, rebounds, and assists are 2026-27 averages per game from the last stats update before this night. A game joins when it ends, or at halftime when its feed includes box lines.</p>'
                  + rank_bar("sat") + '<div id="satlist"></div>', count="", open_=False, id_="sat")
-    hope = twisty("Hope compared to its own seasons", '<p class="small" id="hopegame"></p><p class="small">Now is this game, from the live feed. Vs both is Now minus both seasons together, signed so a positive number is better for Hope. Opp is the opponent.</p><p class="small">A green number is 1 point or more better for Hope. A red number is 1 point or more worse. '
+    hope = twisty("Hope compared to its own seasons", '<p class="small" id="hopegame"></p><p class="small">Now is this game, from the live feed. Vs both is Now minus both seasons together, signed so a positive number is better for Hope. Opp is the opponent.</p><p class="small">A green number on a green fill is 1 point or more better for Hope. A red number on a red fill is 1 point or more worse. '
                   'Method and definitions has the formulas.</p><div id="hopetable"></div>', count=None, open_=False, id_="hope", hidden=True)
-    sort = ('<div class="sortbar ctl"><span class="seglabel caption"><span id="lbl-sort">Sort</span><span class="checked" id="checked"></span></span>'
+    sort = ('<div class="sortbar ctl"><span class="seglabel caption"><span id="lbl-sort">Sort</span><span class="checked" id="checked" aria-live="polite"></span></span>'
             '<div class="seg" role="group" aria-labelledby="lbl-sort">'
-            '<button type="button" class="sorter" data-sort="interest">Interest</button><button type="button" class="sorter" data-sort="tipoff">Tipoff</button>'
-            '<button type="button" class="sorter" data-sort="progress">Progress</button><button type="button" class="sorter" data-sort="leverage">Game Leverage</button></div></div>')
+            + "".join(seg_button("sorter", f'data-sort="{k}"', label) for k, label in (("interest", "Interest"), ("tipoff", "Tipoff"), ("progress", "Progress"), ("leverage", "Game Leverage")))
+            + '</div></div>')
     # The Final group has its own order: the Sort buttons above, or the winner with the lowest pregame chance first.
     final_sort = ('<div class="sortbar ctl"><span class="seglabel caption" id="lbl-fsort">Sort finals</span>'
                   '<div class="seg" role="group" aria-labelledby="lbl-fsort">'
-                  '<button type="button" class="fsorter" data-fsort="board">As above</button>'
-                  '<button type="button" class="fsorter" data-fsort="upset">Largest upset</button></div></div>')
+                  + seg_button("fsorter", 'data-fsort="board"', "As above") + seg_button("fsorter", 'data-fsort="upset"', "Largest upset")
+                  + '</div></div>')
     groups = "".join(twisty(title, (final_sort if key == "final" else "") + '<div class="board"></div>', count="", id_=f"g-{key}", hidden=True)
                      for key, title in (("mine", "My Watchlist"), ("live", "Live"), ("pre", "Not started"), ("final", "Final")))
     team_filter = ('<div class="sortbar ctl"><span class="seglabel caption" id="lbl-rel">Team filter</span>'
                    '<div class="relrow"><select id="focus" aria-label="Team"><option value="">Pick a team</option></select>'
                    '<select id="rel" aria-label="Games to show" disabled><option value="">All games</option>'
-                   '<option value="played">Teams it played</option><option value="oo">Its opponents’ opponents</option>'
+                   '<option value="played">Teams it played</option><option value="oo">Its opponents&#39; opponents</option>'
                    '<option value="conf">Its conference</option></select>'
                    '<button type="button" id="relclear" disabled>Clear</button></div></div>')
     board = f'{team_filter}{sort}<p class="empty" id="boardmsg" hidden></p>{groups}'
@@ -626,11 +631,11 @@ HOW = f"""<dl class="terms">
 <p>A number before a team is its season efficiency rank among Division III teams. The top 25 teams have a filled badge. Teams ranked 26 to 100 have an outlined badge. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
 <p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations.</p>
 <ul>
-<li><b>AQ</b> (automatic qualifier): the team with the best chance at its conference's automatic bid.</li>
-<li><b>AL-01</b> to <b>AL-{FIELD_BIDS:02d}</b>: the {FIELD_BIDS} at-large teams in the field, best first, by At Large When You Need It (ALWYNI).</li>
-<li>ALWYNI: the share of simulations without the automatic bid that end with an at-large bid.</li>
+<li><span class="dv">AQ</span> (automatic qualifier): the team with the best chance at its conference's automatic bid.</li>
+<li><span class="dv">AL-01</span> to <span class="dv">AL-{FIELD_BIDS:02d}</span> are the {FIELD_BIDS} at-large teams in the field, in order of At Large When You Need It (ALWYNI), highest first.</li>
 <li><span class="dv bub">Bubble</span>: a team outside the field with an ALWYNI of 5% or more.</li>
 </ul>
+<p>ALWYNI is the share of simulations without the automatic bid that end with an at-large bid.</p>
 <p>A green record badge, such as <span class="wl up">6-0</span>, means the team had no losses to Division III teams before the game's date. A red record badge, such as <span class="wl down">0-5</span>, means the team had no wins against Division III teams before that date. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
 <p>The line under the teams shows the favorite's win probability and the Game Leverage (Lev).</p>
 <p><span class="sym" aria-hidden="true">★</span>Click the star to add a game to My Watchlist at the top of the page. The game also stays in its usual group, starred in both places. This browser remembers your stars.</p>
@@ -642,7 +647,7 @@ HOW = f"""<dl class="terms">
 <li>A <b>bright red</b> dot ({icon("live")}) means the game is in progress.</li>
 <li>An <b>amber</b> upset tag means the team won after the model gave it 42% or less before tipoff. During play, the tag appears when the team's win probability is more than 20 points above its pregame chance. A game the model has no line for (one the schedule pages added) gets no upset tag.</li>
 <li>A <b>blue</b> rank badge, such as <span class="rk top">#5</span>, means a top-25 team. A blue button is the selected one.</li>
-<li>A <b>blue</b> outlined badge, such as <span class="dv">AQ</span> or <span class="dv">AL-05</span>, means the team is in the projected field. An <b>amber</b> dashed badge, <span class="dv bub">Bubble</span>, means the team is outside the field with an ALWYNI of 5% or more.</li>
+<li>A <b>blue</b> outlined badge, such as <span class="dv">AQ</span> or <span class="dv">AL-05</span>, means the team is in the projected field. An <b>amber</b> dashed badge, <span class="dv bub">Bubble</span>, goes to a team outside the field with an ALWYNI of 5% or more.</li>
 <li><b>Gray</b> text, such as the tag for no tournament stakes, means neither good nor bad news.</li>
 <li>The <b>orange</b> flame, <b>teal</b> waves, and <b>violet</b> ruler show a close game, a ripple game, and a height gap. Only the icon has the color.</li>
 </ul>
@@ -656,7 +661,7 @@ HOW = f"""<dl class="terms">
 <p>Pick a team, then pick which games to show:</p>
 <ul>
 <li><b>Teams it played</b> shows games with a team the picked team beat or lost to. 80% of each game value is the opponent's NPI, win or lose. So the picked team wants those teams to win. The line on each card says which teams beat the picked team.</li>
-<li><b>Its opponents’ opponents</b> shows games with a team that one of the picked team's opponents played.</li>
+<li><b>Its opponents' opponents</b> shows games with a team that one of the picked team's opponents played.</li>
 <li><b>Its conference</b> shows games with a team from the picked team's conference.</li>
 </ul>
 <p>Wins and opponents come from the final scores on this page since opening night. A game with no final score here does not count. This browser remembers your choice.</p>
@@ -746,7 +751,7 @@ HOW = f"""<dl class="terms">
 <dt>Status words</dt><dd>
 <ul>
 <li><b>Postponed</b> or <b>Canceled</b> replaces the tipoff time when a schedule page says so.</li>
-<li><b>Halftime</b> shows the minutes since halftime began and the minutes left in the 15-minute halftime, the NCAA rule. The live feeds give no time of day for each play. The page starts the count at its first read that shows halftime. It checks every 30 seconds in the last two minutes of the second quarter, so the count runs at most about half a minute long. A page loaded during halftime counts from the first update run that read the game at halftime. Those runs come every 5 minutes, so the card says \u201cabout\u201d.</li>
+<li><b>Halftime</b> shows the minutes since halftime began and the minutes left in the 15-minute halftime, the NCAA rule. The live feeds give no time of day for each play. The page starts the count at its first read that shows halftime. It checks every 30 seconds in the last two minutes of the second quarter, so the count runs at most about half a minute long. A page loaded during halftime counts from the site update that read the game at halftime. Site updates run every 5 minutes, so the card says &quot;about&quot;.</li>
 <li><b>Final pending</b> means the host's feed moved on to its next game before the host posted a box score. The last score the page read stays on the card. The page looks at the feed every 10 minutes for four hours after tipoff in case it shows the game again. The score follows once a schedule page links the box score.</li>
 </ul>
 <p>The page remembers the last live score it read for each game, so a reload keeps it.</p>
@@ -768,7 +773,8 @@ HOW = f"""<dl class="terms">
 <li>2025-26 All-Region picks</li>
 </ul>
 <p>An honoree counts even outside her team's top 8 and even with no 2026-27 minutes. A 2025-26 honor follows a player who transferred.</p>
-<p>A returner also counts, even with no 2026-27 minutes, when her share of her team's 2025-26 minutes meets her team's threshold. The threshold starts at 50% of a starter's minutes. A team that was stronger in 2025-26 gets up to 20 points off it, and a team whose adjEm fell this season gets up to 20 more off, to a floor of 10%. Smith, #6 in 2025-26 and down 16.7, has a threshold of 13%. Under her name are her 2025-26 minutes and points per game. She sorts by the larger of her 2025-26 and 2026-27 minutes per game.</p>
+<p>A returner also counts, even with no 2026-27 minutes, when her share of her team's 2025-26 minutes meets her team's threshold. The threshold starts at 50% of a starter's minutes. A team that was stronger in 2025-26 gets up to 20 points off it. A team whose adjEm fell this season gets up to 20 more points off. The threshold never drops below 10%.</p>
+<p>Smith, #6 in 2025-26 and down 16.7, has a threshold of 13%. Under her name are her 2025-26 minutes and points per game. She sorts by the larger of her 2025-26 and 2026-27 minutes per game.</p>
 <p>Under each name is her count of team games in a row with no minutes, this night included. The count goes back only through games whose box score this site read, so it can be short.</p>
 <p>A box score with fewer than 5 players on the floor for a team lists no one from that team. A box line can spell a regular's name another way. So when a line with her last name matches no roster player, she stays off the list.</p>
 </dd>
@@ -1593,7 +1599,7 @@ function renderNext(){
 // The opponent's defense factor (D3 average adjusted defense / the opponent's). An opponent outside Division III counts as average.
 function defFactor(x){const g=x.game,f=x.team===g.home?g.away_def:x.team===g.away?g.home_def:null;return f||1;}
 // The same columns as the season lists build_site.py renders (NC_HEADERS). A test keeps the two in step.
-const NC_HEAD='<thead><tr>'+['Player','Team','Class','Points','Rebounds','Assists','Steals plus blocks','Field goals','Game score','Adjusted game score','Game'].map((h,i)=>'<th'+(i<2||i===10?' class="lead"':i===2?'':' class="num"')+' role="button" tabindex="0" aria-sort="none">'+h+'</th>').join('')+'</tr></thead>';
+const NC_HEAD='<thead><tr>'+['Player','Team','Class','Points','Rebounds','Assists','Steals plus blocks','Field goals','Game score','Adjusted game score','Game'].map((h,i)=>'<th'+(i<2||i===10?' class="lead"':i===2?'':' class="num"')+' tabindex="0" aria-sort="none">'+h+'</th>').join('')+'</tr></thead>';
 function renderLines(id,box,list,empty){
   if(rankCut){list=list.filter(x=>lineRank(x)<=rankCut);if(list.length===0)empty='No player from a top '+rankCut+' team has a line on this night yet.';}
   list.forEach(x=>{x.adj=Math.round(x.gmsc*defFactor(x)*10)/10;});
@@ -1622,7 +1628,7 @@ function renderNewcomers(){
 const SAT_N=35;
 // Games in a row with no minutes, this night included: `out` counts the earlier ones (with_streaks() in fetch_data.py).
 function satRun(x){const n=(+x.out||0)+1;return n===1?'1 game with no minutes':n+' games in a row with no minutes';}
-const SAT_HEAD='<thead><tr>'+['Player','Team','Class','Minutes','Points','Rebounds','Assists','Game'].map((h,i)=>'<th'+(i<2||i===7?' class="lead"':i===2?'':' class="num"')+' role="button" tabindex="0" aria-sort="none">'+h+'</th>').join('')+'</tr></thead>';
+const SAT_HEAD='<thead><tr>'+['Player','Team','Class','Minutes','Points','Rebounds','Assists','Game'].map((h,i)=>'<th'+(i<2||i===7?' class="lead"':i===2?'':' class="num"')+' tabindex="0" aria-sort="none">'+h+'</th>').join('')+'</tr></thead>';
 // A returning 2025-26 regular sorts by the larger of her 2026-27 and 2025-26 minutes per game (`last`).
 function satMpg(x){return Math.max(+x.mpg||0,x.last?+x.last.mpg||0:0);}
 function satLast(x){return x.last?'<span class="reason">2025-26: '+(+x.last.mpg).toFixed(1)+' minutes, '+(+x.last.ppg).toFixed(1)+' points per game</span>':'';}

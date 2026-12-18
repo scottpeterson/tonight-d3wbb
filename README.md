@@ -3,7 +3,6 @@
 <!-- ste-allow: WBB, NPI, III, II, TBA, KB, MB, AWS, VTSU, ESPN, CORS, WAF, UTC, NC, SUNY -->
 <!-- ste-keep: word-choice leverage = Fixed name -->
 <!-- ste-keep: synonym-rotation directory folder = Two concepts -->
-<!-- ste-keep: synonym-rotation start launch = Two concepts -->
 
 This repository builds [www.tonightind3wbb.com](https://www.tonightind3wbb.com/), live scores for Division III women's basketball games that count for the NCAA Power Index (NPI). The page sorts games by how interesting each one is right now. `PLAN.md` describes the interest score, the win probability model, the check schedule, and the newcomer rules.
 
@@ -53,6 +52,8 @@ Two environment variables help with testing:
 - `TONIGHT_TODAY=2026-11-07` builds slates as if that date were today.
 
 Edit the generator, never `docs/index.html`.
+
+`measure_consistency.py` in the design skill reports one warning that the page keeps. The `icon-fill` warning names the Symbols list in Method and definitions. The live marker is a filled red dot. The other symbols are outline icons. A red dot is the usual sign of a live broadcast. The game cards draw the same dot.
 
 ## Tests
 
