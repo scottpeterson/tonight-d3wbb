@@ -1,6 +1,7 @@
 {
- "fetched_at": "2026-12-18T20:53:03+00:00",
+ "fetched_at": "2026-12-18T21:02:27+00:00",
  "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed",
   "Beloit at Blackburn feed: HTTP Error 404: Not Found"
  ],
  "stale": {},
@@ -833,49 +834,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Redlands": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Johnson & Wales Providence": "AQ",
-   "Emmanuel": "AQ",
-   "SUNY Cortland": "AQ",
-   "East Texas Baptist": "AQ",
    "UMass Boston": "AQ",
-   "Maine Maritime": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Gettysburg": "AQ",
-   "Transylvania": "AQ",
-   "Christopher Newport": "AQ",
    "Bridgewater St.": "AQ",
-   "Denison": "AQ",
-   "St. Lawrence": "AQ",
    "Randolph-Macon": "AQ",
-   "Hope": "AQ",
-   "Pfeiffer": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Northwestern (MN)": "AQ",
-   "Messiah": "AQ",
-   "NYU": "AQ",
-   "Piedmont": "AQ",
-   "Nazareth": "AQ",
-   "Washington & Jefferson": "AQ",
+   "Redlands": "AQ",
    "Webster": "AQ",
-   "Penn St. Abington": "AQ",
-   "Ozarks": "AQ",
-   "Ripon": "AQ",
-   "Brooklyn": "AQ",
-   "DeSales": "AQ",
    "Amherst": "AQ",
-   "Babson": "AQ",
-   "Scranton": "AQ",
-   "Illinois Wesleyan": "AQ",
-   "Wartburg": "AQ",
-   "Berry": "AQ",
-   "Otterbein": "AQ",
-   "UW-Oshkosh": "AQ",
    "St. Joseph's Long Island": "AQ",
-   "Rowan": "AQ",
-   "Immaculata": "AQ",
    "Whitman": "AQ",
+   "Nazareth": "AQ",
+   "Christopher Newport": "AQ",
+   "Denison": "AQ",
+   "Piedmont": "AQ",
+   "Ripon": "AQ",
+   "Messiah": "AQ",
+   "Ozarks": "AQ",
+   "Illinois Wesleyan": "AQ",
+   "SUNY Cortland": "AQ",
+   "Wartburg": "AQ",
+   "St. Lawrence": "AQ",
+   "Washington & Jefferson": "AQ",
+   "East Texas Baptist": "AQ",
+   "Scranton": "AQ",
+   "Immaculata": "AQ",
+   "Maine Maritime": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Penn St. Abington": "AQ",
+   "Gettysburg": "AQ",
+   "NYU": "AQ",
+   "Hope": "AQ",
+   "Rowan": "AQ",
+   "DeSales": "AQ",
+   "Northwestern (MN)": "AQ",
+   "Pfeiffer": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Otterbein": "AQ",
+   "Babson": "AQ",
+   "Brooklyn": "AQ",
+   "Transylvania": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "Emmanuel": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Berry": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1070,8 +1071,8 @@
    "site": "neutral"
   },
   "Alma": {
-   "date": "2026-12-18",
-   "opponent": "Washington & Jefferson",
+   "date": "2026-12-19",
+   "opponent": "Anderson",
    "site": "neutral"
   },
   "Alvernia": {
@@ -1080,9 +1081,9 @@
    "site": "home"
   },
   "Alverno": {
-   "date": "2026-12-18",
-   "opponent": "North Park",
-   "site": "away"
+   "date": "2026-12-19",
+   "opponent": "Central",
+   "site": "home"
   },
   "Amherst": {
    "date": "2026-12-28",
@@ -2015,8 +2016,8 @@
    "site": "neutral"
   },
   "Marietta": {
-   "date": "2026-12-18",
-   "opponent": "Waynesburg",
+   "date": "2026-12-19",
+   "opponent": "Carthage",
    "site": "neutral"
   },
   "Martin Luther": {
@@ -2150,7 +2151,7 @@
    "site": "away"
   },
   "Mt. St. Mary": {
-   "date": "2027-01-02",
+   "date": "2027-01-03",
    "opponent": "St. Joseph's Long Island",
    "site": "home"
   },
@@ -2220,9 +2221,9 @@
    "site": "home"
   },
   "North Park": {
-   "date": "2026-12-18",
-   "opponent": "Alverno",
-   "site": "home"
+   "date": "2026-12-30",
+   "opponent": "Dominican",
+   "site": "away"
   },
   "Northwestern (MN)": {
    "date": "2026-12-19",
@@ -2350,8 +2351,8 @@
    "site": "away"
   },
   "Plattsburgh St.": {
-   "date": "2026-12-18",
-   "opponent": "Ursinus",
+   "date": "2026-12-19",
+   "opponent": "Allegheny",
    "site": "neutral"
   },
   "Plymouth St.": {
@@ -2430,8 +2431,8 @@
    "site": "away"
   },
   "Ripon": {
-   "date": "2026-12-18",
-   "opponent": "Gettysburg",
+   "date": "2026-12-19",
+   "opponent": "UMass Boston",
    "site": "neutral"
   },
   "Rivier": {
@@ -2450,9 +2451,9 @@
    "site": "away"
   },
   "Rockford": {
-   "date": "2026-12-18",
-   "opponent": "UW-Stevens Point",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Knox",
+   "site": "home"
   },
   "Roger Williams": {
    "date": "2026-12-30",
@@ -2725,8 +2726,8 @@
    "site": "home"
   },
   "Stevenson": {
-   "date": "2026-12-18",
-   "opponent": "Hood",
+   "date": "2026-12-30",
+   "opponent": "Salisbury",
    "site": "home"
   },
   "Stockton": {
@@ -2835,9 +2836,9 @@
    "site": "away"
   },
   "UW-Stevens Point": {
-   "date": "2026-12-18",
-   "opponent": "Rockford",
-   "site": "home"
+   "date": "2026-12-28",
+   "opponent": "Chapman",
+   "site": "neutral"
   },
   "UW-Stout": {
    "date": "2026-12-19",
@@ -2865,8 +2866,8 @@
    "site": "home"
   },
   "Ursinus": {
-   "date": "2026-12-18",
-   "opponent": "Plattsburgh St.",
+   "date": "2026-12-19",
+   "opponent": "Waynesburg",
    "site": "neutral"
   },
   "Utica": {
@@ -2915,9 +2916,9 @@
    "site": "neutral"
   },
   "Washington & Jefferson": {
-   "date": "2026-12-18",
-   "opponent": "Alma",
-   "site": "neutral"
+   "date": "2026-12-19",
+   "opponent": "Wittenberg",
+   "site": "away"
   },
   "Washington & Lee": {
    "date": "2026-12-29",
@@ -2930,8 +2931,8 @@
    "site": "home"
   },
   "Waynesburg": {
-   "date": "2026-12-18",
-   "opponent": "Marietta",
+   "date": "2026-12-19",
+   "opponent": "Ursinus",
    "site": "neutral"
   },
   "Webster": {
