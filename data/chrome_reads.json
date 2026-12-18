@@ -2729,13 +2729,13 @@
      "V": 48
     },
     "sides": {
-     "H": {
-      "id": "MAR",
-      "name": "Marietta"
-     },
      "V": {
       "id": "WAY",
       "name": "Waynesburg"
+     },
+     "H": {
+      "id": "MAR",
+      "name": "Marietta"
      }
     },
     "status": "FINAL"
