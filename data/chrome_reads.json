@@ -3178,7 +3178,7 @@
    "url": "https://www.wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261214_lt0j.xml#tonight-auto"
   },
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": {
-   "at": "2026-12-18T21:45:29+00:00",
+   "at": "2026-12-18T21:50:42+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3197,7 +3197,7 @@
       "name": "Anderson (Ind.)"
      }
     },
-    "status": "00:01 Q2"
+    "status": "10:00 Q3"
    },
    "source": "presto",
    "url": "https://www.wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml#tonight-auto"
@@ -3222,6 +3222,6 @@
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261214_lt0j.xml": "2026-12-15T02:32:11+00:00",
-  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T21:45:29+00:00"
+  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T21:50:42+00:00"
  }
 }
