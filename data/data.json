@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-18T19:59:48+00:00",
- "errors": [],
+ "fetched_at": "2026-12-18T20:15:02+00:00",
+ "errors": [
+  "Beloit at Blackburn feed: HTTP Error 404: Not Found"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
