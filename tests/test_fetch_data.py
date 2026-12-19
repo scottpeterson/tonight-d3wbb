@@ -2123,3 +2123,17 @@ def test_height_gap_names_the_taller_team_at_1_75_inches():
     assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", just) == {"team": "Merchant Marine", "inches": 1.8}
     assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", {}) is None
     assert f.height_gap("Merchant Marine", "St. Joseph's Long Island", tall, division=1) is None
+
+
+def test_a_mail_filter_wrapped_link_resolves_past_its_own_hops(monkeypatch):
+    # Carthage's page linked Marietta vs Carthage through Mimecast (2026-12-19): two hops inside Mimecast, then the
+    # StatBroadcast events page.
+    wrapped = "https://url.us.m.mimecastprotect.com/s/nBDXCQWlQNSj3G2ySMi9quGsun2?domain=statbroadcast.com"
+    hops = {wrapped: "https://url.us.m.mimecastprotect.com/r/abc",
+            "https://url.us.m.mimecastprotect.com/r/abc": "https://www.statbroadcast.com/events/statbroadcast.php?t=1&gid=roll"}
+    monkeypatch.setattr(f, "_redirect", lambda u: hops.get(u))
+    assert f.is_short(wrapped) and not f.is_short("https://www.statbroadcast.com/events/statbroadcast.php?gid=roll")
+    assert f.short_target(wrapped) == "https://www.statbroadcast.com/events/statbroadcast.php?t=1&gid=roll"
+    # A wrapper that never leaves Mimecast resolves to nothing.
+    monkeypatch.setattr(f, "_redirect", lambda u: "https://url.us.m.mimecastprotect.com/r/loop")
+    assert f.short_target(wrapped) is None

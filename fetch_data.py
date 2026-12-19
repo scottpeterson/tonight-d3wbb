@@ -501,12 +501,22 @@ def link_key(label, keys):
 # So the Mac's run asks the site where each short link of a game in its window goes. It stores the answer in the
 # cache's "links" map. Every reader of a link looks the short link up there.
 SHORT_LINK = re.compile(r"^https?://[^/]+/links/[A-Za-z0-9]+/?$")
+# A link a school copied from an email that its mail filter rewrote. Carthage's page linked Marietta vs Carthage
+# (2026-12-19) as url.us.m.mimecastprotect.com/s/...?domain=statbroadcast.com. That address redirects twice inside
+# Mimecast and then to the StatBroadcast events page. No tab opened for it, so the card had no score. The Mac's run
+# resolves it like a short link.
+WRAPPED_LINK = re.compile(r"^https?://[^/]*mimecastprotect\.com/", re.I)
+
+
+def is_short(url):
+    """True for a link the Mac's run resolves: a school's short link or a mail filter's wrapped link."""
+    return bool(url) and bool(SHORT_LINK.match(url) or WRAPPED_LINK.match(url))
 STATBROADCAST = re.compile(r"statbroadcast\.com", re.I)
 
 
 def unshorten(url):
     """The page a short link redirects to, once the Mac's run resolved it. Otherwise the url itself."""
-    return presto_cache().get("links", {}).get(url, url) if url and SHORT_LINK.match(url) else url
+    return presto_cache().get("links", {}).get(url, url) if is_short(url) else url
 
 
 # A women's schedule page can link the host's men's stats folder. On 2026-11-11, Alvernia's page sent its game at
@@ -526,7 +536,18 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def short_target(url):
-    """Where a short link redirects: its Location header, made absolute. None when the link answers a page itself."""
+    """Where a short link redirects: its Location header, made absolute. None when the link answers a page itself.
+    A wrapped link redirects inside the mail filter first, so its hops are followed until the address leaves it."""
+    target = _redirect(url)
+    for _ in range(5):
+        if not target or not WRAPPED_LINK.match(target):
+            break
+        target = _redirect(target)
+    return None if target and WRAPPED_LINK.match(target) else target
+
+
+def _redirect(url):
+    """One hop: the Location header of `url`, made absolute, or None when the address answers a page itself."""
     opener = urllib.request.build_opener(_NoRedirect)
     try:
         with opener.open(urllib.request.Request(url, headers=UA), timeout=30) as resp:
@@ -1072,7 +1093,7 @@ def presto_snapshot(previous=None, live_only=False):
             links[url] = target
 
     # Short links of the window's games, one request each, once: the answer stays in the cache.
-    for url in dict.fromkeys(u for g in games for u in stats_links(g) if u and SHORT_LINK.match(u) and u not in links):
+    for url in dict.fromkeys(u for g in games for u in stats_links(g) if is_short(u) and u not in links):
         paced(resolve, url)
     for rows in pages.values():
         for r in rows:
@@ -2436,7 +2457,7 @@ def refresh_feed(game, pages, links=None):
                 return True
             # A short link the Mac resolved to StatBroadcast gives no feed. But the card can say so from tipoff
             # instead of "no live stats" 45 minutes later (Concordia (MN) vs Minnesota Morris, 2026-11-11).
-            if not feed and not game.get("feed") and STATBROADCAST.search(url) and (not old or SHORT_LINK.match(old)):
+            if not feed and not game.get("feed") and STATBROADCAST.search(url) and (not old or is_short(old)):
                 game["link"] = url
                 return True
         # A link the card does not take stays as an alternative. read_final tries it when the feed shows another game.
