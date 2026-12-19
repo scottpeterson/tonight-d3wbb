@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-19T01:27:18+00:00",
- "errors": [],
+ "fetched_at": "2026-12-19T01:32:36+00:00",
+ "errors": [
+  "Dubuque at Augustana feed: HTTP Error 500: Internal Server Error"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
