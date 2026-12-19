@@ -4078,6 +4078,33 @@
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=688403#tonight-auto"
   },
+  "stats.statbroadcast.com/broadcast?id=688404": {
+   "at": "2026-12-19T22:07:59+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 0,
+     "V": 4
+    },
+    "sides": {
+     "H": {
+      "id": "TLU",
+      "name": "TLU"
+     },
+     "V": {
+      "id": "OZA",
+      "name": "OZA"
+     }
+    },
+    "status": "07:25 Q1"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=688404"
+  },
   "stats.statbroadcast.com/broadcast?id=695454": {
    "at": "2026-12-18T17:36:35+00:00",
    "box": {
@@ -5200,6 +5227,7 @@
   "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-19T17:03:59+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
   "stats.statbroadcast.com/broadcast?id=688403": "2026-12-19T01:18:12+00:00",
+  "stats.statbroadcast.com/broadcast?id=688404": "2026-12-19T22:07:59+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
