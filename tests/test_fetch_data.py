@@ -2183,3 +2183,13 @@ def test_a_live_stats_button_that_points_at_a_video_is_not_a_stats_link():
     assert f.links_in(block, "https://roanokemaroons.com/") == {}
     block = '<a href="https://stat.center/view.html?e=owuvk24">Live Stats</a>'
     assert f.links_in(block, "https://roanokemaroons.com/") == {"live_stats": "https://stat.center/view.html?e=owuvk24"}
+
+
+def test_public_shorteners_and_tournament_pages_are_resolved():
+    # East Texas Baptist vs La Verne (2026-12-19): bit.ly to the Daytona Beach Shootout's StatBroadcast page.
+    assert f.is_short("https://bit.ly/WBBdaytonaBEACHliveSTATS26")
+    assert f.is_short("https://tinyurl.com/abc123")
+    assert not f.is_short("https://stats.statbroadcast.com/broadcast/?id=691440")
+    assert f.SB_EVENTS.search("https://www.statbroadcast.com/events/central.php?tid=885")
+    assert f.SB_EVENTS.search("https://www.statbroadcast.com/events/statbroadcast.php?gid=ccmm")
+    assert not f.SB_EVENTS.search("https://stats.statbroadcast.com/broadcast/?id=691440")

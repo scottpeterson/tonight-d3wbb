@@ -509,9 +509,16 @@ SHORT_LINK = re.compile(r"^https?://[^/]+/links/[A-Za-z0-9]+/?$")
 WRAPPED_LINK = re.compile(r"^https?://[^/]*mimecastprotect\.com/", re.I)
 
 
+# A public link shortener. East Texas Baptist's page linked its game with La Verne (2026-12-19) as
+# bit.ly/WBBdaytonaBEACHliveSTATS26, which redirects to the StatBroadcast page of the Daytona Beach Shootout.
+SHORTENER = re.compile(r"^https?://(www\.)?(bit\.ly|tinyurl\.com|t\.co|ow\.ly|buff\.ly|rb\.gy|is\.gd|tiny\.cc|"
+                       r"shorturl\.at|cutt\.ly|goo\.gl)/", re.I)
+
+
 def is_short(url):
-    """True for a link the Mac's run resolves: a school's short link or a mail filter's wrapped link."""
-    return bool(url) and bool(SHORT_LINK.match(url) or WRAPPED_LINK.match(url))
+    """True for a link the Mac's run resolves: a school's short link, a public shortener, or a mail filter's wrapped
+    link."""
+    return bool(url) and bool(SHORT_LINK.match(url) or SHORTENER.match(url) or WRAPPED_LINK.match(url))
 STATBROADCAST = re.compile(r"statbroadcast\.com", re.I)
 
 
@@ -886,7 +893,10 @@ def page_key(url):
     return m.group(1).lower() + m.group(2).rstrip("/") + ("?" + keep.group(1) if keep else "")
 
 
-SB_EVENTS = re.compile(r"statbroadcast\.com/events/[^?#]*\?(?:[^#]*&)?gid=\w+", re.I)
+# A school's events page (?gid=) lists every sport it broadcasts. A tournament's page (central.php?tid=) lists every
+# game of the event: the Daytona Beach Shootout's (tid=885) had East Texas Baptist vs La Verne as broadcast 691440
+# (2026-12-19). The extension finds the game on either.
+SB_EVENTS = re.compile(r"statbroadcast\.com/events/[^?#]*\?(?:[^#]*&)?[gt]id=\w+", re.I)
 
 
 def sb_followed(link, day):
@@ -1109,8 +1119,10 @@ def presto_snapshot(previous=None, live_only=False):
         if target:
             links[url] = target
 
-    # Short links of the window's games, one request each, once: the answer stays in the cache.
-    for url in dict.fromkeys(u for g in games for u in stats_links(g) if is_short(u) and u not in links):
+    # Short links of the window's games, one request each, once: the answer stays in the cache. The slate's own link
+    # counts too. It is the only place a Sidearm school's short link reaches this run, because `pages` holds Presto
+    # pages alone (East Texas Baptist's bit.ly link for La Verne, 2026-12-19).
+    for url in dict.fromkeys(u for g in games for u in [*stats_links(g), g.get("link")] if is_short(u) and u not in links):
         paced(resolve, url)
     for rows in pages.values():
         for r in rows:
