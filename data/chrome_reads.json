@@ -503,7 +503,7 @@
    "url": "https://acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml#tonight-auto"
   },
   "acroos.com/sports/wbkb/2026-27/boxscores/20261218_hmrb.xml": {
-   "at": "2026-12-19T01:26:04+00:00",
+   "at": "2026-12-19T01:31:21+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -511,8 +511,8 @@
      "V": []
     },
     "score": {
-     "H": 49,
-     "V": 35
+     "H": 52,
+     "V": 37
     },
     "sides": {
      "H": {
@@ -522,7 +522,7 @@
       "name": "Dallas"
      }
     },
-    "status": "08:10 Q4"
+    "status": "05:46 Q4"
    },
    "source": "presto",
    "url": "https://acroos.com/sports/wbkb/2026-27/boxscores/20261218_hmrb.xml#tonight-auto"
@@ -4224,7 +4224,7 @@
  },
  "seen": {
   "acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml": "2026-12-17T01:48:18+00:00",
-  "acroos.com/sports/wbkb/2026-27/boxscores/20261218_hmrb.xml": "2026-12-19T01:26:04+00:00",
+  "acroos.com/sports/wbkb/2026-27/boxscores/20261218_hmrb.xml": "2026-12-19T01:31:21+00:00",
   "athletics.carlow.edu/sports/wbkb/2026-27/boxscores/20261216_e5a0.xml": "2026-12-17T01:44:02+00:00",
   "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": "2026-12-16T20:36:22+00:00",
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:57:24+00:00",
