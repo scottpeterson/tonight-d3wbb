@@ -458,15 +458,16 @@ def parse_month_day(label):
 
 
 def parse_time(label, home_tz):
-    """'7 PM (CT)', '7:30 PM EST', '12 PM' -> (hour, minute, zone). None when the time is TBA."""
+    """'7 PM (CT)', '7:30 PM EST', '12 PM' -> (hour, minute, zone, named). named is True when the label names a zone
+    the site knows. Without one, the zone is the school's home zone. None when the time is TBA."""
     # Full zone names come first in the alternation: with re.I, [A-Z]{2,3} alone reads "Central" as "Cen".
     m = re.search(r"(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M\.?(?:\s*\(?(Eastern|Central|Mountain|Pacific|[A-Z]{2,3})\b\)?)?",
                   label or "", re.I)
     if not m:
         return None
     hour = int(m.group(1)) % 12 + (12 if m.group(3).upper() == "P" else 0)
-    zone = ZONES.get((m.group(4) or "").upper(), home_tz)
-    return hour, int(m.group(2) or 0), zone
+    named = ZONES.get((m.group(4) or "").upper())
+    return hour, int(m.group(2) or 0), named or home_tz, bool(named)
 
 
 def game_blocks(page, start_pattern):
@@ -2190,10 +2191,15 @@ def read_final(game):
 
 # ---------------------------------------------------------------- slates
 
+def named_first(rows):
+    """The schedule rows with a time zone in their time label first, in their order, then the rest."""
+    return sorted(rows, key=lambda r: not (len(r["time"]) > 3 and r["time"][3]))
+
+
 def tip_time(r, day):
     if not r or not r["time"]:
         return None, True
-    hour, minute, zone = r["time"]
+    hour, minute, zone = r["time"][:3]
     return datetime(day.year, day.month, day.day, hour, minute, tzinfo=ZoneInfo(zone)).astimezone(timezone.utc).isoformat().replace("+00:00", "Z"), False
 
 
@@ -2561,6 +2567,10 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
         # Tipoff order: a D3 page, then a tip set by hand in extra_games.json. Next come the hub and ESPN
         # (both UTC). Last is a Division I or II host's page, whose zone is a guess.
         own = [r for t, r in ((g["home"], home_row), (g["away"], away_row)) if r and r["time"] and not schools.get(t, {}).get("extra")]
+        # A page that names its time zone comes first. Away from both campuses, a page can print the time where the
+        # game is played with no zone. Concordia (WI)'s page listed Messiah in San Juan at "2:30 PM", Puerto Rico
+        # time, and the site read it as Central: 3:30 PM ET. Messiah's page said "1:30 PM EST" (2026-12-19).
+        own = named_first(own)
         hosts = [r for t, r in ((g["home"], home_row), (g["away"], away_row)) if r and r["time"] and schools.get(t, {}).get("extra")]
         tip, tbd = tip_time(own[0] if own else None, day)
         for later in (g.get("tip"), (listed or {}).get("tip"), (espn_game or {}).get("tip")):

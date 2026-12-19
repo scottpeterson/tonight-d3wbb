@@ -20,14 +20,16 @@ def rows_from(monkeypatch, reader, fixture, url, tz):
 # ---------------------------------------------------------------- times and dates
 
 @pytest.mark.parametrize("label,expected", [
-    ("7 PM", (19, 0, "America/Chicago")),
-    ("7:30 PM EST", (19, 30, "America/New_York")),
-    ("6:00 P.M.", (18, 0, "America/Chicago")),
-    ("12 PM (PT)", (12, 0, "America/Los_Angeles")),
-    ("12:15 AM", (0, 15, "America/Chicago")),
-    ("5:00 PM Central", (17, 0, "America/Chicago")),
-    ("7 PM Eastern", (19, 0, "America/New_York")),
-    ("5 p.m.", (17, 0, "America/Chicago")),
+    ("7 PM", (19, 0, "America/Chicago", False)),
+    ("7:30 PM EST", (19, 30, "America/New_York", True)),
+    ("6:00 P.M.", (18, 0, "America/Chicago", False)),
+    ("12 PM (PT)", (12, 0, "America/Los_Angeles", True)),
+    ("12:15 AM", (0, 15, "America/Chicago", False)),
+    ("5:00 PM Central", (17, 0, "America/Chicago", True)),
+    ("7 PM Eastern", (19, 0, "America/New_York", True)),
+    ("5 p.m.", (17, 0, "America/Chicago", False)),
+    # "AT" before the opponent is not a zone (Concordia (WI) at Messiah in San Juan, 2026-12-19).
+    ("2:30 PM AT", (14, 30, "America/Chicago", False)),
     ("TBA", None),
 ])
 def test_parse_time(label, expected):
@@ -56,7 +58,7 @@ def test_sidearm_list_page(monkeypatch):
     assert first["home"] and not first["neutral"]
     # The time is in its own HTML element after a "/" element, outside the
     # date element.
-    assert first["time"] == (17, 30, "America/New_York")
+    assert first["time"] == (17, 30, "America/New_York", False)
     assert first["opponent"] == "University of Wisconsin-Platteville"
     assert first["links"]["live_stats"] == "https://athletics.hope.edu/sidearmstats/wbball/summary"
     assert first["links"]["video"] == "https://youtube.com/hopeathletics"
@@ -70,9 +72,9 @@ def test_sidearm_table_page_falls_back_to_the_table_reader(monkeypatch):
     assert len(rows) == 26
     away, home = rows[0], rows[2]
     assert (away["day"], away["opponent"], away["home"], away["time"]) == \
-        (date(2026, 11, 11), "Neumann University", False, (18, 0, "America/New_York"))
+        (date(2026, 11, 11), "Neumann University", False, (18, 0, "America/New_York", False))
     assert (home["day"], home["opponent"], home["home"], home["time"]) == \
-        (date(2026, 11, 16), "Cairn University", True, (19, 0, "America/New_York"))
+        (date(2026, 11, 16), "Cairn University", True, (19, 0, "America/New_York", False))
     assert not any(r["neutral"] or r["exhibition"] for r in rows)
 
 
@@ -90,13 +92,13 @@ def test_sidearm_component_page_reads_the_json_and_the_text_schedule(monkeypatch
     assert len(rows) == 26 and [r["day"] for r in rows] == sorted(r["day"] for r in rows)
     babson = f.find_row(rows, date(2026, 11, 14), "Babson")
     assert (babson["opponent"], babson["home"], babson["neutral"], babson["time"], babson["result"]) == \
-        ("Babson College", False, True, (13, 0, "America/Chicago"), "L, 52-83")
+        ("Babson College", False, True, (13, 0, "America/Chicago", False), "L, 52-83")
     assert babson["links"] == {"live_stats": "https://udallasathletics.com/sidearmstats/wbball/summary", "video": "https://flosports.link/4BkatMw",
                                "boxscore": "https://rhodeslynx.com/boxscore.aspx?id=10654"}
     assert f.result_score(babson, False) == (83, 52)
     # The JSON stops at the season's first games. The rest come from the text schedule, without links.
     lyon = f.find_row(rows, date(2027, 2, 10), "Lyon")
-    assert (lyon["opponent"], lyon["home"], lyon["neutral"], lyon["time"], lyon["links"]) == ("Lyon College", True, False, (18, 0, "America/Chicago"), {})
+    assert (lyon["opponent"], lyon["home"], lyon["neutral"], lyon["time"], lyon["links"]) == ("Lyon College", True, False, (18, 0, "America/Chicago", False), {})
     saa = f.find_row(rows, date(2027, 2, 25), "SAA")
     assert saa["neutral"] and saa["time"] is None
     # A postponed game's result comes from the text.
@@ -562,7 +564,7 @@ def test_sidearm_card_page(monkeypatch):
                      "https://radfordathletics.com/sports/womens-basketball/schedule", "America/New_York")
     svu, bluefield = rows
     assert (svu["day"], svu["time"], svu["home"], svu["opponent"], svu["exhibition"], svu["opponent_url"], svu["links"]) == \
-        (date(2026, 10, 28), (19, 0, "America/New_York"), True, "Southern Virginia", True, "https://knightathletics.com/", {})
+        (date(2026, 10, 28), (19, 0, "America/New_York", False), True, "Southern Virginia", True, "https://knightathletics.com/", {})
     assert (bluefield["day"], bluefield["exhibition"]) == (date(2026, 11, 4), False)
     assert bluefield["links"] == {"video": "https://www.espn.com/watch/player/_/id/3f47c8ab-48e5-451c-9356-fd9905dab350",
                                   "live_stats": "https://radfordathletics.com/sidearmstats/wbball/summary"}
@@ -2153,3 +2155,16 @@ def test_the_reader_reloads_a_hot_presto_tab_sooner(tmp_path, monkeypatch):
     assert c.tab_tier("https://b.com/sports/wbkb/2026-27/boxscores/cold.xml") == "cold"
     assert c.tab_tier("https://c.com/other.xml") == "warm"
     assert c.RELOAD_MS["hot"] < c.RELOAD_MS["warm"] < c.RELOAD_MS["cold"]
+
+
+def test_a_page_that_names_its_zone_sets_the_tipoff():
+    # Messiah vs Concordia (WI) in San Juan (2026-12-19): Concordia's page printed "2:30 PM", Puerto Rico time, and
+    # the site read it as Central, 3:30 PM ET. Messiah's page said "1:30 PM EST".
+    day = date(2026, 12, 19)
+    concordia = {"time": f.parse_time("2:30 PM", "America/Chicago")}
+    messiah = {"time": f.parse_time("1:30 PM EST", "America/New_York")}
+    first = f.named_first([concordia, messiah])[0]
+    assert first is messiah
+    assert f.tip_time(first, day) == ("2026-12-19T18:30:00Z", False)
+    # A row from a cache written before the flag existed still gives a tip.
+    assert f.tip_time({"time": (19, 0, "America/New_York")}, day) == ("2026-12-20T00:00:00Z", False)
