@@ -10,7 +10,7 @@ import pytest
 from build_site import LIVE_JS
 
 FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
-         "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "isUpset", "isClose", "rank", "sideTag", "winCell",
+         "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpColor", "wpChartable"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
@@ -732,3 +732,10 @@ def test_chart_curve_is_smooth_and_never_swings_past_a_point():
     # Each inner point has one tangent: the curve leaves it along the line it arrived on, so no corner.
     for a, b, p in zip(segs, segs[1:], P[1:]):
         assert (p[1] - a[3]) * (b[0] - p[0]) == pytest.approx((b[1] - p[1]) * (p[0] - a[2]))
+
+
+def test_the_ripple_waves_follow_the_ripple_team_only():
+    g = json.dumps(dict(GAME, ripple=["Smith"]))
+    assert "Ripple team" in run(f"rippleTag({g},'home')")
+    assert run(f"rippleTag({g},'away')") == ""
+    assert "ripple" not in run(f"tags({g},{{wp:0.5}})")

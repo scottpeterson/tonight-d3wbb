@@ -136,7 +136,7 @@ CSS = r"""
    --warn: a result nobody expected (upset, upset alert)
    --accent: a top-25 rank badge and the selected button
    --muted and --faint: information with no judgment (a game label, stats on Presto or StatBroadcast)
-   --i-close, --i-ripple, --i-height: the icon of the Close chip, a ripple game, and a height gap, so each stands out.
+   --i-close, --i-ripple, --i-height: the icon of the Close chip, a ripple team, and a height gap, so each stands out.
    They tint the icon only; the tag's word carries the meaning.
    A new tag or badge takes one of these meanings and a word, symbol, or shape beside the color. */
 :root{color-scheme:light;--edge:rgba(37,39,59,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23616873' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#f4f3ef;--surface:#ffffff;--surface2:#ecebe5;--line:#d8d5cb;--ink:#1e2229;--muted:#616873;--faint:#616873;--ctl-line:#80868f;--link:#1f4e79;--pos:#2e8b57;--neg:#c0504d;--pos-ink:#1e6b41;--neg-ink:#a33a36;--live:#d6323c;--warn:#9a5b00;--i-close:#c2410c;--i-ripple:#0f766e;--i-height:#7c3aed;--accent:ACCENT_LIGHT;--on-accent:#fff;--chip:#e9e7df;--gray:#ebeae5;--logo-edge:drop-shadow(0 0 .5px rgba(0,0,0,.5));--lift:0 1px 2px rgba(30,34,41,.1),0 3px 8px rgba(30,34,41,.08);
@@ -200,6 +200,7 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .lg{flex:0 0 20px;width:20px;height:20px;object-fit:contain;filter:var(--logo-edge)}.lg.none{display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:5px;color:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em;font-weight:600;filter:none}
 .nm{flex:1 1 0;min-width:min-content;display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s1)}.team{font-weight:600;min-width:0;overflow-wrap:break-word}.rk{flex:none;color:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em}.rk.top{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:4px;padding:0 4px;font-weight:600}
 .wl.up{border-color:transparent;background:color-mix(in srgb,var(--pos) 16%,var(--surface));color:var(--pos-ink)}.wl.down{border-color:transparent;background:color-mix(in srgb,var(--neg) 16%,var(--surface));color:var(--neg-ink)}.rk.mid{border:1px solid var(--ctl-line);border-radius:4px;padding:0 3px}
+.rp{flex:none;display:inline-flex}.rp .ic{margin:0}
 .dv,.wl{flex:none;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:var(--fs-caption);letter-spacing:.027em;font-weight:600;color:var(--muted);line-height:1.35}.dv{border-color:var(--link);color:var(--link)}.dv.bub{border-style:dashed;border-color:var(--warn);color:var(--warn)}
 .pts{flex:none;margin-left:auto;padding-left:var(--s2);font-variant-numeric:tabular-nums;font-weight:600;font-size:var(--fs-h2);line-height:1}
 .gc.final .team{font-weight:400;color:var(--muted)}.gc.final .pts{font-weight:400;color:var(--muted)}.gc.final .team.win{font-weight:600;color:var(--ink)}.gc.final .pts.win{font-weight:600;color:var(--pos)}
@@ -626,7 +627,7 @@ def sections():
     short = short_section(short_handed(), DATA.get("next_games", {}))
     how = twisty("Method and definitions", HOW, open_=False, id_="how")
     data = json.dumps(boot, separators=(",", ":")).replace("</", "<\\/")
-    return f'{toolbar}\n{newcomers}\n{topgames}\n{sat}\n{hope}\n{board}\n{season_sections()}\n{short}\n{how}\n<script id="boot" type="application/json">{data}</script><script>{LIVE_JS}</script>'
+    return f'{toolbar}\n{hope}\n{board}\n{newcomers}\n{topgames}\n{sat}\n{season_sections()}\n{short}\n{how}\n<script id="boot" type="application/json">{data}</script><script>{LIVE_JS}</script>'
 
 
 # At-large bids in the projected field: 64 minus the AQ teams (field_tags() in fetch_data.py).
@@ -656,7 +657,7 @@ HOW = f"""<dl class="terms">
 <li>A <b>blue</b> rank badge, such as <span class="rk top">#5</span>, means a top-25 team. A blue button is the selected one.</li>
 <li>A <b>blue</b> outlined badge, such as <span class="dv">AQ</span> or <span class="dv">AL-05</span>, means the team is in the projected field. An <b>amber</b> dashed badge, <span class="dv bub">Bubble</span>, goes to a team outside the field with an ALWYNI of 5% or more.</li>
 <li><b>Gray</b> text, such as the tag for no tournament stakes, means neither good nor bad news.</li>
-<li>The <b>orange</b> flame, <b>teal</b> waves, and <b>violet</b> ruler show a close game, a ripple game, and a height gap. Only the icon has the color.</li>
+<li>The <b>orange</b> flame, <b>teal</b> waves, and <b>violet</b> ruler show the Close filter, a ripple team, and a height gap. Only the icon has the color.</li>
 </ul>
 </dd>
 <dt>Order</dt><dd>
@@ -746,7 +747,7 @@ HOW = f"""<dl class="terms">
 <li><span class="sym" aria-hidden="true">{icon("live")}</span>The game is in progress.</li>
 <li><span class="sym" aria-hidden="true">{icon("close")}</span>Close filter: live games past halftime, overtime included, where the trailing team has a 30% chance or better.</li>
 <li><span class="sym" aria-hidden="true">{icon("upset")}</span>Upset, or an upset alert during play: see the amber color above.</li>
-<li><span class="sym" aria-hidden="true">{icon("ripple")}</span>Ripple game: see <a href="#ripple">Ripple games</a>.</li>
+<li><span class="sym" aria-hidden="true">{icon("ripple")}</span>Ripple team: the waves after a team's name mean its result changes the NPI of every team on its conference schedule. See <a href="#ripple">Ripple games</a>.</li>
 <li><span class="sym" aria-hidden="true">{icon("lev")}</span>Game Leverage of 15 or more.</li>
 <li><span class="sym" aria-hidden="true">{icon("height")}</span>Height gap: the named team is taller by the inches shown. A team's height is the average height of its players, weighted by minutes played. The taller team gets the tag when the gap is 1.75 inches or more.</li>
 <li><span class="sym" aria-hidden="true">{icon("watch")}</span>Watch opens the video stream. It appears when the schedule page lists one.</li>
@@ -1430,6 +1431,8 @@ function fieldTag(g,side){const t=((BOOT.field||{}).tags||{})[g[side]];if(!t||(g
 function wlTag(g,side){const r=g[side+'_wl'];if(!r||(g.division&&g[side]!==g.d3))return '';
   const rec=r[0]+'-'+r[1];
   return r[1]===0&&r[0]>0?'<span class="wl up" title="Undefeated">'+rec+'</span>':r[0]===0&&r[1]>0?'<span class="wl down" title="Winless">'+rec+'</span>':'';}
+// The waves after a team's name: its result changes the NPI of every team on its conference schedule (ripple in fetch_data.py).
+function rippleTag(g,side){return (g.ripple||[]).includes(g[side])?'<span class="rp" role="img" aria-label="Ripple team" title="Ripple team">'+icon('ripple')+'</span>':'';}
 // tools/make_logos.py writes the files. Its slug() must match this one.
 function logoSlug(n){return String(n||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 function logo(n){const f=logoSlug(n);return LOGOS.has(f)?'<img class="lg" src="logos/'+f+'.webp" alt="" width="20" height="20" loading="lazy" decoding="async">':'<span class="lg none" aria-hidden="true">'+esc(String(n||'?')[0])+'</span>';}
@@ -1456,11 +1459,10 @@ function isUpset(g,st){
 const CLOSE_WP=0.3,CLOSE_FROM=0.5;
 function isClose(g,st){return (st.live||snapLive(st))&&!st.final&&(st.progress||0)>=CLOSE_FROM&&Math.min(st.wp,1-st.wp)>=CLOSE_WP;}
 function tags(g,st){
-  // Each tag: [class, symbol, words]. A tag states a fact the card's numbers do not show (2026-12-19). The win
+  // Each tag: [class, symbol, words]. A tag states a fact the card's numbers do not show (2026-12-19). A ripple team has the waves after its own name (rippleTag). The win
   // percentage already shows a close game and a decided one, so neither has a tag. The Close chip finds close games.
   const out=g.label?[['quiet','',g.label.toLowerCase()]]:[];
   if(isUpset(g,st))out.push(['upset','upset',st.final?'upset':'upset alert']);
-  if((g.ripple||[]).length)out.push(['ripple','ripple','ripple']);
   const hg=heightGap(g);if(hg)out.push(['height','height',hg.team+' +'+hg.inches.toFixed(1)+' in']);
   return out.map(t=>'<span class="tag '+t[0]+'">'+(t[1]?icon(t[1]):'')+esc(t[2])+'</span>').join('');
 }
@@ -1479,7 +1481,7 @@ function leverage(g){return Math.abs(g.home_lev)+Math.abs(g.away_lev);}
 function line(g,side,i){
   const st=g.st,other=st.score?st.score[1-i]:0,mine=st.score?st.score[i]:0,won=st.final&&st.score&&mine>other,ahead=st.score&&mine>other;
   const at=side==='home'?(g.neutral?'vs':'at'):'';
-  return '<div class="ln"><span class="at">'+at+'</span>'+logo(g[side])+sideTag(g,side)+'<span class="nm"><span class="team'+(won?' win':'')+'">'+esc(g[side])+'</span>'+fieldTag(g,side)+wlTag(g,side)+'</span>'+
+  return '<div class="ln"><span class="at">'+at+'</span>'+logo(g[side])+sideTag(g,side)+'<span class="nm"><span class="team'+(won?' win':'')+'">'+esc(g[side])+'</span>'+rippleTag(g,side)+fieldTag(g,side)+wlTag(g,side)+'</span>'+
     (st.score?'<span class="pts'+(won?' win':ahead?' ahead':'')+'">'+mine+'</span>':'')+'</div>';
 }
 function card(g){

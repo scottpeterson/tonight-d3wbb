@@ -106,8 +106,9 @@ def test_season_results_list_each_division_iii_final_as_winner_then_loser(tmp_pa
     assert b.season_results() == [["Hope", "Calvin"], ["Hope", "Alma"]]
 
 
-def test_ripple_games_get_a_tag_and_a_definition():
-    assert "if((g.ripple||[]).length)out.push(['ripple'" in b.LIVE_JS
+def test_ripple_teams_get_the_waves_and_a_definition():
+    # The waves follow the ripple team's name on its team line, not the card's meta line (2026-12-19).
+    assert "+rippleTag(g,side)+fieldTag(g,side)" in b.LIVE_JS
     assert '<dt id="ripple">Ripple games</dt>' in b.HOW
     assert "between 10% and 90%" in b.HOW
 
