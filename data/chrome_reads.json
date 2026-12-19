@@ -4079,7 +4079,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=688403#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=688404": {
-   "at": "2026-12-19T23:11:12+00:00",
+   "at": "2026-12-19T23:13:14+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4087,8 +4087,8 @@
      "V": []
     },
     "score": {
-     "H": 37,
-     "V": 39
+     "H": 39,
+     "V": 43
     },
     "sides": {
      "H": {
@@ -4100,13 +4100,13 @@
       "name": "OZA"
      }
     },
-    "status": "06:46 Q3"
+    "status": "06:02 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=688404#google_vignette"
   },
   "stats.statbroadcast.com/broadcast?id=691440": {
-   "at": "2026-12-19T23:10:56+00:00",
+   "at": "2026-12-19T23:12:56+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4114,7 +4114,7 @@
      "V": []
     },
     "score": {
-     "H": 25,
+     "H": 31,
      "V": 40
     },
     "sides": {
@@ -4127,7 +4127,7 @@
       "name": "EAST TEXAS BAPTIST"
      }
     },
-    "status": "01:22 Q3"
+    "status": "00:00 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691440#tonight-auto"
@@ -5254,8 +5254,8 @@
   "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-19T17:03:59+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
   "stats.statbroadcast.com/broadcast?id=688403": "2026-12-19T01:18:12+00:00",
-  "stats.statbroadcast.com/broadcast?id=688404": "2026-12-19T23:11:12+00:00",
-  "stats.statbroadcast.com/broadcast?id=691440": "2026-12-19T23:10:56+00:00",
+  "stats.statbroadcast.com/broadcast?id=688404": "2026-12-19T23:13:14+00:00",
+  "stats.statbroadcast.com/broadcast?id=691440": "2026-12-19T23:12:56+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
