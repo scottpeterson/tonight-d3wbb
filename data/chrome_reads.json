@@ -502,6 +502,31 @@
    "source": "presto",
    "url": "https://acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml#tonight-auto"
   },
+  "acroos.com/sports/wbkb/2026-27/boxscores/20261218_hmrb.xml": {
+   "at": "2026-12-19T00:03:12+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 0,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "name": "Austin College"
+     },
+     "V": {
+      "name": "Dallas"
+     }
+    },
+    "status": "10:00 Q1"
+   },
+   "source": "presto",
+   "url": "https://acroos.com/sports/wbkb/2026-27/boxscores/20261218_hmrb.xml#tonight-auto"
+  },
   "athletics.carlow.edu/sports/wbkb/2026-27/boxscores/20261216_e5a0.xml": {
    "at": "2026-12-17T01:44:02+00:00",
    "box": {
@@ -2690,7 +2715,7 @@
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml#tonight-auto"
   },
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml": {
-   "at": "2026-12-18T23:57:31+00:00",
+   "at": "2026-12-19T00:02:48+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2698,8 +2723,8 @@
      "V": []
     },
     "score": {
-     "H": 34,
-     "V": 24
+     "H": 37,
+     "V": 26
     },
     "sides": {
      "H": {
@@ -2709,7 +2734,7 @@
       "name": "Albright College"
      }
     },
-    "status": "07:27 Q3"
+    "status": "04:33 Q3"
    },
    "source": "presto",
    "url": "https://www.moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml#tonight-auto"
@@ -2742,7 +2767,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=678430#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=688403": {
-   "at": "2026-12-18T23:57:40+00:00",
+   "at": "2026-12-19T00:02:58+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2750,8 +2775,8 @@
      "V": []
     },
     "score": {
-     "H": 26,
-     "V": 20
+     "H": 31,
+     "V": 25
     },
     "sides": {
      "H": {
@@ -2763,7 +2788,7 @@
       "name": "HDX"
      }
     },
-    "status": "04:36 Q2"
+    "status": "01:36 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=688403#tonight-auto"
@@ -3817,15 +3842,16 @@
  },
  "seen": {
   "acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml": "2026-12-17T01:48:18+00:00",
+  "acroos.com/sports/wbkb/2026-27/boxscores/20261218_hmrb.xml": "2026-12-19T00:03:12+00:00",
   "athletics.carlow.edu/sports/wbkb/2026-27/boxscores/20261216_e5a0.xml": "2026-12-17T01:44:02+00:00",
   "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": "2026-12-16T20:36:22+00:00",
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:57:24+00:00",
   "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-17T00:41:16+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
-  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml": "2026-12-18T23:57:31+00:00",
+  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml": "2026-12-19T00:02:48+00:00",
   "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-18T20:14:45+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
-  "stats.statbroadcast.com/broadcast?id=688403": "2026-12-18T23:57:40+00:00",
+  "stats.statbroadcast.com/broadcast?id=688403": "2026-12-19T00:02:58+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261214_lt0j.xml": "2026-12-15T02:32:11+00:00",
