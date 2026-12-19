@@ -3771,6 +3771,33 @@
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695457#tonight-auto"
   },
+  "stats.statbroadcast.com/broadcast?id=695458": {
+   "at": "2026-12-19T17:07:05+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 5,
+     "V": 9
+    },
+    "sides": {
+     "H": {
+      "id": "PSt",
+      "name": "ALLEGHENY"
+     },
+     "V": {
+      "id": "ALL",
+      "name": "PLATTSBURGH STATE"
+     }
+    },
+    "status": "06:41 Q1"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=695458#tonight-auto"
+  },
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": {
    "at": "2026-12-18T22:36:24+00:00",
    "box": {
@@ -4352,9 +4379,9 @@
  },
  "follow": {
   "statbroadcast.com/events/statbroadcast.php?gid=roll": {
-   "at": "2026-12-18T20:14:45+00:00",
-   "date": "2026-12-18",
-   "to": "https://stats.statbroadcast.com/broadcast/?id=695456"
+   "at": "2026-12-19T17:03:59+00:00",
+   "date": "2026-12-19",
+   "to": "https://stats.statbroadcast.com/broadcast/?id=695458"
   }
  },
  "seen": {
@@ -4366,12 +4393,13 @@
   "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-17T00:41:16+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml": "2026-12-19T00:36:21+00:00",
-  "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-18T20:14:45+00:00",
+  "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-19T17:03:59+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
   "stats.statbroadcast.com/broadcast?id=688403": "2026-12-19T01:18:12+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
+  "stats.statbroadcast.com/broadcast?id=695458": "2026-12-19T17:07:05+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T22:36:24+00:00"
  }
 }
