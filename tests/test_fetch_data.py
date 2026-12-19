@@ -765,6 +765,9 @@ def test_sidearm_over_without_is_complete():
     assert not f.sidearm_over(dict(game, Period=3))
     assert not f.sidearm_over(dict(game, VisitingTeam={"Score": 114}))  # tied: overtime comes next
     assert not f.sidearm_over(dict(game, ClockSeconds=None))
+    # The game clock read 0:00 while the newest play was at 1:15 (St. Mary's (MD) vs Goucher, 2026-12-19).
+    assert not f.sidearm_over(dict(game, LastPlays=[{"Period": 4, "ClockSeconds": 75}]))
+    assert f.sidearm_over(dict(game, LastPlays=[{"Period": 4, "ClockSeconds": 0, "Narrative": "Goucher GAME"}]))
 
 
 def test_should_flip_trusts_team_code_over_swapped_names():

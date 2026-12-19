@@ -1534,7 +1534,12 @@ def sidearm_over(g):
     0:00 in the last period of regulation or later, with no tie, also counts.
     """
     regulation = 2 if num((g.get("Rules") or {}).get("PeriodMinutes")) >= 20 else 4
+    # The game clock can read 0:00 while play goes on. St. Mary's (MD) vs Goucher read over at 64-38 with time left,
+    # and the site kept that final. The game ended 66-40 (2026-12-19). So the newest play must be at 0:00 too.
+    # LastPlays lists the newest play first.
+    newest = (g.get("LastPlays") or [{}])[0]
     return bool(g.get("IsComplete")) or (num(g.get("Period")) >= regulation and g.get("ClockSeconds") == 0
+                                         and newest.get("ClockSeconds") in (0, None)
                                          and num(g["HomeTeam"].get("Score")) != num(g["VisitingTeam"].get("Score")))
 
 
