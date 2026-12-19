@@ -2137,3 +2137,19 @@ def test_a_mail_filter_wrapped_link_resolves_past_its_own_hops(monkeypatch):
     # A wrapper that never leaves Mimecast resolves to nothing.
     monkeypatch.setattr(f, "_redirect", lambda u: "https://url.us.m.mimecastprotect.com/r/loop")
     assert f.short_target(wrapped) is None
+
+
+def test_the_reader_reloads_a_hot_presto_tab_sooner(tmp_path, monkeypatch):
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+    import chrome_receiver as c
+    day = datetime.now(f.EASTERN).date().isoformat()
+    (tmp_path / f"{day}.json").write_text(json.dumps({"date": day, "games": {
+        "hot": {"tier": "hot", "link": "https://a.com/sports/wbkb/2026-27/boxscores/hot.xml"},
+        "cold": {"tier": "cold", "link": "https://b.com/sports/wbkb/2026-27/boxscores/cold.xml"}}}))
+    monkeypatch.setattr(c, "LIVE", tmp_path)
+    monkeypatch.setattr(c, "OUT", tmp_path / "reads.json")
+    assert c.tab_tier("https://a.com/sports/wbkb/2026-27/boxscores/hot.xml") == "hot"
+    assert c.tab_tier("https://b.com/sports/wbkb/2026-27/boxscores/cold.xml") == "cold"
+    assert c.tab_tier("https://c.com/other.xml") == "warm"
+    assert c.RELOAD_MS["hot"] < c.RELOAD_MS["warm"] < c.RELOAD_MS["cold"]

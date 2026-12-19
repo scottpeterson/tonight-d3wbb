@@ -28,6 +28,12 @@ import fetch_data as f  # noqa: E402
 
 PORT = 8787
 OUT = Path(__file__).resolve().parent.parent / "logs" / "chrome_reads.json"
+# The live file of the runner clone, which tools/dispatch_finals.sh pulls every 2 minutes. build_site.py writes each
+# game's interest tier there.
+LIVE = Path.home() / "projects" / "tonight-d3wbb-runner" / "docs" / "live"
+# How often a Presto tab reloads, by the game's tier. More than about six Presto requests a minute from one address
+# get a bot challenge (tools/chrome_reader/content.js), so a hot game reloads every 90 seconds, not every 30.
+RELOAD_MS = {"hot": 90_000, "warm": 180_000, "cold": 360_000}
 KEEP = timedelta(days=4)  # FINALS_DAYS_BACK is 3, so older reads are never used
 NO_BOX = OUT.parent / "last_no_box.html"  # the last page with no box, to read when a parse fails
 MAX_BODY = 8 * 1024 * 1024
@@ -110,6 +116,24 @@ def store(key, entry, path=OUT, follow=None):
         os.replace(tmp, path)
 
 
+def tab_tier(url):
+    """The interest tier of the game whose box score page `url` is: hot, warm, or cold. warm when no live file names
+    it. A StatBroadcast events link counts for the game page the extension followed it to."""
+    key = f.page_key(url or "")
+    follows = (f.read_json(OUT, {}) or {}).get("follow", {})
+    today = datetime.now(f.EASTERN).date()
+    for day in (today, today - timedelta(days=1)):
+        live = f.read_json(LIVE / f"{day.isoformat()}.json", {}) or {}
+        for g in (live.get("games") or {}).values():
+            for link in (g.get("link"), g.get("boxscore")):
+                if not link:
+                    continue
+                to = (follows.get(f.page_key(link)) or {}).get("to")
+                if key in (f.page_key(link), f.page_key(to or "")):
+                    return g.get("tier") or "warm"
+    return "warm"
+
+
 class Handler(BaseHTTPRequestHandler):
     def answer(self, status, body):
         data = json.dumps(body).encode()
@@ -146,7 +170,8 @@ class Handler(BaseHTTPRequestHandler):
         box = entry["box"]
         print(f'{entry["at"]} {entry["source"]} {box["sides"]["V"].get("name")} {box["score"]["V"]}, '
               f'{box["sides"]["H"].get("name")} {box["score"]["H"]} ({box["status"]})', flush=True)
-        return self.answer(200, {"ok": True, "complete": box["complete"], "box": True})
+        return self.answer(200, {"ok": True, "complete": box["complete"], "box": True,
+                                 "reload_ms": RELOAD_MS[tab_tier(read.get("url"))]})
 
     def followed(self, read):
         """An events page tab found its game's page: record the link. The tab then goes to that page."""

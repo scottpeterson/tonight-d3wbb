@@ -1,6 +1,7 @@
 """The season top 10 lists build_site.py renders under the games."""
 import json
 import re
+import shutil
 
 import build_site as b
 
@@ -219,3 +220,23 @@ def test_short_section_sorts_players_and_next_game_by_their_keys():
     out = b.short_section([{**rows[0], "reports": [{"date": "2026-11-23", "note": "Postponed Elmhurst", "url": "https://x.test/s"}]}], {})
     assert '<a href="https://x.test/s" target="_blank" rel="noopener">Postponed Elmhurst</a>' in out
     assert b.short_section([], {}).count("No team meets either condition.") == 1
+
+
+def test_the_live_file_gives_chrome_read_games_an_interest_tier(tmp_path):
+    # Washington & Jefferson at Wittenberg (2026-12-19) gets its score from a Presto tab. Its card was 9 minutes
+    # old, so the page polls a small live file, and the tier sets how often.
+    top = {"id": "top", "home": "A", "away": "B", "home_rank": 3, "away_rank": 8, "home_lev": 9, "away_lev": 8,
+           "home_tourn": 0.9, "away_tourn": 0.9, "pregame_wp": 0.55, "pregame_margin": 1.5,
+           "link": "https://a.com/sports/wbkb/2026-27/boxscores/x.xml",
+           "snapshot": {"home": 50, "away": 49, "status": "02:00 Q4", "at": "2026-12-19T20:00:00+00:00"}}
+    low = dict(top, id="low", home_rank=400, away_rank=405, home_lev=0, away_lev=0, home_tourn=0.01, away_tourn=0.01,
+               snapshot={"home": 70, "away": 30, "status": "05:00 Q4", "at": "2026-12-19T20:00:00+00:00"})
+    sidearm = dict(top, id="feed", feed={"type": "sidearm", "url": "https://sidearmstats.com/a/wbball/game.json"})
+    done = dict(top, id="done", final=[60, 50])
+    b.write_live({"date": "2026-12-19", "games": [top, low, sidearm, done]}, tmp_path)
+    live = json.loads((tmp_path / "2026-12-19.json").read_text())
+    assert set(live["games"]) == {"top", "low"} and live["finals"] == ["done"]
+    if shutil.which("node"):
+        assert live["games"]["top"]["tier"] == "hot" and live["games"]["low"]["tier"] == "cold"
+    assert b.tier(b.HOT_INTEREST) == "hot" and b.tier(b.COLD_INTEREST - 0.1) == "cold" and b.tier(b.COLD_INTEREST) == "warm"
+    assert "const LIVE_POLL={" in b.LIVE_JS and "refreshLive()" in b.LIVE_JS

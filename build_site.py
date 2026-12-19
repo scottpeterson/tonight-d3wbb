@@ -15,6 +15,8 @@ import html
 import json
 from collections import Counter
 import re
+import shutil
+import subprocess
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -802,6 +804,13 @@ HOW = f"""<dl class="terms">
 </dd>
 </dl>"""
 
+# How hard the site works on a game whose score comes from a Chrome read (Presto, StatBroadcast). The browser cannot
+# read those pages itself, so each new score costs a Chrome reload, a push from the Mac, and a site rebuild. A game at
+# HOT_INTEREST or more gets the fastest cadence. A game under COLD_INTEREST gets the slowest (Scott, 2026-12-19: "more
+# aggressive the higher the interest score", and much less below a threshold).
+HOT_INTEREST, COLD_INTEREST = 40, 15
+# The page checks docs/live/<night>.json at these intervals, by the highest tier among the games it is waiting on.
+LIVE_POLL_MS = {"hot": 60_000, "warm": 120_000, "cold": 300_000}
 LIVE_JS = r"""
 (function(){
 const BOOT=JSON.parse(document.getElementById('boot').textContent);
@@ -1381,6 +1390,35 @@ function prevDay(d){const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()
 // The fetcher reads box score pages every 20 minutes on game nights. So an open page rereads its slate for finals,
 // box score lines, and the scores it cannot read itself.
 const SLATE_MS=10*60000;let slateAt=Date.now();
+// A Presto or StatBroadcast game gets its score from a read in Scott's Chrome, through the site build. The page checks
+// the small live file for it at the interval of the game's interest tier: every minute for a hot game, every 5 for a
+// cold one. LIVE_POLL and the two thresholds come from build_site.py.
+const LIVE_POLL=LIVE_POLL_JSON,HOT=HOT_INTEREST_N,COLD=COLD_INTEREST_N;let liveAt=Date.now();
+function liveTier(I){return I>=HOT?'hot':I<COLD?'cold':'warm';}
+function liveWait(now){
+  let best=null;
+  games.forEach(g=>{
+    if(g.feed||g.off||g.st.final||!(g.link||g.boxscore))return;
+    const t=tipMs(g);if(!t||now<t)return;
+    const ms=LIVE_POLL[liveTier(g.st.interest||0)];best=best==null?ms:Math.min(best,ms);
+  });
+  return best;
+}
+async function refreshLive(){
+  liveAt=Date.now();
+  let x;try{const r=await fetch('live/'+night+'.json',{cache:'no-store'});if(!r.ok)return;x=await r.json();}catch(e){return;}
+  if(x.date!==night)return;
+  // A final brings box score lines and newcomer lines that only the slate has.
+  if(games.some(g=>!g.st.final&&(x.finals||[]).includes(g.id))){refreshSlate();return;}
+  let changed=false;
+  games.forEach(g=>{
+    const y=(x.games||{})[g.id];if(!y||!y.snapshot||g.st.final)return;
+    const snap=newerSnap(g.snapshot,y.snapshot);if(snap===g.snapshot)return;
+    g.snapshot=snap;changed=true;
+    if(!g.st.live){snapState(g,g.st,snap);g.st.interest=interest(g,g.st);}
+  });
+  if(changed)render();
+}
 async function refreshSlate(){
   slateAt=Date.now();
   let fresh;try{const r=await fetch('slates/'+night+'.json',{cache:'no-store'});if(!r.ok)return;fresh=await r.json();}catch(e){return;}
@@ -1407,6 +1445,7 @@ async function tick(){
   if(document.hidden||!isToday())return;
   const now=Date.now();
   if(now-slateAt>=SLATE_MS)refreshSlate();
+  const lw=liveWait(now);if(lw!=null&&now-liveAt>=lw)refreshLive();
   while(tokens.length&&tokens[0]<now-60000)tokens.shift();
   // A game with no read yet comes first, then by interest. On 2026-12-12 at 2 PM, 60 games were on and the page reads
   // BUDGET_PER_MIN feeds a minute. Live games with high interest took the reads again and again, and 2 PM games
@@ -1967,7 +2006,66 @@ document.addEventListener('tzchange',render);
 go(defaultNight());
 tick();timer=setInterval(tick,5000);
 })();
-""".replace("SITE_KEY", SITE["slug"]).replace("ICONS_JSON", json.dumps(ICONS))
+""".replace("SITE_KEY", SITE["slug"]).replace("ICONS_JSON", json.dumps(ICONS)).replace(
+    "LIVE_POLL_JSON", json.dumps(LIVE_POLL_MS)).replace("HOT_INTEREST_N", str(HOT_INTEREST)).replace(
+    "COLD_INTEREST_N", str(COLD_INTEREST))
+
+
+# The functions of LIVE_JS that work out a game's interest from its slate entry, run in Node at build time.
+INTEREST_PARTS = ["SD", "QUALITY_GATE", "phi", "winProb", "teamQuality", "quality", "stakes", "dogSurprise",
+                  "finalInterest", "interest", "modeled", "progressOf", "clockToSec", "snapState"]
+
+
+def js_part(name):
+    """One top-level function or one-line const statement of LIVE_JS."""
+    m = re.search(r"^(?:async )?function " + name + r"\(", LIVE_JS, re.M) or \
+        re.search(r"^const (?:[A-Z_]+=[^,;]+,)*" + name + r"\b", LIVE_JS, re.M)
+    if not m:
+        raise KeyError(name)
+    if LIVE_JS[m.start():].startswith("const"):
+        return LIVE_JS[m.start():LIVE_JS.index("\n", m.start())]
+    depth, i = 0, LIVE_JS.index("{", m.start())
+    while True:
+        depth += {"{": 1, "}": -1}.get(LIVE_JS[i], 0)
+        i += 1
+        if depth == 0:
+            return LIVE_JS[m.start():i]
+
+
+def tier(score):
+    """hot, warm, or cold for an interest score."""
+    return "hot" if score >= HOT_INTEREST else "cold" if score < COLD_INTEREST else "warm"
+
+
+def interests(games):
+    """Each game's interest, as the page works it out from the slate: the pregame score before a read, the score of
+    the last read after. None for every game when Node is missing."""
+    if not games or not shutil.which("node"):
+        return [None] * len(games)
+    js = "\n".join(js_part(n) for n in INTEREST_PARTS) + """
+const games=JSON.parse(require('fs').readFileSync(0,'utf8'));
+console.log(JSON.stringify(games.map(g=>{const st={wp:g.pregame_wp,progress:0,final:false,score:null};
+  if(g.snapshot)snapState(g,st,g.snapshot);return Math.round(interest(g,st)*10)/10;})));"""
+    out = subprocess.run(["node", "-e", js], input=json.dumps(games), capture_output=True, text=True, timeout=60)
+    if out.returncode:
+        print(f"interest: node failed: {out.stderr.strip()[:300]}")
+        return [None] * len(games)
+    return json.loads(out.stdout)
+
+
+def write_live(slate, dest):
+    """docs/live/<date>.json: the Chrome-read scores of a slate's games that are not final, with each game's
+    interest tier. The page polls it, the Mac's reader sets each tab's reload interval from it, and the Mac pushes
+    reads every 2 minutes only while a hot game is on it. It is a few KB; the slate is 400 KB."""
+    games = [g for g in slate.get("games", []) if not g.get("final") and not g.get("off") and not g.get("feed")
+             and (g.get("link") or g.get("boxscore"))]
+    scores = interests(games)
+    out = {"date": slate["date"], "at": datetime.now(ZoneInfo("UTC")).isoformat(timespec="seconds"),
+           "games": {g["id"]: {"snapshot": g.get("snapshot"), "interest": i, "tier": "warm" if i is None else tier(i),
+                               "link": g.get("link"), "boxscore": g.get("boxscore")} for g, i in zip(games, scores)},
+           "finals": [g["id"] for g in slate.get("games", []) if g.get("final")]}
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / f'{slate["date"]}.json').write_text(json.dumps(out, separators=(",", ":")) + "\n")
 
 
 def copy_slates():
@@ -1977,6 +2075,10 @@ def copy_slates():
     for path in SLATES.glob("*.json"):
         slate = fill_classes(json.loads(path.read_text()), rosters)
         (dest / path.name).write_text(json.dumps(slate, separators=(",", ":")) + "\n")
+        # Today's slate and last night's: a game that tipped late last night can still be going after midnight.
+        today = datetime.now(ZoneInfo("America/New_York")).date()
+        if slate.get("date") in (today.isoformat(), (today - timedelta(days=1)).isoformat()):
+            write_live(slate, OUT.parent / "live")
 
 
 def main():

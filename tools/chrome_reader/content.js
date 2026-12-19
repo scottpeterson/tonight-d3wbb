@@ -22,6 +22,10 @@ const params = new URLSearchParams(location.hash.slice(1));
 const AUTO = params.has('tonight-auto');
 let timer = null;
 let reload = null;
+// The receiver answers each read with the reload interval for the game's interest tier: 90 seconds for a hot game,
+// 6 minutes for a cold one. The tab keeps RELOAD_MS until the first answer.
+let reloadMs = RELOAD_MS;
+const loadedAt = Date.now();
 let blocked = false;
 
 function read() {
@@ -38,6 +42,10 @@ function read() {
     } else if (answer.complete) {
       clearInterval(timer);
       clearTimeout(reload);
+    } else if (!STATBROADCAST && !blocked && answer.reload_ms && answer.reload_ms !== reloadMs) {
+      reloadMs = answer.reload_ms;
+      clearTimeout(reload);
+      reload = setTimeout(() => location.reload(), Math.max(0, loadedAt + reloadMs - Date.now()));
     }
   });
 }

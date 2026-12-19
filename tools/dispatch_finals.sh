@@ -17,7 +17,14 @@
 #   (tools/chrome_receiver.py).
 # - Before the Presto reads, tools/open_game_tabs.py opens a Chrome tab for each game in progress that has no
 #   fresh score and a Presto or StatBroadcast link.
+#
+# With --reads (launchd com.scottpeterson.tonight-d3wbb-reads, every 2 minutes), it only pushes the Chrome reads and
+# dispatches a finals run, and only while a game in the live file (docs/live, from build_site.py) is in the hot
+# interest tier. Warm and cold games wait for the 5-minute cycle. A run of the 5-minute cycle holds the lock, so the
+# two never use the runner clone at once (Scott, 2026-12-19: Wittenberg's card was 9 minutes old).
 set -u
+READS_ONLY=0
+[ "${1:-}" = --reads ] && READS_ONLY=1
 GH=/opt/homebrew/bin/gh
 UV=/Users/scottpeterson/.local/bin/uv
 REPO=scottpeterson/tonight-d3wbb
@@ -63,6 +70,7 @@ if [ -z "$mode" ] && [ $season = 1 ]; then
   if [ "$hour" -ge 23 ] || [ "$hour" -le 5 ] || games_pending; then mode=finals; fi
 fi
 [ -z "$mode" ] && exit 0
+[ $READS_ONLY = 1 ] && mode=finals
 
 # The workflow takes one run at a time. A queued run runs git checkout when it starts, so it already gets the
 # cache pushed below. Only then is a new dispatch redundant. A run in progress does not block the Presto reads or
@@ -117,9 +125,36 @@ push_cache() {
 LOCK="$(dirname "$0")/../logs/dispatch.lock"
 FULL_MARK="$(dirname "$0")/../logs/last_presto_full"
 if ! mkdir "$LOCK" 2>/dev/null; then
-  if [ -n "$(find "$LOCK" -maxdepth 0 -mmin +30)" ]; then rmdir "$LOCK"; mkdir "$LOCK"; else exit 0; fi
+  if [ $READS_ONLY = 0 ] && [ -n "$(find "$LOCK" -maxdepth 0 -mmin +30)" ]; then rmdir "$LOCK"; mkdir "$LOCK"; else exit 0; fi
 fi
 trap 'rmdir "$LOCK"' EXIT
+
+# Exit 0 when the runner clone's live file for today or yesterday (Eastern) has a game in the hot tier.
+hot_game() {
+  /usr/bin/python3 - "$RUNNER/docs/live" <<'PY'
+import datetime, json, sys
+from pathlib import Path
+from zoneinfo import ZoneInfo
+today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
+for day in (today, today - datetime.timedelta(days=1)):
+    try:
+        games = json.loads((Path(sys.argv[1]) / f"{day}.json").read_text())["games"]
+    except Exception:
+        continue
+    if any(g.get("tier") == "hot" for g in games.values()):
+        sys.exit(0)
+sys.exit(1)
+PY
+}
+
+if [ $READS_ONLY = 1 ]; then
+  [ -d "$RUNNER/.git" ] || exit 0
+  cd "$RUNNER" || exit 1
+  git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; exit 0; }
+  hot_game || exit 0
+  push_cache " (reads)" && dispatch
+  exit 0
+fi
 # The reader service imports fetch_data.py once, when it starts. It ran 3 days on old code and reversed the
 # Allegheny-Carthage score on 2026-12-18. Restart it when its code is newer than the running process.
 restart_stale_reader() {
