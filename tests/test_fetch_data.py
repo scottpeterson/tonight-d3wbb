@@ -2168,3 +2168,15 @@ def test_a_page_that_names_its_zone_sets_the_tipoff():
     assert f.tip_time(first, day) == ("2026-12-19T18:30:00Z", False)
     # A row from a cache written before the flag existed still gives a tip.
     assert f.tip_time({"time": (19, 0, "America/New_York")}, day) == ("2026-12-20T00:00:00Z", False)
+
+
+def test_a_live_stats_button_that_points_at_a_video_is_not_a_stats_link():
+    # FDU-Florham's Live Stats button went to the YouTube stream of its game with Roanoke (2026-12-19).
+    yt = "https://www.youtube.com/live/nq17O2ApS6c"
+    block = f'<a href="{yt}">Watch</a><a href="{yt}">Live Stats</a>'
+    assert f.links_in(block, "https://fdudevils.com/") == {"video": yt}
+    # A stat.center page for a whole tournament is no game's stats link. The game's own page is.
+    block = '<a href="https://stat.center/scorerstable-live.html?event=Music%20City%20Classic">Live Stats</a>'
+    assert f.links_in(block, "https://roanokemaroons.com/") == {}
+    block = '<a href="https://stat.center/view.html?e=owuvk24">Live Stats</a>'
+    assert f.links_in(block, "https://roanokemaroons.com/") == {"live_stats": "https://stat.center/view.html?e=owuvk24"}

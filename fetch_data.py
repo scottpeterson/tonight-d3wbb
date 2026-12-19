@@ -561,12 +561,28 @@ def _redirect(url):
         raise
 
 
+# A "Live Stats" button can point at the game's video. FDU-Florham's did: its Live Stats and Watch buttons both went
+# to a YouTube stream for its game with Roanoke, whose own page had the stat.center link (2026-12-19).
+VIDEO_HOST = re.compile(r"^https?://([^/]*\.)?(youtube\.com|youtu\.be|vimeo\.com|boxcast\.tv|hudl\.com|twitch\.tv|"
+                        r"facebook\.com|flosports\.tv|nfhsnetwork\.com|stretchlive\.com)/", re.I)
+
+
+STAT_CENTER_LIST = re.compile(r"^https?://(www\.)?stat\.center/(?!view\.html\?e=)", re.I)
+
+
 def links_in(block, base):
     links = {}
     for href, label in re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', block, re.S):
         key = link_key(text(label).lower(), LINK_KEYS)
+        url = womens(unshorten(absolute(href, base))) if key else None
+        if key == "live_stats" and VIDEO_HOST.match(url or ""):
+            key = "video"
+        # A stat.center tournament page lists every game of the event. Only a game's own page (view.html?e=...) is
+        # its stats link (Roanoke's link for the Music City Classic, 2026-12-19).
+        elif key == "live_stats" and STAT_CENTER_LIST.match(url or ""):
+            continue
         if key and key not in links:
-            links[key] = womens(unshorten(absolute(href, base)))
+            links[key] = url
     return links
 
 

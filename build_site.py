@@ -968,6 +968,8 @@ function canBeFinal(g){const t=tipMs(g);return t?Date.now()>=t+FINAL_EARLIEST_MS
 function statsLabel(g,st){
   if(st.seen||st.final||st.ended||st.snap||g.off)return null;
   if(/statbroadcast\.com/i.test(g.link||''))return 'stats on StatBroadcast';
+  // The site has no reader for stat.center. The team names link to the game's page there (Roanoke vs FDU-Florham, 2026-12-19).
+  if(/stat\.center\/view\.html/i.test(g.link||''))return 'stats on stat.center';
   // A Presto box score page has no CORS, so the browser cannot read it. The same is true of a Presto short link
   // that the Mac did not resolve yet. The score arrives as a snapshot from the Mac's run, which clears this label.
   // A Presto game with a prestolivestats.com feed has g.feed and is read live, so it never gets here.
