@@ -3230,7 +3230,7 @@
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml#tonight-auto"
   },
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml": {
-   "at": "2026-12-19T19:01:51+00:00",
+   "at": "2026-12-19T19:07:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3238,8 +3238,8 @@
      "V": []
     },
     "score": {
-     "H": 25,
-     "V": 36
+     "H": 27,
+     "V": 37
     },
     "sides": {
      "H": {
@@ -3249,7 +3249,7 @@
       "name": "Heidelberg"
      }
     },
-    "status": "10:00 Q3"
+    "status": "08:29 Q3"
    },
    "source": "presto",
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml#tonight-auto"
@@ -4402,7 +4402,7 @@
    "url": "https://www.wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml#tonight-auto"
   },
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": {
-   "at": "2026-12-19T19:01:37+00:00",
+   "at": "2026-12-19T19:07:51+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4410,7 +4410,7 @@
      "V": []
     },
     "score": {
-     "H": 0,
+     "H": 4,
      "V": 0
     },
     "sides": {
@@ -4421,7 +4421,7 @@
       "name": "(RV) Wash. & Jeff."
      }
     },
-    "status": "22:00 Q1"
+    "status": "08:49 Q1"
    },
    "source": "presto",
    "url": "https://www.wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml#tonight-auto"
@@ -4442,7 +4442,7 @@
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:57:24+00:00",
   "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-17T00:41:16+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
-  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml": "2026-12-19T19:01:51+00:00",
+  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml": "2026-12-19T19:07:10+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml": "2026-12-19T00:36:21+00:00",
   "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-19T17:03:59+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
@@ -4452,6 +4452,6 @@
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
   "stats.statbroadcast.com/broadcast?id=695458": "2026-12-19T18:31:09+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T22:36:24+00:00",
-  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T19:01:37+00:00"
+  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T19:07:51+00:00"
  }
 }
