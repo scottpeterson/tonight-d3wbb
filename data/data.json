@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-18T23:54:50+00:00",
- "errors": [],
+ "fetched_at": "2026-12-19T00:04:17+00:00",
+ "errors": [
+  "Ozarks at Concordia (TX) feed: HTTP Error 500: Internal Server Error"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
