@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-19T23:38:43+00:00",
- "errors": [],
+ "fetched_at": "2026-12-19T23:39:09+00:00",
+ "errors": [
+  "Piedmont at Lebanon Valley feed: IncompleteRead(16033 bytes read, 154500 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
