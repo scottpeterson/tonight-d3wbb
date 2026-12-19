@@ -3230,7 +3230,7 @@
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml#tonight-auto"
   },
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml": {
-   "at": "2026-12-19T19:21:55+00:00",
+   "at": "2026-12-19T19:27:04+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3238,8 +3238,8 @@
      "V": []
     },
     "score": {
-     "H": 41,
-     "V": 37
+     "H": 45,
+     "V": 42
     },
     "sides": {
      "H": {
@@ -3249,7 +3249,7 @@
       "name": "Heidelberg"
      }
     },
-    "status": "03:53 Q3"
+    "status": "01:48 Q3"
    },
    "source": "presto",
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml#tonight-auto"
@@ -3824,7 +3824,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695458#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695459": {
-   "at": "2026-12-19T19:21:40+00:00",
+   "at": "2026-12-19T19:27:40+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3833,7 +3833,7 @@
     },
     "score": {
      "H": 21,
-     "V": 36
+     "V": 41
     },
     "sides": {
      "H": {
@@ -3845,7 +3845,7 @@
       "name": "MARIETTA"
      }
     },
-    "status": "06:37 Q2"
+    "status": "04:57 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695459"
@@ -4429,7 +4429,7 @@
    "url": "https://www.wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml#tonight-auto"
   },
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": {
-   "at": "2026-12-19T19:21:27+00:00",
+   "at": "2026-12-19T19:27:47+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4437,8 +4437,8 @@
      "V": []
     },
     "score": {
-     "H": 17,
-     "V": 6
+     "H": 20,
+     "V": 10
     },
     "sides": {
      "H": {
@@ -4448,7 +4448,7 @@
       "name": "(RV) Wash. & Jeff."
      }
     },
-    "status": "00:51 Q1"
+    "status": "07:30 Q2"
    },
    "source": "presto",
    "url": "https://www.wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml#tonight-auto"
@@ -4469,7 +4469,7 @@
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:57:24+00:00",
   "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-17T00:41:16+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
-  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml": "2026-12-19T19:21:55+00:00",
+  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml": "2026-12-19T19:27:04+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml": "2026-12-19T00:36:21+00:00",
   "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-19T17:03:59+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
@@ -4478,8 +4478,8 @@
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
   "stats.statbroadcast.com/broadcast?id=695458": "2026-12-19T18:31:09+00:00",
-  "stats.statbroadcast.com/broadcast?id=695459": "2026-12-19T19:21:40+00:00",
+  "stats.statbroadcast.com/broadcast?id=695459": "2026-12-19T19:27:40+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T22:36:24+00:00",
-  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T19:21:27+00:00"
+  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T19:27:47+00:00"
  }
 }
