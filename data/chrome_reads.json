@@ -4792,7 +4792,7 @@
    "url": "https://www.wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml#tonight-auto"
   },
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": {
-   "at": "2026-12-19T20:37:00+00:00",
+   "at": "2026-12-19T20:41:09+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4801,7 +4801,7 @@
     },
     "score": {
      "H": 53,
-     "V": 49
+     "V": 50
     },
     "sides": {
      "H": {
@@ -4811,7 +4811,7 @@
       "name": "(RV) Wash. & Jeff."
      }
     },
-    "status": "00:11 Q4"
+    "status": "00:02 Q4"
    },
    "source": "presto",
    "url": "https://www.wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml#tonight-auto"
@@ -4843,6 +4843,6 @@
   "stats.statbroadcast.com/broadcast?id=695458": "2026-12-19T18:31:09+00:00",
   "stats.statbroadcast.com/broadcast?id=695459": "2026-12-19T20:31:40+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T22:36:24+00:00",
-  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T20:37:00+00:00"
+  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T20:41:09+00:00"
  }
 }
