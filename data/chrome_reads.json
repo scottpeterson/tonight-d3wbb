@@ -3230,7 +3230,7 @@
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml#tonight-auto"
   },
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml": {
-   "at": "2026-12-19T18:35:58+00:00",
+   "at": "2026-12-19T18:41:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3239,7 +3239,7 @@
     },
     "score": {
      "H": 22,
-     "V": 22
+     "V": 30
     },
     "sides": {
      "H": {
@@ -3249,7 +3249,7 @@
       "name": "Heidelberg"
      }
     },
-    "status": "05:35 Q2"
+    "status": "03:27 Q2"
    },
    "source": "presto",
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml#tonight-auto"
@@ -4417,7 +4417,7 @@
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:57:24+00:00",
   "blufftonbeavers.com/sports/wbkb/2026-27/boxscores/20261216_1k6v.xml": "2026-12-17T00:41:16+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261215_f0pe.xml": "2026-12-16T01:01:20+00:00",
-  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml": "2026-12-19T18:35:58+00:00",
+  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261219_zadg.xml": "2026-12-19T18:41:10+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml": "2026-12-19T00:36:21+00:00",
   "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-19T17:03:59+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
