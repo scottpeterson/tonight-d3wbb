@@ -249,7 +249,7 @@ Presto feeds:
 - GitHub started the 4 p.m. run 3 hours 44 minutes late on 2026-11-06 and never started the 20-minute runs. It started the 6 a.m. run at 9:17 a.m. on 2026-11-07.
 - So the Mac starts every run by dispatch. `tools/dispatch_finals.sh` runs through launchd every 20 minutes.
 - The script dispatches a full run once in each daily hour: 6 a.m., noon, and 4 p.m. Eastern standard time, plus 2 a.m. in season.
-- It dispatches a finals pass every 20 minutes on game nights. It also dispatches one when a game in the live slates tipped off 30 minutes to 4 hours ago without a final (Saturday afternoon tournaments).
+- It dispatches a finals pass every 20 minutes on game nights. It also dispatches one when a game in the live slates tipped off 0 to 4 hours ago without a final (Saturday afternoon tournaments).
 - Before each run, the script pulls the runner clone `~/projects/tonight-d3wbb-runner`, runs `fetch_data.py --presto` there, and pushes `data/presto_cache.json`.
 - The cron stays as a backup for when the Mac sleeps.
 - When two runs write at once, the later run's generated files win the rebase.

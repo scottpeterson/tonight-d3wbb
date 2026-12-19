@@ -6,8 +6,10 @@
 # - A full run (slates for today and tomorrow) once in each of the workflow's daily hours. The hours are 11, 17,
 #   and 21 UTC, plus 7 UTC from November to March. A marker file keeps it to one per hour.
 # - A finals pass every 5 minutes from 23:00 to 05:59 UTC, November to March. That is the game-night window.
-# - A finals pass at other times while a game in the live slates is 30 minutes to 4 hours past tipoff without a
-#   final. Saturday afternoon tournaments need it (2026-11-07).
+# - A finals pass at other times while a game in the live slates is 0 to 4 hours past tipoff without a final.
+#   Saturday afternoon tournaments need it (2026-11-07). The window started 30 minutes after tipoff until
+#   2026-12-19. Chrome reads a StatBroadcast game from tipoff, but Plattsburgh St. at Allegheny (noon ET) showed
+#   "Not started" for 30 minutes because no run pushed the reads.
 # - Before each run, the runner clone (~/projects/tonight-d3wbb-runner) reads the Presto pages that Presto's
 #   CloudFront refuses to GitHub's runners (`fetch_data.py --presto`). Then it pushes data/presto_cache.json.
 # - It also copies logs/chrome_reads.json into the runner clone as data/chrome_reads.json and pushes it with the
@@ -26,7 +28,7 @@ month=$((10#$(date -u +%m)))
 season=0
 case $month in 11|12|1|2|3) season=1 ;; esac
 
-# Exit 0 when a game in today's or yesterday's live slate (Eastern dates) tipped off 30 minutes to 4 hours ago.
+# Exit 0 when a game in today's or yesterday's live slate (Eastern dates) tipped off 0 to 4 hours ago.
 # The game must also lack a final and a postponement.
 games_pending() {
   /usr/bin/python3 - <<'PY'
@@ -44,7 +46,7 @@ for day in (today, today - datetime.timedelta(days=1)):
         if g.get("final") or g.get("off") or not g.get("tip"):
             continue
         age = now - datetime.datetime.fromisoformat(g["tip"].replace("Z", "+00:00"))
-        if datetime.timedelta(minutes=30) <= age <= datetime.timedelta(hours=4):
+        if datetime.timedelta(0) <= age <= datetime.timedelta(hours=4):
             sys.exit(0)
 sys.exit(1)
 PY
