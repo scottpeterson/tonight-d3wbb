@@ -3772,7 +3772,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695457#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695458": {
-   "at": "2026-12-19T17:36:05+00:00",
+   "at": "2026-12-19T17:41:05+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3780,8 +3780,8 @@
      "V": []
     },
     "score": {
-     "H": 32,
-     "V": 33
+     "H": 34,
+     "V": 38
     },
     "sides": {
      "H": {
@@ -3793,7 +3793,7 @@
       "name": "PLATTSBURGH STATE"
      }
     },
-    "status": "01:20 Q2"
+    "status": "10:00 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695458#tonight-auto"
@@ -4399,7 +4399,7 @@
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
-  "stats.statbroadcast.com/broadcast?id=695458": "2026-12-19T17:36:05+00:00",
+  "stats.statbroadcast.com/broadcast?id=695458": "2026-12-19T17:41:05+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T22:36:24+00:00"
  }
 }
