@@ -4187,7 +4187,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695458#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695459": {
-   "at": "2026-12-19T20:26:40+00:00",
+   "at": "2026-12-19T20:28:40+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4196,7 +4196,7 @@
     },
     "score": {
      "H": 64,
-     "V": 76
+     "V": 81
     },
     "sides": {
      "H": {
@@ -4208,7 +4208,7 @@
       "name": "MARIETTA"
      }
     },
-    "status": "02:35 Q4"
+    "status": "01:24 Q4"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695459"
@@ -4792,7 +4792,7 @@
    "url": "https://www.wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml#tonight-auto"
   },
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": {
-   "at": "2026-12-19T20:26:33+00:00",
+   "at": "2026-12-19T20:28:34+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4841,8 +4841,8 @@
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
   "stats.statbroadcast.com/broadcast?id=695458": "2026-12-19T18:31:09+00:00",
-  "stats.statbroadcast.com/broadcast?id=695459": "2026-12-19T20:26:40+00:00",
+  "stats.statbroadcast.com/broadcast?id=695459": "2026-12-19T20:28:40+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T22:36:24+00:00",
-  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T20:26:33+00:00"
+  "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T20:28:34+00:00"
  }
 }
