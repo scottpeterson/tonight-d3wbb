@@ -1,6 +1,12 @@
 {
- "fetched_at": "2026-12-19T19:33:48+00:00",
+ "fetched_at": "2026-12-19T19:43:13+00:00",
  "errors": [
+  "Illinois Tech at Belhaven feed: IncompleteRead(16033 bytes read, 150974 more expected)",
+  "St. Mary's (IN) at Earlham feed: Remote end closed connection without response",
+  "UW-Platteville at Edgewood feed: Remote end closed connection without response",
+  "UW-Stout at Gustavus Adolphus feed: IncompleteRead(16033 bytes read, 148360 more expected)",
+  "Ohio Wesleyan at Hanover feed: Remote end closed connection without response",
+  "Lancaster Bible at Houghton feed: IncompleteRead(16033 bytes read, 143867 more expected)",
   "Westminster (PA) at Juniata feed: not well-formed (invalid token): line 1, column 0"
  ],
  "stale": {},
