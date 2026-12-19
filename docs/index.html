@@ -93,6 +93,16 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .star{grid-area:star;align-self:start;margin:-4px -4px -4px 0;border:0;background:transparent;color:var(--muted);width:32px;height:32px;padding:0;font-size:var(--fs-body);line-height:1}.star[aria-pressed="true"]{color:var(--warn)}
 .meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:0 var(--s3);font-size:var(--fs-caption);letter-spacing:.027em;color:var(--muted);padding-bottom:var(--s1)}.meta:empty{display:none}.meta .root{flex-basis:100%;color:var(--ink)}
 .ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;margin-right:.3em;flex:none}.ic-live{color:var(--live)}.ic-close{color:var(--i-close)}.ic-ripple{color:var(--i-ripple)}.ic-height{color:var(--i-height)}.toolbar .flt{display:inline-flex;align-items:center;justify-content:center;gap:.35em}.toolbar .flt .ic{margin:0;width:1.1em;height:1.1em}.toolbar .ic *{vector-effect:non-scaling-stroke}.tag{white-space:nowrap}.tag.upset{color:var(--warn);font-weight:600}.tag.close{color:var(--ink)}.tag.ripple{color:var(--ink)}.tag.height{color:var(--ink)}.tag.quiet{color:var(--faint)}.watch{color:var(--link);font-weight:600;text-decoration:none}.watch:hover{text-decoration:underline}
+.wpbtn{border:0;background:transparent;padding:0;font:inherit;color:var(--link);font-weight:600;cursor:pointer;white-space:nowrap}.wpbtn:hover{text-decoration:underline}
+dialog.wp{border:0;padding:0;background:var(--surface);color:var(--ink);border-radius:14px;box-shadow:var(--lift);width:min(760px,calc(100vw - 2*var(--s4)));max-width:none;max-height:calc(100dvh - 2*var(--s4))}
+dialog.wp::backdrop{background:rgba(10,12,16,.55)}
+.wp .wphead{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s3) 0 var(--s4)}
+.wp h2{margin:0;flex:1;font-size:var(--fs-h3);line-height:1.2;font-weight:600}.wp h2:focus{outline:none}
+.wp .wpb{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.wp .wpb:hover{color:var(--ink);background:var(--surface2)}.wp .wpb .ic{margin:0;width:20px;height:20px;vertical-align:0}
+.wp .wpb.wpx{border-color:transparent}
+.wp canvas{display:block;width:100%;margin-top:var(--s2)}
+.wp .wpnow{margin:0;padding:var(--s2) var(--s4) var(--s4);font-size:var(--fs-sm);color:var(--muted)}.wp .wpnow b{color:var(--ink);font-weight:600}
 #how{scroll-margin-top:64px}dl.terms{max-width:900px}
 #short td .reason{color:var(--muted)}
 .nc td.lead{font-weight:400}.nc td:last-child{white-space:normal;min-width:150px}.nc td.lead:first-child{font-weight:600}.nc td.lead .reason{display:block;font-size:var(--fs-caption);letter-spacing:.027em;color:var(--muted);font-weight:400}
@@ -144,7 +154,7 @@ dl.terms{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:var(--s2
 <li>A <b>green</b> score or record badge (<span class="wl up">6-0</span>) means good news for that team.</li>
 <li>A <b>soft red</b> record badge (<span class="wl down">0-5</span>) means a winless team.</li>
 <li>A <b>bright red</b> dot (<svg class="ic ic-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></svg>) means the game is in progress.</li>
-<li>An <b>amber</b> upset tag means the team won after the model gave it 42% or less before tipoff. During play, the tag appears when the team's win probability is more than 20 points above its pregame chance. A game the model has no line for (one the schedule pages added) gets no upset tag.</li>
+<li>An <b>amber</b> upset tag means the team won after the model gave it 42% or less before tipoff. During play, the team gets the tag when its win probability is more than 20 points above its pregame chance. A game the model has no line for (one the schedule pages added) gets no upset tag.</li>
 <li>A <b>blue</b> rank badge, such as <span class="rk top">#5</span>, means a top-25 team. A blue button is the selected one.</li>
 <li>A <b>blue</b> outlined badge, such as <span class="dv">AQ</span> or <span class="dv">AL-05</span>, means the team is in the projected field. An <b>amber</b> dashed badge, <span class="dv bub">Bubble</span>, goes to a team outside the field with an ALWYNI of 5% or more.</li>
 <li><b>Gray</b> text, such as the tag for no tournament stakes, means neither good nor bad news.</li>
@@ -189,7 +199,7 @@ dl.terms{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:var(--s2
 <p>This browser remembers the setting of the <svg class="ic ic-ripple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>Ripple button.</p>
 </dd>
 <dt>Interest</dt><dd>
-<p>The interest score runs from 0 to 100.</p>
+<p>The interest score is on a 0 to 100 scale.</p>
 <ul>
 <li><b>Team quality</b> uses each team's season efficiency rank. The better team counts more, and a rank near the top counts far more than one in the middle. The gap between 13th and 39th counts about four times the gap between 213th and 239th.</li>
 <li><b>Game Leverage</b> is defined below.</li>
@@ -242,7 +252,7 @@ dl.terms{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:var(--s2
 <li><span class="sym" aria-hidden="true"><svg class="ic ic-decided" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Decided: the trailing team has under a 2% chance.</li>
 <li><span class="sym" aria-hidden="true"><svg class="ic ic-quiet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 15h6l-6 6h6"/><path d="M11 9h5l-5 5h5"/><path d="M19 3h3.5L19 6.5h3.5"/></svg></span>Neither team has a tournament chance.</li>
 <li><span class="sym" aria-hidden="true"><svg class="ic ic-lev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>Game Leverage of 15 or more.</li>
-<li><span class="sym" aria-hidden="true"><svg class="ic ic-height" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></span>Height gap: the named team is taller by the inches shown. A team's height is the average height of its players, weighted by minutes played. The tag appears when the gap is 1.75 inches or more.</li>
+<li><span class="sym" aria-hidden="true"><svg class="ic ic-height" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></span>Height gap: the named team is taller by the inches shown. A team's height is the average height of its players, weighted by minutes played. The taller team gets the tag when the gap is 1.75 inches or more.</li>
 <li><span class="sym" aria-hidden="true"><svg class="ic ic-watch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg></span>Watch opens the video stream. It appears when the schedule page lists one.</li>
 <li><span class="sym" aria-hidden="true">★</span>The game is on My Watchlist.</li>
 </ul>
@@ -301,7 +311,7 @@ const KEY='tonight-d3wbb';
 const BUDGET_PER_MIN=40;           // feed reads per minute for the whole page
 const GAME_MS=2*3600000;           // tipoff to expected final
 // The card symbols from ICONS in build_site.py. icon() there writes the same markup.
-const ICONS={"live": "<circle cx=\"12\" cy=\"12\" r=\"6\" fill=\"currentColor\" stroke=\"none\"/>", "upset": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>", "close": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "decided": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "ripple": "<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>", "quiet": "<path d=\"M2 15h6l-6 6h6\"/><path d=\"M11 9h5l-5 5h5\"/><path d=\"M19 3h3.5L19 6.5h3.5\"/>", "lev": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>", "height": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>", "watch": "<rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\"/><polyline points=\"17 2 12 7 7 2\"/>"};
+const ICONS={"live": "<circle cx=\"12\" cy=\"12\" r=\"6\" fill=\"currentColor\" stroke=\"none\"/>", "upset": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>", "close": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "decided": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "ripple": "<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>", "quiet": "<path d=\"M2 15h6l-6 6h6\"/><path d=\"M11 9h5l-5 5h5\"/><path d=\"M19 3h3.5L19 6.5h3.5\"/>", "lev": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>", "height": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>", "watch": "<rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\"/><polyline points=\"17 2 12 7 7 2\"/>", "chart": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"m19 9-5 5-4-4-3 3\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
 function icon(n){return '<svg class="ic ic-'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+ICONS[n]+'</svg>';}
 // NCAA women's basketball halftime is 15 minutes (NCAA Women's Basketball Playing Rules History, 2015-16 entry, in
 // force through 2026-27). Feed plays have no wall-clock time. So halftime starts at the first read that shows it.
@@ -643,6 +653,8 @@ async function readFeed(g,full){
     const complete=!!G.IsComplete||(period>=regulation&&G.ClockSeconds===0&&num(G.HomeTeam.Score)!==num(G.VisitingTeam.Score));
     s={home:num(G.HomeTeam.Score),away:num(G.VisitingTeam.Score),sides:{H:{name:G.HomeTeam.Name,id:G.HomeTeam.Id},V:{name:G.VisitingTeam.Name,id:G.VisitingTeam.Id}},complete,period,regulation,clock,
        progress:complete?1:progressOf(period,clock,regulation),status:statusText(period,clock,regulation),lines:full?sidearmLines(j):null,totals:full?sidearmTotals(j):null};
+    // The full feed lists every play. A scoring play gives the score after it: [period, clock seconds, home, away].
+    if(full){s.plays=(j.Plays||[]).filter(p=>p&&p.Score).map(p=>[num(p.Period),num(p.ClockSeconds),num(p.Score.HomeTeam),num(p.Score.VisitingTeam)]);s.colors={H:G.HomeTeam.Color,V:G.VisitingTeam.Color};}
   }else{
     const x=new DOMParser().parseFromString(repair(await r.text()),'application/xml');
     const venue=x.querySelector('venue'),st=x.querySelector('status'),rules=x.querySelector('rules');
@@ -657,7 +669,8 @@ async function readFeed(g,full){
   }
   if(f.type!=='espn'&&!feedIsGame(g,s)){if(otherGame(g,s))g.st.other=true;return null;}
   // The stat crew's home side can differ from the schedule's, and so can its labels. Flip the sides when the evidence says so.
-  if(orientFit(g,s,true)>orientFit(g,s,false)){[s.home,s.away]=[s.away,s.home];if(s.lines)s.lines={H:s.lines.V||[],V:s.lines.H||[]};if(s.totals)s.totals={H:s.totals.V,V:s.totals.H};}
+  if(orientFit(g,s,true)>orientFit(g,s,false)){[s.home,s.away]=[s.away,s.home];if(s.lines)s.lines={H:s.lines.V||[],V:s.lines.H||[]};if(s.totals)s.totals={H:s.totals.V,V:s.totals.H};
+    if(s.plays)s.plays=s.plays.map(([p,c,h,a])=>[p,c,a,h]);if(s.colors)s.colors={H:s.colors.V,V:s.colors.H};}
   return s;
 }
 
@@ -985,6 +998,7 @@ function card(g){
   const w=tags(g,st);if(w)meta.push(w);
   const label=statsLabel(g,st);if(label)meta.push('<span class="tag quiet">'+esc(label)+'</span>');
   if(g.video&&!st.final)meta.push('<a class="watch" href="'+esc(g.video)+'" target="_blank" rel="noopener">'+icon('watch')+'Watch</a>');
+  if(wpChartable(g))meta.push('<button type="button" class="wpbtn">'+icon('chart')+'Win probability</button>');
   const root=st.final?null:rootFor(focusTeam,g,BOOT.results||[],BOOT.quality||{});
   if(root)meta.push('<span class="root">'+esc(root)+'</span>');
   return '<article class="gc '+(st.live||snapLive(st)?'live':st.final?'final':'pre')+'" data-id="'+esc(g.id)+'">'+
@@ -1269,8 +1283,167 @@ $('#mine').setAttribute('aria-pressed',onlyMine);
 $('#mine').addEventListener('click',()=>{onlyMine=!onlyMine;save('mine',onlyMine);$('#mine').setAttribute('aria-pressed',onlyMine);render();});
 $('#ripplef').setAttribute('aria-pressed',onlyRipple);
 $('#ripplef').addEventListener('click',()=>{onlyRipple=!onlyRipple;save('ripple',onlyRipple);$('#ripplef').setAttribute('aria-pressed',onlyRipple);render();});
+
+// ---------- win probability chart
+// A card with a Sidearm feed past tipoff opens a dialog with the game's win probability after every scoring play.
+// The full feed (?detail=full) lists every play, so the chart covers the whole game from one read. The chart is a
+// canvas so that Copy and Download give the same picture the reader sees.
+function wpChartable(g){const st=g.st;return !!(g.feed&&g.feed.type==='sidearm'&&modeled(g)&&!g.division&&(st.live||st.final||st.ended||st.seen));}
+// Seconds from tipoff at a period and clock. Overtime periods are 5 minutes.
+function wpElapsed(period,clock,regulation){const len=regulation===2?1200:600;return period<=regulation?(period-1)*len+(len-clock):regulation*len+(period-regulation-1)*300+(300-clock);}
+// The points of the chart: [seconds from tipoff, home team's chance]. The first is the chance at tipoff, the last the feed's current state.
+function wpPoints(g,s){
+  const pts=[[0,winProb(g,0,0)]];
+  (s.plays||[]).forEach(([p,c,h,a])=>pts.push([wpElapsed(p,c,s.regulation),winProb(g,h-a,progressOf(p,c,s.regulation))]));
+  const lead=s.home-s.away;
+  pts.push([wpElapsed(s.period,s.clock,s.regulation),s.complete?(lead>0?1:lead<0?0:0.5):winProb(g,lead,s.progress)]);
+  return pts;
+}
+// A team color that stands off the dialog's surface, or the fallback.
+function wpLum(hex){const m=/^#?([0-9a-f]{6})$/i.exec(String(hex||'').trim());if(!m)return null;const n=parseInt(m[1],16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);};return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255);}
+function wpColor(hex,surface,fallback){const a=wpLum(hex),b=wpLum(surface);if(a==null||b==null)return fallback;const r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);return r>=1.25?'#'+/([0-9a-f]{6})$/i.exec(hex)[1]:fallback;}
+const wpImgs={};
+function wpLogo(name){const f=logoSlug(name);if(!LOGOS.has(f))return null;if(!wpImgs[f]){const i=new Image();i.src='logos/'+f+'.webp';wpImgs[f]=i;i.onload=()=>{if(wp.g)wpDraw();};}return wpImgs[f].complete&&wpImgs[f].naturalWidth?wpImgs[f]:null;}
+// A logo drawn on a white square shows as a pale box when faded behind the chart. Only a logo with a clear corner is drawn there.
+const wpClear={};
+function wpClearCorner(im){const k=im.src;if(k in wpClear)return wpClear[k];let ok=false;
+  try{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(im,0,0,8,8);ok=x.getImageData(0,0,1,1).data[3]<32;}catch(e){ok=false;}
+  return wpClear[k]=ok;}
+function wpDateText(day){const [y,m,d]=day.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});}
+// Draw the chart into canvas c at width W (CSS pixels). The top half is the away team's side, the bottom half the home team's.
+function wpPaint(c,W,g,s){
+  const css=getComputedStyle(document.documentElement),v=n=>css.getPropertyValue(n).trim(),font=v('--font-sans');
+  const narrow=W<520,H=narrow?Math.round(W*0.95):Math.round(W*0.6),dpr=Math.max(2,window.devicePixelRatio||1);
+  c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.style.height=H+'px';
+  const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const surface=v('--surface'),ink=v('--ink'),muted=v('--muted'),line=v('--line'),ctl=v('--ctl-line');
+  x.fillStyle=surface;x.fillRect(0,0,W,H);
+  const colA=wpColor(s.colors&&s.colors.V,surface,v('--neg')),colH=wpColor(s.colors&&s.colors.H,surface,v('--link'));
+  // Header: logo, score, score, logo. Then the status and the date.
+  const ls=narrow?28:34,scoreF=narrow?26:32,cy=narrow?30:36;
+  x.textBaseline='middle';x.font='600 '+scoreF+'px '+font;
+  const sa=String(s.away),sh=String(s.home),dash='–',gap=narrow?10:14;
+  const wa=x.measureText(sa).width,wh=x.measureText(sh).width;x.font='400 '+scoreF+'px '+font;const wd=x.measureText(dash).width;
+  const total=ls+gap+wa+gap+wd+gap+wh+gap+ls;let hx=(W-total)/2;
+  const logoAt=(name,px)=>{const im=wpLogo(name);if(im){const r=Math.min(ls/im.naturalWidth,ls/im.naturalHeight);x.drawImage(im,px+(ls-im.naturalWidth*r)/2,cy-im.naturalHeight*r/2,im.naturalWidth*r,im.naturalHeight*r);}};
+  const lead=s.home-s.away;
+  logoAt(g.away,hx);hx+=ls+gap;
+  x.font='600 '+scoreF+'px '+font;x.fillStyle=lead<0||!s.complete?ink:muted;x.textAlign='left';x.fillText(sa,hx,cy);hx+=wa+gap;
+  x.font='400 '+scoreF+'px '+font;x.fillStyle=muted;x.fillText(dash,hx,cy);hx+=wd+gap;
+  x.font='600 '+scoreF+'px '+font;x.fillStyle=lead>0||!s.complete?ink:muted;x.fillText(sh,hx,cy);hx+=wh+gap;
+  logoAt(g.home,hx);
+  x.textAlign='center';x.font='600 14px '+font;x.fillStyle=s.complete?muted:v('--live');
+  x.fillText(s.complete?'Final'+(s.period>s.regulation?' (OT)':''):s.status,W/2,cy+(narrow?28:32));
+  x.font='400 13px '+font;x.fillStyle=muted;x.fillText(wpDateText(g.date),W/2,cy+(narrow?47:52));
+  // Plot area
+  const L=narrow?40:48,R=narrow?12:20,T=cy+(narrow?70:80),B=narrow?28:32,pw=W-L-R,ph=H-T-B;
+  const pts=wpPoints(g,s),reg=s.regulation,len=reg===2?1200:600,ot=Math.max(0,s.period-reg),end=reg*len+ot*300;
+  const X=t=>L+pw*Math.min(1,t/end),Y=p=>T+ph*p;   // p is the home team's chance: 0 at the top, 1 at the bottom
+  // A faint logo in each team's half
+  [[g.away,T+ph*0.25],[g.home,T+ph*0.75]].forEach(([name,yy])=>{
+    const im=wpLogo(name),sz=Math.min(ph*0.3,narrow?64:96);
+    if(im&&wpClearCorner(im)){const r=Math.min(sz/im.naturalWidth,sz/im.naturalHeight);x.globalAlpha=.16;x.drawImage(im,L+pw*0.25-im.naturalWidth*r/2,yy-im.naturalHeight*r/2,im.naturalWidth*r,im.naturalHeight*r);x.globalAlpha=1;}
+  });
+  // Fill between the line and 50%: the away color above, the home color below.
+  // A smooth curve through the points. Plays at the same second keep the last one. The curve is a monotone cubic
+  // (Fritsch-Carlson), so it never swings past a real value between two points.
+  const P=[];pts.forEach(([t,p])=>{const q=[X(t),Y(p)];if(P.length&&Math.abs(P[P.length-1][0]-q[0])<0.01)P[P.length-1]=q;else P.push(q);});
+  const path=()=>{x.beginPath();x.moveTo(P[0][0],P[0][1]);wpCurve(P).forEach(c=>x.bezierCurveTo(...c));};
+  [[colA,T,T+ph/2],[colH,T+ph/2,T+ph]].forEach(([col,y0,y1])=>{
+    x.save();x.beginPath();x.rect(L,y0,pw,y1-y0);x.clip();
+    path();const last=pts[pts.length-1];x.lineTo(X(last[0]),Y(0.5));x.lineTo(X(0),Y(0.5));x.closePath();
+    const gr=x.createLinearGradient(0,y0===T?T:T+ph,0,T+ph/2);gr.addColorStop(0,col+'cc');gr.addColorStop(1,col+'14');x.fillStyle=gr;x.fill();x.restore();
+  });
+  // Grid: 100% at both edges and 50% in the middle, 75% faint, and the period ends dashed.
+  x.lineWidth=1;
+  [[0,ctl],[0.25,line],[0.5,ctl],[0.75,line],[1,ctl]].forEach(([p,col])=>{x.strokeStyle=col;x.beginPath();x.moveTo(L,Math.round(Y(p))+.5);x.lineTo(L+pw,Math.round(Y(p))+.5);x.stroke();});
+  x.font='400 12px '+font;x.fillStyle=muted;x.textAlign='right';x.textBaseline='middle';
+  [[0,'100%'],[0.25,'75%'],[0.5,'50%'],[0.75,'75%'],[1,'100%']].forEach(([p,t])=>x.fillText(t,L-6,Y(p)));
+  const marks=[[0,'Start']];
+  if(reg===2)marks.push([len,'Half']);else{marks.push([len,'End Q1'],[2*len,'Half'],[3*len,'End Q3']);}
+  marks.push([reg*len,ot?'End Reg':'End']);for(let k=1;k<=ot;k++)marks.push([reg*len+k*300,'End OT'+(k>1?k:'')]);
+  x.setLineDash([3,4]);x.strokeStyle=line;
+  marks.forEach(([t],i)=>{if(i===0||i===marks.length-1)return;x.beginPath();x.moveTo(Math.round(X(t))+.5,T);x.lineTo(Math.round(X(t))+.5,T+ph);x.stroke();});
+  x.setLineDash([]);x.textBaseline='top';x.fillStyle=muted;
+  marks.forEach(([t,label],i)=>{if(narrow&&ot&&i>0&&i<marks.length-1&&!/Half|Reg/.test(label))return;x.textAlign=i===0?'left':i===marks.length-1?'right':'center';x.fillText(label,X(t),T+ph+8);});
+  // The line, and a dot at the latest point in the leader's color.
+  path();x.strokeStyle=ink;x.lineWidth=2;x.lineJoin='round';x.stroke();
+  const last=pts[pts.length-1];x.beginPath();x.arc(X(last[0]),Y(last[1]),5,0,2*Math.PI);x.fillStyle=last[1]>=0.5?colH:colA;x.fill();x.lineWidth=2;x.strokeStyle=surface;x.stroke();
+  // Each team's name in its half, drawn last with a ring of the surface color so the line never hides it.
+  x.font='600 13px '+font;x.textAlign='left';x.lineWidth=4;x.lineJoin='round';x.strokeStyle=surface;x.fillStyle=ink;
+  [[g.away,T+6,'top'],[g.home,T+ph-6,'bottom']].forEach(([name,yy,base])=>{x.textBaseline=base;x.strokeText(name,L+8,yy);x.fillText(name,L+8,yy);});
+  return pts;
+}
+// Bezier control points for a monotone cubic through P ([x, y] pairs with x increasing): one [c1x, c1y, c2x, c2y, x, y] per segment.
+function wpCurve(P){
+  const n=P.length;if(n<2)return [];
+  const d=[],m=new Array(n);
+  for(let i=0;i<n-1;i++)d.push((P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]));
+  m[0]=d[0];m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+  for(let i=0;i<n-1;i++){
+    if(d[i]===0){m[i]=0;m[i+1]=0;continue;}
+    const a=m[i]/d[i],b=m[i+1]/d[i],h=a*a+b*b;
+    if(h>9){const t=3/Math.sqrt(h);m[i]=t*a*d[i];m[i+1]=t*b*d[i];}
+  }
+  const out=[];
+  for(let i=0;i<n-1;i++){const h=(P[i+1][0]-P[i][0])/3;out.push([P[i][0]+h,P[i][1]+m[i]*h,P[i+1][0]-h,P[i+1][1]-m[i+1]*h,P[i+1][0],P[i+1][1]]);}
+  return out;
+}
+const wp={g:null,s:null,timer:null};
+function wpDialog(){
+  let d=document.getElementById('wpdlg');if(d)return d;
+  d=document.createElement('dialog');d.id='wpdlg';d.className='wp';d.setAttribute('aria-labelledby','wpt');
+  d.innerHTML='<div class="wphead"><h2 id="wpt" tabindex="-1" autofocus>Win probability</h2>'+
+    '<button type="button" class="wpb wpcopy" aria-label="Copy the chart as an image" title="Copy">'+icon('copy')+'</button>'+
+    '<button type="button" class="wpb wpdl" aria-label="Download the chart" title="Download">'+icon('download')+'</button>'+
+    '<button type="button" class="wpb wpx" aria-label="Close" title="Close">'+icon('x')+'</button></div>'+
+    '<canvas role="img" aria-describedby="wpnow"></canvas><p class="wpnow" id="wpnow" aria-live="polite"></p>';
+  document.body.appendChild(d);
+  d.querySelector('.wpx').addEventListener('click',()=>d.close());
+  d.addEventListener('close',()=>{clearInterval(wp.timer);wp.timer=null;wp.g=null;wp.s=null;});
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.querySelector('.wpcopy').addEventListener('click',wpCopy);
+  d.querySelector('.wpdl').addEventListener('click',wpDownload);
+  addEventListener('resize',()=>{if(wp.g)wpDraw();});
+  new MutationObserver(()=>{if(wp.g)wpDraw();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  return d;
+}
+function wpDraw(){
+  const d=wpDialog(),c=d.querySelector('canvas'),now=d.querySelector('#wpnow'),g=wp.g,s=wp.s;
+  if(!s){c.hidden=true;return;}
+  c.hidden=false;const pts=wpPaint(c,c.parentNode.clientWidth,g,s),p=pts[pts.length-1][1];
+  const lead=s.home-s.away;
+  if(s.complete){const w=lead>0?g.home:lead<0?g.away:null;now.textContent=w?w+' won '+Math.max(s.home,s.away)+'-'+Math.min(s.home,s.away)+'.':'';}
+  else{const home=p>=0.5,q=home?p:1-p;now.innerHTML='<b>'+esc(home?g.home:g.away)+' '+(q>=0.995?'>99':Math.round(q*100))+'%</b> to win at '+esc(s.status)+'.';}
+  c.setAttribute('aria-label','Win probability chart, '+g.away+' at '+g.home);
+  d.querySelector('#wpt').textContent=g.away+(g.neutral?' vs ':' at ')+g.home;
+}
+async function wpLoad(){
+  const g=wp.g;if(!g)return;
+  let s=null;try{s=await readFeed(g,true);}catch(e){s=null;}
+  if(wp.g!==g)return;
+  if(s&&s.plays&&s.plays.length){wp.s=s;wpDraw();if(s.complete){clearInterval(wp.timer);wp.timer=null;}}
+  else if(!wp.s){const d=wpDialog();d.querySelector('canvas').hidden=true;d.querySelector('#wpnow').textContent="This game's play-by-play is no longer in the stat crew's feed.";}
+}
+function wpOpen(g){
+  const d=wpDialog();wp.g=g;wp.s=null;d.querySelector('canvas').hidden=true;d.querySelector('#wpnow').textContent='Loading the play-by-play.';
+  if(!d.open)d.showModal();
+  wpLoad();clearInterval(wp.timer);wp.timer=setInterval(wpLoad,60000);
+}
+function wpFile(){const g=wp.g;return logoSlug(g.away)+'-at-'+logoSlug(g.home)+'-'+g.date+'-win-probability.png';}
+// Copy and Download draw the chart at 1200 pixels wide, whatever the screen, so a shared picture is the same everywhere.
+function wpBlob(){return new Promise(res=>{const c=document.createElement('canvas');wpPaint(c,1200,wp.g,wp.s);c.toBlob(res,'image/png');});}
+function wpFlash(b,name){const old=b.innerHTML;b.innerHTML=icon(name);setTimeout(()=>{b.innerHTML=old;},1500);}
+async function wpCopy(e){
+  const b=e.currentTarget;if(!wp.s)return;
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':wpBlob()})]);wpFlash(b,'check');document.getElementById('wpnow').dataset.msg='';}
+  catch(err){wpDownload();}
+}
+async function wpDownload(){if(!wp.s)return;const blob=await wpBlob(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=wpFile();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
 // Cards come and go as scores change, so one listener on <main> handles every star.
 document.querySelector('main').addEventListener('click',e=>{
+  const w=e.target.closest('.wpbtn');if(w){const g=games.find(x=>x.id===w.closest('.gc').dataset.id);if(g)wpOpen(g);return;}
   const b=e.target.closest('.star');if(!b)return;
   const id=b.closest('.gc').dataset.id;
   if(stars.has(id))stars.delete(id);else stars.add(id);

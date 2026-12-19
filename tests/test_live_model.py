@@ -12,7 +12,7 @@ from build_site import LIVE_JS
 FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
-         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon"]
+         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpColor", "wpChartable"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "LINE_SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
           "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
 
@@ -672,3 +672,52 @@ def test_page_matches_garbled_and_unaccented_box_names_to_the_roster():
         assert run(f"(matchNewcomer({json.dumps(line)},{json.dumps(roster)})||{{}}).name") == roster_name
     assert run("[norm('Tahlia Peña'),lineLast({last:'PEÑA'}),lineLast({abbr:'T. Pena'}),lineLast({last:'DedÃ³s'})]") == [
         "tahliapena", "pena", "pena", "dedos"]
+
+
+def test_win_probability_chart_points_follow_the_scoring_plays():
+    # Brandeis at NYU, 2026-02-28, 80-58: the full Sidearm feed lists every play. The chart has one point at tipoff,
+    # one for each scoring play, and one for the feed's last state.
+    full = json.loads((Path(__file__).parent / "fixtures" / "sidearm_full_nyu.json").read_text())
+    plays = [[p["Period"], p["ClockSeconds"], p["Score"]["HomeTeam"], p["Score"]["VisitingTeam"]] for p in full["Plays"] if p.get("Score")]
+    s = {"plays": plays, "regulation": 4, "period": 4, "clock": 0, "home": 80, "away": 58, "complete": True, "progress": 1}
+    g = dict(GAME, pregame_margin=12.0)
+    pts = run(f"wpPoints({json.dumps(g)},{json.dumps(s)})")
+    assert len(pts) == len(plays) + 2
+    assert pts[0] == [0, pytest.approx(run(f"winProb({json.dumps(g)},0,0)"))]
+    assert pts[-1] == [2400, 1]
+    assert all(a[0] <= b[0] for a, b in zip(pts, pts[1:]))
+    assert all(0 <= p[1] <= 1 for p in pts)
+
+
+def test_elapsed_seconds_count_quarters_halves_and_overtime():
+    assert run("wpElapsed(1,600,4)") == 0
+    assert run("wpElapsed(3,300,4)") == 1500
+    assert run("wpElapsed(5,0,4)") == 2700
+    assert run("wpElapsed(2,1200,2)") == 1200
+
+
+def test_team_color_falls_back_when_it_matches_the_surface():
+    assert run("wpColor('#FFFFFF','#ffffff','#1f5fbf')") == "#1f5fbf"
+    assert run("wpColor('#8B0000','#ffffff','#1f5fbf')") == "#8B0000"
+    assert run("wpColor('','#ffffff','#1f5fbf')") == "#1f5fbf"
+
+
+def test_only_a_started_sidearm_game_with_a_line_offers_the_chart():
+    live = dict(GAME, st={"live": True})
+    assert run(f"wpChartable({json.dumps(live)})") is True
+    assert run(f"wpChartable({json.dumps(dict(GAME, st={'live': False}))})") is False
+    assert run(f"wpChartable({json.dumps(dict(live, feed={'type': 'presto'}))})") is False
+    assert run(f"wpChartable({json.dumps(dict(live, division=1))})") is False
+
+
+def test_chart_curve_is_smooth_and_never_swings_past_a_point():
+    P = [[0, 50], [10, 40], [20, 40], [30, 80], [40, 10]]
+    segs = run(f"wpCurve({json.dumps(P)})")
+    assert len(segs) == 4
+    for (x0, y0), (x1, y1), c in zip(P, P[1:], segs):
+        assert c[4:] == [x1, y1]
+        lo, hi = min(y0, y1), max(y0, y1)
+        assert lo - 1e-9 <= c[1] <= hi + 1e-9 and lo - 1e-9 <= c[3] <= hi + 1e-9
+    # Each inner point has one tangent: the curve leaves it along the line it arrived on, so no corner.
+    for a, b, p in zip(segs, segs[1:], P[1:]):
+        assert (p[1] - a[3]) * (b[0] - p[0]) == pytest.approx((b[1] - p[1]) * (p[0] - a[2]))
