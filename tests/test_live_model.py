@@ -10,11 +10,11 @@ import pytest
 from build_site import LIVE_JS
 
 FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
-         "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rank", "sideTag", "winCell",
+         "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "isUpset", "isClose", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpColor", "wpChartable"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
-          "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
+          "QUALITY_GATE", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
 
@@ -152,20 +152,23 @@ def test_line_rank_reads_the_players_team():
     assert run("lineRank({team:'Army',game:{home:'Army',away:'NYU',home_rank:null,away_rank:12}})===Infinity") is True
 
 
-def test_tags_mark_upsets_close_games_and_dead_games():
+def test_cards_tag_upsets_only_and_the_chips_find_close_games_and_upsets():
+    # Card tags state facts the card's numbers do not show (2026-12-19). The win percentage shows a close or a
+    # decided game, and the interest score ranks a game with no tournament stakes low, so none of them has a tag.
     g = json.dumps(dict(GAME, pregame_wp=0.9))
-    upset = run(f"tags({g},{{live:true,wp:0.45}})")
-    assert "upset alert" in upset and "close" in upset
-    # Decided needs the model (line and score) past 98%. It also needs the score and clock alone to give under a
-    # 20% comeback chance. So a one-point game after a quarter stays open however lopsided the line. A heavy
-    # favorite's 10-point halftime lead is decided.
-    assert "decided" not in run(f"tags({json.dumps(GAME)},{{live:true,wp:0.995,score:[21,20],progress:0.25}})")
-    assert "decided" in run(f"tags({json.dumps(GAME)},{{live:true,wp:0.995,score:[45,35],progress:0.5}})")
-    assert "decided" in run(f"tags({json.dumps(GAME)},{{live:true,wp:0.995,score:[70,50],progress:0.875}})")
-    assert "decided" not in run(f"tags({json.dumps(GAME)},{{live:true,wp:0.93,score:[40,30],progress:0.5}})")
-    assert "decided" not in run(f"tags({json.dumps(GAME)},{{live:true,wp:0.995}})")
-    assert "no tournament stakes" in run(f"tags({json.dumps(DEAD)},{{wp:0.5}})")
+    upset = run(f"tags({g},{{live:true,wp:0.45,progress:0.6}})")
+    assert "upset alert" in upset and "close" not in upset
+    assert "decided" not in run(f"tags({json.dumps(GAME)},{{live:true,wp:0.995,score:[45,35],progress:0.5}})")
+    assert "tournament stakes" not in run(f"tags({json.dumps(DEAD)},{{wp:0.5}})")
     assert "upset" not in run(f"tags({json.dumps(GAME)},{{final:true,wp:1}})")
+    assert run(f"isUpset({g},{{live:true,wp:0.45}})") is True
+    assert run(f"isUpset({g},{{final:true,wp:0}})") is True
+    assert run(f"isUpset({json.dumps(GAME)},{{live:true,wp:0.45}})") is False
+    # Close: live, second half or later, and the trailing team at 30% or better.
+    assert run(f"isClose({g},{{live:true,wp:0.6,progress:0.5}})") is True
+    assert run(f"isClose({g},{{live:true,wp:0.6,progress:0.3}})") is False
+    assert run(f"isClose({g},{{live:true,wp:0.75,progress:0.8}})") is False
+    assert run(f"isClose({g},{{final:true,wp:0.5,progress:1}})") is False
 
 
 D1 = dict(GAME, home="Old Dominion", away="Christopher Newport", d3="Christopher Newport", division=1, label="Exhibition",

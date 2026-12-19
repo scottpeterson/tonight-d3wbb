@@ -54,17 +54,14 @@ STAR_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
             'stroke-linejoin="round" vector-effect="non-scaling-stroke" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>')
 
 
-# Card symbols: Lucide icons (ISC license, lucide-static 0.468.0), except "quiet". Each one is inline SVG, so it
+# Card symbols: Lucide icons (ISC license, lucide-static 0.468.0). Each one is inline SVG, so it
 # renders at the size and height the CSS sets on every platform. Emoji fonts differ: Android's Noto Color Emoji drew
 # the TV half a pixel below the text (2026-12-10). "live" is a dot in the --live color.
 ICONS = {
     "live": '<circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/>',
     "upset": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>",
     "close": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>",
-    "decided": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>",
     "ripple": "<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>",
-    # Drawn for this page (Lucide has no "zzz"): three Z's that step up and right, like the sleep emoji.
-    "quiet": '<path d="M2 15h6l-6 6h6"/><path d="M11 9h5l-5 5h5"/><path d="M19 3h3.5L19 6.5h3.5"/>',
     "lev": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>",
     "height": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>",
     "watch": "<rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\"/><polyline points=\"17 2 12 7 7 2\"/>",
@@ -138,8 +135,8 @@ CSS = r"""
    --live: a game in progress
    --warn: a result nobody expected (upset, upset alert)
    --accent: a top-25 rank badge and the selected button
-   --muted and --faint: information with no judgment (no tournament stakes, decided, stats on Presto or StatBroadcast)
-   --i-close, --i-ripple, --i-height: the icon of a close game, a ripple game, and a height gap, so each stands out.
+   --muted and --faint: information with no judgment (a game label, stats on Presto or StatBroadcast)
+   --i-close, --i-ripple, --i-height: the icon of the Close chip, a ripple game, and a height gap, so each stands out.
    They tint the icon only; the tag's word carries the meaning.
    A new tag or badge takes one of these meanings and a word, symbol, or shape beside the color. */
 :root{color-scheme:light;--edge:rgba(37,39,59,.1);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23616873' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--bg:#f4f3ef;--surface:#ffffff;--surface2:#ecebe5;--line:#d8d5cb;--ink:#1e2229;--muted:#616873;--faint:#616873;--ctl-line:#80868f;--link:#1f4e79;--pos:#2e8b57;--neg:#c0504d;--pos-ink:#1e6b41;--neg-ink:#a33a36;--live:#d6323c;--warn:#9a5b00;--i-close:#c2410c;--i-ripple:#0f766e;--i-height:#7c3aed;--accent:ACCENT_LIGHT;--on-accent:#fff;--chip:#e9e7df;--gray:#ebeae5;--logo-edge:drop-shadow(0 0 .5px rgba(0,0,0,.5));--lift:0 1px 2px rgba(30,34,41,.1),0 3px 8px rgba(30,34,41,.08);
@@ -209,8 +206,9 @@ footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--lin
 .side{grid-area:side;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);min-width:0;min-height:24px;font-size:var(--fs-caption);letter-spacing:.027em;color:var(--muted)}.side>span{white-space:nowrap}.side>.state,.side>.wc{white-space:normal;min-width:0}.side .wc{display:flex;flex-wrap:wrap;gap:0 .3em}.state{font-size:var(--fs-small);font-weight:600;color:var(--ink)}.gc.live .state{color:var(--live);font-weight:600}.gc.final .state{color:var(--muted)}
 .star{grid-area:star;align-self:start;margin:-4px -4px -4px 0;border:0;background:transparent;color:var(--muted);width:32px;height:32px;padding:0;font-size:var(--fs-body);line-height:1}.star[aria-pressed="true"]{color:var(--warn)}
 .meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:0 var(--s3);font-size:var(--fs-caption);letter-spacing:.027em;color:var(--muted);padding-bottom:var(--s1)}.meta:empty{display:none}.meta .root{flex-basis:100%;color:var(--ink)}
-.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;margin-right:.3em;flex:none}.ic-live{color:var(--live)}.ic-close{color:var(--i-close)}.ic-ripple{color:var(--i-ripple)}.ic-height{color:var(--i-height)}.toolbar .flt{display:inline-flex;align-items:center;justify-content:center;gap:.35em}.toolbar .flt .ic{margin:0;width:1.1em;height:1.1em}.toolbar .ic *{vector-effect:non-scaling-stroke}.tag{white-space:nowrap}.tag.upset{color:var(--warn);font-weight:600}.tag.close{color:var(--ink)}.tag.ripple{color:var(--ink)}.tag.height{color:var(--ink)}.tag.quiet{color:var(--faint)}.watch{color:var(--link);font-weight:600;text-decoration:none}.watch:hover{text-decoration:underline}
+.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;margin-right:.3em;flex:none}.ic-live{color:var(--live)}.ic-close{color:var(--i-close)}.ic-ripple{color:var(--i-ripple)}.ic-height{color:var(--i-height)}.toolbar .flt{display:inline-flex;align-items:center;justify-content:center;gap:.35em}.toolbar .flt .ic{margin:0;width:1.1em;height:1.1em}.toolbar .ic *{vector-effect:non-scaling-stroke}.tag{white-space:nowrap}.tag.upset{color:var(--warn);font-weight:600}.tag.ripple{color:var(--ink)}.tag.height{color:var(--ink)}.tag.quiet{color:var(--faint)}.watch{color:var(--link);font-weight:600;text-decoration:none}.watch:hover{text-decoration:underline}
 .wpbtn{border:0;background:transparent;padding:0;font:inherit;color:var(--link);font-weight:600;cursor:pointer;white-space:nowrap}.wpbtn:hover{text-decoration:underline}
+.watch,.wpbtn{position:relative}.watch::before,.wpbtn::before{content:"";position:absolute;inset:-15px -4px}
 dialog.wp{border:0;padding:0;background:var(--surface);color:var(--ink);border-radius:14px;box-shadow:var(--lift);width:min(760px,calc(100vw - 2*var(--s4)));max-width:none;max-height:calc(100dvh - 2*var(--s4))}
 dialog.wp::backdrop{background:rgba(10,12,16,.55)}
 .wp .wphead{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s3) 0 var(--s4)}
@@ -588,6 +586,8 @@ def sections():
                '<button type="button" id="tonight">Tonight</button>'
                '<input type="search" id="find" placeholder="Team" aria-label="Find a team" autocomplete="off">'
                '<button type="button" class="mine" id="mine" aria-pressed="false" aria-label="Show only My Watchlist">' + STAR_SVG + '<span>My Watchlist</span></button>'
+               '<button type="button" class="flt" id="closef" aria-pressed="false" aria-label="Show only close games past halftime">' + icon("close") + '<span>Close</span></button>'
+               '<button type="button" class="flt" id="upsetf" aria-pressed="false" aria-label="Show only upsets and upset alerts">' + icon("upset") + '<span>Upset</span></button>'
                '<button type="button" class="flt" id="ripplef" aria-pressed="false" aria-label="Show only ripple games">' + icon("ripple") + '<span>Ripple</span></button></div>')
     def rank_bar(list_id):
         # Both lists share one rank cut, so the two button rows stay in step.
@@ -744,11 +744,9 @@ HOW = f"""<dl class="terms">
 <dt>Symbols</dt><dd>
 <ul class="legend">
 <li><span class="sym" aria-hidden="true">{icon("live")}</span>The game is in progress.</li>
-<li><span class="sym" aria-hidden="true">{icon("close")}</span>Close: the trailing team in a live game has better than a 30% chance.</li>
+<li><span class="sym" aria-hidden="true">{icon("close")}</span>Close filter: live games past halftime, overtime included, where the trailing team has a 30% chance or better.</li>
 <li><span class="sym" aria-hidden="true">{icon("upset")}</span>Upset, or an upset alert during play: see the amber color above.</li>
 <li><span class="sym" aria-hidden="true">{icon("ripple")}</span>Ripple game: see <a href="#ripple">Ripple games</a>.</li>
-<li><span class="sym" aria-hidden="true">{icon("decided")}</span>Decided: the trailing team has under a 2% chance.</li>
-<li><span class="sym" aria-hidden="true">{icon("quiet")}</span>Neither team has a tournament chance.</li>
 <li><span class="sym" aria-hidden="true">{icon("lev")}</span>Game Leverage of 15 or more.</li>
 <li><span class="sym" aria-hidden="true">{icon("height")}</span>Height gap: the named team is taller by the inches shown. A team's height is the average height of its players, weighted by minutes played. The taller team gets the tag when the gap is 1.75 inches or more.</li>
 <li><span class="sym" aria-hidden="true">{icon("watch")}</span>Watch opens the video stream. It appears when the schedule page lists one.</li>
@@ -820,7 +818,7 @@ const HALF_MS=15*60000,HALF_SEEN_MS=3*60000,HALF_POLL_MS=30000,HALF_NEAR_SEC=120
 const SD=11;                       // points, full-game spread of the final margin
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let night=BOOT.night,games=[],timer=null,sortKey='interest',finalKey='board',onlyMine=false,onlyRipple=false,findText='',focusTeam='',relKey='',relTeams=null;
+let night=BOOT.night,games=[],timer=null,sortKey='interest',finalKey='board',onlyMine=false,onlyRipple=false,onlyClose=false,onlyUpset=false,findText='',focusTeam='',relKey='',relTeams=null;
 // The Sort, Sort finals, and My Watchlist choices this browser last made. A stored value no button offers is ignored.
 const saved=(k,ok)=>{try{const v=JSON.parse(localStorage.getItem(KEY+'-'+k));return ok(v)?v:null}catch(e){return null}};
 const save=(k,v)=>{try{localStorage.setItem(KEY+'-'+k,JSON.stringify(v))}catch(e){}};
@@ -828,6 +826,8 @@ sortKey=saved('sort',v=>[...document.querySelectorAll('.sorter')].some(b=>b.data
 finalKey=saved('fsort',v=>[...document.querySelectorAll('.fsorter')].some(b=>b.dataset.fsort===v))||finalKey;
 onlyMine=saved('mine',v=>v===true)||false;
 onlyRipple=saved('ripple',v=>v===true)||false;
+onlyClose=saved('close',v=>v===true)||false;
+onlyUpset=saved('upset',v=>v===true)||false;
 // The team rank cut for both top 15 lists: 0 shows every team. This browser remembers it.
 let rankCut=(()=>{try{const v=+localStorage.getItem(KEY+'-cut');return [0,100,200].includes(v)?v:0}catch(e){return 0}})();
 const LOGOS=new Set(BOOT.logos||[]);
@@ -1446,16 +1446,21 @@ function winCell(g,st){
 }
 // The taller team and the gap, from the slate's height_gap (height_gap() in fetch_data.py decides it).
 function heightGap(g){return g.height_gap||null;}
-function tags(g,st){
-  // Each tag: [class, symbol, words]. Red is a live game, green a winner, amber an upset, gray a game with nothing left to decide.
-  const out=g.label?[['quiet','',g.label.toLowerCase()]]:[];
+// An upset: a pregame underdog (42% or less) whose chance is now more than 20 points above its pregame chance.
+function isUpset(g,st){
   const dogWp=g.pregame_wp<0.5?st.wp-g.pregame_wp:(1-st.wp)-(1-g.pregame_wp);
-  if(modeled(g)&&dogChance(g)<=UPSET_MAX_DOG&&(st.live||st.final)&&dogWp>0.2)out.push(['upset','upset',st.final?'upset':'upset alert']);
-  if(st.live&&Math.min(st.wp,1-st.wp)>0.3)out.push(['close','close','close']);
-  const sw=st.live&&st.score?scoreWp(st.score[0]-st.score[1],st.progress||0):0.5;
-  if(st.live&&Math.min(st.wp,1-st.wp)<0.02&&Math.min(sw,1-sw)<SCORE_DECIDED)out.push(['quiet','decided','decided']);
+  return modeled(g)&&dogChance(g)<=UPSET_MAX_DOG&&(st.live||st.final)&&dogWp>0.2;
+}
+// A close game for the Close chip: live, in the second half or later, and the trailing team has a 30% chance or
+// better. Earlier in the game a 30% chance says little about the finish.
+const CLOSE_WP=0.3,CLOSE_FROM=0.5;
+function isClose(g,st){return (st.live||snapLive(st))&&!st.final&&(st.progress||0)>=CLOSE_FROM&&Math.min(st.wp,1-st.wp)>=CLOSE_WP;}
+function tags(g,st){
+  // Each tag: [class, symbol, words]. A tag states a fact the card's numbers do not show (2026-12-19). The win
+  // percentage already shows a close game and a decided one, so neither has a tag. The Close chip finds close games.
+  const out=g.label?[['quiet','',g.label.toLowerCase()]]:[];
+  if(isUpset(g,st))out.push(['upset','upset',st.final?'upset':'upset alert']);
   if((g.ripple||[]).length)out.push(['ripple','ripple','ripple']);
-  if(!g.division&&Math.max(g.home_tourn,g.away_tourn)<0.005)out.push(['quiet','quiet','no tournament stakes']);
   const hg=heightGap(g);if(hg)out.push(['height','height',hg.team+' +'+hg.inches.toFixed(1)+' in']);
   return out.map(t=>'<span class="tag '+t[0]+'">'+(t[1]?icon(t[1]):'')+esc(t[2])+'</span>').join('');
 }
@@ -1490,11 +1495,13 @@ function card(g){
   const teams=line(g,'away',1)+line(g,'home',0);
   const wc=winCell(g,st),lev=leverage(g),side=['<span class="state">'+state+'</span>'],meta=[];
   if(wc!=='-'){const m=/^(.*) (\S+%)$/.exec(wc);side.push('<span class="wc" title="'+wc+'"><span class="who">'+m[1]+'</span><span class="pct">'+m[2]+'</span></span>');};
+  // The meta line puts the controls first, so Watch and Win probability stay in one place as tags come and go.
+  // Then Game Leverage, then the tags that depend on the game's state (2026-12-19).
+  if(g.video&&!st.final)meta.push('<a class="watch" href="'+esc(g.video)+'" target="_blank" rel="noopener">'+icon('watch')+'Watch</a>');
+  if(wpChartable(g))meta.push('<button type="button" class="wpbtn">'+icon('chart')+'Win probability</button>');
   if(!g.division&&lev>0)meta.push('<span class="lv" title="Game Leverage">'+(lev>=15?icon('lev'):'')+'Lev '+lev.toFixed(1)+'</span>');
   const w=tags(g,st);if(w)meta.push(w);
   const label=statsLabel(g,st);if(label)meta.push('<span class="tag quiet">'+esc(label)+'</span>');
-  if(g.video&&!st.final)meta.push('<a class="watch" href="'+esc(g.video)+'" target="_blank" rel="noopener">'+icon('watch')+'Watch</a>');
-  if(wpChartable(g))meta.push('<button type="button" class="wpbtn">'+icon('chart')+'Win probability</button>');
   const root=st.final?null:rootFor(focusTeam,g,BOOT.results||[],BOOT.quality||{});
   if(root)meta.push('<span class="root">'+esc(root)+'</span>');
   return '<article class="gc '+(st.live||snapLive(st)?'live':st.final?'final':'pre')+'" data-id="'+esc(g.id)+'">'+
@@ -1557,6 +1564,8 @@ function rootFor(team,g,results,q){
 function shown(g){
   if(onlyMine&&!stars.has(g.id))return false;
   if(onlyRipple&&!(g.ripple||[]).length)return false;
+  if(onlyClose&&!isClose(g,g.st))return false;
+  if(onlyUpset&&!isUpset(g,g.st))return false;
   if(relTeams&&!relTeams.has(g.home)&&!relTeams.has(g.away))return false;
   const q=plain(findText);
   return !q||plain(g.home).includes(q)||plain(g.away).includes(q);
@@ -1584,7 +1593,7 @@ function render(){
     d.hidden=!part.length;d.querySelector('.count').textContent=part.length;
     paint(d.querySelector('.board'),part);
   });
-  message(!games.length?'No NPI games on this night.':list.length?'':onlyMine&&!findText?'You have no starred games on this night.':onlyRipple&&!findText?'No ripple games on this night.':'No game on this night matches.');
+  message(!games.length?'No NPI games on this night.':list.length?'':onlyMine&&!findText?'You have no starred games on this night.':onlyRipple&&!findText?'No ripple games on this night.':onlyClose&&!findText?'No close game past halftime right now.':onlyUpset&&!findText?'No upset or upset alert on this night.':'No game on this night matches.');
   document.querySelectorAll('.sorter').forEach(b=>b.classList.toggle('active',b.dataset.sort===sortKey));
   document.querySelectorAll('.fsorter').forEach(b=>b.classList.toggle('active',b.dataset.fsort===finalKey));
   renderNewcomers();
@@ -1779,6 +1788,10 @@ $('#mine').setAttribute('aria-pressed',onlyMine);
 $('#mine').addEventListener('click',()=>{onlyMine=!onlyMine;save('mine',onlyMine);$('#mine').setAttribute('aria-pressed',onlyMine);render();});
 $('#ripplef').setAttribute('aria-pressed',onlyRipple);
 $('#ripplef').addEventListener('click',()=>{onlyRipple=!onlyRipple;save('ripple',onlyRipple);$('#ripplef').setAttribute('aria-pressed',onlyRipple);render();});
+$('#closef').setAttribute('aria-pressed',onlyClose);
+$('#closef').addEventListener('click',()=>{onlyClose=!onlyClose;save('close',onlyClose);$('#closef').setAttribute('aria-pressed',onlyClose);render();});
+$('#upsetf').setAttribute('aria-pressed',onlyUpset);
+$('#upsetf').addEventListener('click',()=>{onlyUpset=!onlyUpset;save('upset',onlyUpset);$('#upsetf').setAttribute('aria-pressed',onlyUpset);render();});
 
 // ---------- win probability chart
 // A card with a Sidearm feed past tipoff opens a dialog with the game's win probability after every scoring play.

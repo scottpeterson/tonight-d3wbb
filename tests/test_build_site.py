@@ -156,7 +156,7 @@ def test_card_symbols_are_svg_icons_not_emoji():
     # Emoji fonts place glyphs differently per platform (Android drew the TV low, 2026-12-10).
     for ch in ("\U0001F534", "\U0001F525", "\U0001F6A8", "\U0001F30A", "\U0001F512", "\U0001F4A4", "⚡", "\U0001F4CF", "\U0001F4FA"):
         assert ch not in b.LIVE_JS and ch not in b.HOW
-    assert all(name in b.ICONS for name in ("live", "upset", "close", "decided", "ripple", "quiet", "lev", "height", "watch"))
+    assert all(name in b.ICONS for name in ("live", "upset", "close", "ripple", "lev", "height", "watch"))
 
 
 def short_game(home, away, home_n=10, away_n=10, off=None):
