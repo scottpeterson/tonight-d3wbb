@@ -2607,6 +2607,9 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
             "home_rank": g.get("home_rank"), "away_rank": g.get("away_rank"), "label": g.get("label"),
             "division": g.get("division"), "d3": g.get("d3"),
             "pregame_wp": g.get("pregame_wp", 0.5), "pregame_margin": g.get("pregame_margin", 0.0),
+            # [home, away] points from the schedule report's model (export_scoreboard_inputs.py). The MIAA dashboard
+            # shows it on its women's game cards. None for a game no model priced.
+            "pregame_score": g.get("pregame_score"),
             # False for a game no model priced (one the schedule pages added): the page then calls no result an upset.
             "modeled": g.get("modeled", True) and g.get("pregame_margin") is not None, "off": off,
             "home_lev": g.get("home_lev") or 0, "away_lev": g.get("away_lev") or 0,
