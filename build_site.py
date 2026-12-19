@@ -970,6 +970,9 @@ function statsLabel(g,st){
   if(/statbroadcast\.com/i.test(g.link||''))return 'stats on StatBroadcast';
   // The site has no reader for stat.center. The team names link to the game's page there (Roanoke vs FDU-Florham, 2026-12-19).
   if(/stat\.center\/view\.html/i.test(g.link||''))return 'stats on stat.center';
+  // NCAA.com runs the live stats for some neutral-site events, and the site has no reader for it (Albion vs Penn
+  // College in Naples, 2026-12-19). The team names link to the game's page there.
+  if(/ncaa\.com\/game\/\d+/i.test(g.link||''))return 'stats on NCAA.com';
   // A Presto box score page has no CORS, so the browser cannot read it. The same is true of a Presto short link
   // that the Mac did not resolve yet. The score arrives as a snapshot from the Mac's run, which clears this label.
   // A Presto game with a prestolivestats.com feed has g.feed and is read live, so it never gets here.
