@@ -1,10 +1,6 @@
 {
- "fetched_at": "2026-12-19T01:41:13+00:00",
- "errors": [
-  "Dubuque at Augustana feed: IncompleteRead(65185 bytes read, 99341 more expected)",
-  "LeTourneau at Colorado College feed: IncompleteRead(114337 bytes read, 112671 more expected)",
-  "Cairn at St. Elizabeth feed: IncompleteRead(97953 bytes read, 182433 more expected)"
- ],
+ "fetched_at": "2026-12-19T01:46:21+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
