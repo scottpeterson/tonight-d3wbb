@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-19T22:08:19+00:00",
+ "fetched_at": "2026-12-19T22:13:10+00:00",
  "errors": [],
  "stale": {},
  "conferences": {
@@ -831,49 +831,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Nazareth": "AQ",
-   "Transylvania": "AQ",
-   "Babson": "AQ",
-   "Whitman": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Pfeiffer": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Bridgewater St.": "AQ",
-   "Wartburg": "AQ",
-   "Immaculata": "AQ",
-   "Denison": "AQ",
-   "Berry": "AQ",
-   "Maine Maritime": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Emmanuel": "AQ",
-   "St. Lawrence": "AQ",
-   "Penn St. Abington": "AQ",
-   "Piedmont": "AQ",
-   "Ripon": "AQ",
    "Webster": "AQ",
-   "UW-Oshkosh": "AQ",
-   "Gettysburg": "AQ",
-   "Randolph-Macon": "AQ",
-   "Hendrix": "AQ",
-   "Gustavus Adolphus": "AQ",
+   "Nazareth": "AQ",
    "St. Joseph's Long Island": "AQ",
-   "Redlands": "AQ",
-   "NYU": "AQ",
-   "Scranton": "AQ",
-   "Northwestern (MN)": "AQ",
-   "Christopher Newport": "AQ",
-   "Amherst": "AQ",
-   "East Texas Baptist": "AQ",
-   "DeSales": "AQ",
-   "Johnson & Wales Providence": "AQ",
-   "Messiah": "AQ",
-   "Hope": "AQ",
-   "Rowan": "AQ",
+   "Ripon": "AQ",
+   "Immaculata": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Berry": "AQ",
+   "Pfeiffer": "AQ",
+   "Penn St. Abington": "AQ",
+   "Mt. Aloysius": "AQ",
    "UMass Boston": "AQ",
-   "SUNY Cortland": "AQ",
-   "Brooklyn": "AQ",
+   "Hendrix": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "Wartburg": "AQ",
    "Otterbein": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Scranton": "AQ",
+   "SUNY Cortland": "AQ",
+   "DeSales": "AQ",
+   "NYU": "AQ",
+   "St. Lawrence": "AQ",
    "Illinois Wesleyan": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Transylvania": "AQ",
+   "Messiah": "AQ",
+   "Denison": "AQ",
+   "Brooklyn": "AQ",
+   "Piedmont": "AQ",
+   "Maine Maritime": "AQ",
+   "East Texas Baptist": "AQ",
+   "Amherst": "AQ",
+   "Rowan": "AQ",
+   "Randolph-Macon": "AQ",
+   "Emmanuel": "AQ",
+   "Hope": "AQ",
+   "Whitman": "AQ",
+   "Christopher Newport": "AQ",
+   "Redlands": "AQ",
+   "Babson": "AQ",
+   "Northwestern (MN)": "AQ",
+   "Bridgewater St.": "AQ",
+   "Gettysburg": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1027,9 +1027,9 @@
  },
  "next_games": {
   "Adrian": {
-   "date": "2026-12-19",
-   "opponent": "Elmhurst",
-   "site": "home"
+   "date": "2027-01-02",
+   "opponent": "Albion",
+   "site": "away"
   },
   "Agnes Scott": {
    "date": "2026-12-29",
@@ -1147,8 +1147,8 @@
    "site": "away"
   },
   "Bates": {
-   "date": "2026-12-19",
-   "opponent": "Christopher Newport",
+   "date": "2027-01-03",
+   "opponent": "Smith",
    "site": "away"
   },
   "Batten": {
@@ -1267,9 +1267,9 @@
    "site": "home"
   },
   "Caltech": {
-   "date": "2026-12-19",
-   "opponent": "Illinois College",
-   "site": "home"
+   "date": "2027-01-02",
+   "opponent": "Pomona-Pitzer",
+   "site": "away"
   },
   "Calvin": {
    "date": "2026-12-30",
@@ -1357,9 +1357,9 @@
    "site": "away"
   },
   "Christopher Newport": {
-   "date": "2026-12-19",
-   "opponent": "Championship Bates College",
-   "site": "home"
+   "date": "2026-12-29",
+   "opponent": "Denison",
+   "site": "neutral"
   },
   "Claremont-Mudd-Scripps": {
    "date": "2026-12-28",
@@ -1517,8 +1517,8 @@
    "site": "neutral"
   },
   "Eastern Mennonite": {
-   "date": "2026-12-19",
-   "opponent": "Notre Dame (MD)",
+   "date": "2027-01-02",
+   "opponent": "Averett",
    "site": "home"
   },
   "Edgewood": {
@@ -1532,9 +1532,9 @@
    "site": "away"
   },
   "Elmhurst": {
-   "date": "2026-12-19",
-   "opponent": "Adrian",
-   "site": "away"
+   "date": "2027-01-02",
+   "opponent": "Augustana",
+   "site": "home"
   },
   "Elmira": {
    "date": "2026-12-31",
@@ -1752,9 +1752,9 @@
    "site": "away"
   },
   "Howard Payne": {
-   "date": "2026-12-19",
-   "opponent": "Arlington Baptist",
-   "site": "away"
+   "date": "2027-01-11",
+   "opponent": "UC Santa Cruz",
+   "site": "home"
   },
   "Hunter": {
    "date": "2027-01-06",
@@ -1812,9 +1812,9 @@
    "site": "away"
   },
   "Juniata": {
-   "date": "2026-12-19",
-   "opponent": "Westminster",
-   "site": "home"
+   "date": "2026-12-30",
+   "opponent": "Grove City",
+   "site": "away"
   },
   "Kalamazoo": {
    "date": "2026-12-30",
@@ -2082,8 +2082,8 @@
    "site": "neutral"
   },
   "Methodist": {
-   "date": "2026-12-19",
-   "opponent": "Lynchburg",
+   "date": "2027-01-02",
+   "opponent": "Southern Virginia",
    "site": "away"
   },
   "Middlebury": {
@@ -2102,9 +2102,9 @@
    "site": "away"
   },
   "Minnesota Morris": {
-   "date": "2026-12-19",
-   "opponent": "Crown",
-   "site": "home"
+   "date": "2027-01-02",
+   "opponent": "UW-Superior",
+   "site": "away"
   },
   "Misericordia": {
    "date": "2026-12-29",
@@ -2167,8 +2167,8 @@
    "site": "home"
   },
   "Muskingum": {
-   "date": "2026-12-19",
-   "opponent": "Heidelberg",
+   "date": "2026-12-30",
+   "opponent": "Earlham",
    "site": "home"
   },
   "NC Wesleyan": {
@@ -2607,8 +2607,8 @@
    "site": "home"
   },
   "Southern Miss": {
-   "date": "2026-12-19",
-   "opponent": "Old Dominion",
+   "date": "2026-12-21",
+   "opponent": "VCU",
    "site": "away"
   },
   "Southern Virginia": {
@@ -2632,8 +2632,8 @@
    "site": "home"
   },
   "St. Benedict": {
-   "date": "2026-12-19",
-   "opponent": "Wooster",
+   "date": "2026-12-20",
+   "opponent": "Penn College",
    "site": "neutral"
   },
   "St. Catherine": {
@@ -2772,9 +2772,9 @@
    "site": "home"
   },
   "Trine": {
-   "date": "2026-12-19",
-   "opponent": "Ohio Wesleyan vs Hanover",
-   "site": "home"
+   "date": "2026-12-29",
+   "opponent": "Hardin-Simmons",
+   "site": "away"
   },
   "Trinity (CT)": {
    "date": "2026-12-31",
@@ -2792,13 +2792,13 @@
    "site": "neutral"
   },
   "UC Santa Cruz": {
-   "date": "2026-12-19",
-   "opponent": "Occidental",
+   "date": "2026-12-21",
+   "opponent": "Whitworth",
    "site": "home"
   },
   "UMass Boston": {
-   "date": "2026-12-19",
-   "opponent": "Ripon",
+   "date": "2026-12-20",
+   "opponent": "Concordia (WI)",
    "site": "neutral"
   },
   "UMass Dartmouth": {
@@ -3057,8 +3057,8 @@
    "site": "home"
   },
   "Wooster": {
-   "date": "2026-12-19",
-   "opponent": "St. Benedict",
+   "date": "2026-12-20",
+   "opponent": "Albion",
    "site": "neutral"
   },
   "Worcester St.": {
