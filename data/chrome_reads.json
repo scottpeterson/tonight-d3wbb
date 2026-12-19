@@ -503,7 +503,7 @@
    "url": "https://acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml#tonight-auto"
   },
   "acroos.com/sports/wbkb/2026-27/boxscores/20261218_hmrb.xml": {
-   "at": "2026-12-19T01:12:27+00:00",
+   "at": "2026-12-19T01:15:36+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -511,7 +511,7 @@
      "V": []
     },
     "score": {
-     "H": 36,
+     "H": 39,
      "V": 27
     },
     "sides": {
@@ -522,7 +522,7 @@
       "name": "Dallas"
      }
     },
-    "status": "04:20 Q3"
+    "status": "03:18 Q3"
    },
    "source": "presto",
    "url": "https://acroos.com/sports/wbkb/2026-27/boxscores/20261218_hmrb.xml#tonight-auto"
@@ -3149,7 +3149,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=678430#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=688403": {
-   "at": "2026-12-19T01:12:40+00:00",
+   "at": "2026-12-19T01:15:40+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3157,7 +3157,7 @@
      "V": []
     },
     "score": {
-     "H": 58,
+     "H": 60,
      "V": 59
     },
     "sides": {
@@ -3170,7 +3170,7 @@
       "name": "HDX"
      }
     },
-    "status": "00:39 Q4"
+    "status": "00:06 Q4"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=688403#tonight-auto"
@@ -4224,7 +4224,7 @@
  },
  "seen": {
   "acroos.com/sports/wbkb/2026-27/boxscores/20261216_4z9c.xml": "2026-12-17T01:48:18+00:00",
-  "acroos.com/sports/wbkb/2026-27/boxscores/20261218_hmrb.xml": "2026-12-19T01:12:27+00:00",
+  "acroos.com/sports/wbkb/2026-27/boxscores/20261218_hmrb.xml": "2026-12-19T01:15:36+00:00",
   "athletics.carlow.edu/sports/wbkb/2026-27/boxscores/20261216_e5a0.xml": "2026-12-17T01:44:02+00:00",
   "athletics.cmu.edu/sports/wbkb/2026-27/boxscores/20261216_r6z8.xml": "2026-12-16T20:36:22+00:00",
   "athletics.pittbradford.org/sports/wbkb/2026-27/boxscores/20261216_bhnk.xml": "2026-12-16T23:57:24+00:00",
@@ -4233,7 +4233,7 @@
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261218_q76f.xml": "2026-12-19T00:36:21+00:00",
   "statbroadcast.com/events/statbroadcast.php?gid=roll": "2026-12-18T20:14:45+00:00",
   "stats.statbroadcast.com/broadcast?id=678430": "2026-12-16T00:45:54+00:00",
-  "stats.statbroadcast.com/broadcast?id=688403": "2026-12-19T01:12:40+00:00",
+  "stats.statbroadcast.com/broadcast?id=688403": "2026-12-19T01:15:40+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261214_lt0j.xml": "2026-12-15T02:32:11+00:00",
