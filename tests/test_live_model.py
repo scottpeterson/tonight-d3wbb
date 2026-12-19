@@ -13,7 +13,7 @@ FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "sta
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpColor", "wpChartable"]
-CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "LINE_SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
+CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
           "QUALITY_GATE", "SCORE_DECIDED", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
@@ -48,14 +48,19 @@ GAME = {"home": "Smith", "away": "Amherst", "home_rank": 4, "away_rank": 10, "ho
 DEAD = dict(GAME, home_rank=350, away_rank=360, home_lev=0, away_lev=0, home_tourn=0, away_tourn=0)
 
 
-def test_win_chance_at_tipoff_uses_the_pregame_margin():
-    # The line is a prior worth one game of evidence. So at tipoff, with the standard deviation (SD), the
-    # chance is phi(margin / sqrt(2) / SD).
-    assert run(f"winProb({json.dumps(GAME)},0,0)") == pytest.approx(0.571, abs=0.002)
-    # #2 NYU (35.5-point line) up one after a quarter: 97%. A certain line would give 99.8% (2026-11-08).
+def test_win_chance_at_tipoff_matches_the_pregame_chance():
+    # At 0-0 before tipoff the live chance equals the card's pregame chance, phi(margin / SD), so the win
+    # probability chart starts at the card's number (Plattsburgh St., 2026-12-19).
+    assert run(f"winProb({json.dumps(GAME)},0,0)") == pytest.approx(run("phi(2.8/SD)"))
+    platts = json.dumps(dict(GAME, pregame_margin=-3.1, pregame_wp=0.389))
+    assert run(f"winProb({platts},0,0)") == pytest.approx(0.389, abs=0.002)
+    # #2 NYU (35.5-point line) up one after a quarter: the line counts in full for the time left.
     nyu = json.dumps(dict(GAME, pregame_margin=35.5, pregame_wp=0.999))
-    assert run(f"winProb({nyu},1,0.25)") == pytest.approx(0.971, abs=0.003)
+    assert run(f"winProb({nyu},1,0.25)") == pytest.approx(0.998, abs=0.001)
     assert run(f"winProb({nyu},1,0.75)") < run(f"winProb({nyu},1,0.25)")
+    # An even game, up 3 with 2 minutes left: 89%.
+    even = json.dumps(dict(GAME, pregame_margin=0))
+    assert run(f"winProb({even},3,0.95)") == pytest.approx(0.89, abs=0.01)
 
 
 def test_win_chance_up_30_at_half_is_near_certain():
@@ -486,7 +491,10 @@ def test_a_game_between_two_low_ranked_teams_scores_below_a_decided_game_between
     curry = {"home_rank": 327, "away_rank": 254, "home_lev": 0.2, "away_lev": 0, "home_tourn": 0, "away_tourn": 0.011, "pregame_wp": 0.392, "pregame_margin": -3.1, "modeled": True}
     uwec = {"home_rank": 119, "away_rank": 104, "home_lev": 2.4, "away_lev": 0, "home_tourn": 0.089, "away_tourn": 0.002, "pregame_wp": 0.576, "pregame_margin": 2.1, "modeled": True}
     live = lambda g, h, a, p: run(f"(g=>interest(g,{{progress:{p},wp:winProb(g,{h - a},{p}),live:true,score:[{h},{a}]}}))({json.dumps(g)})")
-    assert live(curry, 49, 35, 0.6) < live(uwec, 67, 51, 0.93) < 2
+    # Since 2026-12-19 the line counts in full for the time left, so Curry's lead looks less safe and the two games
+    # score within 0.01 of each other. Both cards show 2.
+    assert round(live(curry, 49, 35, 0.6)) <= round(live(uwec, 67, 51, 0.93)) <= 2
+    assert live(curry, 49, 35, 0.6) < 2
     # A close game and an upset still count between good teams: #150 upsetting #20 late scores far above both.
     upset = {"home_rank": 150, "away_rank": 20, "home_lev": 1, "away_lev": 8, "home_tourn": 0.05, "away_tourn": 0.9, "pregame_wp": 0.2, "pregame_margin": -10, "modeled": True}
     assert live(upset, 60, 52, 0.875) > 25

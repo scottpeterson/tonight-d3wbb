@@ -223,7 +223,7 @@ dl.terms{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:var(--s2
 <dt>Win probability</dt><dd>
 <ul>
 <li><b>Before tipoff</b>, the win probability comes from the season efficiency margins, plus 3 points for the home team.</li>
-<li><b>During the game</b>, it adds the current lead to the expected margin for the time left. The spread around that margin shrinks as the clock runs down. The pregame line counts as one game of evidence, and the score so far counts as the part of a game played. A heavy favorite that leads by one after a quarter has about a 97% chance. The line alone gives 99%.</li>
+<li><b>During the game</b>, it adds the current lead to the expected margin for the time left. The spread around that margin shrinks as the clock runs down. At 0-0 before tipoff, the win probability is the pregame chance on the card. A 35-point favorite that leads by one after a quarter has a chance above 99%.</li>
 </ul>
 </dd>
 <dt>Game Leverage</dt><dd><p>A team's leverage is how many percentage points its NCAA Tournament chance moves between a win and a loss, from the season simulations. Game Leverage adds the leverage of both teams.</p></dd>
@@ -347,17 +347,14 @@ function scoreWp(lead,progress){
   if(left<=0)return lead>0?1:lead<0?0:0.5;
   return phi(lead/(SD*Math.sqrt(left)));
 }
-// Live win probability. The pregame line is a prior on the true margin, worth one game of evidence (LINE_SD). The
-// score so far is worth `progress` of a game of evidence. So a quarter played at even terms pulls a 35-point line
-// toward the scoreboard. #2 NYU led Haverford by one after a quarter (2026-11-08). A certain line gave 99.8%. This
-// model gives 97%.
-const LINE_SD=SD;
+// Live win probability. The pregame line is the expected final margin, and the rest of the game adds noise in
+// proportion to the time left. At 0-0 before tipoff this gives the card's pregame chance, phi(margin / SD), so the
+// win probability chart starts at the card's number. The 2026-11-08 version also treated the line as uncertain. At
+// tipoff it gave phi(margin / sqrt(2) / SD): 58% for Plattsburgh St., whose card said 61% (2026-12-19).
 function winProb(g,lead,progress){
   const left=Math.max(0,1-progress);
   if(left<=0)return lead>0?1:lead<0?0:0.5;
-  const precision=1/(LINE_SD*LINE_SD)+progress/(SD*SD);
-  const margin=(g.pregame_margin/(LINE_SD*LINE_SD)+lead/(SD*SD))/precision;
-  return phi((lead+margin*left)/Math.sqrt(SD*SD*left+left*left/precision));
+  return phi((lead+g.pregame_margin*left)/(SD*Math.sqrt(left)));
 }
 // Team quality: a team outside Division III has no season rank, so it counts as an average team. The better team
 // counts more. The curve is cubic, so a rank near the top counts far more than one in the middle. 13th against 39th
