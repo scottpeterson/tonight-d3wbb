@@ -219,7 +219,7 @@ dialog.wp::backdrop{background:rgba(10,12,16,.55)}
 .wp .wpb{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);display:inline-grid;place-items:center;cursor:pointer;padding:0}
 .wp .wpb:hover{color:var(--ink);background:var(--surface2)}.wp .wpb .ic{margin:0;width:20px;height:20px;vertical-align:0}
 .wp .wpb.wpx{border-color:transparent}
-.wp canvas{display:block;width:100%;margin-top:var(--s2)}
+.wp canvas{display:block;width:100%;margin-top:var(--s2)}.wp canvas[hidden]{display:none}
 .wp .wpnow{margin:0;padding:var(--s2) var(--s4) var(--s4);font-size:var(--fs-sm);color:var(--muted)}.wp .wpnow b{color:var(--ink);font-weight:600}
 #how{scroll-margin-top:64px}dl.terms{max-width:900px}
 #short td .reason{color:var(--muted)}
@@ -1094,6 +1094,10 @@ function orientFit(g,s,swap){
   return sideFit(S.H||{},g,h,L.H)+sideFit(S.V||{},g,a,L.V);
 }
 function mdy(day){const [y,m,d]=day.split('-').map(Number);return m+'/'+d+'/'+y;}
+// A stat crew can type the wrong year (Christopher Newport's feed said 12/19/1926 on 2026-12-19). The feed's date
+// then counts when the month and day match and both of its teams are the game's two teams.
+function feedDateOk(feedDate,day,bothTeams){const want=mdy(day);if(feedDate===want)return true;
+  const md=x=>String(x||'').replace(/\/\d+$/,'');return !!bothTeams&&md(feedDate)===md(want);}
 function progressOf(period,clockSec,regulation){
   const len=regulation===2?1200:600,total=regulation*len;
   if(period<=regulation)return((period-1)*len+(len-clockSec))/total;
@@ -1181,9 +1185,11 @@ async function readFeed(g,full){
     // is ours and the game is not over. It also counts when this browser already read it live.
     const ours=overlap(G.HomeTeam.Name,g.home)+overlap(G.HomeTeam.Name,g.away)+overlap(G.VisitingTeam.Name,g.home)+overlap(G.VisitingTeam.Name,g.away)>0;
     // A host's feed already configured for its next game today (Susquehanna's doubleheader, 2026-11-07) says ours is over.
-    if(G.Date===mdy(g.date)&&!ours)g.st.other=true;
+    const both=(overlap(G.HomeTeam.Name,g.home)>0&&overlap(G.VisitingTeam.Name,g.away)>0)||(overlap(G.HomeTeam.Name,g.away)>0&&overlap(G.VisitingTeam.Name,g.home)>0);
+    const dated=feedDateOk(G.Date,g.date,both);
+    if(dated&&!ours)g.st.other=true;
     if(!G.HasStarted)return null;
-    if(G.Date!==mdy(g.date)&&!(ours&&(!G.IsComplete||g.st.live)))return null;
+    if(!dated&&!(ours&&(!G.IsComplete||g.st.live)))return null;
     const regulation=num((G.Rules||{}).PeriodMinutes)>=20?2:4,period=num(G.Period),clock=num(G.ClockSeconds);
     // Some crews never set IsComplete (Butler, 2026-10-28). The clock at 0:00 in the last period with no tie is a final.
     const complete=!!G.IsComplete||(period>=regulation&&G.ClockSeconds===0&&num(G.HomeTeam.Score)!==num(G.VisitingTeam.Score));
@@ -2008,6 +2014,7 @@ async function wpLoad(){
 }
 function wpOpen(g){
   const d=wpDialog();wp.g=g;wp.s=null;d.querySelector('canvas').hidden=true;d.querySelector('#wpnow').textContent='Loading the play-by-play.';
+  d.querySelector('#wpt').textContent=g.away+(g.neutral?' vs ':' at ')+g.home;
   if(!d.open)d.showModal();
   wpLoad();clearInterval(wp.timer);wp.timer=setInterval(wpLoad,60000);
 }
