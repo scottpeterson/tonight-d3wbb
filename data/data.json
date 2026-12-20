@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-20T16:16:04+00:00",
- "errors": [
-  "Southwestern at Centre feed: IncompleteRead(48802 bytes read, 23051 more expected)"
- ],
+ "fetched_at": "2026-12-20T16:17:53+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
