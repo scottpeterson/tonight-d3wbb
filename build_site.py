@@ -744,7 +744,7 @@ HOW = f"""<dl class="terms">
 </dd>
 <dt>Game Leverage</dt><dd><p>A team's leverage is how many percentage points its NCAA Tournament chance moves between a win and a loss, from the season simulations. Game Leverage adds the leverage of both teams.</p></dd>
 <dt>How often a game is checked</dt><dd>
-<p>The page reads each game's live stats feed in your browser. Hover over a card to see its last and next check.</p>
+<p>Hover over a card to see its last and next check.</p>
 <p>The wait between checks:</p>
 <ul>
 <li><b>Interest</b> sets the base wait: 1 minute at interest 100, 60 minutes at interest 0.</li>
