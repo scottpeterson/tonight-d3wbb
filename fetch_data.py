@@ -985,9 +985,18 @@ def statbroadcast_box(title, text):
          if (sb_code_fits(v_code, a) and sb_code_fits(h_code, b)) or (sb_code_fits(v_code, b) and sb_code_fits(h_code, a))),
         pairs[0] if pairs else (v_code, h_code))
     status = sb_status(m.group(5))
-    return {"status": status, "complete": status.lower().startswith("final"),
+    score = {"V": int(m.group(2)), "H": int(m.group(4))}
+    return {"status": status, "complete": status.lower().startswith("final") or sb_horn(m.group(5), score),
             "sides": {"V": {"name": visitor, "id": m.group(1)}, "H": {"name": home, "id": m.group(3)}},
-            "score": {"V": int(m.group(2)), "H": int(m.group(4))}, "lines": {"V": [], "H": []}}
+            "score": score, "lines": {"V": [], "H": []}}
+
+
+def sb_horn(status, score):
+    """True when the clock reads 00:00 in the 4th quarter or an overtime and the score is not tied. The game is over
+    then. A crew can leave the title at "00:00 (PRD 4)" long after the game: Mount Union at Marymount, 2026-12-20,
+    ended 76-57 and the title never said FINAL, so the tab stayed open. A tied score at 00:00 means overtime."""
+    m = SB_PERIOD.match(status.strip())
+    return bool(m) and int(m.group(2)) >= 4 and m.group(1).replace(":", "").strip("0") == "" and score["V"] != score["H"]
 
 
 def statbroadcast_read(game):

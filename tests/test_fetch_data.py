@@ -2021,6 +2021,19 @@ def test_statbroadcast_box_drops_the_paused_mark_from_the_title():
     assert f.oriented({"home": "Allegheny", "away": "Carthage"}, box) == (24, 50)
 
 
+def test_statbroadcast_box_is_complete_at_the_horn_of_the_4th_or_an_overtime_without_a_tie():
+    # Mount Union at Marymount, 2026-12-20: the title stayed at 00:00 (PRD 4) after the game ended 76-57.
+    assert f.statbroadcast_box("UMU 76, MAY 57 - 00:00 (PRD 4)", "")["complete"] is True
+    assert f.statbroadcast_box("UMU 80, MAY 78 - 0:00 (PRD 6)", "")["complete"] is True
+    # A tie at the horn of the 4th means overtime.
+    assert f.statbroadcast_box("UMU 70, MAY 70 - 00:00 (PRD 4)", "")["complete"] is False
+    # Halftime and the end of the 3rd quarter are not the end of the game.
+    assert f.statbroadcast_box("UMU 40, MAY 30 - 00:00 (PRD 2)", "")["complete"] is False
+    assert f.statbroadcast_box("UMU 60, MAY 50 - 00:00 (PRD 3)", "")["complete"] is False
+    # Time left in the 4th quarter.
+    assert f.statbroadcast_box("UMU 76, MAY 57 - 00:04 (PRD 4)", "")["complete"] is False
+
+
 def test_statbroadcast_read_takes_a_fresh_read_of_this_game_only(monkeypatch):
     monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 12, 1, 0, tzinfo=timezone.utc))
     box = f.statbroadcast_box("OGLE 41, TRIN 38 - 2nd 4:12", "Oglethorpe vs. Trinity Univ.")
