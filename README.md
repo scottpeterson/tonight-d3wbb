@@ -136,6 +136,7 @@ The page script computes the rates (`hopeRates()`). It fills the Now column from
 ### Sidearm schedule pages
 
 - Times often print with no zone, so each school's zone comes from `data/schools.csv`. A page prints an away game's time in the host's zone. So a time with no zone is read in the home team's zone, except at a neutral site (`at_venue()`). "Noon" and "Midnight" count as times.
+- At a neutral site, each page's time with no zone is read in that school's own zone, and the site takes the earlier tip (`first_tip()`). A page that names its zone comes first. On 2026-12-20, UMass Boston's page listed its game with Concordia (WI) in San Juan at "1:30 PM", Eastern time. Concordia's page listed "2:30 PM", Puerto Rico time, and the site read that as 3:30 PM ET.
 - After a tipoff time passes, the site keeps it when a page shows a later time or none. It takes an earlier time (`kept_tip()`).
 - The home page sometimes lists a game with no time while the away page has it.
 - Conference-hosted pages (Penn St. Brandywine on gounitedeast.com) use the older table layout with no live stats links. `sidearm_table_rows()` reads them.

@@ -2323,6 +2323,21 @@ def tip_time(r, day):
     return datetime(day.year, day.month, day.day, hour, minute, tzinfo=ZoneInfo(zone)).astimezone(timezone.utc).isoformat().replace("+00:00", "Z"), False
 
 
+def first_tip(rows, day, neutral):
+    """The tipoff from schedule rows in named_first() order. At a neutral site where no page names its zone, each
+    page's time is read in its own school's zone, and the pages can disagree. UMass Boston's page listed its game
+    with Concordia (WI) in San Juan at "1:30 PM", Eastern time. Concordia's page listed "2:30 PM", Puerto Rico time,
+    and the site read it as Central: 3:30 PM ET. The game ended before then, and no live score showed (2026-12-20).
+    The earlier tip is taken: a tab that opens early waits for the game, and one that opens late misses it."""
+    if not rows:
+        return None, True
+    zoned = lambda r: r["time"][3] if len(r["time"]) > 3 else False  # noqa: E731
+    plain = [r for r in rows if zoned(r) is False]
+    if not neutral or zoned(rows[0]) is True or not plain:
+        return tip_time(rows[0], day)
+    return min((tip_time(r, day) for r in plain), key=lambda t: t[0])
+
+
 def box_result(game, home_score, away_score, sides, lines):
     """The stored final, oriented to the schedule's home and away. It has the score, the newcomer lines, and each team's 15
     best lines.
@@ -2880,7 +2895,7 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
         # time, and the site read it as Central: 3:30 PM ET. Messiah's page said "1:30 PM EST" (2026-12-19).
         own = named_first(own)
         hosts = [r for t, r in ((g["home"], home_row), (g["away"], away_row)) if r and r["time"] and schools.get(t, {}).get("extra")]
-        tip, tbd = tip_time(own[0] if own else None, day)
+        tip, tbd = first_tip(own, day, g.get("neutral"))
         for later in (g.get("tip"), (listed or {}).get("tip"), (espn_game or {}).get("tip")):
             if not tip and later:
                 tip, tbd = later, False

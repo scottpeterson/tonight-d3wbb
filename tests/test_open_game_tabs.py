@@ -101,4 +101,6 @@ def test_the_readme_states_the_opener_limits():
     # a limit must change the README in the same commit.
     readme = (Path(__file__).resolve().parent.parent / "README.md").read_text()
     mins = lambda t: int(t.total_seconds() // 60)
-    assert f"no score from the last {mins(o.FRESH)} minutes, or the last {mins(o.SB_FRESH)} minutes" in readme
+    # The README states the two limits in two sentences since commit 8776895c.
+    assert f"no score from the last {mins(o.FRESH)} minutes" in readme
+    assert f"For a StatBroadcast game, whose tab posts each minute, the limit is {mins(o.SB_FRESH)} minutes" in readme

@@ -2205,6 +2205,26 @@ def test_a_page_that_names_its_zone_sets_the_tipoff():
     assert f.tip_time({"time": (19, 0, "America/New_York")}, day) == ("2026-12-20T00:00:00Z", False)
 
 
+def test_a_neutral_site_game_takes_the_earlier_tip_when_no_page_names_its_zone():
+    # UMass Boston vs Concordia (WI) in San Juan (2026-12-20): UMass Boston's page said "1:30 PM" (Eastern) and
+    # Concordia's said "2:30 PM" (Puerto Rico time), which the site read as Central. The game tipped at 1:30 PM ET.
+    day = date(2026, 12, 20)
+    concordia = {"time": f.parse_time("2:30 PM", "America/Chicago")}
+    umb = {"time": f.parse_time("1:30 PM", "America/New_York")}
+    rows = f.named_first([concordia, umb])
+    assert f.first_tip(rows, day, True) == ("2026-12-20T18:30:00Z", False)
+    # On a team's home court the first row still decides.
+    assert f.first_tip(rows, day, False) == ("2026-12-20T20:30:00Z", False)
+    # A page that names its zone still wins at a neutral site, even when the other page's time reads earlier.
+    named = {"time": f.parse_time("3:00 PM EST", "America/New_York")}
+    assert f.first_tip(f.named_first([umb, named]), day, True) == ("2026-12-20T20:00:00Z", False)
+    # A time in a zone the site does not know counts only when no other page has a time.
+    unknown = {"time": f.parse_time("11 AM (XYZ)", "America/New_York")}
+    assert f.first_tip(f.named_first([concordia, unknown]), day, True) == ("2026-12-20T20:30:00Z", False)
+    assert f.first_tip([unknown], day, True) == ("2026-12-20T16:00:00Z", False)
+    assert f.first_tip([], day, True) == (None, True)
+
+
 def test_a_live_stats_button_that_points_at_a_video_is_not_a_stats_link():
     # FDU-Florham's Live Stats button went to the YouTube stream of its game with Roanoke (2026-12-19).
     yt = "https://www.youtube.com/live/nq17O2ApS6c"
