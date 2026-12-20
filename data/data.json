@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-20T20:29:01+00:00",
- "errors": [],
+ "fetched_at": "2026-12-20T20:33:19+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Wartburg": "AQ",
-   "Webster": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Brooklyn": "AQ",
-   "DeSales": "AQ",
-   "Johnson & Wales Providence": "AQ",
-   "Scranton": "AQ",
-   "UW-Oshkosh": "AQ",
    "Emmanuel": "AQ",
-   "Bridgewater St.": "AQ",
-   "Keene St.": "AQ",
-   "Ripon": "AQ",
-   "Berry": "AQ",
-   "NYU": "AQ",
-   "Nazareth": "AQ",
-   "Babson": "AQ",
-   "Hope": "AQ",
-   "Penn St. Abington": "AQ",
-   "Denison": "AQ",
-   "St. Lawrence": "AQ",
-   "Otterbein": "AQ",
-   "SUNY Cortland": "AQ",
-   "Christopher Newport": "AQ",
-   "Piedmont": "AQ",
-   "Messiah": "AQ",
-   "Randolph-Macon": "AQ",
-   "Gettysburg": "AQ",
-   "Bethany Lutheran": "AQ",
-   "Amherst": "AQ",
-   "Redlands": "AQ",
-   "Transylvania": "AQ",
-   "Maine Maritime": "AQ",
-   "Pfeiffer": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Rowan": "AQ",
-   "Immaculata": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Ozarks": "AQ",
    "Whitman": "AQ",
+   "Amherst": "AQ",
    "Washington & Jefferson": "AQ",
-   "East Texas Baptist": "AQ",
+   "Immaculata": "AQ",
    "Wisconsin Lutheran": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Bridgewater St.": "AQ",
    "Illinois Wesleyan": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "SUNY Cortland": "AQ",
+   "Rowan": "AQ",
+   "Redlands": "AQ",
+   "St. Joseph's Long Island": "AQ",
+   "Berry": "AQ",
+   "Ripon": "AQ",
+   "Babson": "AQ",
+   "East Texas Baptist": "AQ",
+   "St. Lawrence": "AQ",
+   "Ozarks": "AQ",
+   "Maine Maritime": "AQ",
+   "NYU": "AQ",
+   "Webster": "AQ",
+   "Piedmont": "AQ",
+   "Randolph-Macon": "AQ",
+   "Pfeiffer": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Otterbein": "AQ",
+   "Penn St. Abington": "AQ",
+   "Messiah": "AQ",
+   "Brooklyn": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Wartburg": "AQ",
+   "Hope": "AQ",
+   "Denison": "AQ",
+   "Transylvania": "AQ",
+   "Bethany Lutheran": "AQ",
+   "Christopher Newport": "AQ",
+   "Keene St.": "AQ",
+   "Scranton": "AQ",
+   "Gettysburg": "AQ",
+   "DeSales": "AQ",
+   "Nazareth": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1177,9 +1179,9 @@
    "site": "away"
   },
   "Berry": {
-   "date": "2026-12-20",
-   "opponent": "Millsaps",
-   "site": "home"
+   "date": "2026-12-29",
+   "opponent": "Colby",
+   "site": "neutral"
   },
   "Bethany": {
    "date": "2027-01-02",
@@ -1192,8 +1194,8 @@
    "site": "away"
   },
   "Bethel": {
-   "date": "2026-12-20",
-   "opponent": "Scranton",
+   "date": "2026-12-21",
+   "opponent": "DePauw",
    "site": "neutral"
   },
   "Blackburn": {
@@ -1417,9 +1419,9 @@
    "site": "home"
   },
   "Concordia (WI)": {
-   "date": "2026-12-20",
-   "opponent": "UMass Boston",
-   "site": "neutral"
+   "date": "2027-01-02",
+   "opponent": "Illinois Tech",
+   "site": "home"
   },
   "Connecticut College": {
    "date": "2026-12-29",
@@ -1897,9 +1899,9 @@
    "site": "away"
   },
   "LeTourneau": {
-   "date": "2026-12-20",
-   "opponent": "St. Thomas (TX)",
-   "site": "away"
+   "date": "2026-12-28",
+   "opponent": "College of Biblical Studies",
+   "site": "home"
   },
   "Lebanon Valley": {
    "date": "2026-12-30",
@@ -2037,8 +2039,8 @@
    "site": "neutral"
   },
   "Marymount": {
-   "date": "2026-12-20",
-   "opponent": "Mt. Union",
+   "date": "2026-12-21",
+   "opponent": "Ohio Northern",
    "site": "neutral"
   },
   "Maryville": {
@@ -2097,9 +2099,9 @@
    "site": "neutral"
   },
   "Millsaps": {
-   "date": "2026-12-20",
-   "opponent": "Berry",
-   "site": "away"
+   "date": "2027-01-08",
+   "opponent": "Trinity (TX)",
+   "site": "home"
   },
   "Minnesota Morris": {
    "date": "2027-01-02",
@@ -2157,8 +2159,8 @@
    "site": "home"
   },
   "Mt. Union": {
-   "date": "2026-12-20",
-   "opponent": "Marymount",
+   "date": "2026-12-21",
+   "opponent": "La Verne",
    "site": "neutral"
   },
   "Muhlenberg": {
@@ -2782,9 +2784,9 @@
    "site": "neutral"
   },
   "Trinity (TX)": {
-   "date": "2026-12-20",
-   "opponent": "Maryville",
-   "site": "away"
+   "date": "2027-01-03",
+   "opponent": "Hardin-Simmons",
+   "site": "home"
   },
   "Tufts": {
    "date": "2026-12-29",
