@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-20T20:18:58+00:00",
- "errors": [
-  "Rhodes at Sewanee feed: IncompleteRead(16033 bytes read, 320541 more expected)"
- ],
+ "fetched_at": "2026-12-20T20:22:37+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
