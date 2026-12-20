@@ -2695,6 +2695,8 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
             "home_lev": g.get("home_lev") or 0, "away_lev": g.get("away_lev") or 0,
             # The teams for which this is a ripple game, from gameLeverages.json (export_scoreboard_inputs.py).
             "ripple": g.get("ripple") or [],
+            # Percentage points of expected tournament bids the game moves for the ripple teams' conference mates.
+            "ripple_swing": g.get("ripple_swing") or 0,
             "height_gap": height_gap(g["home"], g["away"], heights, g.get("division")),
             "home_tourn": round(tourn.get(g["home"], 0.0), 4), "away_tourn": round(tourn.get(g["away"], 0.0), 4),
             "feed": feed or old.get("feed"), "link": link or old.get("link"), "alt_feeds": alternatives,

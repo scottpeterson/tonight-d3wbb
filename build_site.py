@@ -702,15 +702,17 @@ HOW = f"""<dl class="terms">
 <dt>Interest</dt><dd>
 <p>The interest score is on a 0 to 100 scale.</p>
 <ul>
-<li><b>Team quality</b> uses each team's season efficiency rank. The better team counts more, and a rank near the top counts far more than one in the middle. The gap between 13th and 39th counts about four times the gap between 213th and 239th. A game gets all of its team quality while the favorite's chance is 85% or less. From 85% to 99%, that share falls in a straight line to half.</li>
+<li><b>Team quality</b> uses each team's season efficiency rank. The weaker team counts more, so a game needs two good teams to score high. A rank near the top counts far more than one in the middle. The gap between 13th and 39th counts about four times the gap between 213th and 239th. A game gets all of its team quality while the favorite's chance is 85% or less. From 85% to 99%, that share falls in a straight line to half.</li>
 <li><b>Game Leverage</b> is defined below.</li>
 <li><b>Closeness:</b> a 50-50 game counts in full and a 90-10 game counts a fifth as much. Late in the game, this counts more. It is weighted by the quality of the two teams, so a close game between two teams ranked near 300 adds little.</li>
 <li><b>Upset</b> measures how far an underdog's win probability is above its pregame chance, adjusted for the strength of the favorite. An upset of the 20th team counts far more than an upset of the 254th.</li>
+<li><b>Ripple:</b> for a <a href="#ripple">ripple game</a>, the change in the expected tournament bids of the ripple team's conference, from the season simulations. A change of 12 percentage points adds about 9.5 points. A game with two ripple teams adds both changes. The ripple part fades when the result becomes certain.</li>
+<li><b>Unbeaten or winless:</b> the chance that the game ends an unbeaten or winless NPI record, up to 10 points. The NPI rates teams better with fewer of these records.</li>
 </ul>
 <p>Late in a game, a score within reach moves the game toward 100. Within reach means the margin is small for the time left. A 2-point margin with three minutes left counts almost in full. A 6-point margin with one minute left counts for almost nothing.</p>
 <p>This late-game boost is small before halftime and largest in the last minutes. The boost counts in full for a game between good teams. It adds little to a game between low-ranked teams or a game that is not close.</p>
-<p>Team quality is the largest part of the score. Before tipoff, an even game between two top-ten teams scores about 90, and a 60-40 game between the 5th and 12th teams about 73. Game Leverage adds up to 10 points.</p>
-<p>The page then multiplies the score by the better of the two teams' tournament chances. A game between two teams with almost no chance scores near 0.</p>
+<p>Team quality is the largest part of the score. Before tipoff, an even game between two top-ten teams scores about 86, and a 60-40 game between the 5th and 12th teams about 78. Game Leverage adds up to 10 points.</p>
+<p>The page multiplies every part except Ripple and Unbeaten or winless by the better of the two teams' tournament chances. A game between two teams with almost no chance scores near 0 unless one of those two parts applies.</p>
 <p>A finished game gets its own score from four parts:</p>
 <ul>
 <li><b>Team quality (30%)</b> uses each team's season efficiency rank.</li>
@@ -865,12 +867,27 @@ function winProb(g,lead,progress){
   if(left<=0)return lead>0?1:lead<0?0:0.5;
   return phi((lead+g.pregame_margin*left)/(SD*Math.sqrt(left)));
 }
-// Team quality: a team outside Division III has no season rank, so it counts as an average team. The better team
-// counts more. The curve is cubic, so a rank near the top counts far more than one in the middle. 13th against 39th
+// Team quality: a team outside Division III has no season rank, so it counts as an average team. The curve is cubic, so a rank near the top counts far more than one in the middle. 13th against 39th
 // is a gap of 0.17, while 213th against 239th is a gap of 0.04. On a linear scale, Concordia (MN) at Wartburg (22 at 13,
 // leverage 23) ranked below RIT at Rochester (39 at 54) on 2026-11-07. The second game was a little closer.
+// The weaker team counts 60% and the better team 40%, so a game needs two good teams to score high (Scott, 2026-12-20:
+// "are both teams good?"). Before that day the better team counted 60%.
 function teamQuality(r){return r?Math.pow(1-(r-1)/409,3):0.125;}
-function quality(g){const q1=teamQuality(g.home_rank),q2=teamQuality(g.away_rank);return 0.6*Math.max(q1,q2)+0.4*Math.min(q1,q2);}
+function quality(g){const q1=teamQuality(g.home_rank),q2=teamQuality(g.away_rank);return 0.4*Math.max(q1,q2)+0.6*Math.min(q1,q2);}
+// Two terms outside the tournament-chance multiplier (Scott, 2026-12-20). A ripple game moves the chances of the
+// ripple teams' conference mates: ripple_swing is that change in expected bids, in percentage points, from the
+// simulations (export_scoreboard_inputs.py). A swing of 12 gives 63% of RIPPLE_WEIGHT. The record term is the chance
+// the game ends an unbeaten or winless NPI record: NPI works better with fewer of them.
+const RIPPLE_WEIGHT=0.15,RECORD_WEIGHT=0.10;
+function rippleTerm(g){return RIPPLE_WEIGHT*(1-Math.exp(-(g.ripple_swing||0)/12));}
+function recordTerm(g,wp){
+  const h=g.home_wl,a=g.away_wl;let b=0;
+  if(h&&h[0]>0&&h[1]===0)b+=1-wp;
+  if(a&&a[0]>0&&a[1]===0)b+=wp;
+  if(h&&h[0]===0&&h[1]>0)b+=wp;
+  if(a&&a[0]===0&&a[1]>0)b+=1-wp;
+  return RECORD_WEIGHT*Math.min(1,b);
+}
 function stakes(g){return 1-Math.exp(-(Math.abs(g.home_lev)+Math.abs(g.away_lev))/12);}
 // How far the underdog beat the pregame spread, 0 to 1. A win counts in full and a closer-than-expected loss counts 60%.
 function dogSurprise(g,score){
@@ -917,7 +934,7 @@ function interest(g,st){
   // UW-Whitewater (99% vs #233 Whitworth) scored 37 and #28 Drew (99.9% vs #346 St. Elizabeth) 35, above #93 Chapman
   // vs #146 Lawrence (72%) at 33. Scott: overwhelming favorites "should get them a lower score".
   const QC=Q*oddsShare(wp);
-  const base=Math.min(100,100*S*((0.60*QC+0.10*L)*settled+(0.30+0.10*P)*C*Q+0.25*U*favorite));
+  const base=Math.min(100,100*(S*((0.60*QC+0.10*L)*settled+(0.30+0.10*P)*C*Q+0.25*U*favorite)+rippleTerm(g)*settled+recordTerm(g,wp)));
   // The finish: a game within reach late moves toward 100, so it outranks a good game that tipped off minutes ago.
   // "Within reach" compares the margin to the time left, with no pregame line. With the line, #159 Bethany Lutheran,
   // down 2 to #30 St. Mary's (MN) with 3:07 left, had a 23% chance, and the game scored 40 (2026-11-18). The lift
@@ -2025,7 +2042,7 @@ tick();timer=setInterval(tick,5000);
 
 
 # The functions of LIVE_JS that work out a game's interest from its slate entry, run in Node at build time.
-INTEREST_PARTS = ["SD", "QUALITY_GATE", "ODDS_FROM", "oddsShare", "phi", "winProb", "teamQuality", "quality", "stakes", "dogSurprise",
+INTEREST_PARTS = ["SD", "QUALITY_GATE", "ODDS_FROM", "oddsShare", "RIPPLE_WEIGHT", "rippleTerm", "recordTerm", "phi", "winProb", "teamQuality", "quality", "stakes", "dogSurprise",
                   "finalInterest", "interest", "modeled", "progressOf", "clockToSec", "snapState"]
 
 

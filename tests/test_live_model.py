@@ -1,5 +1,6 @@
 """The browser model in build_site.LIVE_JS (win probability, interest, wait, clock, newcomers), run in Node."""
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -9,12 +10,12 @@ import pytest
 
 from build_site import LIVE_JS
 
-FUNCS = ["logoSlug", "phi", "oddsShare", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
+FUNCS = ["logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpColor", "wpChartable"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
-          "QUALITY_GATE", "ODDS_FROM", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
+          "QUALITY_GATE", "ODDS_FROM", "RIPPLE_WEIGHT", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
 
@@ -757,3 +758,22 @@ def test_odds_share_cuts_team_quality_only_for_big_favorites():
     assert run("oddsShare(0.5)") == 1 and run("oddsShare(0.72)") == 1 and run("oddsShare(0.15)") == 1
     assert run("oddsShare(0.92)") == pytest.approx(0.75)
     assert run("oddsShare(0.995)") == 0.5 and run("oddsShare(0.005)") == 0.5
+
+
+def test_ripple_and_record_terms_raise_interest_outside_the_tournament_multiplier():
+    g = {"home_rank": 60, "away_rank": 70, "home_lev": 0, "away_lev": 0, "home_tourn": 0, "away_tourn": 0,
+         "pregame_wp": 0.5, "pregame_margin": 0}
+    plain = run(f"interest({json.dumps(g)},{{progress:0,wp:0.5}})")
+    single = run(f"interest({json.dumps({**g, 'ripple_swing': 12})},{{progress:0,wp:0.5}})")
+    double = run(f"interest({json.dumps({**g, 'ripple_swing': 24})},{{progress:0,wp:0.5}})")
+    assert plain == 0
+    assert single == pytest.approx(100 * 0.15 * (1 - math.exp(-1)))
+    assert double > single
+    unbeaten = {**g, "home_wl": [9, 0], "away_wl": [4, 4]}
+    # The unbeaten home team loses 30% of the time: 10 points x 0.3.
+    assert run(f"interest({json.dumps(unbeaten)},{{progress:0,wp:0.7}})") == pytest.approx(3)
+    assert run(f"recordTerm({{home_wl:[0,5],away_wl:[3,0]}},0.4)") == pytest.approx(0.08)
+
+
+def test_quality_counts_the_weaker_team_more():
+    assert run("quality({home_rank:1,away_rank:300})") < run("quality({home_rank:60,away_rank:60})")
