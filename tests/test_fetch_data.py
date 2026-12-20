@@ -31,6 +31,9 @@ def rows_from(monkeypatch, reader, fixture, url, tz):
     # "AT" before the opponent is not a zone (Concordia (WI) at Messiah in San Juan, 2026-12-19).
     ("2:30 PM AT", (14, 30, "America/Chicago", False)),
     ("TBA", None),
+    # Maryville's page (Trinity (TX) at Maryville, 2026-12-20).
+    ("Noon", (12, 0, "America/Chicago", False)),
+    ("Midnight", (0, 0, "America/Chicago", False)),
 ])
 def test_parse_time(label, expected):
     assert f.parse_time(label, "America/Chicago") == expected
@@ -2359,3 +2362,29 @@ def test_record_finals_applies_a_link_set_by_hand(tmp_path, monkeypatch):
     sb = "https://stats.statbroadcast.com/broadcast/?id=695465"
     f.record_finals({"errors": []}, date(2026, 12, 20), {}, {"g": sb})
     assert json.loads((tmp_path / "2026-12-20.json").read_text())["games"][0]["link"] == sb
+
+
+def test_trinity_at_maryville_tips_at_noon_eastern():
+    # Trinity (TX) at Maryville, 2026-12-20: Maryville's page said "Noon", Trinity's "12:00 PM". The site read
+    # Trinity's time as Central (18:00 UTC), so the 87-84 final looked too early to be real and was dropped.
+    day = date(2026, 12, 20)
+    maryville = {"time": f.parse_time("Noon", "America/New_York")}
+    trinity = f.at_venue({"time": f.parse_time("12:00 PM", "America/Chicago")}, "America/New_York")
+    assert f.tip_time(maryville, day) == f.tip_time(trinity, day) == ("2026-12-20T17:00:00Z", False)
+    # A time that names its zone keeps it.
+    named = {"time": f.parse_time("11:00 AM CT", "America/Chicago")}
+    assert f.at_venue(named, "America/New_York") == named
+    # A passed tipoff changes to an earlier time, and stays against a later time or none.
+    at = datetime(2026, 12, 20, 18, 45, tzinfo=timezone.utc)
+    assert f.kept_tip("2026-12-20T18:00:00Z", "2026-12-20T17:00:00Z", at) == ("2026-12-20T17:00:00Z", None)
+    assert f.kept_tip("2026-12-20T18:00:00Z", "2026-12-20T20:00:00Z", at) == ("2026-12-20T18:00:00Z", False)
+    assert f.kept_tip("2026-12-20T18:00:00Z", None, at) == ("2026-12-20T18:00:00Z", False)
+    # A tipoff still to come follows the page.
+    assert f.kept_tip("2026-12-20T20:00:00Z", "2026-12-20T21:00:00Z", at) == ("2026-12-20T21:00:00Z", None)
+
+
+def test_statbroadcast_short_links_are_game_pages():
+    # Maryville's page linked Trinity (TX) at Maryville as statb.us/b/686646 (2026-12-20).
+    assert f.unshorten("http://statb.us/b/686646") == "https://stats.statbroadcast.com/broadcast/?id=686646"
+    block = '<a href="http://statb.us/b/686646">Live Stats</a>'
+    assert f.links_in(block, "https://mcscots.com/") == {"live_stats": "https://stats.statbroadcast.com/broadcast/?id=686646"}

@@ -468,8 +468,10 @@ def parse_time(label, home_tz):
     the site knows, False when it names none, and None when it names one the site does not know. Without a known zone,
     the zone is the school's home zone. None when the time is TBA."""
     # Full zone names come first in the alternation: with re.I, [A-Z]{2,4} alone reads "Central" as "Cen".
+    # Maryville's page lists a noon game as "Noon" (Trinity (TX) at Maryville, 2026-12-20).
+    label = re.sub(r"\bnoon\b", "12:00 PM", re.sub(r"\bmidnight\b", "12:00 AM", label or "", flags=re.I), flags=re.I)
     m = re.search(r"(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M\.?(?:\s*\(?(Eastern|Central|Mountain|Pacific|Atlantic|Hawaii|"
-                  r"[A-Z]{2,4})\b\)?)?", label or "", re.I)
+                  r"[A-Z]{2,4})\b\)?)?", label, re.I)
     if not m:
         return None
     hour = int(m.group(1)) % 12 + (12 if m.group(3).upper() == "P" else 0)
@@ -532,8 +534,16 @@ def is_short(url):
 STATBROADCAST = re.compile(r"statbroadcast\.com", re.I)
 
 
+# StatBroadcast's own short link has the broadcast id in it: statb.us/b/686646 is broadcast 686646. Maryville's page
+# linked Trinity (TX) at Maryville that way (2026-12-20). The tab opener reads only full game pages, so no tab opened.
+SB_SHORT = re.compile(r"^https?://(?:www\.)?statb\.us/b/(\d+)/?$", re.I)
+
+
 def unshorten(url):
     """The page a short link redirects to, once the Mac's run resolved it. Otherwise the url itself."""
+    m = SB_SHORT.match(url or "")
+    if m:
+        return f"https://stats.statbroadcast.com/broadcast/?id={m.group(1)}"
     return presto_cache().get("links", {}).get(url, url) if is_short(url) else url
 
 
@@ -2274,6 +2284,28 @@ def named_first(rows):
     return sorted(rows, key=lambda r: {True: 0, False: 1, None: 2}[r["time"][3] if len(r["time"]) > 3 else False])
 
 
+def at_venue(r, venue_tz):
+    """The row with a time that names no zone read in the zone where the game is played. A school's page prints an
+    away game's time in the host's zone: Trinity (TX)'s page listed its noon Eastern game at Maryville as
+    "12:00 PM", and the site read it as Central, an hour late (2026-12-20). Concordia (WI)'s page did the same for
+    a game in San Juan (2026-12-19)."""
+    t = (r or {}).get("time")
+    if not t or not venue_tz or (len(t) > 3 and t[3] is not False):
+        return r
+    return {**r, "time": (t[0], t[1], venue_tz, *t[3:])}
+
+
+def kept_tip(old_tip, tip, at):
+    """The tipoff to store. A tipoff that has passed stays when a page later gives a later time or none. A page
+    changes after the game starts: Gettysburg's dropped its time when it posted the result, and the site took North
+    Central (IL)'s "6 PM (AST)" in its place, 2 hours late (2026-12-19). An earlier time replaces it: the game
+    started sooner than the site thought (Trinity (TX) at Maryville, 2026-12-20)."""
+    if old_tip and tip != old_tip and datetime.fromisoformat(old_tip.replace("Z", "+00:00")) <= at:
+        if not tip or tip > old_tip:
+            return old_tip, False
+    return tip, None
+
+
 def tip_time(r, day):
     if not r or not r["time"]:
         return None, True
@@ -2828,7 +2860,9 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
         listed, espn_game = find_hub(g, hub, schools, others), find_espn(g, espn, keys) if g.get("division") else None
         # Tipoff order: a D3 page, then a tip set by hand in extra_games.json. Next come the hub and ESPN
         # (both UTC). Last is a Division I or II host's page, whose zone is a guess.
-        own = [r for t, r in ((g["home"], home_row), (g["away"], away_row)) if r and r["time"] and not schools.get(t, {}).get("extra")]
+        venue_tz = None if g.get("neutral") else schools.get(g["home"], {}).get("tz")
+        own = [at_venue(r, venue_tz) for t, r in ((g["home"], home_row), (g["away"], away_row))
+               if r and r["time"] and not schools.get(t, {}).get("extra")]
         # A page that names its time zone comes first. Away from both campuses, a page can print the time where the
         # game is played with no zone. Concordia (WI)'s page listed Messiah in San Juan at "2:30 PM", Puerto Rico
         # time, and the site read it as Central: 3:30 PM ET. Messiah's page said "1:30 PM EST" (2026-12-19).
@@ -2840,12 +2874,8 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
                 tip, tbd = later, False
         if not tip and hosts:
             tip, tbd = tip_time(hosts[0], day)
-        # A tipoff that has passed stays. A page changes after the game starts: Gettysburg's dropped its time when it
-        # posted the result, and the site took North Central (IL)'s "6 PM (AST)" in its place, 2 hours late. Until
-        # 2 hours past it, the card hid the 74-56 final under Not started (2026-12-19).
-        old_tip = prev.get(gid, {}).get("tip")
-        if old_tip and tip != old_tip and datetime.fromisoformat(old_tip.replace("Z", "+00:00")) <= now():
-            tip, tbd = old_tip, False
+        tip, kept = kept_tip(prev.get(gid, {}).get("tip"), tip, now())
+        tbd = tbd if kept is None else kept
         # Feed order: a third school's listing of the game ("A vs. B" on the host's page) comes first. For a neutral
         # game, either page's link to a site that is neither team's own comes next. Then come the home page's live
         # stats link, and the hub's link when the home school posted the listing. After those come the home school's
