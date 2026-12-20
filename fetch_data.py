@@ -1011,7 +1011,7 @@ def statbroadcast_read(game):
             continue
         ours = key == want or all(any(names_team(box["sides"][k], game, t) for t in ("home", "away")) for k in "VH")
         if ours and (best is None or at > best[0]):
-            best = (at, box)
+            best = (at, {**box, "read_at": e["at"]})
     return best[1] if best else None
 
 
@@ -2487,7 +2487,9 @@ def snapshot(game, box):
     time comes first. Else the time stays from the last snapshot at halftime. Else it is this read's time, which can
     be up to a finals pass (5 minutes) late, so `half_rough` is true."""
     home, away = oriented(game, box)
-    snap = {"home": home, "away": away, "status": box["status"], "at": now().isoformat(timespec="seconds")}
+    # A Chrome read keeps its own time. With the run's time, the read of a tab closed at 18:37 UTC looked new at 18:44,
+    # and tools/open_game_tabs.py waited to open a new tab (Scranton vs Bethel, 2026-12-20).
+    snap = {"home": home, "away": away, "status": box["status"], "at": box.get("read_at") or now().isoformat(timespec="seconds")}
     if at_half(box["status"]):
         old = game.get("snapshot") or {}
         if box.get("half_at"):
@@ -2901,7 +2903,11 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
         # A home page that links StatBroadcast says the crew is not on Sidearm tonight. The house feed then shows an
         # older game. For Texas Lutheran at Millsaps (2026-11-20), Millsaps's feed showed its 2026-02-21 game against
         # Oglethorpe. So the house feed is kept only as an alternative.
-        if not feed and not g["neutral"] and not STATBROADCAST.search(home_link or ""):
+        # A page drops its live stats link when it posts the result. The StatBroadcast link an earlier run stored
+        # still says the same: Maryville's page dropped statb.us/b/686646 after Trinity (TX) at Maryville
+        # (2026-12-20), and the card took Maryville's Sidearm feed, which answers 404, and its stats page.
+        on_sb = STATBROADCAST.search(home_link or "") or (not home_link and STATBROADCAST.search(prev.get(gid, {}).get("link") or ""))
+        if not feed and not g["neutral"] and not on_sb:
             feed = house_feed(schools.get(g["home"]))
             if feed and not link:
                 # Link the host's stat page, the one the feed reads, rather than the away school's.

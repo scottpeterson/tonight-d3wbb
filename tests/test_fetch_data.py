@@ -1764,6 +1764,17 @@ def test_a_home_page_linking_statbroadcast_keeps_the_house_feed_as_an_alternativ
     pages = {"Millsaps": [f.row(day, (17, 30, "America/Chicago"), True, False, "Texas Lutheran", {}, "", "")]}
     built = f.build_slate(day, [game], schools, pages, {}, {}, {})["games"][0]
     assert built["feed"] == {"type": "sidearm", "url": "https://sidearmstats.com/millsaps/wbball/game.json"}
+    # A page that drops its StatBroadcast link after the game keeps the stored link, with no house feed
+    # (Trinity (TX) at Maryville, 2026-12-20).
+    stored = {"games": [{**built, "feed": None, "link": sb}]}
+    built = f.build_slate(day, [game], schools, pages, {}, {}, stored)["games"][0]
+    assert built["feed"] is None and built["link"] == sb
+    # Maryville's page linked the game as statb.us/b/686646, which is a StatBroadcast game page.
+    short = "https://stats.statbroadcast.com/broadcast/?id=686646"
+    pages = {"Millsaps": [f.row(day, (17, 30, "America/Chicago"), True, False, "Texas Lutheran",
+                                f.links_in('<a href="http://statb.us/b/686646">Live Stats</a>', "https://gomajors.com/"), "", "")]}
+    built = f.build_slate(day, [game], schools, pages, {}, {}, {})["games"][0]
+    assert built["feed"] is None and built["link"] == short
 
 
 def regular(name, mpg):
@@ -1968,13 +1979,15 @@ def test_statbroadcast_read_uses_the_game_page_found_on_an_events_page(monkeypat
     events = "https://www.statbroadcast.com/events/statbroadcast.php?gid=ttu"
     game = {**SB_GAME, "link": events}
     entry = {"at": "2026-12-12T00:30:00+00:00", "url": SB_URL, "source": "statbroadcast",
-             "box": {"complete": False, "sides": {"V": {"name": "X", "id": "X"}, "H": {"name": "Y", "id": "Y"}},
+             "box": {"complete": False, "status": "05:00 Q2", "sides": {"V": {"name": "X", "id": "X"}, "H": {"name": "Y", "id": "Y"}},
                      "score": {"V": 10, "H": 12}, "lines": {"V": [], "H": []}}}
     monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 12, 0, 35, tzinfo=timezone.utc))
     monkeypatch.setattr(f, "_chrome_reads", {"boxes": {f.page_key(SB_URL): entry},
                                              "follow": {f.follow_key(events, game["away"], game["home"]): {"to": SB_URL, "date": "2026-12-11"}}})
     # The read's team names fit neither team, so only the recorded link ties it to the game.
     assert f.statbroadcast_read(game)["score"] == {"V": 10, "H": 12}
+    # The snapshot has the time of the read, not of the run (Scranton vs Bethel, 2026-12-20).
+    assert f.snapshot(game, f.statbroadcast_read(game))["at"] == "2026-12-12T00:30:00+00:00"
     # Another game on the same events page does not take this game's page.
     assert f.statbroadcast_read({**game, "home": "Bethel", "away": "Scranton"}) is None
     f._chrome_reads["follow"][f.follow_key(events, game["away"], game["home"])]["date"] = "2026-12-10"
@@ -2013,10 +2026,11 @@ def test_statbroadcast_read_takes_a_fresh_read_of_this_game_only(monkeypatch):
     box = f.statbroadcast_box("OGLE 41, TRIN 38 - 2nd 4:12", "Oglethorpe vs. Trinity Univ.")
     entry = {"at": "2026-12-12T00:55:00+00:00", "url": SB_URL, "source": "statbroadcast", "box": box}
     chrome(monkeypatch, entry)
-    assert f.statbroadcast_read(SB_GAME) == box
+    read = f.statbroadcast_read(SB_GAME)
+    assert {k: v for k, v in read.items() if k != "read_at"} == box and read["read_at"] == entry["at"]
     assert f.snapshot(SB_GAME, box)["home"] == 38
     # A game whose card links a StatBroadcast schedule page matches by both team names.
-    assert f.statbroadcast_read({**SB_GAME, "link": "https://www.statbroadcast.com/events/statbroadcast.php?gid=trin"}) == box
+    assert f.statbroadcast_read({**SB_GAME, "link": "https://www.statbroadcast.com/events/statbroadcast.php?gid=trin"})["score"] == box["score"]
     assert f.statbroadcast_read({**SB_GAME, "away": "Centre", "link": None}) is None
     # A read in progress older than CHROME_LIVE, or from before tipoff, is not a snapshot.
     chrome(monkeypatch, {**entry, "at": "2026-12-12T00:40:00+00:00"})
