@@ -1038,6 +1038,7 @@ def presto_snapshot(previous=None, live_only=False):
 
     pages = dict(old.get("pages", {}))
     boxes = dict(old.get("boxes", {}))
+    plays = {u: v for u, v in old.get("plays", {}).items() if (presto_box_date(u) or window[-1]) >= window[-1]}
     limit = PRESTO_LIVE_BUDGET if live_only else PRESTO_BUDGET
     budget = [limit]
 
@@ -1069,6 +1070,10 @@ def presto_snapshot(previous=None, live_only=False):
             return
         if box:
             boxes[url] = {"at": now().isoformat(timespec="seconds"), "box": box}
+            # The play-by-play of a finished game, for the runner: record_plays() reads it when Presto refuses it the page.
+            found = presto_plays(BeautifulSoup(page, "html.parser")) if box["complete"] else None
+            if found:
+                plays[url] = found
         else:
             live = pt3_source(page, url)
             if live:
@@ -1114,7 +1119,7 @@ def presto_snapshot(previous=None, live_only=False):
 
     read_boxes()
     if live_only:
-        PRESTO_CACHE.write_text(json.dumps({"fetched_at": out["fetched_at"], "pages": pages, "boxes": boxes, "links": links}, separators=(",", ":")))
+        PRESTO_CACHE.write_text(json.dumps({"fetched_at": out["fetched_at"], "pages": pages, "boxes": boxes, "links": links, "plays": plays}, separators=(",", ":")))
         out["pages"], out["boxes"], out["requests"] = len(pages), len(boxes), limit - budget[0]
         return out
     for team in playing:
@@ -1140,10 +1145,28 @@ def presto_snapshot(previous=None, live_only=False):
                 r["links"] = {k: links.get(u, u) for k, u in r["links"].items()}
     old["links"] = links
     read_boxes()
+
+    def read_plays(url):
+        try:
+            found = presto_plays(BeautifulSoup(get(url), "html.parser"))
+        except FETCH_ERRORS as exc:
+            out["errors"].append(f"{url}: {exc}")
+            return
+        plays[url] = found or {"tries": plays.get(url, {}).get("tries", 0) + 1}
+
+    # A finished game whose plays no run has saved: its box score was read before this pass saved plays, or by the
+    # runner on a day Presto let it in. Up to PRESTO_PLAYS_BUDGET pages a run, before the other schools' schedules.
+    saved = {i for d in window for i, v in (read_json(PLAYS / f"{d.isoformat()}.json", {}) or {}).items() if "plays" in v}
+    finished = [g for d in window for g in (read_json(SLATES / f"{d.isoformat()}.json") or {}).get("games", [])
+                if chartable(g) and presto_box_date(g["boxscore"]) and g["id"] not in saved]
+    unread = [g["boxscore"] for g in finished
+              if "plays" not in plays.get(g["boxscore"], {}) and plays.get(g["boxscore"], {}).get("tries", 0) < PLAY_TRIES]
+    for url in unread[:PRESTO_PLAYS_BUDGET]:
+        paced(read_plays, url)
     for team in order[len(playing):]:
         paced(load, team)
 
-    PRESTO_CACHE.write_text(json.dumps({"fetched_at": out["fetched_at"], "pages": pages, "boxes": boxes, "links": links}, separators=(",", ":")))
+    PRESTO_CACHE.write_text(json.dumps({"fetched_at": out["fetched_at"], "pages": pages, "boxes": boxes, "links": links, "plays": plays}, separators=(",", ":")))
     out["pages"], out["boxes"], out["requests"] = len(pages), len(boxes), limit - budget[0]
     return out
 
@@ -2544,6 +2567,7 @@ def read_box_page(game, url):
 
 # ---------------------------------------------------------------- play-by-play for the win probability chart
 
+PRESTO_PLAYS_BUDGET = 5  # play-by-play pages the Mac's Presto pass reads in one run
 PLAY_TRIES = 4  # reads of one box score page before the finals pass stops asking it for a play-by-play
 
 
@@ -2612,15 +2636,19 @@ def presto_plays(soup):
     return {"regulation": regulation_of(captions), "plays": plays} if plays else None
 
 
-def game_plays(game, page, url):
-    """{'regulation', 'plays': [[period, clock seconds, home score, away score]]} from a box score page, with the
-    sides as the schedule has them. The last score decides the sides, because a page's play-by-play columns can be
-    in the other order from its box score (Plattsburgh St. vs Allegheny, 2026-12-19). None when the page has no
-    play-by-play, or when its last score is not the game's final, which means the page is another game's or the
-    crew's play-by-play is incomplete."""
+def page_plays(page, url):
+    """{'regulation', 'plays': [[period, clock seconds, visitor score, home score]]} as a box score page has them,
+    or None when the page has no play-by-play."""
     soup = BeautifulSoup(page, "html.parser")
-    found = presto_plays(soup) if presto_box_date(url) else sidearm_plays(soup)
-    if not found:
+    return presto_plays(soup) if presto_box_date(url) else sidearm_plays(soup)
+
+
+def game_plays(game, found):
+    """{'regulation', 'plays': [[period, clock seconds, home score, away score]]} from a page's plays, with the
+    sides as the schedule has them. The last score decides the sides, because a page's play-by-play columns can be
+    in the other order from its box score (Plattsburgh St. vs Allegheny, 2026-12-19). None when the last score is
+    not the game's final, which means the page is another game's or the crew's play-by-play is incomplete."""
+    if not found or not found.get("plays"):
         return None
     final, last = list(game["final"]), found["plays"][-1][2:]
     if last == final:
@@ -2641,8 +2669,13 @@ def record_plays(out, days, every_try=False):
     The page's chart reads them once the host's live feed has moved on to another game. A page with no
     play-by-play is read PLAY_TRIES times, then left alone, unless `every_try` is set."""
     def read(g):
+        url = g["boxscore"]
+        # Presto refuses the runner most pages. The Mac's pass saves a finished game's plays in the Presto cache.
+        cached = game_plays(g, presto_cache().get("plays", {}).get(url))
+        if cached:
+            return g, cached, None
         try:
-            return g, game_plays(g, get(g["boxscore"]), g["boxscore"]), None
+            return g, game_plays(g, page_plays(get(url), url)), None
         except (*FETCH_ERRORS, AttributeError, TypeError, IndexError) as exc:
             return g, None, f'{g["away"]} at {g["home"]} play-by-play: {exc!r}'
 
@@ -2655,7 +2688,8 @@ def record_plays(out, days, every_try=False):
         path = PLAYS / f"{d.isoformat()}.json"
         stored = read_json(path, {}) or {}
         due = [g for g in slate["games"] if chartable(g) and "plays" not in stored.get(g["id"], {})
-               and (every_try or stored.get(g["id"], {}).get("tries", 0) < PLAY_TRIES)]
+               and (every_try or stored.get(g["id"], {}).get("tries", 0) < PLAY_TRIES
+                    or "plays" in presto_cache().get("plays", {}).get(g["boxscore"], {}))]
         if not due:
             continue
         with ThreadPoolExecutor(max_workers=8) as pool:
@@ -3191,7 +3225,7 @@ def main():
         out, first = {"errors": []}, datetime.now(EASTERN).date() - timedelta(days=FINALS_DAYS_BACK)
         days = sorted(d for d in (date.fromisoformat(p.stem) for p in SLATES.glob("*.json")) if d < first)
         for i, d in enumerate(days, 1):
-            saved = record_plays(out, [d])
+            saved = record_plays(out, [d], every_try=True)
             print(f"[{i}/{len(days)}] {d}: {saved} games saved", flush=True)
     else:
         previous = read_json(OUT, {})

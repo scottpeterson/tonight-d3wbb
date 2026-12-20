@@ -2250,7 +2250,8 @@ def test_record_plays_saves_plays_and_counts_tries(tmp_path, monkeypatch):
     other = {**game, "id": "b", "boxscore": "https://x.com/boxscore/2"}
     (f.SLATES / "2026-12-19.json").write_text(json.dumps({"games": [game, other]}))
     monkeypatch.setattr(f, "get", lambda url: url)
-    monkeypatch.setattr(f, "game_plays", lambda g, page, url: {"regulation": 4, "plays": [[4, 0, 60, 50]]} if url.endswith("1") else None)
+    monkeypatch.setattr(f, "_presto_cache", {})
+    monkeypatch.setattr(f, "page_plays", lambda page, url: {"regulation": 4, "plays": [[4, 0, 60, 50]]} if url.endswith("1") else None)
     out = {"errors": []}
     assert f.record_plays(out, [day]) == 1
     stored = json.loads((f.PLAYS / "2026-12-19.json").read_text())
@@ -2262,7 +2263,54 @@ def test_record_plays_saves_plays_and_counts_tries(tmp_path, monkeypatch):
 
 def test_game_plays_orient_the_plays_by_the_final_score():
     page = SIDEARM_PBP.format(cap="1st", rows=SIDEARM_ROW.format(t="09:45", v=2, h=0) + SIDEARM_ROW.format(t="00:10", v=50, h=60))
-    url = "https://x.com/sports/womens-basketball/stats/2026-27/y/boxscore/1"
-    assert f.game_plays({"final": [60, 50]}, page, url)["plays"] == [[1, 585, 0, 2], [1, 10, 60, 50]]
-    assert f.game_plays({"final": [50, 60]}, page, url)["plays"] == [[1, 585, 2, 0], [1, 10, 50, 60]]
-    assert f.game_plays({"final": [61, 50]}, page, url) is None
+    found = f.page_plays(page, "https://x.com/sports/womens-basketball/stats/2026-27/y/boxscore/1")
+    assert f.game_plays({"final": [60, 50]}, found)["plays"] == [[1, 585, 0, 2], [1, 10, 60, 50]]
+    assert f.game_plays({"final": [50, 60]}, found)["plays"] == [[1, 585, 2, 0], [1, 10, 50, 60]]
+    assert f.game_plays({"final": [61, 50]}, found) is None
+    assert f.game_plays({"final": [60, 50]}, None) is None
+    assert f.game_plays({"final": [60, 50]}, {"tries": 2}) is None
+
+
+def test_record_plays_uses_the_macs_copy_of_a_presto_play_by_play(tmp_path, monkeypatch):
+    monkeypatch.setattr(f, "SLATES", tmp_path / "slates")
+    monkeypatch.setattr(f, "PLAYS", tmp_path / "plays")
+    f.SLATES.mkdir()
+    url = "https://x.com/sports/wbkb/2026-27/boxscores/20261219_00t2.xml"
+    game = {"id": "a", "home": "H", "away": "V", "final": [53, 60], "boxscore": url, "division": None}
+    (f.SLATES / "2026-12-19.json").write_text(json.dumps({"games": [game]}))
+    monkeypatch.setattr(f, "_presto_cache", {"plays": {url: {"regulation": 4, "plays": [[4, 17, 60, 53]]}}})
+
+    def refused(u):
+        raise AssertionError("the page is not requested when the cache has the plays")
+    monkeypatch.setattr(f, "get", refused)
+    assert f.record_plays({"errors": []}, [date(2026, 12, 19)]) == 1
+    assert json.loads((f.PLAYS / "2026-12-19.json").read_text())["a"]["plays"] == [[4, 17, 53, 60]]
+
+
+def test_presto_snapshot_reads_the_plays_of_a_finished_game_no_run_has_saved(monkeypatch, tmp_path):
+    row = '<tr class="row"><td class="time">{t}</td><td class="score"><span class="v-score">{v}</span> - <span class="h-score">{h}</span></td></tr>'
+    pbp = '<table><caption><h2><span id="prd4">4th Quarter</span></h2></caption>' + row.format(t="00:17", v=53, h=60) + "</table>"
+    asked = []
+
+    def served(url, *a, **k):
+        asked.append(url)
+        return pbp if "/boxscores/" in url else (FIX / "presto_willamette_2025.html").read_text()
+    monkeypatch.setattr(f, "get", served)
+    monkeypatch.setattr(f, "load_schools", lambda: {"Lasell": PRESTO_SCHOOL})
+    monkeypatch.setattr(f, "SLATES", tmp_path)
+    monkeypatch.setattr(f, "PLAYS", tmp_path / "plays")
+    monkeypatch.setattr(f, "PRESTO_CACHE", tmp_path / "presto_cache.json")
+    monkeypatch.setattr(f, "EXTRA", tmp_path / "none.json")
+    monkeypatch.setattr(f, "_presto_cache", None)
+    monkeypatch.setattr(f, "TODAY", "2026-11-06")
+    monkeypatch.setattr(f.time, "sleep", lambda s: None)
+    done, saved = PRESTO_URL.replace("h03q", "zzzz"), PRESTO_URL.replace("h03q", "yyyy")
+    games = [{"id": "b", "date": "2026-11-06", "home": "Lasell", "away": "Hope", "final": [60, 53], "boxscore": done, "box_read": True},
+             {"id": "c", "date": "2026-11-06", "home": "Lasell", "away": "Hope", "final": [70, 50], "boxscore": saved, "box_read": True}]
+    (tmp_path / "2026-11-06.json").write_text(json.dumps({"date": "2026-11-06", "games": games}))
+    (tmp_path / "plays").mkdir()
+    (tmp_path / "plays" / "2026-11-06.json").write_text(json.dumps({"c": {"regulation": 4, "plays": [[4, 0, 70, 50]]}}))
+    f.presto_snapshot()
+    cache = json.loads((tmp_path / "presto_cache.json").read_text())
+    assert cache["plays"] == {done: {"regulation": 4, "plays": [[4, 17, 53, 60]]}}
+    assert saved not in asked
