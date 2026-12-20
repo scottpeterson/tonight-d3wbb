@@ -114,7 +114,12 @@ ZONES = {"ET": "America/New_York", "EST": "America/New_York", "EDT": "America/Ne
          "PT": "America/Los_Angeles", "PST": "America/Los_Angeles", "PDT": "America/Los_Angeles",
          # Some pages spell the zone out: Hope's "5:00 PM Central" for its game at Carthage (2026-11-24).
          "EASTERN": "America/New_York", "CENTRAL": "America/Chicago", "MOUNTAIN": "America/Denver",
-         "PACIFIC": "America/Los_Angeles"}
+         "PACIFIC": "America/Los_Angeles",
+         # Puerto Rico and Hawaii hold December tournaments. North Central (IL)'s page listed Gettysburg in San Juan
+         # at "6 PM (AST)" (2026-12-19).
+         "AST": "America/Puerto_Rico", "ADT": "America/Puerto_Rico", "ATLANTIC": "America/Puerto_Rico",
+         "HST": "Pacific/Honolulu", "HT": "Pacific/Honolulu", "HAWAII": "Pacific/Honolulu",
+         "AKST": "America/Anchorage", "AKDT": "America/Anchorage", "AKT": "America/Anchorage"}
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 SEASON_START_YEAR = 2026
 SLATE_DAYS_AHEAD = 1  # today and tomorrow
@@ -459,15 +464,19 @@ def parse_month_day(label):
 
 def parse_time(label, home_tz):
     """'7 PM (CT)', '7:30 PM EST', '12 PM' -> (hour, minute, zone, named). named is True when the label names a zone
-    the site knows. Without one, the zone is the school's home zone. None when the time is TBA."""
-    # Full zone names come first in the alternation: with re.I, [A-Z]{2,3} alone reads "Central" as "Cen".
-    m = re.search(r"(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M\.?(?:\s*\(?(Eastern|Central|Mountain|Pacific|[A-Z]{2,3})\b\)?)?",
-                  label or "", re.I)
+    the site knows, False when it names none, and None when it names one the site does not know. Without a known zone,
+    the zone is the school's home zone. None when the time is TBA."""
+    # Full zone names come first in the alternation: with re.I, [A-Z]{2,4} alone reads "Central" as "Cen".
+    m = re.search(r"(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M\.?(?:\s*\(?(Eastern|Central|Mountain|Pacific|Atlantic|Hawaii|"
+                  r"[A-Z]{2,4})\b\)?)?", label or "", re.I)
     if not m:
         return None
     hour = int(m.group(1)) % 12 + (12 if m.group(3).upper() == "P" else 0)
-    named = ZONES.get((m.group(4) or "").upper())
-    return hour, int(m.group(2) or 0), named or home_tz, bool(named)
+    zone = (m.group(4) or "").upper()
+    named = ZONES.get(zone)
+    # Only a zone in parentheses counts as unknown: "AT" before an opponent's name is a word.
+    unknown = bool(zone) and re.search(r"\(\s*" + zone + r"\s*\)", label, re.I)
+    return hour, int(m.group(2) or 0), named or home_tz, True if named else (None if unknown else False)
 
 
 def game_blocks(page, start_pattern):
@@ -2225,8 +2234,9 @@ def read_final(game):
 # ---------------------------------------------------------------- slates
 
 def named_first(rows):
-    """The schedule rows with a time zone in their time label first, in their order, then the rest."""
-    return sorted(rows, key=lambda r: not (len(r["time"]) > 3 and r["time"][3]))
+    """The schedule rows in their order: a time label with a known zone first, then one with no zone, and last one
+    whose zone the site does not know, because its hour may be in any zone."""
+    return sorted(rows, key=lambda r: {True: 0, False: 1, None: 2}[r["time"][3] if len(r["time"]) > 3 else False])
 
 
 def tip_time(r, day):
@@ -2611,6 +2621,12 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
                 tip, tbd = later, False
         if not tip and hosts:
             tip, tbd = tip_time(hosts[0], day)
+        # A tipoff that has passed stays. A page changes after the game starts: Gettysburg's dropped its time when it
+        # posted the result, and the site took North Central (IL)'s "6 PM (AST)" in its place, 2 hours late. Until
+        # 2 hours past it, the card hid the 74-56 final under Not started (2026-12-19).
+        old_tip = prev.get(gid, {}).get("tip")
+        if old_tip and tip != old_tip and datetime.fromisoformat(old_tip.replace("Z", "+00:00")) <= now():
+            tip, tbd = old_tip, False
         # Feed order: a third school's listing of the game ("A vs. B" on the host's page) comes first. For a neutral
         # game, either page's link to a site that is neither team's own comes next. Then come the home page's live
         # stats link, and the hub's link when the home school posted the listing. After those come the home school's

@@ -2193,3 +2193,13 @@ def test_public_shorteners_and_tournament_pages_are_resolved():
     assert f.SB_EVENTS.search("https://www.statbroadcast.com/events/central.php?tid=885")
     assert f.SB_EVENTS.search("https://www.statbroadcast.com/events/statbroadcast.php?gid=ccmm")
     assert not f.SB_EVENTS.search("https://stats.statbroadcast.com/broadcast/?id=691440")
+
+
+def test_atlantic_zone_and_unknown_zone_order():
+    # North Central (IL)'s page listed its game with Gettysburg in San Juan at "6 PM (AST)" (2026-12-19).
+    assert f.parse_time("6 PM (AST)", "America/Chicago") == (18, 0, "America/Puerto_Rico", True)
+    assert f.parse_time("7 PM HST", "America/Chicago") == (19, 0, "Pacific/Honolulu", True)
+    assert f.parse_time("6 PM (XYZ)", "America/Chicago") == (18, 0, "America/Chicago", None)
+    rows = [{"time": (18, 0, "America/Chicago", None)}, {"time": (17, 0, "America/New_York", False)},
+            {"time": (13, 30, "America/New_York", True)}]
+    assert [r["time"][3] for r in f.named_first(rows)] == [True, False, None]

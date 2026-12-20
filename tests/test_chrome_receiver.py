@@ -1,5 +1,6 @@
 """tools/chrome_receiver.py: parsing reads from the Chrome extension and storing the newest per page."""
 import json
+from datetime import datetime, timedelta, timezone
 import sys
 from pathlib import Path
 
@@ -61,15 +62,17 @@ def test_followed_accepts_only_an_events_page_and_a_game_page():
 
 def test_store_records_when_halftime_began(tmp_path):
     out = tmp_path / "chrome_reads.json"
-    read = lambda at, status: {"at": f"2026-12-15T23:{at}+00:00", "url": "u", "source": "presto", "box": {"complete": False, "status": status}}
+    # Today's date: the receiver drops reads older than KEEP, so a fixed date fails 4 days later.
+    day = (datetime.now(timezone.utc) - timedelta(days=1)).date().isoformat()
+    read = lambda at, status: {"at": f"{day}T23:{at}+00:00", "url": "u", "source": "presto", "box": {"complete": False, "status": status}}
     # A second-quarter read a minute before: the first halftime read's time is exact.
     r.store("k", read("40:00", "00:12 Q2"), out)
     r.store("k", read("41:00", "00:00 Q2"), out)
     box = json.loads(out.read_text())["boxes"]["k"]["box"]
-    assert (box["half_at"], box["half_rough"]) == ("2026-12-15T23:41:00+00:00", False)
+    assert (box["half_at"], box["half_rough"]) == (f"{day}T23:41:00+00:00", False)
     # Later halftime reads keep that time.
     r.store("k", read("44:00", "00:00 Q2"), out)
-    assert json.loads(out.read_text())["boxes"]["k"]["box"]["half_at"] == "2026-12-15T23:41:00+00:00"
+    assert json.loads(out.read_text())["boxes"]["k"]["box"]["half_at"] == f"{day}T23:41:00+00:00"
     # The third quarter drops it.
     r.store("k", read("57:00", "09:40 Q3"), out)
     assert "half_at" not in json.loads(out.read_text())["boxes"]["k"]["box"]
