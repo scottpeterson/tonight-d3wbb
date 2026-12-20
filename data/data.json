@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-20T19:20:29+00:00",
- "errors": [
-  "St. Elizabeth at Drew feed: IncompleteRead(16033 bytes read, 89657 more expected)"
- ],
+ "fetched_at": "2026-12-20T19:29:27+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
