@@ -188,10 +188,10 @@ th.num,td.num{text-align:right}td.lead{font-weight:600}
 .opinion h2{margin:0 0 var(--s2);border:0;padding:0;font-size:var(--fs-h3)}.opinion .note{margin:0 0 var(--s3);font-size:var(--fs-sm);font-weight:600;color:var(--muted)}
 .opinion blockquote{margin:0;padding:0;font-style:italic}.opinion blockquote p::before{content:"\201C"}.opinion blockquote p::after{content:"\201D"}
 footer{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line);font-size:var(--fs-sm);color:var(--muted)}
-.toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--s2);margin:var(--s2) 0 var(--s3);padding:var(--s2) 0;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:var(--s2) 0 var(--s3);padding:var(--s2) 0;background:var(--bg);box-shadow:0 1px 0 var(--line)}
 .toolbar button{height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 var(--s3);font-size:var(--fs-md);white-space:nowrap}
 .toolbar button:disabled{color:var(--faint);cursor:default}.toolbar .step{padding:0;width:var(--pill);display:inline-flex;align-items:center;justify-content:center}.toolbar .step svg{width:min(calc(var(--pill) * .55),calc(var(--pill) - 18px));height:min(calc(var(--pill) * .55),calc(var(--pill) - 18px))}.toolbar .label{font-weight:600;white-space:nowrap;text-align:center;min-width:5.6em}
-.toolbar input{flex:0 1 220px;min-width:0;width:100%;height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 var(--s3);font:inherit}.toolbar input::placeholder{color:var(--muted)}
+.toolbar input{flex:0 1 220px;min-width:7em;width:100%;height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 var(--s3);font:inherit}.toolbar input::placeholder{color:var(--muted)}
 .relrow{display:flex;flex-wrap:wrap;gap:var(--s2);width:100%}.relrow select{-webkit-appearance:none;appearance:none;flex:0 1 300px;text-overflow:ellipsis;min-width:0;height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface) var(--chev) no-repeat right var(--s4) center/12px 8px;color:var(--ink);border-radius:999px;padding:0 calc(var(--s4) + 12px + var(--s3)) 0 var(--s4);font:inherit;font-size:var(--fs-md)}.relrow select:disabled{color:var(--faint)}.relrow button{height:var(--pill);border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 var(--s4);font:inherit;font-size:var(--fs-md);white-space:nowrap}.relrow button:disabled{color:var(--faint);cursor:default}
 .toolbar .mine{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:.35em}.toolbar .mine svg{width:1.1em;height:1.1em;flex:none}.toolbar .mine[aria-pressed="true"] svg path{fill:currentColor}.toolbar .mine[aria-pressed="true"],.toolbar .flt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .sortbar{margin:var(--s3) 0;align-items:flex-start;container-type:inline-size}@container (max-width:22rem){.sortbar .seg{flex-wrap:wrap;gap:1px;border-radius:12px;background:var(--line)}.sortbar .seg button{flex:1 1 auto}.sortbar .seg button+button{border-left:0}.sortbar .seg button:not(.active){background:var(--surface)}}.sortbar .caption{width:100%}.sortbar .caption{display:flex;justify-content:space-between;gap:var(--s3)}.sortbar .checked{font-size:var(--fs-caption);letter-spacing:.027em;color:var(--muted)}
@@ -321,7 +321,7 @@ def head():
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock">
-<meta name="ste-allow" content="AQ,NYU,TCNJ,UC,VTSU,leverage,SUNY,NPI,WBB,D1,D2,D3,OT,NAIA,NCAA,II,III,PTS,REB,AST,STL,BLK,FG,FGM,FGA,FTM,FTA,OREB,DREB,PF,TO,FR,SO,JR,SR,GR,ET">
+<meta name="ste-allow" content="AQ,LSU,SW,TX,NYU,TCNJ,UC,VTSU,leverage,SUNY,NPI,WBB,D1,D2,D3,OT,NAIA,NCAA,II,III,PTS,REB,AST,STL,BLK,FG,FGM,FGA,FTM,FTA,OREB,DREB,PF,TO,FR,SO,JR,SR,GR,ET">
 <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
 <title>{esc(SITE["title"])}</title>
@@ -475,7 +475,7 @@ def nc_table(rows, empty):
         return f'<p class="empty">{esc(empty)}</p>'
     th = "".join(f'<th{" class=lead" if i in (0, 1, len(NC_HEADERS) - 1) else "" if i == 2 else " class=num"} tabindex=0 aria-sort=none>{h}</th>' for i, h in enumerate(NC_HEADERS))
     repeats = Counter((x["team"], x["name"]) for x in rows)
-    return f'<div class="tablewrap"><table class="nc sortable"><thead><tr>{th}</tr></thead><tbody>{"".join(line_row(x, repeats) for x in rows)}</tbody></table></div>'
+    return f'<div class="tablewrap fit"><table class="nc sortable"><thead><tr>{th}</tr></thead><tbody>{"".join(line_row(x, repeats) for x in rows)}</tbody></table></div>'
 
 
 def season_sections():
@@ -1717,7 +1717,7 @@ function renderLines(id,box,list,empty){
       '<td class="n num">'+l.pts+'</td><td class="n num">'+l.reb+'</td><td class="n num">'+l.ast+'</td><td class="n num">'+(l.stl+l.blk)+'</td><td class="n num">'+l.fgm+'-'+l.fga+'</td>'+
       `<td class="m">${l.pts} PTS · ${l.reb} REB · ${l.ast} AST · ${l.stl+l.blk} STL+BLK · ${l.fgm}-${l.fga} FG · ${x.gmsc.toFixed(1)} game score</td>`+
       '<td class="n num">'+x.gmsc.toFixed(1)+'</td><td class="gs num">'+x.adj.toFixed(1)+'</td><td class="lead gm">'+esc(g.away)+' at '+esc(g.home)+'<span class="reason">'+(x.when==='live'?'Live, '+esc(g.st.status||''):'Final')+'</span></td></tr>';}).join('');
-  $(box).innerHTML='<div class="tablewrap"><table class="nc sortable">'+NC_HEAD+'<tbody>'+rows+'</tbody></table></div>';
+  $(box).innerHTML='<div class="tablewrap fit"><table class="nc sortable">'+NC_HEAD+'<tbody>'+rows+'</tbody></table></div>';
   if(window.bindSort)$(box).querySelectorAll('table.sortable').forEach(window.bindSort);
 }
 function renderNewcomers(){
@@ -1755,7 +1755,7 @@ function renderSat(){
       '<td class="n num">'+f(x.ppg)+'</td><td class="n num">'+f(x.rpg)+'</td><td class="n num">'+f(x.apg)+'</td>'+
       `<td class="m">${f(x.ppg)} PTS · ${f(x.rpg)} REB · ${f(x.apg)} AST per game</td>`+
       '<td class="lead gm">'+esc(g.away)+' at '+esc(g.home)+'<span class="reason">'+(x.when==='live'?'Live, '+esc(g.st.status||''):'Final')+'</span></td></tr>';}).join('');
-  $('#satlist').innerHTML='<div class="tablewrap"><table class="nc sat sortable">'+SAT_HEAD+'<tbody>'+rows+'</tbody></table></div>';
+  $('#satlist').innerHTML='<div class="tablewrap fit"><table class="nc sat sortable">'+SAT_HEAD+'<tbody>'+rows+'</tbody></table></div>';
   if(window.bindSort)$('#satlist').querySelectorAll('table.sortable').forEach(window.bindSort);
 }
 
