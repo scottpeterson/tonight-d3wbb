@@ -3794,7 +3794,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691440#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691442": {
-   "at": "2026-12-20T18:35:40+00:00",
+   "at": "2026-12-20T18:37:40+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3983,7 +3983,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695464#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695465": {
-   "at": "2026-12-20T18:36:34+00:00",
+   "at": "2026-12-20T18:37:34+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4004,7 +4004,7 @@
       "name": "SCRANTON"
      }
     },
-    "status": "00:00 Q1"
+    "status": "09:53 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695465#tonight-auto"
@@ -4996,14 +4996,14 @@
   "stats.statbroadcast.com/broadcast?id=688403": "2026-12-19T01:18:12+00:00",
   "stats.statbroadcast.com/broadcast?id=688404": "2026-12-19T23:56:19+00:00",
   "stats.statbroadcast.com/broadcast?id=691440": "2026-12-19T23:43:56+00:00",
-  "stats.statbroadcast.com/broadcast?id=691442": "2026-12-20T18:35:40+00:00",
+  "stats.statbroadcast.com/broadcast?id=691442": "2026-12-20T18:37:40+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
   "stats.statbroadcast.com/broadcast?id=695458": "2026-12-19T18:31:09+00:00",
   "stats.statbroadcast.com/broadcast?id=695459": "2026-12-19T20:31:40+00:00",
   "stats.statbroadcast.com/broadcast?id=695464": "2026-12-20T18:34:40+00:00",
-  "stats.statbroadcast.com/broadcast?id=695465": "2026-12-20T18:36:34+00:00",
+  "stats.statbroadcast.com/broadcast?id=695465": "2026-12-20T18:37:34+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T22:36:24+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T20:45:26+00:00"
  }
