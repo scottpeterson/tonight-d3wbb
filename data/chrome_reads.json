@@ -3650,7 +3650,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691442#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691443": {
-   "at": "2026-12-20T21:07:46+00:00",
+   "at": "2026-12-20T21:13:06+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3658,8 +3658,8 @@
      "V": []
     },
     "score": {
-     "H": 47,
-     "V": 31
+     "H": 50,
+     "V": 34
     },
     "sides": {
      "H": {
@@ -3671,7 +3671,7 @@
       "name": "EAST TEXAS BAPTIST"
      }
     },
-    "status": "01:33 Q3"
+    "status": "10:00 Q4"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691443#google_vignette"
@@ -4866,7 +4866,7 @@
   "stats.statbroadcast.com/broadcast?id=688404": "2026-12-19T23:56:19+00:00",
   "stats.statbroadcast.com/broadcast?id=691440": "2026-12-19T23:43:56+00:00",
   "stats.statbroadcast.com/broadcast?id=691442": "2026-12-20T20:01:37+00:00",
-  "stats.statbroadcast.com/broadcast?id=691443": "2026-12-20T21:07:46+00:00",
+  "stats.statbroadcast.com/broadcast?id=691443": "2026-12-20T21:13:06+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
