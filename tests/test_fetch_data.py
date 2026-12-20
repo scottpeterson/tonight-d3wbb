@@ -2345,3 +2345,17 @@ def test_record_plays_takes_the_feed_read_at_the_final_and_a_link_from_a_schedul
     pages = {"Hope": [f.row(day, None, True, False, "Calvin", {"boxscore": "https://x.com/box"}, "W 60-50", "", "")]}
     assert f.record_plays(out, [day], every_try=True, pages=pages) == 1
     assert json.loads((f.PLAYS / "2026-12-19.json").read_text())["b"]["plays"] == [[4, 0, 60, 50]]
+
+
+def test_record_finals_applies_a_link_set_by_hand(tmp_path, monkeypatch):
+    # A finals run that started before a full run replaced its slate, and the hand-set link was lost (2026-12-20).
+    monkeypatch.setattr(f, "SLATES", tmp_path)
+    monkeypatch.setattr(f, "PLAYS", tmp_path / "plays")
+    monkeypatch.setattr(f, "_presto_cache", {})
+    game = {"id": "g", "date": "2026-12-20", "home": "Bethel", "away": "Scranton", "tip": "2026-12-20T18:00:00Z", "off": "Postponed",
+            "link": "https://www.statbroadcast.com/events/statbroadcast.php?t=1&gid=roll"}
+    (tmp_path / "2026-12-20.json").write_text(json.dumps({"date": "2026-12-20", "games": [game]}))
+    monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 20, 18, 30, tzinfo=timezone.utc))
+    sb = "https://stats.statbroadcast.com/broadcast/?id=695465"
+    f.record_finals({"errors": []}, date(2026, 12, 20), {}, {"g": sb})
+    assert json.loads((tmp_path / "2026-12-20.json").read_text())["games"][0]["link"] == sb

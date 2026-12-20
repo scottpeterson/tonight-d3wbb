@@ -3041,6 +3041,10 @@ def record_finals(out, today, pages, links=None):
         for g in slate["games"]:
             if g.get("final") and (g.get("off") or not final_can_exist(g, today)):
                 drop_final(g)
+            # A link set by hand in extra_games.json holds in every run. A finals run that started before a full run
+            # pushed can replace that run's slate when its push wins the conflict (Scranton vs Bethel, 2026-12-20).
+            if (links or {}).get(g["id"]) and g.get("link") != links[g["id"]]:
+                g["link"] = links[g["id"]]
         due = [g for g in slate["games"] if not g.get("box_read") and not g.get("off")
                and not (g.get("tip") and datetime.fromisoformat(g["tip"].replace("Z", "+00:00")) > now() - timedelta(minutes=10))]
         with ThreadPoolExecutor(max_workers=12) as pool:
