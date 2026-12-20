@@ -18,8 +18,8 @@
 # - Before the Presto reads, tools/open_game_tabs.py opens a Chrome tab for each game in progress that has no
 #   fresh score and a Presto or StatBroadcast link.
 #
-# With --reads (launchd com.scottpeterson.tonight-d3wbb-reads, every 2 minutes), it only pushes the Chrome reads and
-# dispatches a finals run, and only while a game in the live file (docs/live, from build_site.py) is in the hot
+# With --reads (launchd com.scottpeterson.tonight-d3wbb-reads, every 2 minutes), it runs tools/open_game_tabs.py, pushes
+# the Chrome reads, and dispatches a finals run, and only while a game in the live file (docs/live, from build_site.py) is in the hot
 # interest tier. Warm and cold games wait for the 5-minute cycle. A run of the 5-minute cycle holds the lock, so the
 # two never use the runner clone at once (Scott, 2026-12-19: Wittenberg's card was 9 minutes old).
 set -u
@@ -72,7 +72,8 @@ fi
 [ -z "$mode" ] && exit 0
 [ $READS_ONLY = 1 ] && mode=finals
 
-# The workflow takes one run at a time. A queued run runs git checkout when it starts, so it already gets the
+# The workflow takes one run at a time. A queued run checks out the newest main when it starts (`ref: main` in
+# update.yml; without it, checkout took the commit from dispatch time, 2026-12-20), so it already gets the
 # cache pushed below. Only then is a new dispatch redundant. A run in progress does not block the Presto reads or
 # the dispatch. Until 2026-11-24 it skipped the whole cycle. Presto scores then reached the site 29 minutes old.
 queued() {

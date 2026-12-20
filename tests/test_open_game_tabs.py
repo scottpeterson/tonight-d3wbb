@@ -94,3 +94,11 @@ def test_a_statbroadcast_game_gets_a_new_tab_three_minutes_after_its_last_read()
     # A tab opened 3 minutes ago is still loading.
     assert o.to_open([g], {}, {key: ago(3)}, NOW) == []
     assert o.to_open([g], {}, {key: ago(5)}, NOW) == [SB]
+
+
+def test_the_readme_states_the_opener_limits():
+    # The README described a 10-minute limit after the StatBroadcast limit became 3 minutes (2026-12-20). A change to
+    # a limit must change the README in the same commit.
+    readme = (Path(__file__).resolve().parent.parent / "README.md").read_text()
+    mins = lambda t: int(t.total_seconds() // 60)
+    assert f"no score from the last {mins(o.FRESH)} minutes, or the last {mins(o.SB_FRESH)} minutes" in readme

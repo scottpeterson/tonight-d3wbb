@@ -1,6 +1,7 @@
 """Open the box score page of each game in progress that has no fresh score, in Scott's Chrome.
 
-tools/dispatch_finals.sh runs this every 5 minutes after it pulls the runner clone. The extension in
+tools/dispatch_finals.sh runs this every 5 minutes, and every 2 minutes in its --reads job, after it pulls the
+runner clone. The extension in
 tools/chrome_reader then reads each page, and tools/chrome_receiver.py stores the reads.
 
 A game gets a tab when all of these are true:
@@ -13,6 +14,9 @@ A game gets a tab when all of these are true:
   receiver has that link, this script uses the game page. Concordia (MN) linked its events page for Hamline on
   2026-12-12, and before this no tab opened.
 - The slate has no snapshot from the last FRESH minutes, and Chrome has no read of the page from the last FRESH minutes.
+  A StatBroadcast page uses SB_FRESH and SB_REOPEN in place of FRESH and REOPEN, because its tab posts each minute.
+- An events page tab is for one game. Its follow record and its opened-file key both have the game's teams, so a
+  second game on the same events page gets its own tab (Scranton vs Bethel, 2026-12-20).
 - No tab sent the page to the receiver in the last FRESH minutes, with or without a box. A tab that shows the
   Presto rate-limit page sends no box, but it is still open. On 2026-12-12 the script opened a second tab for
   two such pages, and the extra reloads kept the limit in force.

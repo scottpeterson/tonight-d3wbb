@@ -89,7 +89,7 @@ def store(key, entry, path=OUT, follow=None):
     tools/open_game_tabs.py reads it to tell a closed tab from an open tab that shows no box. A Presto rate-limit
     page is one such open tab. The `entry` argument is None for a post with no box. The `follow` argument is {'to', 'date'}, the
     game page that the extension found on a StatBroadcast events page. The file keeps it under "follow" by the
-    events page's key.
+    events page's key, "#", and the game's teams from the tab's URL (fetch_data.follow_key()).
     """
     with _lock:
         try:

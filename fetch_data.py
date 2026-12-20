@@ -466,7 +466,8 @@ def parse_month_day(label):
 def parse_time(label, home_tz):
     """'7 PM (CT)', '7:30 PM EST', '12 PM' -> (hour, minute, zone, named). named is True when the label names a zone
     the site knows, False when it names none, and None when it names one the site does not know. Without a known zone,
-    the zone is the school's home zone. None when the time is TBA."""
+    the zone is the school's home zone. None when the time is TBA. build_slate() then reads a time with no zone in the
+    home team's zone (at_venue())."""
     # Full zone names come first in the alternation: with re.I, [A-Z]{2,4} alone reads "Central" as "Cen".
     # Maryville's page lists a noon game as "Noon" (Trinity (TX) at Maryville, 2026-12-20).
     label = re.sub(r"\bnoon\b", "12:00 PM", re.sub(r"\bmidnight\b", "12:00 AM", label or "", flags=re.I), flags=re.I)
