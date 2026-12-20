@@ -2232,10 +2232,9 @@ def test_presto_plays_read_the_period_from_the_caption_id():
     assert got == {"regulation": 2, "plays": [[1, 1188, 0, 2], [3, 240, 3, 2]]}
 
 
-def test_chartable_needs_a_d3_final_with_a_box_score_page():
+def test_chartable_needs_a_d3_final():
     g = {"final": [60, 50], "boxscore": "https://x.com/boxscore/1", "division": None, "modeled": True}
     assert f.chartable(g)
-    assert not f.chartable({**g, "boxscore": None})
     assert not f.chartable({**g, "final": None})
     assert not f.chartable({**g, "division": "NAIA"})
     assert not f.chartable({**g, "off": "Postponed"})
@@ -2314,3 +2313,33 @@ def test_presto_snapshot_reads_the_plays_of_a_finished_game_no_run_has_saved(mon
     cache = json.loads((tmp_path / "presto_cache.json").read_text())
     assert cache["plays"] == {done: {"regulation": 4, "plays": [[4, 17, 53, 60]]}}
     assert saved not in asked
+
+
+def test_feed_plays_keep_each_change_of_score():
+    full = {"Game": {"Rules": {"PeriodMinutes": 10}},
+            "Plays": [{"Period": 1, "ClockSeconds": 585, "Score": {"VisitingTeam": 2, "HomeTeam": 0}}, {"Period": 1, "ClockSeconds": 570},
+                      {"Period": 1, "ClockSeconds": 560, "Score": {"VisitingTeam": 2, "HomeTeam": 0}},
+                      {"Period": 4, "ClockSeconds": 3, "Score": {"VisitingTeam": 2, "HomeTeam": 3}}]}
+    assert f.feed_plays(full) == {"regulation": 4, "plays": [[1, 585, 2, 0], [4, 3, 2, 3]]}
+    assert f.feed_plays({"Game": {}, "Plays": []}) is None
+
+
+def test_record_plays_takes_the_feed_read_at_the_final_and_a_link_from_a_schedule_page(tmp_path, monkeypatch):
+    day = date(2026, 12, 19)
+    monkeypatch.setattr(f, "SLATES", tmp_path / "slates")
+    monkeypatch.setattr(f, "PLAYS", tmp_path / "plays")
+    monkeypatch.setattr(f, "_presto_cache", {})
+    f.SLATES.mkdir()
+    fed = {"id": "a", "date": "2026-12-19", "home": "H", "away": "V", "final": [3, 2], "division": None}
+    linked = {"id": "b", "date": "2026-12-19", "home": "Hope", "away": "Calvin", "final": [60, 50], "division": None}
+    (f.SLATES / "2026-12-19.json").write_text(json.dumps({"games": [fed, linked]}))
+    monkeypatch.setattr(f, "FEED_PLAYS", {"a": {"regulation": 4, "plays": [[4, 3, 2, 3]]}})
+    monkeypatch.setattr(f, "get", lambda url: url)
+    monkeypatch.setattr(f, "page_plays", lambda page, url: {"regulation": 4, "plays": [[4, 0, 50, 60]]} if url == "https://x.com/box" else None)
+    out = {"errors": []}
+    # The finals pass has no schedule pages, so the game with no link waits.
+    assert f.record_plays(out, [day]) == 1
+    assert json.loads((f.PLAYS / "2026-12-19.json").read_text()) == {"a": {"regulation": 4, "plays": [[4, 3, 3, 2]]}}
+    pages = {"Hope": [f.row(day, None, True, False, "Calvin", {"boxscore": "https://x.com/box"}, "W 60-50", "", "")]}
+    assert f.record_plays(out, [day], every_try=True, pages=pages) == 1
+    assert json.loads((f.PLAYS / "2026-12-19.json").read_text())["b"]["plays"] == [[4, 0, 60, 50]]

@@ -1158,7 +1158,7 @@ def presto_snapshot(previous=None, live_only=False):
     # runner on a day Presto let it in. Up to PRESTO_PLAYS_BUDGET pages a run, before the other schools' schedules.
     saved = {i for d in window for i, v in (read_json(PLAYS / f"{d.isoformat()}.json", {}) or {}).items() if "plays" in v}
     finished = [g for d in window for g in (read_json(SLATES / f"{d.isoformat()}.json") or {}).get("games", [])
-                if chartable(g) and presto_box_date(g["boxscore"]) and g["id"] not in saved]
+                if chartable(g) and presto_box_date(g.get("boxscore")) and g["id"] not in saved]
     unread = [g["boxscore"] for g in finished
               if "plays" not in plays.get(g["boxscore"], {}) and plays.get(g["boxscore"], {}).get("tries", 0) < PLAY_TRIES]
     for url in unread[:PRESTO_PLAYS_BUDGET]:
@@ -2238,6 +2238,8 @@ def read_final(game):
             return None
         home_score, away_score = num(g["HomeTeam"]["Score"]), num(g["VisitingTeam"]["Score"])
         feed_sides, lines = sidearm_sides(g), sidearm_lines(full)
+        if game.get("id"):
+            FEED_PLAYS[game["id"]] = feed_plays(full)
     else:
         root = ET.fromstring(get(feed["url"]))
         venue, status = root.find(".//venue"), root.find(".//status")
@@ -2636,6 +2638,26 @@ def presto_plays(soup):
     return {"regulation": regulation_of(captions), "plays": plays} if plays else None
 
 
+FEED_PLAYS = {}  # game id -> the plays of a Sidearm feed read at its final in this run, for record_plays()
+
+
+def feed_plays(full):
+    """{'regulation', 'plays': [[period, clock seconds, visitor score, home score]]} from a full Sidearm feed
+    (?detail=full), one entry for each change of score, or None when the feed lists no scoring play."""
+    g = full.get("Game") or {}
+    out, last = [], (0, 0)
+    for p in full.get("Plays") or []:
+        score = (p or {}).get("Score")
+        if not score:
+            continue
+        now_at = (num(score.get("VisitingTeam")), num(score.get("HomeTeam")))
+        if now_at != last:
+            last = now_at
+            out.append([num(p.get("Period")), num(p.get("ClockSeconds")), *now_at])
+    regulation = 2 if num((g.get("Rules") or {}).get("PeriodMinutes")) >= 20 else 4
+    return {"regulation": regulation, "plays": out} if out else None
+
+
 def page_plays(page, url):
     """{'regulation', 'plays': [[period, clock seconds, visitor score, home score]]} as a box score page has them,
     or None when the page has no play-by-play."""
@@ -2659,21 +2681,36 @@ def game_plays(game, found):
 
 
 def chartable(game):
-    """True for a finished game the page draws a win probability chart for, with a box score page to read."""
-    return bool(game.get("final") and game.get("boxscore") and not game.get("division") and not game.get("off")
+    """True for a finished game the page draws a win probability chart for."""
+    return bool(game.get("final") and not game.get("division") and not game.get("off")
                 and game.get("modeled", True) and game["final"][0] != game["final"][1])
 
 
-def record_plays(out, days, every_try=False):
-    """Save the scoring plays of each finished game on `days` from its box score page into data/plays/<day>.json.
-    The page's chart reads them once the host's live feed has moved on to another game. A page with no
-    play-by-play is read PLAY_TRIES times, then left alone, unless `every_try` is set."""
+def record_plays(out, days, every_try=False, pages=None):
+    """Save the scoring plays of each finished game on `days` into data/plays/<day>.json. The page's chart reads
+    them once the host's live feed has moved on to another game.
+
+    The plays come from the Sidearm feed read at the final in this run, else from the game's box score page. A
+    page with no play-by-play is read PLAY_TRIES times, then left alone, unless `every_try` is set. A Presto page
+    is requested only with `every_try`, on the Mac, because Presto refuses GitHub's runners. Without it, a Presto
+    game's plays come from the Presto cache. With `pages` (schedule pages), a game with no stored box score link
+    takes the link on either team's schedule page."""
+    def link_of(g):
+        return g.get("boxscore") or (box_link(g, pages)[0] if pages is not None else None)
+
     def read(g):
-        url = g["boxscore"]
+        fed = game_plays(g, FEED_PLAYS.get(g["id"]))
+        if fed:
+            return g, fed, None
+        url = link_of(g)
+        if not url:
+            return g, None, None
         # Presto refuses the runner most pages. The Mac's pass saves a finished game's plays in the Presto cache.
         cached = game_plays(g, presto_cache().get("plays", {}).get(url))
         if cached:
             return g, cached, None
+        if presto_box_date(url) and not every_try:
+            return g, None, None
         try:
             return g, game_plays(g, page_plays(get(url), url)), None
         except (*FETCH_ERRORS, AttributeError, TypeError, IndexError) as exc:
@@ -2688,19 +2725,27 @@ def record_plays(out, days, every_try=False):
         path = PLAYS / f"{d.isoformat()}.json"
         stored = read_json(path, {}) or {}
         due = [g for g in slate["games"] if chartable(g) and "plays" not in stored.get(g["id"], {})
-               and (every_try or stored.get(g["id"], {}).get("tries", 0) < PLAY_TRIES
-                    or "plays" in presto_cache().get("plays", {}).get(g["boxscore"], {}))]
+               and (FEED_PLAYS.get(g["id"]) or g.get("boxscore") or pages is not None)
+               and (every_try or FEED_PLAYS.get(g["id"]) or stored.get(g["id"], {}).get("tries", 0) < PLAY_TRIES
+                    or "plays" in presto_cache().get("plays", {}).get(g.get("boxscore"), {}))]
         if not due:
             continue
+        # Parallel reads get Presto's WAF challenge on every page (2026-11-08), so its pages go one at a time.
+        presto = [g for g in due if presto_box_date(g.get("boxscore"))]
         with ThreadPoolExecutor(max_workers=8) as pool:
-            for g, plays, error in pool.map(read, due):
-                if error:
-                    out["errors"].append(error)
-                if plays:
-                    stored[g["id"]] = plays
-                    saved += 1
-                else:
-                    stored[g["id"]] = {"tries": stored.get(g["id"], {}).get("tries", 0) + 1}
+            results = list(pool.map(read, [g for g in due if g not in presto]))
+        for i, g in enumerate(presto):
+            if every_try and i:
+                time.sleep(PRESTO_PACE)
+            results.append(read(g))
+        for g, plays, error in results:
+            if error:
+                out["errors"].append(error)
+            if plays:
+                stored[g["id"]] = plays
+                saved += 1
+            else:
+                stored[g["id"]] = {"tries": stored.get(g["id"], {}).get("tries", 0) + 1}
         path.write_text(json.dumps(stored, separators=(",", ":"), sort_keys=True) + "\n")
     return saved
 
@@ -3224,8 +3269,12 @@ def main():
         # One-time read of the play-by-play for every stored game day before the finals pass's window.
         out, first = {"errors": []}, datetime.now(EASTERN).date() - timedelta(days=FINALS_DAYS_BACK)
         days = sorted(d for d in (date.fromisoformat(p.stem) for p in SLATES.glob("*.json")) if d < first)
+        schools = load_schools()
+        for name, school in read_json(EXTRA, {"schools": {}}).get("schools", {}).items():
+            schools.setdefault(name, {"team": name, "extra": True, **school})
+        pages = SchedulePages(schools, out["errors"])
         for i, d in enumerate(days, 1):
-            saved = record_plays(out, [d], every_try=True)
+            saved = record_plays(out, [d], every_try=True, pages=pages)
             print(f"[{i}/{len(days)}] {d}: {saved} games saved", flush=True)
     else:
         previous = read_json(OUT, {})
