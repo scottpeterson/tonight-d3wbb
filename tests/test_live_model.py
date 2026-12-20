@@ -14,7 +14,7 @@ FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "sta
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpColor", "wpChartable"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
-          "QUALITY_GATE", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
+          "QUALITY_GATE", "ODDS_FLOOR", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
 
@@ -739,3 +739,15 @@ def test_the_ripple_waves_follow_the_ripple_team_only():
     assert "Ripple team" in run(f"rippleTag({g},'home')")
     assert run(f"rippleTag({g},'away')") == ""
     assert "ripple" not in run(f"tags({g},{{wp:0.5}})")
+
+
+def test_interest_ranks_a_lopsided_game_below_a_fair_one_between_lesser_teams():
+    # 2026-12-20: #13 UW-Whitewater at #233 Whitworth (99%) and #28 Drew vs #346 St. Elizabeth (99.9%) scored above
+    # #93 Chapman vs #146 Lawrence (72%). Scott wanted the two mismatches lower.
+    def pre(home, away, wp, lev):
+        g = json.dumps({"home_rank": home, "away_rank": away, "home_lev": lev, "away_lev": 0, "home_tourn": 0.5,
+                        "away_tourn": 0.5, "pregame_wp": wp, "pregame_margin": 1})
+        return run(f"interest({g},{{progress:0,wp:{wp}}})")
+    chapman = pre(93, 146, 0.725, 5.3)
+    assert chapman > pre(233, 13, 0.012, 2.6) + 5
+    assert chapman > pre(28, 346, 0.999, 8.8) + 5

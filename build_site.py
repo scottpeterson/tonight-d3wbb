@@ -702,14 +702,14 @@ HOW = f"""<dl class="terms">
 <dt>Interest</dt><dd>
 <p>The interest score is on a 0 to 100 scale.</p>
 <ul>
-<li><b>Team quality</b> uses each team's season efficiency rank. The better team counts more, and a rank near the top counts far more than one in the middle. The gap between 13th and 39th counts about four times the gap between 213th and 239th.</li>
+<li><b>Team quality</b> uses each team's season efficiency rank. The better team counts more, and a rank near the top counts far more than one in the middle. The gap between 13th and 39th counts about four times the gap between 213th and 239th. A 50-50 game gets all of its team quality, and a game one team is sure to win gets half.</li>
 <li><b>Game Leverage</b> is defined below.</li>
 <li><b>Closeness:</b> a 50-50 game counts in full and a 90-10 game counts a fifth as much. Late in the game, this counts more. It is weighted by the quality of the two teams, so a close game between two teams ranked near 300 adds little.</li>
 <li><b>Upset</b> measures how far an underdog's win probability is above its pregame chance, adjusted for the strength of the favorite. An upset of the 20th team counts far more than an upset of the 254th.</li>
 </ul>
 <p>Late in a game, a score within reach moves the game toward 100. Within reach means the margin is small for the time left. A 2-point margin with three minutes left counts almost in full. A 6-point margin with one minute left counts for almost nothing.</p>
 <p>This late-game boost is small before halftime and largest in the last minutes. The boost counts in full for a game between good teams. It adds little to a game between low-ranked teams or a game that is not close.</p>
-<p>Team quality is the largest part of the score. Before tipoff, an even game between two top-ten teams scores about 90, and a 60-40 game between the 5th and 12th teams about 84. Game Leverage adds up to 10 points.</p>
+<p>Team quality is the largest part of the score. Before tipoff, an even game between two top-ten teams scores about 90, and a 60-40 game between the 5th and 12th teams about 73. Game Leverage adds up to 10 points.</p>
 <p>The page then multiplies the score by the better of the two teams' tournament chances. A game between two teams with almost no chance scores near 0.</p>
 <p>A finished game gets its own score from four parts:</p>
 <ul>
@@ -884,6 +884,7 @@ function dogSurprise(g,score){
 // closeness terms grow with team quality. Albright, ranked 208th, beat 86th-ranked Rutgers-Camden by one point on
 // 2026-11-07. That game scored 53, level with a top-ten game. It now scores 38.
 const QUALITY_GATE=0.35;
+const ODDS_FLOOR=0.5;            // share of team quality a game keeps when one side is certain to win
 function finalInterest(g,st){
   const T=Math.max(g.home_tourn,g.away_tourn),S=T/(T+0.01),Q=quality(g);
   const ot=/OT/.test(st.status||''),C=ot?1:Math.exp(-Math.abs(st.score[0]-st.score[1])/7);
@@ -909,7 +910,11 @@ function interest(g,st){
   // Quality is most of the score. So a game between two top teams scores high before tipoff, whatever the leverage.
   // On 2026-11-13, #5 UW-Oshkosh vs #12 Wartburg scored 49 (quality 0.30, leverage 0.25, closeness 0.20 before
   // tipoff). Its leverage was 2.8. It scores 84 now. Leverage is small for every team in November.
-  const base=Math.min(100,100*S*((0.60*Q+0.10*L)*settled+(0.30+0.10*P)*C*Q+0.25*U*favorite));
+  // Team quality counts in full for a 50-50 game and half for a certain result (ODDS_FLOOR). On 2026-12-20, #13
+  // UW-Whitewater (99% vs #233 Whitworth) scored 37 and #28 Drew (99.9% vs #346 St. Elizabeth) 35, above #93 Chapman
+  // vs #146 Lawrence (72%) at 33. Scott: overwhelming favorites "should get them a lower score".
+  const QC=Q*(ODDS_FLOOR+(1-ODDS_FLOOR)*C);
+  const base=Math.min(100,100*S*((0.60*QC+0.10*L)*settled+(0.30+0.10*P)*C*Q+0.25*U*favorite));
   // The finish: a game within reach late moves toward 100, so it outranks a good game that tipped off minutes ago.
   // "Within reach" compares the margin to the time left, with no pregame line. With the line, #159 Bethany Lutheran,
   // down 2 to #30 St. Mary's (MN) with 3:07 left, had a 23% chance, and the game scored 40 (2026-11-18). The lift
@@ -2017,7 +2022,7 @@ tick();timer=setInterval(tick,5000);
 
 
 # The functions of LIVE_JS that work out a game's interest from its slate entry, run in Node at build time.
-INTEREST_PARTS = ["SD", "QUALITY_GATE", "phi", "winProb", "teamQuality", "quality", "stakes", "dogSurprise",
+INTEREST_PARTS = ["SD", "QUALITY_GATE", "ODDS_FLOOR", "phi", "winProb", "teamQuality", "quality", "stakes", "dogSurprise",
                   "finalInterest", "interest", "modeled", "progressOf", "clockToSec", "snapState"]
 
 
