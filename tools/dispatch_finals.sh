@@ -76,10 +76,29 @@ fi
 # update.yml; without it, checkout took the commit from dispatch time, 2026-12-20), so it already gets the
 # cache pushed below. Only then is a new dispatch redundant. A run in progress does not block the Presto reads or
 # the dispatch. Until 2026-11-24 it skipped the whole cycle. Presto scores then reached the site 29 minutes old.
+# A run can stay queued with no job while no other run is going: run 50665168402 sat 10 minutes on 2026-12-20, and
+# every dispatch was skipped behind it, so Scranton vs Bethel's card on the site was 12 minutes old at halftime. A
+# run queued more than STUCK_SECONDS with none in progress is cancelled, and the cycle dispatches a new one.
+STUCK_SECONDS=240
 queued() {
-  n=$("$GH" run list -R "$REPO" --workflow update.yml --limit 5 --json status \
-    -q '[.[] | select(.status == "queued" or .status == "pending" or .status == "waiting")] | length')
-  [ "${n:-0}" -gt 0 ]
+  local runs busy stuck id
+  runs=$("$GH" run list -R "$REPO" --workflow update.yml --limit 5 --json databaseId,status,createdAt) || return 1
+  busy=$(printf '%s' "$runs" | /usr/bin/python3 -c 'import json,sys; print(sum(r["status"] == "in_progress" for r in json.load(sys.stdin)))')
+  stuck=$(printf '%s' "$runs" | /usr/bin/python3 -c '
+import json, sys, datetime
+now = datetime.datetime.now(datetime.timezone.utc)
+for r in json.load(sys.stdin):
+    if r["status"] in ("queued", "pending", "waiting"):
+        age = (now - datetime.datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00"))).total_seconds()
+        print(r["databaseId"], "stuck" if age > int(sys.argv[1]) else "new")' "$STUCK_SECONDS")
+  [ -n "$stuck" ] || return 1
+  if [ "${busy:-0}" -eq 0 ] && ! printf '%s\n' "$stuck" | grep -q " new$"; then
+    for id in $(printf '%s\n' "$stuck" | awk '{print $1}'); do
+      "$GH" run cancel -R "$REPO" "$id" >/dev/null 2>&1 && echo "$(date -u '+%F %T') cancelled run $id: queued over $STUCK_SECONDS seconds with none in progress"
+    done
+    return 1
+  fi
+  return 0
 }
 
 dispatch() {
