@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T18:04:17+00:00",
+ "fetched_at": "2026-12-20T18:25:16+00:00",
  "errors": [],
  "stale": {},
  "conferences": {
@@ -831,49 +831,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Gettysburg": "AQ",
-   "Hope": "AQ",
-   "Denison": "AQ",
-   "Penn St. Abington": "AQ",
-   "Maine Maritime": "AQ",
-   "Messiah": "AQ",
-   "Amherst": "AQ",
-   "Scranton": "AQ",
-   "Keene St.": "AQ",
-   "Bridgewater St.": "AQ",
-   "Immaculata": "AQ",
-   "Otterbein": "AQ",
-   "Transylvania": "AQ",
-   "Whitman": "AQ",
-   "SUNY Cortland": "AQ",
    "Rowan": "AQ",
-   "NYU": "AQ",
-   "DeSales": "AQ",
-   "Johnson & Wales Providence": "AQ",
-   "Nazareth": "AQ",
-   "Wartburg": "AQ",
-   "Babson": "AQ",
-   "Bethany Lutheran": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Ozarks": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Emmanuel": "AQ",
-   "Redlands": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Piedmont": "AQ",
-   "Randolph-Macon": "AQ",
-   "Pfeiffer": "AQ",
    "Ripon": "AQ",
-   "Washington & Jefferson": "AQ",
    "East Texas Baptist": "AQ",
    "St. Lawrence": "AQ",
    "Illinois Wesleyan": "AQ",
-   "Webster": "AQ",
-   "UW-Oshkosh": "AQ",
-   "Berry": "AQ",
+   "Penn St. Abington": "AQ",
+   "Bridgewater St.": "AQ",
    "Brooklyn": "AQ",
+   "SUNY Cortland": "AQ",
+   "Piedmont": "AQ",
+   "Keene St.": "AQ",
+   "St. Joseph's Long Island": "AQ",
+   "Messiah": "AQ",
+   "Berry": "AQ",
+   "Hope": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Maine Maritime": "AQ",
+   "Bethany Lutheran": "AQ",
+   "Nazareth": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Emmanuel": "AQ",
+   "Scranton": "AQ",
    "Christopher Newport": "AQ",
+   "Denison": "AQ",
+   "Otterbein": "AQ",
+   "Whitman": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "Webster": "AQ",
+   "NYU": "AQ",
+   "Randolph-Macon": "AQ",
+   "Redlands": "AQ",
+   "Pfeiffer": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Gettysburg": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Babson": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "DeSales": "AQ",
+   "Transylvania": "AQ",
+   "Immaculata": "AQ",
+   "Wartburg": "AQ",
+   "Amherst": "AQ",
+   "Ozarks": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1452,8 +1452,8 @@
    "site": "home"
   },
   "DePauw": {
-   "date": "2026-12-20",
-   "opponent": "Emory",
+   "date": "2026-12-21",
+   "opponent": "Bethel",
    "site": "neutral"
   },
   "DeSales": {
@@ -1557,8 +1557,8 @@
    "site": "neutral"
   },
   "Emory": {
-   "date": "2026-12-20",
-   "opponent": "DePauw",
+   "date": "2026-12-21",
+   "opponent": "Scranton",
    "site": "neutral"
   },
   "Endicott": {
@@ -2492,8 +2492,8 @@
    "site": "home"
   },
   "SUNY Cortland": {
-   "date": "2026-12-20",
-   "opponent": "Messiah",
+   "date": "2026-12-21",
+   "opponent": "Salve Regina",
    "site": "neutral"
   },
   "SUNY Delhi": {
@@ -2617,9 +2617,9 @@
    "site": "neutral"
   },
   "Southwestern": {
-   "date": "2026-12-20",
-   "opponent": "Centre",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Dallas",
+   "site": "home"
   },
   "Spalding": {
    "date": "2026-12-29",
