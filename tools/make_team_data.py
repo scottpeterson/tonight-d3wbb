@@ -17,6 +17,7 @@ The height tag on a game card uses it.
 Rerun after a roster update or a name change. Also rerun each week for new minutes.
 """
 import csv
+import json
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -71,6 +72,14 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["team", "player", "class"])
         w.writerows(sorted(rosters))
+    # Each team's color for the win probability chart, from the `bg` value in team_colors.json.
+    colors = json.loads((NPI / "team_colors.json").read_text(encoding="utf-8"))
+    with open(OUT / "team_colors.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["team", "color"])
+        for team in sorted(teams):
+            if (colors.get(team) or {}).get("bg"):
+                w.writerow([team, colors[team]["bg"]])
     with open(OUT / "team_heights.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["team", "inches"])

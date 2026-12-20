@@ -368,6 +368,16 @@ SEASON_N = 20
 NC_HEADERS = ["Player", "Team", "Class", "Points", "Rebounds", "Assists", "Steals plus blocks", "Field goals", "Game score", "Adjusted game score", "Game"]
 
 
+def team_colors():
+    """{team: '#RRGGBB'} from data/team_colors.csv (tools/make_team_data.py). The win probability chart draws each
+    team's side in its color."""
+    path = BASE / "data" / "team_colors.csv"
+    if not path.exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as f:
+        return {r["team"]: r["color"] for r in csv.DictReader(f)}
+
+
 def roster_classes(rows=None):
     """{team: [{'name', 'class'}]} from data/rosters.csv: the canonical names and class years."""
     if rows is None:
@@ -580,6 +590,7 @@ def sections():
     slate = load_slate(night)
     boot = {"dates": dates, "counts": DATA.get("dates", {}), "night": night, "slate": slate,
             "slates": sorted(p.stem for p in SLATES.glob("*.json")),
+            "colors": team_colors(),
             "logos": sorted(p.stem for p in (OUT.parent / "logos").glob("*.webp")),
             "results": season_results(), "conf": DATA.get("conferences", {}), "quality": DATA.get("quality", {}),
             "field": DATA.get("field", {})}
@@ -844,6 +855,7 @@ onlyUpset=saved('upset',v=>v===true)||false;
 // The team rank cut for both top 15 lists: 0 shows every team. This browser remembers it.
 let rankCut=(()=>{try{const v=+localStorage.getItem(KEY+'-cut');return [0,100,200].includes(v)?v:0}catch(e){return 0}})();
 const LOGOS=new Set(BOOT.logos||[]);
+const COLORS=BOOT.colors||{};
 const stars=new Set((()=>{try{return JSON.parse(localStorage.getItem(KEY+'-stars'))||[]}catch(e){return []}})());
 const tokens=[];                   // timestamps of recent feed reads, for the budget
 
@@ -1197,7 +1209,7 @@ async function readFeed(g,full){
     s={home:num(G.HomeTeam.Score),away:num(G.VisitingTeam.Score),sides:{H:{name:G.HomeTeam.Name,id:G.HomeTeam.Id},V:{name:G.VisitingTeam.Name,id:G.VisitingTeam.Id}},complete,period,regulation,clock,
        progress:complete?1:progressOf(period,clock,regulation),status:statusText(period,clock,regulation),lines:full?sidearmLines(j):null,totals:full?sidearmTotals(j):null};
     // The full feed lists every play. A scoring play gives the score after it: [period, clock seconds, home, away].
-    if(full){s.plays=(j.Plays||[]).filter(p=>p&&p.Score).map(p=>[num(p.Period),num(p.ClockSeconds),num(p.Score.HomeTeam),num(p.Score.VisitingTeam)]);s.colors={H:G.HomeTeam.Color,V:G.VisitingTeam.Color};}
+    if(full){s.plays=(j.Plays||[]).filter(p=>p&&p.Score).map(p=>[num(p.Period),num(p.ClockSeconds),num(p.Score.HomeTeam),num(p.Score.VisitingTeam)]);}
   }else{
     const x=new DOMParser().parseFromString(repair(await r.text()),'application/xml');
     const venue=x.querySelector('venue'),st=x.querySelector('status'),rules=x.querySelector('rules');
@@ -1213,7 +1225,7 @@ async function readFeed(g,full){
   if(f.type!=='espn'&&!feedIsGame(g,s)){if(otherGame(g,s))g.st.other=true;return null;}
   // The stat crew's home side can differ from the schedule's, and so can its labels. Flip the sides when the evidence says so.
   if(orientFit(g,s,true)>orientFit(g,s,false)){[s.home,s.away]=[s.away,s.home];if(s.lines)s.lines={H:s.lines.V||[],V:s.lines.H||[]};if(s.totals)s.totals={H:s.totals.V,V:s.totals.H};
-    if(s.plays)s.plays=s.plays.map(([p,c,h,a])=>[p,c,a,h]);if(s.colors)s.colors={H:s.colors.V,V:s.colors.H};}
+    if(s.plays)s.plays=s.plays.map(([p,c,h,a])=>[p,c,a,h]);}
   return s;
 }
 
@@ -1917,7 +1929,7 @@ function wpPaint(c,W,g,s){
   const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
   const surface=v('--surface'),ink=v('--ink'),muted=v('--muted'),line=v('--line'),ctl=v('--ctl-line');
   x.fillStyle=surface;x.fillRect(0,0,W,H);
-  const colA=wpColor(s.colors&&s.colors.V,surface,v('--neg')),colH=wpColor(s.colors&&s.colors.H,surface,v('--link'));
+  const colA=wpColor(COLORS[g.away],surface,v('--neg')),colH=wpColor(COLORS[g.home],surface,v('--link'));
   // Header: logo, score, score, logo. Then the status and the date.
   const ls=narrow?28:34,scoreF=narrow?26:32,cy=narrow?30:36;
   x.textBaseline='middle';x.font='600 '+scoreF+'px '+font;
