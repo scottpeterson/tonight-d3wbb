@@ -3793,6 +3793,33 @@
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691440#tonight-auto"
   },
+  "stats.statbroadcast.com/broadcast?id=691442": {
+   "at": "2026-12-20T18:06:35+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 8,
+     "V": 4
+    },
+    "sides": {
+     "H": {
+      "id": "MAY",
+      "name": "MARYMOUNT"
+     },
+     "V": {
+      "id": "UMU",
+      "name": "MOUNT UNION"
+     }
+    },
+    "status": "07:13 Q1"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=691442#tonight-auto"
+  },
   "stats.statbroadcast.com/broadcast?id=695454": {
    "at": "2026-12-18T17:36:35+00:00",
    "box": {
@@ -4942,6 +4969,7 @@
   "stats.statbroadcast.com/broadcast?id=688403": "2026-12-19T01:18:12+00:00",
   "stats.statbroadcast.com/broadcast?id=688404": "2026-12-19T23:56:19+00:00",
   "stats.statbroadcast.com/broadcast?id=691440": "2026-12-19T23:43:56+00:00",
+  "stats.statbroadcast.com/broadcast?id=691442": "2026-12-20T18:06:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
