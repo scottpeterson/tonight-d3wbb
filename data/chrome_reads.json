@@ -3929,7 +3929,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695459"
   },
   "stats.statbroadcast.com/broadcast?id=695464": {
-   "at": "2026-12-20T16:12:40+00:00",
+   "at": "2026-12-20T16:14:40+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3950,7 +3950,7 @@
       "name": "DEPAUW"
      }
     },
-    "status": "02:36 Q1"
+    "status": "01:29 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695464#tonight-auto"
@@ -4947,7 +4947,7 @@
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
   "stats.statbroadcast.com/broadcast?id=695458": "2026-12-19T18:31:09+00:00",
   "stats.statbroadcast.com/broadcast?id=695459": "2026-12-19T20:31:40+00:00",
-  "stats.statbroadcast.com/broadcast?id=695464": "2026-12-20T16:12:40+00:00",
+  "stats.statbroadcast.com/broadcast?id=695464": "2026-12-20T16:14:40+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T22:36:24+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T20:45:26+00:00"
  }
