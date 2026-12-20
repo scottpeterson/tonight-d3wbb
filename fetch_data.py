@@ -76,6 +76,7 @@ from player_names import repair, repair_all
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
 SLATES = DATA / "slates"
+PLAYS = DATA / "plays"  # one file per day: {game id: {"regulation", "plays"}} for the win probability chart
 OUT = DATA / "data.json"
 # A game gets a height gap when the two teams' minutes-weighted heights
 # (data/team_heights.csv, tools/make_team_data.py) differ by this many inches or more.
@@ -2541,6 +2542,136 @@ def read_box_page(game, url):
 
 
 
+# ---------------------------------------------------------------- play-by-play for the win probability chart
+
+PLAY_TRIES = 4  # reads of one box score page before the finals pass stops asking it for a play-by-play
+
+
+def clock_seconds(text):
+    """'09:45' -> 585. None when the text is not a clock ('--' on an assist row)."""
+    m = re.match(r"^\s*(\d{1,2}):(\d{2})\s*$", text or "")
+    return int(m.group(1)) * 60 + int(m.group(2)) if m else None
+
+
+def scoring_plays(rows):
+    """[[period, clock seconds, visitor score, home score]] for each row where the score changed. `rows` has
+    (period, clock text, visitor score, home score) for every play in order. A row with no clock takes the clock of
+    the play before it."""
+    out, last, clock = [], (0, 0), None
+    for period, when, v, h in rows:
+        sec = clock_seconds(when)
+        clock = sec if sec is not None else clock
+        if v is None or h is None or (v, h) == last or clock is None:
+            continue
+        last = (v, h)
+        out.append([period, clock, v, h])
+    return out
+
+
+def regulation_of(captions):
+    """2 when the period headings name halves, else 4."""
+    return 2 if any(re.search(r"\bhalf\b", c, re.I) for c in captions) else 4
+
+
+def sidearm_plays(soup):
+    """The scoring plays on a Sidearm box score page, or None. The page has one play-by-play table per period, in
+    order, with the visitor's score in the third cell and the home score in the fifth."""
+    tables, seen = [], set()
+    for t in soup.select("table.play-by-play"):
+        caption = t.caption.get_text(" ", strip=True) if t.caption else ""
+        if caption not in seen:
+            seen.add(caption)
+            tables.append((caption, t))
+    rows = []
+    for period, (_, t) in enumerate(tables, 1):
+        for tr in t.select("tbody tr"):
+            cells = [c.get_text(" ", strip=True) for c in tr.find_all("td")]
+            if len(cells) < 5:
+                continue
+            v, h = (re.match(r"\d+", cells[i]) for i in (2, 4))
+            rows.append((period, cells[0], int(v.group()) if v else None, int(h.group()) if h else None))
+    plays = scoring_plays(rows)
+    return {"regulation": regulation_of([c for c, _ in tables]), "plays": plays} if plays else None
+
+
+def presto_plays(soup):
+    """The scoring plays on a Presto box score page, or None. Each period's table has a caption with id prd<N>,
+    and each row has the score after the play (.v-score, .h-score)."""
+    rows, captions = [], []
+    for t in soup.select("table"):
+        mark = t.select_one('caption [id^="prd"]')
+        m = re.match(r"prd(\d+)$", mark.get("id", "")) if mark else None
+        if not m:
+            continue
+        captions.append(mark.get_text(" ", strip=True))
+        for tr in t.select("tr.row"):
+            when, v, h = tr.select_one("td.time"), tr.select_one(".v-score"), tr.select_one(".h-score")
+            if when and v and h and v.get_text(strip=True).isdigit() and h.get_text(strip=True).isdigit():
+                rows.append((int(m.group(1)), when.get_text(strip=True), int(v.get_text(strip=True)), int(h.get_text(strip=True))))
+    plays = scoring_plays(rows)
+    return {"regulation": regulation_of(captions), "plays": plays} if plays else None
+
+
+def game_plays(game, page, url):
+    """{'regulation', 'plays': [[period, clock seconds, home score, away score]]} from a box score page, with the
+    sides as the schedule has them. The last score decides the sides, because a page's play-by-play columns can be
+    in the other order from its box score (Plattsburgh St. vs Allegheny, 2026-12-19). None when the page has no
+    play-by-play, or when its last score is not the game's final, which means the page is another game's or the
+    crew's play-by-play is incomplete."""
+    soup = BeautifulSoup(page, "html.parser")
+    found = presto_plays(soup) if presto_box_date(url) else sidearm_plays(soup)
+    if not found:
+        return None
+    final, last = list(game["final"]), found["plays"][-1][2:]
+    if last == final:
+        return found
+    if last == final[::-1]:
+        return {"regulation": found["regulation"], "plays": [[p, c, h, v] for p, c, v, h in found["plays"]]}
+    return None
+
+
+def chartable(game):
+    """True for a finished game the page draws a win probability chart for, with a box score page to read."""
+    return bool(game.get("final") and game.get("boxscore") and not game.get("division") and not game.get("off")
+                and game.get("modeled", True) and game["final"][0] != game["final"][1])
+
+
+def record_plays(out, days, every_try=False):
+    """Save the scoring plays of each finished game on `days` from its box score page into data/plays/<day>.json.
+    The page's chart reads them once the host's live feed has moved on to another game. A page with no
+    play-by-play is read PLAY_TRIES times, then left alone, unless `every_try` is set."""
+    def read(g):
+        try:
+            return g, game_plays(g, get(g["boxscore"]), g["boxscore"]), None
+        except (*FETCH_ERRORS, AttributeError, TypeError, IndexError) as exc:
+            return g, None, f'{g["away"]} at {g["home"]} play-by-play: {exc!r}'
+
+    PLAYS.mkdir(parents=True, exist_ok=True)
+    saved = 0
+    for d in days:
+        slate = read_json(SLATES / f"{d.isoformat()}.json")
+        if not slate:
+            continue
+        path = PLAYS / f"{d.isoformat()}.json"
+        stored = read_json(path, {}) or {}
+        due = [g for g in slate["games"] if chartable(g) and "plays" not in stored.get(g["id"], {})
+               and (every_try or stored.get(g["id"], {}).get("tries", 0) < PLAY_TRIES)]
+        if not due:
+            continue
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for g, plays, error in pool.map(read, due):
+                if error:
+                    out["errors"].append(error)
+                if plays:
+                    stored[g["id"]] = plays
+                    saved += 1
+                else:
+                    stored[g["id"]] = {"tries": stored.get(g["id"], {}).get("tries", 0) + 1}
+        path.write_text(json.dumps(stored, separators=(",", ":"), sort_keys=True) + "\n")
+    return saved
+
+
+
 OFF = re.compile(r"\b(postponed|ppd|cancel+ed)\b", re.I)
 
 
@@ -2840,6 +2971,7 @@ def record_finals(out, today, pages, links=None):
                     g["newcomers_read"] = g["box_read"] = True
                     g.pop("snapshot", None)
         path.write_text(json.dumps(slate, separators=(",", ":")))
+    record_plays(out, [today - timedelta(days=i) for i in range(FINALS_DAYS_BACK + 1)])
 
 
 def finals_only(previous):
@@ -3054,6 +3186,13 @@ def main():
     if "--presto" in sys.argv[1:] or "--presto-live" in sys.argv[1:]:
         out = presto_snapshot(live_only="--presto-live" in sys.argv[1:])
         print(f"[{now():%Y-%m-%d %H:%M} UTC] wrote {PRESTO_CACHE.relative_to(BASE)}: {out['pages']} schedule pages, {out['boxes']} box scores, {out['requests']} requests")
+    elif "--plays" in sys.argv[1:]:
+        # One-time read of the play-by-play for every stored game day before the finals pass's window.
+        out, first = {"errors": []}, datetime.now(EASTERN).date() - timedelta(days=FINALS_DAYS_BACK)
+        days = sorted(d for d in (date.fromisoformat(p.stem) for p in SLATES.glob("*.json")) if d < first)
+        for i, d in enumerate(days, 1):
+            saved = record_plays(out, [d])
+            print(f"[{i}/{len(days)}] {d}: {saved} games saved", flush=True)
     else:
         previous = read_json(OUT, {})
         out = finals_only(previous) if "--finals" in sys.argv[1:] else collect(previous)

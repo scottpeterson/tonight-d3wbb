@@ -13,7 +13,7 @@ from build_site import LIVE_JS
 FUNCS = ["logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
-         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpColor", "wpChartable", "mdy", "feedDateOk"]
+         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpColor", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
           "QUALITY_GATE", "ODDS_FROM", "RIPPLE_WEIGHT", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
 
@@ -786,3 +786,20 @@ def test_feed_date_with_a_wrong_year_counts_only_when_both_teams_match():
     assert run("feedDateOk('12/19/1926','2026-12-19',false)") is False
     assert run("feedDateOk('12/18/2026','2026-12-19',true)") is False
     assert run("feedDateOk('1/1/0001','2026-12-19',true)") is False
+
+
+def test_chart_button_shows_for_a_final_with_saved_plays_and_no_feed():
+    g = "{pregame_wp:.6,plays:true,st:{final:true}}"
+    assert run(f"wpChartable({g})") is True
+    assert run("wpChartable({pregame_wp:.6,plays:false,st:{final:true}})") is False
+    assert run("wpChartable({pregame_wp:.6,plays:true,st:{final:false}})") is False
+    assert run("wpChartable({pregame_wp:.6,plays:true,division:'NAIA',st:{final:true}})") is False
+
+
+def test_saved_plays_give_a_finished_chart_that_ends_on_the_final_score():
+    g = "{pregame_wp:.6,pregame_margin:3,final:[69,38],st:{}}"
+    e = "{regulation:4,plays:[[1,585,0,2],[4,32,69,38]]}"
+    s = run(f"wpFromSaved({g},{e})")
+    assert (s["home"], s["away"], s["complete"], s["regulation"]) == (69, 38, True, 4)
+    pts = run(f"wpPoints({g},wpFromSaved({g},{e}))")
+    assert len(pts) == 4 and pts[-1] == [2400, 1]

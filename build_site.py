@@ -27,6 +27,7 @@ BASE = Path(__file__).resolve().parent
 SITE = json.loads((BASE / "site.json").read_text())
 DATA = json.loads((BASE / "data" / "data.json").read_text())
 SLATES = BASE / "data" / "slates"
+PLAYS = BASE / "data" / "plays"
 OUT = BASE / SITE.get("output", "docs/index.html")
 HOME_TZ = ZoneInfo(SITE["timezones"][0]["id"])
 
@@ -1874,7 +1875,19 @@ $('#upsetf').addEventListener('click',()=>{onlyUpset=!onlyUpset;save('upset',onl
 // A card with a Sidearm feed past tipoff opens a dialog with the game's win probability after every scoring play.
 // The full feed (?detail=full) lists every play, so the chart covers the whole game from one read. The chart is a
 // canvas so that Copy and Download give the same picture the reader sees.
-function wpChartable(g){const st=g.st;return !!(g.feed&&g.feed.type==='sidearm'&&modeled(g)&&!g.division&&(st.live||st.final||st.ended||st.seen));}
+function wpChartable(g){const st=g.st;return !!(modeled(g)&&!g.division&&((g.plays&&st.final)||(g.feed&&g.feed.type==='sidearm'&&(st.live||st.final||st.ended||st.seen))));}
+// A finished game's chart comes from the plays saved from its box score page (plays/<day>.json), because the host's
+// feed goes on to its next game. The result has the fields of a feed read.
+const wpSaved={};
+function wpFromSaved(g,e){
+  const last=e.plays[e.plays.length-1],[home,away]=g.final||[last[2],last[3]];
+  return {plays:e.plays,regulation:e.regulation,home,away,complete:true,period:last[0],clock:0,progress:1,status:'Final'};
+}
+async function wpSavedPlays(g){
+  if(!g.plays||!g.st.final)return null;
+  if(!wpSaved[g.date]){const r=await fetch('plays/'+g.date+'.json');if(!r.ok)return null;wpSaved[g.date]=await r.json();}
+  const e=wpSaved[g.date][g.id];return e&&e.plays&&e.plays.length?wpFromSaved(g,e):null;
+}
 // Seconds from tipoff at a period and clock. Overtime periods are 5 minutes.
 function wpElapsed(period,clock,regulation){const len=regulation===2?1200:600;return period<=regulation?(period-1)*len+(len-clock):regulation*len+(period-regulation-1)*300+(300-clock);}
 // The points of the chart: [seconds from tipoff, home team's chance]. The first is the chance at tipoff, the last the feed's current state.
@@ -2007,10 +2020,11 @@ function wpDraw(){
 }
 async function wpLoad(){
   const g=wp.g;if(!g)return;
-  let s=null;try{s=await readFeed(g,true);}catch(e){s=null;}
+  let s=null;try{s=await wpSavedPlays(g);}catch(e){s=null;}
+  if(!s&&g.feed){try{s=await readFeed(g,true);}catch(e){s=null;}}
   if(wp.g!==g)return;
   if(s&&s.plays&&s.plays.length){wp.s=s;wpDraw();if(s.complete){clearInterval(wp.timer);wp.timer=null;}}
-  else if(!wp.s){const d=wpDialog();d.querySelector('canvas').hidden=true;d.querySelector('#wpnow').textContent="This game's play-by-play is no longer in the stat crew's feed.";}
+  else if(!wp.s){const d=wpDialog();d.querySelector('canvas').hidden=true;d.querySelector('#wpnow').textContent="This game has no play-by-play to chart.";}
 }
 function wpOpen(g){
   const d=wpDialog();wp.g=g;wp.s=null;d.querySelector('canvas').hidden=true;d.querySelector('#wpnow').textContent='Loading the play-by-play.';
@@ -2109,8 +2123,17 @@ def copy_slates():
     """Publish each slate after fill_classes() adds every line's class year."""
     dest, rosters = OUT.parent / "slates", roster_classes()
     dest.mkdir(parents=True, exist_ok=True)
+    plays_dest = OUT.parent / "plays"
+    plays_dest.mkdir(parents=True, exist_ok=True)
     for path in SLATES.glob("*.json"):
         slate = fill_classes(json.loads(path.read_text()), rosters)
+        # The scoring plays fetch_data.py saved from box score pages. The chart reads the day's file when it opens.
+        saved = PLAYS / path.name
+        plays = {k: v for k, v in (json.loads(saved.read_text()) if saved.exists() else {}).items() if v.get("plays")}
+        if plays:
+            (plays_dest / path.name).write_text(json.dumps(plays, separators=(",", ":")) + "\n")
+        for g in slate["games"]:
+            g["plays"] = g.get("id") in plays
         (dest / path.name).write_text(json.dumps(slate, separators=(",", ":")) + "\n")
         # Today's slate and last night's: a game that tipped late last night can still be going after midnight.
         today = datetime.now(ZoneInfo("America/New_York")).date()

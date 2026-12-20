@@ -2203,3 +2203,66 @@ def test_atlantic_zone_and_unknown_zone_order():
     rows = [{"time": (18, 0, "America/Chicago", None)}, {"time": (17, 0, "America/New_York", False)},
             {"time": (13, 30, "America/New_York", True)}]
     assert [r["time"][3] for r in f.named_first(rows)] == [True, False, None]
+
+
+# ---------------------------------------------------------------- play-by-play for the win probability chart
+
+def test_scoring_plays_keep_only_score_changes_and_carry_the_clock():
+    rows = [(1, "09:45", 2, 0), (1, "--", None, None), (1, "09:27", 2, 2), (1, "09:20", 2, 2), (2, "--", 4, 2)]
+    assert f.scoring_plays(rows) == [[1, 585, 2, 0], [1, 567, 2, 2], [2, 560, 4, 2]]
+
+
+SIDEARM_PBP = """<table class="sidearm-table play-by-play"><caption>Play By Play - {cap}</caption><tbody>{rows}</tbody></table>"""
+SIDEARM_ROW = "<tr><td>{t}</td><td>x</td><td>{v} <span>(+2)</span></td><td></td><td>{h}</td><td></td></tr>"
+
+
+def test_sidearm_plays_number_the_periods_in_page_order():
+    page = (SIDEARM_PBP.format(cap="1st", rows=SIDEARM_ROW.format(t="09:45", v=2, h=0) + "<tr><td>--</td><td>a</td><td></td><td></td><td></td><td></td></tr>")
+            + SIDEARM_PBP.format(cap="2nd", rows=SIDEARM_ROW.format(t="00:30", v=2, h=3)))
+    got = f.sidearm_plays(f.BeautifulSoup(page, "html.parser"))
+    assert got == {"regulation": 4, "plays": [[1, 585, 2, 0], [2, 30, 2, 3]]}
+    assert f.sidearm_plays(f.BeautifulSoup("<table></table>", "html.parser")) is None
+
+
+def test_presto_plays_read_the_period_from_the_caption_id():
+    row = '<tr class="row"><td class="time">{t}</td><td class="score"><span class="v-score">{v}</span> - <span class="h-score">{h}</span></td></tr>'
+    page = ('<table><caption><h2><span id="prd1">1st Half</span></h2></caption>' + row.format(t="19:48", v=0, h=2) + row.format(t="19:17", v=0, h=2) + "</table>"
+            '<table><caption><h2><span id="prd3">Overtime</span></h2></caption>' + row.format(t="04:00", v=3, h=2) + "</table>")
+    got = f.presto_plays(f.BeautifulSoup(page, "html.parser"))
+    assert got == {"regulation": 2, "plays": [[1, 1188, 0, 2], [3, 240, 3, 2]]}
+
+
+def test_chartable_needs_a_d3_final_with_a_box_score_page():
+    g = {"final": [60, 50], "boxscore": "https://x.com/boxscore/1", "division": None, "modeled": True}
+    assert f.chartable(g)
+    assert not f.chartable({**g, "boxscore": None})
+    assert not f.chartable({**g, "final": None})
+    assert not f.chartable({**g, "division": "NAIA"})
+    assert not f.chartable({**g, "off": "Postponed"})
+
+
+def test_record_plays_saves_plays_and_counts_tries(tmp_path, monkeypatch):
+    day = date(2026, 12, 19)
+    monkeypatch.setattr(f, "SLATES", tmp_path / "slates")
+    monkeypatch.setattr(f, "PLAYS", tmp_path / "plays")
+    f.SLATES.mkdir()
+    game = {"id": "a", "home": "H", "away": "V", "final": [60, 50], "boxscore": "https://x.com/boxscore/1", "division": None}
+    other = {**game, "id": "b", "boxscore": "https://x.com/boxscore/2"}
+    (f.SLATES / "2026-12-19.json").write_text(json.dumps({"games": [game, other]}))
+    monkeypatch.setattr(f, "get", lambda url: url)
+    monkeypatch.setattr(f, "game_plays", lambda g, page, url: {"regulation": 4, "plays": [[4, 0, 60, 50]]} if url.endswith("1") else None)
+    out = {"errors": []}
+    assert f.record_plays(out, [day]) == 1
+    stored = json.loads((f.PLAYS / "2026-12-19.json").read_text())
+    assert stored == {"a": {"regulation": 4, "plays": [[4, 0, 60, 50]]}, "b": {"tries": 1}}
+    for _ in range(5):
+        f.record_plays(out, [day])
+    assert json.loads((f.PLAYS / "2026-12-19.json").read_text())["b"] == {"tries": f.PLAY_TRIES}
+
+
+def test_game_plays_orient_the_plays_by_the_final_score():
+    page = SIDEARM_PBP.format(cap="1st", rows=SIDEARM_ROW.format(t="09:45", v=2, h=0) + SIDEARM_ROW.format(t="00:10", v=50, h=60))
+    url = "https://x.com/sports/womens-basketball/stats/2026-27/y/boxscore/1"
+    assert f.game_plays({"final": [60, 50]}, page, url)["plays"] == [[1, 585, 0, 2], [1, 10, 60, 50]]
+    assert f.game_plays({"final": [50, 60]}, page, url)["plays"] == [[1, 585, 2, 0], [1, 10, 50, 60]]
+    assert f.game_plays({"final": [61, 50]}, page, url) is None
