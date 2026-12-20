@@ -31,7 +31,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # The newest main when the job starts. Without a ref, checkout takes the commit from when the run was
+      # dispatched. A run that waited 24 minutes in the queue built from that old slate and pushed it over a newer
+      # one (Scranton vs Bethel, 2026-12-20).
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
