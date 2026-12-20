@@ -1,11 +1,6 @@
 {
- "fetched_at": "2026-12-20T17:32:58+00:00",
- "errors": [
-  "Westminster (PA) at Juniata play-by-play: <HTTPError 405: 'Not Allowed'>",
-  "Dallas at Austin play-by-play: <HTTPError 405: 'Not Allowed'>",
-  "Albright at Moravian play-by-play: <HTTPError 405: 'Not Allowed'>",
-  "Anderson at Wittenberg play-by-play: <HTTPError 405: 'Not Allowed'>"
- ],
+ "fetched_at": "2026-12-20T17:34:51+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
