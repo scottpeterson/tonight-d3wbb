@@ -9,12 +9,12 @@ import pytest
 
 from build_site import LIVE_JS
 
-FUNCS = ["logoSlug", "phi", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
+FUNCS = ["logoSlug", "phi", "oddsShare", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpColor", "wpChartable"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
-          "QUALITY_GATE", "ODDS_FLOOR", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
+          "QUALITY_GATE", "ODDS_FROM", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
 
@@ -751,3 +751,9 @@ def test_interest_ranks_a_lopsided_game_below_a_fair_one_between_lesser_teams():
     chapman = pre(93, 146, 0.725, 5.3)
     assert chapman > pre(233, 13, 0.012, 2.6) + 5
     assert chapman > pre(28, 346, 0.999, 8.8) + 5
+
+
+def test_odds_share_cuts_team_quality_only_for_big_favorites():
+    assert run("oddsShare(0.5)") == 1 and run("oddsShare(0.72)") == 1 and run("oddsShare(0.15)") == 1
+    assert run("oddsShare(0.92)") == pytest.approx(0.75)
+    assert run("oddsShare(0.995)") == 0.5 and run("oddsShare(0.005)") == 0.5
