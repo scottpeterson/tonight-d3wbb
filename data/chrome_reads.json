@@ -3983,7 +3983,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695464#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695465": {
-   "at": "2026-12-20T18:35:33+00:00",
+   "at": "2026-12-20T18:36:34+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3997,11 +3997,11 @@
     "sides": {
      "H": {
       "id": "BET",
-      "name": "Bethel"
+      "name": "BETHEL"
      },
      "V": {
       "id": "SCR",
-      "name": "Scranton"
+      "name": "SCRANTON"
      }
     },
     "status": "00:00 Q1"
@@ -5003,7 +5003,7 @@
   "stats.statbroadcast.com/broadcast?id=695458": "2026-12-19T18:31:09+00:00",
   "stats.statbroadcast.com/broadcast?id=695459": "2026-12-19T20:31:40+00:00",
   "stats.statbroadcast.com/broadcast?id=695464": "2026-12-20T18:34:40+00:00",
-  "stats.statbroadcast.com/broadcast?id=695465": "2026-12-20T18:35:33+00:00",
+  "stats.statbroadcast.com/broadcast?id=695465": "2026-12-20T18:36:34+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T22:36:24+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T20:45:26+00:00"
  }
