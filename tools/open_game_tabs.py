@@ -59,6 +59,14 @@ def readable(url):
                           or bool(f.SB_EVENTS.search(url)))
 
 
+def tab_key(url):
+    """The key of a tab in the opened file. An events page tab is for one game, so its key has the teams from the
+    URL's #...teams= part, in the form of fetch_data.follow_key()."""
+    base, _, extra = url.partition("#")
+    teams = urllib.parse.parse_qs(extra).get("teams", [""])[0]
+    return f.page_key(base) + ("#" + teams if teams and f.SB_EVENTS.search(base) else "")
+
+
 def to_open(games, reads, opened, now, seen=None, follows=None):
     """The URLs to open for these slate games. The `seen` argument has the time each page's tab last posted to the
     receiver. The `follows` argument has the game page the extension found on each events page, with the game's
@@ -77,12 +85,12 @@ def to_open(games, reads, opened, now, seen=None, follows=None):
         if not url:
             continue
         if f.SB_EVENTS.search(url):
-            hit = follows.get(f.page_key(url)) or {}
+            hit = follows.get(f.follow_key(url, g["away"], g["home"])) or {}
             if hit.get("date") == g.get("date"):
                 url = hit["to"]
             else:
                 url = url.split("#")[0] + "#" + urllib.parse.urlencode({"date": g.get("date"), "teams": f'{g["away"]}|{g["home"]}'})
-        last = opened.get(f.page_key(url))
+        last = opened.get(tab_key(url))
         if last and now - datetime.datetime.fromisoformat(last) < REOPEN:
             continue
         snap = g.get("snapshot") or {}
@@ -123,7 +131,7 @@ def main():
     for url in to_open(games, reads, opened, now, seen, follows):
         base, _, extra = url.partition("#")
         subprocess.run(["/usr/bin/open", "-g", "-a", "Google Chrome", base + TAG + ("&" + extra if extra else "")], check=False)
-        opened[f.page_key(url)] = now.isoformat(timespec="seconds")
+        opened[tab_key(url)] = now.isoformat(timespec="seconds")
         print(f"{now:%F %T} opened {url}")
     OPENED.write_text(json.dumps(opened, indent=1, sort_keys=True))
 

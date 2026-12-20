@@ -1969,10 +1969,12 @@ def test_statbroadcast_read_uses_the_game_page_found_on_an_events_page(monkeypat
                      "score": {"V": 10, "H": 12}, "lines": {"V": [], "H": []}}}
     monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 12, 0, 35, tzinfo=timezone.utc))
     monkeypatch.setattr(f, "_chrome_reads", {"boxes": {f.page_key(SB_URL): entry},
-                                             "follow": {f.page_key(events): {"to": SB_URL, "date": "2026-12-11"}}})
+                                             "follow": {f.follow_key(events, game["away"], game["home"]): {"to": SB_URL, "date": "2026-12-11"}}})
     # The read's team names fit neither team, so only the recorded link ties it to the game.
     assert f.statbroadcast_read(game)["score"] == {"V": 10, "H": 12}
-    f._chrome_reads["follow"][f.page_key(events)]["date"] = "2026-12-10"
+    # Another game on the same events page does not take this game's page.
+    assert f.statbroadcast_read({**game, "home": "Bethel", "away": "Scranton"}) is None
+    f._chrome_reads["follow"][f.follow_key(events, game["away"], game["home"])]["date"] = "2026-12-10"
     assert f.statbroadcast_read(game) is None
 
 

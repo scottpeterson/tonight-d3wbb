@@ -29,13 +29,14 @@ EVENTS = "https://www.statbroadcast.com/events/statbroadcast.php?gid=ccmm"
 def test_opens_an_events_page_with_the_game_date_and_teams_until_the_game_page_is_known():
     g = game(EVENTS, date="2026-12-11", home="Concordia (MN)", away="Hamline")
     assert o.to_open([g], {}, {}, NOW) == [EVENTS + "#date=2026-12-11&teams=Hamline%7CConcordia+%28MN%29"]
-    follows = {"statbroadcast.com/events/statbroadcast.php?gid=ccmm": {"to": SB, "date": "2026-12-11"}}
+    K = "statbroadcast.com/events/statbroadcast.php?gid=ccmm#Hamline|Concordia (MN)"
+    follows = {K: {"to": SB, "date": "2026-12-11"}}
     assert o.to_open([g], {}, {}, NOW, follows=follows) == [SB]
     # A link found for another day's game is not this game's.
-    follows["statbroadcast.com/events/statbroadcast.php?gid=ccmm"]["date"] = "2026-12-07"
+    follows[K]["date"] = "2026-12-07"
     assert o.to_open([g], {}, {}, NOW, follows=follows)[0].startswith(EVENTS + "#date=2026-12-11")
     # A fresh read of the game page found there means no tab.
-    follows["statbroadcast.com/events/statbroadcast.php?gid=ccmm"]["date"] = "2026-12-11"
+    follows[K]["date"] = "2026-12-11"
     assert o.to_open([g], {"stats.statbroadcast.com/broadcast?id=686014": {"at": ago(2)}}, {}, NOW, follows=follows) == []
 
 
@@ -67,3 +68,15 @@ def test_skips_games_with_a_fresh_snapshot_or_chrome_read_and_opens_stale_ones()
     assert o.to_open([game(PRESTO, snapshot={"at": ago(3)})], {}, {}, NOW) == []
     assert o.to_open([game(PRESTO)], {key: {"at": ago(3)}}, {}, NOW) == []
     assert o.to_open([game(PRESTO, snapshot={"at": ago(12)})], {key: {"at": ago(15)}}, {}, NOW) == [PRESTO]
+
+
+def test_two_games_on_one_events_page_each_open_their_own_tab():
+    # Rollins's page listed Emory vs DePauw and Scranton vs Bethel on 2026-12-20. The first game's page was found.
+    first = game(EVENTS, date="2026-12-11", home="DePauw", away="Emory")
+    second = game(EVENTS, date="2026-12-11", home="Bethel", away="Scranton")
+    follows = {"statbroadcast.com/events/statbroadcast.php?gid=ccmm#Emory|DePauw": {"to": SB, "date": "2026-12-11"}}
+    urls = o.to_open([first, second], {}, {}, NOW, follows=follows)
+    assert urls == [SB, EVENTS + "#date=2026-12-11&teams=Scranton%7CBethel"]
+    # The first game's events tab, opened a minute ago, does not stop the second game's tab.
+    opened = {o.tab_key(EVENTS + "#date=2026-12-11&teams=Emory%7CDePauw"): ago(1), o.f.page_key(SB): ago(1)}
+    assert o.to_open([first, second], {}, opened, NOW, follows=follows) == [urls[1]]

@@ -42,10 +42,14 @@ def test_store_keeps_the_game_page_an_events_page_led_to(tmp_path):
     out = tmp_path / "chrome_reads.json"
     key = f.page_key("https://www.statbroadcast.com/events/statbroadcast.php?gid=ccmm#tonight-auto&date=2026-12-12")
     assert key == "statbroadcast.com/events/statbroadcast.php?gid=ccmm"
-    r.store(key, None, out, follow={"to": "https://stats.statbroadcast.com/broadcast/?id=685260", "date": "2026-12-12"})
+    r.store(key, None, out, follow={"to": "https://stats.statbroadcast.com/broadcast/?id=685260", "date": "2026-12-12", "teams": "Hamline|Concordia (MN)"})
+    # A second game on the same events page keeps its own link (Rollins's page, 2026-12-20).
+    r.store(key, None, out, follow={"to": "https://stats.statbroadcast.com/broadcast/?id=685261", "date": "2026-12-12", "teams": "Scranton|Bethel"})
     data = json.loads(out.read_text())
+    key = f.follow_key("https://www.statbroadcast.com/events/statbroadcast.php?gid=ccmm", "Hamline", "Concordia (MN)")
     assert data["follow"][key]["to"].endswith("id=685260") and data["follow"][key]["date"] == "2026-12-12"
-    assert data["boxes"] == {} and key in data["seen"]
+    assert data["follow"][f.follow_key("https://www.statbroadcast.com/events/statbroadcast.php?gid=ccmm", "Scranton", "Bethel")]["to"].endswith("id=685261")
+    assert data["boxes"] == {} and key.split("#")[0] in data["seen"]
     # A later read keeps the link.
     r.store("other", None, out)
     assert key in json.loads(out.read_text())["follow"]

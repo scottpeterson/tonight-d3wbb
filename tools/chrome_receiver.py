@@ -13,6 +13,7 @@ body. A web page cannot send that header to another address without a preflight 
 preflight. So only the extension can post reads.
 """
 
+import urllib.parse
 import json
 import os
 import re
@@ -100,7 +101,7 @@ def store(key, entry, path=OUT, follow=None):
         seen = data.get("seen", {})
         follows = data.get("follow", {})
         if follow:
-            follows[key] = {**follow, "at": now.isoformat(timespec="seconds")}
+            follows[f"{key}#{follow['teams']}"] = {**follow, "at": now.isoformat(timespec="seconds")}
         if entry:
             half_start(entry, boxes.get(key))
             boxes[key] = entry
@@ -128,8 +129,9 @@ def tab_tier(url):
             for link in (g.get("link"), g.get("boxscore")):
                 if not link:
                     continue
-                to = (follows.get(f.page_key(link)) or {}).get("to")
-                if key in (f.page_key(link), f.page_key(to or "")):
+                # A follow record's key is the events page, "#", and the game's teams.
+                tos = [v.get("to") or "" for k, v in follows.items() if k.split("#")[0] == f.page_key(link)]
+                if key in (f.page_key(link), *(f.page_key(to) for to in tos)):
                     return g.get("tier") or "warm"
     return "warm"
 
@@ -176,9 +178,11 @@ class Handler(BaseHTTPRequestHandler):
     def followed(self, read):
         """An events page tab found its game's page: record the link. The tab then goes to that page."""
         url, to, day = read.get("url") or "", read.get("follow") or "", read.get("date") or ""
-        if not f.SB_EVENTS.search(url) or not GAME_PAGE.match(to) or not DAY.match(day):
-            return self.answer(400, {"ok": False, "error": "not a StatBroadcast events page and game page"})
-        store(f.page_key(url), None, follow={"to": to, "date": day})
+        # tools/open_game_tabs.py puts the game's teams in the tab's URL: #tonight-auto&date=...&teams=Away|Home.
+        teams = urllib.parse.parse_qs(url.partition("#")[2]).get("teams", [""])[0]
+        if not f.SB_EVENTS.search(url) or not GAME_PAGE.match(to) or not DAY.match(day) or "|" not in teams:
+            return self.answer(400, {"ok": False, "error": "not a StatBroadcast events page with teams and a game page"})
+        store(f.page_key(url), None, follow={"to": to, "date": day, "teams": teams})
         print(f"followed {url} to {to} for {day}", flush=True)
         return self.answer(200, {"ok": True})
 
