@@ -321,6 +321,7 @@ def head():
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock">
+<meta name="ste-keep" content="semicolon &quot;not in 25-26&quot; = Source data">
 <meta name="ste-allow" content="AQ,LSU,SW,TX,NYU,TCNJ,UC,VTSU,leverage,SUNY,NPI,WBB,D1,D2,D3,OT,NAIA,NCAA,II,III,PTS,REB,AST,STL,BLK,FG,FGM,FGA,FTM,FTA,OREB,DREB,PF,TO,FR,SO,JR,SR,GR,ET">
 <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
