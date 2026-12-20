@@ -1,6 +1,12 @@
 {
- "fetched_at": "2026-12-20T17:25:47+00:00",
- "errors": [],
+ "fetched_at": "2026-12-20T17:26:40+00:00",
+ "errors": [
+  "Messiah at SUNY Cortland feed: IncompleteRead(48801 bytes read, 122662 more expected)",
+  "Westminster (PA) at Juniata play-by-play: <HTTPError 405: 'Not Allowed'>",
+  "Dallas at Austin play-by-play: <HTTPError 405: 'Not Allowed'>",
+  "Albright at Moravian play-by-play: <HTTPError 405: 'Not Allowed'>",
+  "Anderson at Wittenberg play-by-play: <HTTPError 405: 'Not Allowed'>"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
