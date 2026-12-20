@@ -151,6 +151,9 @@ if [ $READS_ONLY = 1 ]; then
   [ -d "$RUNNER/.git" ] || exit 0
   cd "$RUNNER" || exit 1
   git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; exit 0; }
+  # Tabs open here too, so a game whose StatBroadcast tab stopped gets a new one within 2 minutes.
+  copy_reads
+  "$UV" run --quiet --with beautifulsoup4 python3 "$(dirname "$READS")/../tools/open_game_tabs.py" "$RUNNER" 2>&1 | tail -5
   hot_game || exit 0
   push_cache " (reads)" && dispatch
   exit 0

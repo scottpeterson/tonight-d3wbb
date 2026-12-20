@@ -48,6 +48,11 @@ OPENED = LOGS / "opened_tabs.json"
 FRESH = datetime.timedelta(minutes=10)
 WINDOW = datetime.timedelta(hours=4)
 REOPEN = datetime.timedelta(minutes=15)
+# A StatBroadcast tab posts a read each minute. A tab that has not posted for 3 minutes is gone, so the game gets a new
+# tab. With the 10 minutes above and the 5-minute cycle, Scranton vs Bethel's card kept a read 15 minutes old after
+# its tab closed (2026-12-20). An events page needs up to a minute to find its game, so it waits 4 minutes to reopen.
+SB_FRESH = datetime.timedelta(minutes=3)
+SB_REOPEN = datetime.timedelta(minutes=4)
 TAG = "#tonight-auto"
 PRESTO_PER_RUN = 1
 
@@ -90,17 +95,19 @@ def to_open(games, reads, opened, now, seen=None, follows=None):
                 url = hit["to"]
             else:
                 url = url.split("#")[0] + "#" + urllib.parse.urlencode({"date": g.get("date"), "teams": f'{g["away"]}|{g["home"]}'})
+        sb = bool(f.STATBROADCAST.search(url))
+        fresh, reopen = (SB_FRESH, SB_REOPEN) if sb else (FRESH, REOPEN)
         last = opened.get(tab_key(url))
-        if last and now - datetime.datetime.fromisoformat(last) < REOPEN:
+        if last and now - datetime.datetime.fromisoformat(last) < reopen:
             continue
         snap = g.get("snapshot") or {}
-        if snap.get("at") and now - datetime.datetime.fromisoformat(snap["at"]) < FRESH:
+        if snap.get("at") and now - datetime.datetime.fromisoformat(snap["at"]) < fresh:
             continue
         read = reads.get(f.page_key(url))
-        if read and now - datetime.datetime.fromisoformat(read["at"]) < FRESH:
+        if read and now - datetime.datetime.fromisoformat(read["at"]) < fresh:
             continue
         alive = seen.get(f.page_key(url))
-        if alive and now - datetime.datetime.fromisoformat(alive) < FRESH:
+        if alive and now - datetime.datetime.fromisoformat(alive) < fresh:
             continue
         if f.presto_box_date(url):
             if presto >= PRESTO_PER_RUN:
