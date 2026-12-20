@@ -94,7 +94,13 @@ for r in json.load(sys.stdin):
   [ -n "$stuck" ] || return 1
   if [ "${busy:-0}" -eq 0 ] && ! printf '%s\n' "$stuck" | grep -q " new$"; then
     for id in $(printf '%s\n' "$stuck" | awk '{print $1}'); do
-      "$GH" run cancel -R "$REPO" "$id" >/dev/null 2>&1 && echo "$(date -u '+%F %T') cancelled run $id: queued over $STUCK_SECONDS seconds with none in progress"
+      if out=$("$GH" run cancel -R "$REPO" "$id" 2>&1); then
+        echo "$(date -u '+%F %T') cancelled run $id: queued over $STUCK_SECONDS seconds with none in progress"
+      else
+        # GitHub refused to cancel run 50665168402 ("Cannot cancel a workflow run that is completed") on 2026-12-20.
+        # The run is still left out of the check, so the dispatch goes ahead.
+        echo "$(date -u '+%F %T') run $id queued over $STUCK_SECONDS seconds and would not cancel ($out); dispatching past it"
+      fi
     done
     return 1
   fi
