@@ -1840,7 +1840,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691443#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691446": {
-   "at": "2026-12-21T18:26:25+00:00",
+   "at": "2026-12-21T18:27:25+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1849,7 +1849,7 @@
     },
     "score": {
      "H": 12,
-     "V": 20
+     "V": 22
     },
     "sides": {
      "H": {
@@ -1861,7 +1861,7 @@
       "name": "MOUNT UNION"
      }
     },
-    "status": "06:37 Q2"
+    "status": "06:00 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691446#tonight-auto"
@@ -2056,7 +2056,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695465#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695468": {
-   "at": "2026-12-21T18:26:07+00:00",
+   "at": "2026-12-21T18:28:07+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2064,7 +2064,7 @@
      "V": []
     },
     "score": {
-     "H": 44,
+     "H": 49,
      "V": 34
     },
     "sides": {
@@ -2077,7 +2077,7 @@
       "name": "BETHEL"
      }
     },
-    "status": "07:10 Q4"
+    "status": "05:38 Q4"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695468"
@@ -3092,7 +3092,7 @@
   "stats.statbroadcast.com/broadcast?id=691440": "2026-12-19T23:43:56+00:00",
   "stats.statbroadcast.com/broadcast?id=691442": "2026-12-20T20:01:37+00:00",
   "stats.statbroadcast.com/broadcast?id=691443": "2026-12-20T21:42:15+00:00",
-  "stats.statbroadcast.com/broadcast?id=691446": "2026-12-21T18:26:25+00:00",
+  "stats.statbroadcast.com/broadcast?id=691446": "2026-12-21T18:27:25+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
@@ -3100,7 +3100,7 @@
   "stats.statbroadcast.com/broadcast?id=695459": "2026-12-19T20:31:40+00:00",
   "stats.statbroadcast.com/broadcast?id=695464": "2026-12-20T18:34:40+00:00",
   "stats.statbroadcast.com/broadcast?id=695465": "2026-12-20T20:47:01+00:00",
-  "stats.statbroadcast.com/broadcast?id=695468": "2026-12-21T18:26:07+00:00",
+  "stats.statbroadcast.com/broadcast?id=695468": "2026-12-21T18:28:07+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T22:36:24+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T20:45:26+00:00"
  }
