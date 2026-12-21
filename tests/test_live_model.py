@@ -13,7 +13,7 @@ from build_site import LIVE_JS, team_colors
 FUNCS = ["logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
-         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
+         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpFit", "wpBoxed", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
           "QUALITY_GATE", "ODDS_FROM", "RIPPLE_WEIGHT", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
 
@@ -736,6 +736,30 @@ def test_a_light_surface_keeps_the_exact_brand_color_and_darkens_white():
     assert run("wpColor('#FCD205','#ffffff','none')") == "#FCD205"
     white = run("wpColor('#FFFFFF','#ffffff','none')")
     assert white not in ("none", "#FFFFFF") and run(f"wpRatio('{white}','#ffffff')") >= 1.3
+
+
+def test_time_labels_never_overlap():
+    # "End Reg" and "End OT" overlapped on a phone (Emory at DePauw, 2026-12-20).
+    assert run("wpFit([[37,65,0],[140,165,1],[240,285,1],[279,319,0]])") == [0, 1, 3]
+    assert run("wpFit([[37,65,0],[140,165,1],[243,288,1],[302,319,0]])") == [0, 1, 2, 3]
+
+
+def test_only_a_logo_on_a_filled_rectangle_is_left_out_behind_the_chart():
+    # The old test read one corner, so it left out Oberlin and St. Olaf, whose art reaches the corner.
+    Image = pytest.importorskip("PIL.Image")
+    logos = Path(__file__).parent.parent / "docs" / "logos"
+    want = {"bethel": False, "oberlin": False, "st-olaf": False, "scranton": False, "mt-holyoke": True, "ramapo": True, "middlebury": True}
+    data = {n: list(Image.open(logos / f"{n}.webp").convert("RGBA").tobytes()) for n in want}
+    assert run(f"Object.fromEntries(Object.entries({json.dumps(data)}).map(([n,a])=>[n,wpBoxed(a,64)]))") == want
+
+
+def test_a_small_logo_fills_its_file():
+    # Bethel's art filled 26 of 64 pixels, so its logo was a speck beside the other team's (2026-12-21).
+    Image = pytest.importorskip("PIL.Image")
+    for team in ("bethel", "occidental", "illinois-college"):
+        im = Image.open(Path(__file__).parent.parent / "docs" / "logos" / f"{team}.webp").convert("RGBA")
+        box = im.getchannel("A").point(lambda v: 255 * (v > 40)).getbbox()
+        assert im.size == (64, 64) and max(box[2] - box[0], box[3] - box[1]) >= 56, team
 
 
 def test_only_a_started_sidearm_game_with_a_line_offers_the_chart():

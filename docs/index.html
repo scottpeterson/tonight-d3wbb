@@ -1421,10 +1421,34 @@ function wpColor(hex,surface,fallback){
 }
 const wpImgs={};
 function wpLogo(name){const f=logoSlug(name);if(!LOGOS.has(f))return null;if(!wpImgs[f]){const i=new Image();i.src='logos/'+f+'.webp';wpImgs[f]=i;i.onload=()=>{if(wp.g)wpDraw();};}return wpImgs[f].complete&&wpImgs[f].naturalWidth?wpImgs[f]:null;}
-// A logo drawn on a white square shows as a pale box when faded behind the chart. Only a logo with a clear corner is drawn there.
+// The logo at a size in CSS pixels with the thin edge the cards give it (--logo-edge): light on the dark theme, so a navy
+// logo stands off the surface, and dark on the light theme for a white one. Canvas filters do not run in every Safari, so
+// the edge is a canvas shadow.
+function wpEdged(im,size,dpr,dark){
+  const r=Math.min(size/im.naturalWidth,size/im.naturalHeight),pad=4,w=im.naturalWidth*r,h=im.naturalHeight*r,c=document.createElement('canvas');
+  c.width=Math.ceil((w+2*pad)*dpr);c.height=Math.ceil((h+2*pad)*dpr);
+  const x=c.getContext('2d');x.scale(dpr,dpr);x.imageSmoothingQuality='high';
+  x.shadowColor=dark?'rgba(255,255,255,.9)':'rgba(0,0,0,.5)';x.shadowBlur=(dark?2:1)*dpr;
+  for(let i=0;i<(dark?3:1);i++)x.drawImage(im,pad,pad,w,h);
+  return {c,w:w+2*pad,h:h+2*pad};
+}
+// Which time labels fit. Each label is [left, right, priority], and a lower priority number is placed first. A label
+// within 6px of a placed one is left out, and its dashed line stays.
+function wpFit(boxes){
+  const on=[];
+  boxes.map((b,i)=>[b,i]).sort((a,b)=>a[0][2]-b[0][2]||a[1]-b[1]).forEach(([b,i])=>{if(on.every(j=>b[0]>=boxes[j][1]+6||b[1]<=boxes[j][0]-6))on.push(i);});
+  return on.sort((a,b)=>a-b);
+}
+// A logo on a filled rectangle, often white, shows as a pale box when faded behind the chart, so it is not drawn there. Its
+// pixels fill its own bounds. Any other shape leaves part of its bounds clear. a has the RGBA bytes of an n by n image.
+function wpBoxed(a,n){
+  let x0=n,x1=-1,y0=n,y1=-1,on=0;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(a[(y*n+x)*4+3]>127){on++;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+  return !on||on/((x1-x0+1)*(y1-y0+1))>=.95;
+}
 const wpClear={};
-function wpClearCorner(im){const k=im.src;if(k in wpClear)return wpClear[k];let ok=false;
-  try{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(im,0,0,8,8);ok=x.getImageData(0,0,1,1).data[3]<32;}catch(e){ok=false;}
+function wpClearLogo(im){const k=im.src;if(k in wpClear)return wpClear[k];let ok=false;
+  try{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.drawImage(im,0,0,64,64);ok=!wpBoxed(x.getImageData(0,0,64,64).data,64);}catch(e){ok=false;}
   return wpClear[k]=ok;}
 function wpDateText(day){const [y,m,d]=day.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});}
 // Draw the chart into canvas c at width W (CSS pixels). The top half is the away team's side, the bottom half the home team's.
@@ -1435,6 +1459,7 @@ function wpPaint(c,W,g,s){
   const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
   const surface=v('--surface'),ink=v('--ink'),muted=v('--muted'),line=v('--line'),ctl=v('--ctl-line');
   x.fillStyle=surface;x.fillRect(0,0,W,H);
+  const dark=wpLum(surface)<.18;
   const colA=wpColor(COLORS[g.away],surface,v('--neg')),colH=wpColor(COLORS[g.home],surface,v('--link'));
   // Header: logo, score, score, logo. Then the status and the date.
   const ls=narrow?28:34,scoreF=narrow?26:32,cy=narrow?30:36;
@@ -1442,7 +1467,7 @@ function wpPaint(c,W,g,s){
   const sa=String(s.away),sh=String(s.home),dash='–',gap=narrow?10:14;
   const wa=x.measureText(sa).width,wh=x.measureText(sh).width;x.font='400 '+scoreF+'px '+font;const wd=x.measureText(dash).width;
   const total=ls+gap+wa+gap+wd+gap+wh+gap+ls;let hx=(W-total)/2;
-  const logoAt=(name,px)=>{const im=wpLogo(name);if(im){const r=Math.min(ls/im.naturalWidth,ls/im.naturalHeight);x.drawImage(im,px+(ls-im.naturalWidth*r)/2,cy-im.naturalHeight*r/2,im.naturalWidth*r,im.naturalHeight*r);}};
+  const logoAt=(name,px)=>{const im=wpLogo(name);if(im){const e=wpEdged(im,ls,dpr,dark);x.drawImage(e.c,px+(ls-e.w)/2,cy-e.h/2,e.w,e.h);}};
   const lead=s.home-s.away;
   logoAt(g.away,hx);hx+=ls+gap;
   x.font='600 '+scoreF+'px '+font;x.fillStyle=lead<0||!s.complete?ink:muted;x.textAlign='left';x.fillText(sa,hx,cy);hx+=wa+gap;
@@ -1459,7 +1484,7 @@ function wpPaint(c,W,g,s){
   // A faint logo in each team's half
   [[g.away,T+ph*0.25],[g.home,T+ph*0.75]].forEach(([name,yy])=>{
     const im=wpLogo(name),sz=Math.min(ph*0.3,narrow?64:96);
-    if(im&&wpClearCorner(im)){const r=Math.min(sz/im.naturalWidth,sz/im.naturalHeight);x.globalAlpha=.16;x.drawImage(im,L+pw*0.25-im.naturalWidth*r/2,yy-im.naturalHeight*r/2,im.naturalWidth*r,im.naturalHeight*r);x.globalAlpha=1;}
+    if(im&&wpClearLogo(im)){const e=wpEdged(im,sz,dpr,dark);x.globalAlpha=.16;x.drawImage(e.c,L+pw*0.25-e.w/2,yy-e.h/2,e.w,e.h);x.globalAlpha=1;}
   });
   // Fill between the line and 50%: the away color above, the home color below.
   // A smooth curve through the points. Plays at the same second keep the last one. The curve is a monotone cubic
@@ -1478,11 +1503,13 @@ function wpPaint(c,W,g,s){
   [[0,'100%'],[0.25,'75%'],[0.5,'50%'],[0.75,'75%'],[1,'100%']].forEach(([p,t])=>x.fillText(t,L-6,Y(p)));
   const marks=[[0,'Start']];
   if(reg===2)marks.push([len,'Half']);else{marks.push([len,'End Q1'],[2*len,'Half'],[3*len,'End Q3']);}
-  marks.push([reg*len,ot?'End Reg':'End']);for(let k=1;k<=ot;k++)marks.push([reg*len+k*300,'End OT'+(k>1?k:'')]);
+  marks.push([reg*len,ot?'End Reg':'End']);for(let k=1;k<=ot;k++)marks.push([reg*len+k*300,(narrow?'OT':'End OT')+(k>1?k:'')]);
   x.setLineDash([3,4]);x.strokeStyle=line;
   marks.forEach(([t],i)=>{if(i===0||i===marks.length-1)return;x.beginPath();x.moveTo(Math.round(X(t))+.5,T);x.lineTo(Math.round(X(t))+.5,T+ph);x.stroke();});
   x.setLineDash([]);x.textBaseline='top';x.fillStyle=muted;
-  marks.forEach(([t,label],i)=>{if(narrow&&ot&&i>0&&i<marks.length-1&&!/Half|Reg/.test(label))return;x.textAlign=i===0?'left':i===marks.length-1?'right':'center';x.fillText(label,X(t),T+ph+8);});
+  // On a phone, "End Reg" ends at its dashed line, which leaves room for the overtime label.
+  const labels=marks.map(([t,label],i)=>[label,X(t),i===0?'left':i===marks.length-1||(narrow&&label==='End Reg')?'right':'center',i===0||i===marks.length-1?0:/Half|Reg/.test(label)?1:2]).filter(l=>!(narrow&&ot&&/Q/.test(l[0])));
+  wpFit(labels.map(([label,at,al,pr])=>{const w=x.measureText(label).width,l=al==='left'?at:al==='right'?at-w:at-w/2;return [l,l+w,pr];})).forEach(i=>{const [label,at,al]=labels[i];x.textAlign=al;x.fillText(label,at,T+ph+8);});
   // The line, and a dot at the latest point in the leader's color with an ink outline.
   path();x.strokeStyle=ink;x.lineWidth=2;x.lineJoin='round';x.stroke();
   const last=pts[pts.length-1];x.beginPath();x.arc(X(last[0]),Y(last[1]),5,0,2*Math.PI);x.fillStyle=last[1]>=0.5?colH:colA;x.fill();x.lineWidth=2;x.strokeStyle=ink;x.stroke();
