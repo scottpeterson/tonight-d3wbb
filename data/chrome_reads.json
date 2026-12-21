@@ -1840,7 +1840,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691443#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691446": {
-   "at": "2026-12-21T18:55:25+00:00",
+   "at": "2026-12-21T18:57:25+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1848,8 +1848,8 @@
      "V": []
     },
     "score": {
-     "H": 22,
-     "V": 25
+     "H": 28,
+     "V": 27
     },
     "sides": {
      "H": {
@@ -1861,7 +1861,7 @@
       "name": "MOUNT UNION"
      }
     },
-    "status": "09:09 Q3"
+    "status": "07:53 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691446#tonight-auto"
@@ -3092,7 +3092,7 @@
   "stats.statbroadcast.com/broadcast?id=691440": "2026-12-19T23:43:56+00:00",
   "stats.statbroadcast.com/broadcast?id=691442": "2026-12-20T20:01:37+00:00",
   "stats.statbroadcast.com/broadcast?id=691443": "2026-12-20T21:42:15+00:00",
-  "stats.statbroadcast.com/broadcast?id=691446": "2026-12-21T18:55:25+00:00",
+  "stats.statbroadcast.com/broadcast?id=691446": "2026-12-21T18:57:25+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
