@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-21T07:07:49+00:00",
- "errors": [],
+ "fetched_at": "2026-12-21T07:08:45+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Pfeiffer": "AQ",
-   "Keene St.": "AQ",
-   "Randolph-Macon": "AQ",
-   "Penn St. Abington": "AQ",
+   "Mt. Aloysius": "AQ",
    "St. Joseph's Long Island": "AQ",
-   "Redlands": "AQ",
-   "Ripon": "AQ",
+   "Denison": "AQ",
+   "Immaculata": "AQ",
+   "Keene St.": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Berry": "AQ",
+   "Babson": "AQ",
+   "NYU": "AQ",
+   "Penn St. Abington": "AQ",
+   "Messiah": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "Nazareth": "AQ",
+   "Rowan": "AQ",
+   "Randolph-Macon": "AQ",
+   "Illinois Wesleyan": "AQ",
+   "Bethany Lutheran": "AQ",
+   "Brooklyn": "AQ",
+   "Webster": "AQ",
    "DeSales": "AQ",
    "Emmanuel": "AQ",
+   "St. Lawrence": "AQ",
+   "Transylvania": "AQ",
    "Amherst": "AQ",
    "SUNY Cortland": "AQ",
    "Ozarks": "AQ",
-   "Webster": "AQ",
-   "Transylvania": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Scranton": "AQ",
-   "Whitman": "AQ",
-   "Immaculata": "AQ",
-   "Bridgewater St.": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Gettysburg": "AQ",
-   "UW-Oshkosh": "AQ",
-   "Illinois Wesleyan": "AQ",
-   "Hope": "AQ",
-   "Otterbein": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Bethany Lutheran": "AQ",
-   "Rowan": "AQ",
-   "East Texas Baptist": "AQ",
-   "Johnson & Wales Providence": "AQ",
-   "NYU": "AQ",
-   "Wartburg": "AQ",
-   "Brooklyn": "AQ",
-   "St. Lawrence": "AQ",
-   "Babson": "AQ",
-   "Denison": "AQ",
-   "Christopher Newport": "AQ",
    "Maine Maritime": "AQ",
+   "Redlands": "AQ",
+   "Ripon": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Christopher Newport": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Pfeiffer": "AQ",
+   "Gettysburg": "AQ",
+   "Hope": "AQ",
+   "East Texas Baptist": "AQ",
+   "Bridgewater St.": "AQ",
+   "Scranton": "AQ",
+   "Otterbein": "AQ",
    "Piedmont": "AQ",
-   "Messiah": "AQ",
-   "Nazareth": "AQ",
-   "Berry": "AQ",
+   "Wartburg": "AQ",
+   "Whitman": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1042,9 +1044,9 @@
    "site": "away"
   },
   "Albion": {
-   "date": "2026-12-20",
-   "opponent": "Wooster",
-   "site": "neutral"
+   "date": "2026-12-29",
+   "opponent": "Capital",
+   "site": "away"
   },
   "Albright": {
    "date": "2026-12-30",
@@ -1342,9 +1344,9 @@
    "site": "neutral"
   },
   "Chapman": {
-   "date": "2026-12-20",
-   "opponent": "Lawrence",
-   "site": "home"
+   "date": "2026-12-28",
+   "opponent": "UW-Stevens Point",
+   "site": "neutral"
   },
   "Chatham": {
    "date": "2027-01-02",
@@ -1482,8 +1484,8 @@
    "site": "home"
   },
   "Dominican": {
-   "date": "2026-12-20",
-   "opponent": "Coe",
+   "date": "2026-12-30",
+   "opponent": "North Park",
    "site": "home"
   },
   "Drew": {
@@ -1892,9 +1894,9 @@
    "site": "away"
   },
   "Lawrence": {
-   "date": "2026-12-20",
-   "opponent": "Chapman",
-   "site": "away"
+   "date": "2027-01-02",
+   "opponent": "Lakeland",
+   "site": "home"
   },
   "LeTourneau": {
    "date": "2026-12-28",
@@ -2252,8 +2254,8 @@
    "site": "away"
   },
   "Ohio Northern": {
-   "date": "2026-12-20",
-   "opponent": "East Texas Baptist",
+   "date": "2026-12-21",
+   "opponent": "Marymount",
    "site": "neutral"
   },
   "Ohio Wesleyan": {
@@ -2307,9 +2309,9 @@
    "site": "home"
   },
   "Penn St. Behrend": {
-   "date": "2026-12-20",
-   "opponent": "Hiram",
-   "site": "home"
+   "date": "2026-12-30",
+   "opponent": "Westminster",
+   "site": "away"
   },
   "Penn St. Berks": {
    "date": "2027-01-05",
@@ -2847,8 +2849,8 @@
    "site": "away"
   },
   "UW-Whitewater": {
-   "date": "2026-12-20",
-   "opponent": "Whitworth",
+   "date": "2026-12-21",
+   "opponent": "Lewis & Clark",
    "site": "neutral"
   },
   "Union": {
@@ -3012,9 +3014,9 @@
    "site": "away"
   },
   "Willamette": {
-   "date": "2026-12-20",
-   "opponent": "McMurry",
-   "site": "away"
+   "date": "2027-01-08",
+   "opponent": "Puget Sound",
+   "site": "home"
   },
   "William Paterson": {
    "date": "2026-12-29",
