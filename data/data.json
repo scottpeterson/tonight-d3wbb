@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-21T20:09:10+00:00",
- "errors": [],
+ "fetched_at": "2026-12-21T20:11:04+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "DeSales": "AQ",
-   "Pfeiffer": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Redlands": "AQ",
-   "Wartburg": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Illinois Wesleyan": "AQ",
-   "Webster": "AQ",
-   "Maine Maritime": "AQ",
-   "Babson": "AQ",
-   "Mt. Aloysius": "AQ",
-   "St. Lawrence": "AQ",
-   "Ozarks": "AQ",
-   "SUNY Cortland": "AQ",
    "Emmanuel": "AQ",
-   "Bethany Lutheran": "AQ",
+   "Berry": "AQ",
+   "Babson": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Randolph-Macon": "AQ",
+   "Hope": "AQ",
+   "Ozarks": "AQ",
+   "Nazareth": "AQ",
+   "Whitman": "AQ",
+   "Bridgewater St.": "AQ",
+   "Immaculata": "AQ",
+   "Otterbein": "AQ",
+   "Keene St.": "AQ",
+   "Webster": "AQ",
+   "Illinois Wesleyan": "AQ",
+   "DeSales": "AQ",
+   "Wisconsin Lutheran": "AQ",
+   "St. Lawrence": "AQ",
+   "Gettysburg": "AQ",
+   "St. Joseph's Long Island": "AQ",
+   "Wartburg": "AQ",
+   "Brooklyn": "AQ",
    "Penn St. Abington": "AQ",
+   "UW-Oshkosh": "AQ",
    "Christopher Newport": "AQ",
    "Transylvania": "AQ",
-   "Gettysburg": "AQ",
-   "UW-Oshkosh": "AQ",
-   "Keene St.": "AQ",
-   "Berry": "AQ",
-   "Randolph-Macon": "AQ",
-   "Whitman": "AQ",
-   "Rowan": "AQ",
-   "Brooklyn": "AQ",
-   "Nazareth": "AQ",
-   "Piedmont": "AQ",
-   "Immaculata": "AQ",
-   "Bridgewater St.": "AQ",
-   "Otterbein": "AQ",
-   "East Texas Baptist": "AQ",
-   "Wisconsin Lutheran": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Hope": "AQ",
-   "NYU": "AQ",
-   "Denison": "AQ",
-   "Ripon": "AQ",
    "Scranton": "AQ",
-   "Amherst": "AQ",
+   "Pfeiffer": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Ripon": "AQ",
+   "Piedmont": "AQ",
+   "East Texas Baptist": "AQ",
+   "NYU": "AQ",
+   "Maine Maritime": "AQ",
    "Johnson & Wales Providence": "AQ",
+   "SUNY Cortland": "AQ",
    "Messiah": "AQ",
+   "Amherst": "AQ",
+   "Bethany Lutheran": "AQ",
+   "Denison": "AQ",
+   "Rowan": "AQ",
+   "Redlands": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1191,9 +1193,9 @@
    "site": "away"
   },
   "Bethel": {
-   "date": "2026-12-21",
-   "opponent": "DePauw",
-   "site": "neutral"
+   "date": "2026-12-30",
+   "opponent": "Gustavus Adolphus",
+   "site": "home"
   },
   "Blackburn": {
    "date": "2026-12-30",
@@ -1451,9 +1453,9 @@
    "site": "home"
   },
   "DePauw": {
-   "date": "2026-12-21",
-   "opponent": "Bethel",
-   "site": "neutral"
+   "date": "2026-12-28",
+   "opponent": "Mt. St. Joseph",
+   "site": "home"
   },
   "DeSales": {
    "date": "2026-12-30",
@@ -1656,9 +1658,9 @@
    "site": "away"
   },
   "Grove City": {
-   "date": "2026-12-21",
-   "opponent": "Shenandoah",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Juniata",
+   "site": "home"
   },
   "Guilford": {
    "date": "2026-12-29",
@@ -2056,8 +2058,8 @@
    "site": "home"
   },
   "McMurry": {
-   "date": "2026-12-21",
-   "opponent": "Illinois Tech",
+   "date": "2026-12-29",
+   "opponent": "Olivet",
    "site": "home"
   },
   "Medgar Evers": {
@@ -2156,9 +2158,9 @@
    "site": "home"
   },
   "Mt. Union": {
-   "date": "2026-12-21",
-   "opponent": "La Verne",
-   "site": "neutral"
+   "date": "2027-01-02",
+   "opponent": "Ohio Northern",
+   "site": "away"
   },
   "Muhlenberg": {
    "date": "2026-12-29",
@@ -2476,9 +2478,9 @@
    "site": "home"
   },
   "SUNY Brockport": {
-   "date": "2026-12-21",
-   "opponent": "Coe",
-   "site": "neutral"
+   "date": "2027-01-05",
+   "opponent": "Utica",
+   "site": "home"
   },
   "SUNY Canton": {
    "date": "2026-12-29",
@@ -2581,8 +2583,8 @@
    "site": "home"
   },
   "Shenandoah": {
-   "date": "2026-12-21",
-   "opponent": "Grove City",
+   "date": "2026-12-30",
+   "opponent": "Hamilton",
    "site": "home"
   },
   "Simpson": {
@@ -2606,9 +2608,9 @@
    "site": "home"
   },
   "Southern Miss": {
-   "date": "2026-12-21",
-   "opponent": "VCU",
-   "site": "away"
+   "date": "2026-12-31",
+   "opponent": "App State",
+   "site": "home"
   },
   "Southern Virginia": {
    "date": "2026-12-29",
