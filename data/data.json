@@ -1,6 +1,9 @@
 {
- "fetched_at": "2026-12-21T22:55:15+00:00",
- "errors": [],
+ "fetched_at": "2026-12-21T23:00:37+00:00",
+ "errors": [
+  "Whitman at Emerson feed: IncompleteRead(16034 bytes read, 6613 more expected)",
+  "Illinois College at Redlands feed: IncompleteRead(32417 bytes read, 107200 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
