@@ -2029,7 +2029,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695465#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695468": {
-   "at": "2026-12-21T17:54:07+00:00",
+   "at": "2026-12-21T17:56:05+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2037,7 +2037,7 @@
      "V": []
     },
     "score": {
-     "H": 29,
+     "H": 32,
      "V": 18
     },
     "sides": {
@@ -2050,7 +2050,7 @@
       "name": "BETHEL"
      }
     },
-    "status": "10:00 Q3"
+    "status": "08:54 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695468"
@@ -3066,7 +3066,7 @@
   "stats.statbroadcast.com/broadcast?id=695459": "2026-12-19T20:31:40+00:00",
   "stats.statbroadcast.com/broadcast?id=695464": "2026-12-20T18:34:40+00:00",
   "stats.statbroadcast.com/broadcast?id=695465": "2026-12-20T20:47:01+00:00",
-  "stats.statbroadcast.com/broadcast?id=695468": "2026-12-21T17:54:07+00:00",
+  "stats.statbroadcast.com/broadcast?id=695468": "2026-12-21T17:56:05+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261218_ml2h.xml": "2026-12-18T22:36:24+00:00",
   "wittenbergtigers.com/sports/wbkb/2026-27/boxscores/20261219_by9w.xml": "2026-12-19T20:45:26+00:00"
  }
