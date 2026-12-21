@@ -2388,7 +2388,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691446#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691447": {
-   "at": "2026-12-21T21:26:17+00:00",
+   "at": "2026-12-21T21:32:17+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2396,8 +2396,8 @@
      "V": []
     },
     "score": {
-     "H": 29,
-     "V": 35
+     "H": 32,
+     "V": 39
     },
     "sides": {
      "H": {
@@ -2409,7 +2409,7 @@
       "name": "OHIO NORTHERN"
      }
     },
-    "status": "02:15 Q3"
+    "status": "10:00 Q4"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691447#tonight-auto"
@@ -3675,7 +3675,7 @@
   "stats.statbroadcast.com/broadcast?id=691442": "2026-12-20T20:01:37+00:00",
   "stats.statbroadcast.com/broadcast?id=691443": "2026-12-20T21:42:15+00:00",
   "stats.statbroadcast.com/broadcast?id=691446": "2026-12-21T19:49:16+00:00",
-  "stats.statbroadcast.com/broadcast?id=691447": "2026-12-21T21:26:17+00:00",
+  "stats.statbroadcast.com/broadcast?id=691447": "2026-12-21T21:32:17+00:00",
   "stats.statbroadcast.com/broadcast?id=695454": "2026-12-18T17:36:35+00:00",
   "stats.statbroadcast.com/broadcast?id=695456": "2026-12-18T21:45:15+00:00",
   "stats.statbroadcast.com/broadcast?id=695457": "2026-12-19T16:39:56+00:00",
