@@ -8,12 +8,12 @@ from pathlib import Path
 
 import pytest
 
-from build_site import LIVE_JS
+from build_site import LIVE_JS, team_colors
 
 FUNCS = ["logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
-         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpColor", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
+         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
           "QUALITY_GATE", "ODDS_FROM", "RIPPLE_WEIGHT", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
 
@@ -708,10 +708,34 @@ def test_elapsed_seconds_count_quarters_halves_and_overtime():
     assert run("wpElapsed(2,1200,2)") == 1200
 
 
-def test_team_color_falls_back_when_it_matches_the_surface():
-    assert run("wpColor('#FFFFFF','#ffffff','#1f5fbf')") == "#1f5fbf"
-    assert run("wpColor('#8B0000','#ffffff','#1f5fbf')") == "#8B0000"
+def test_only_a_team_with_no_listed_color_gets_the_fallback():
     assert run("wpColor('','#ffffff','#1f5fbf')") == "#1f5fbf"
+    assert run("wpColor(undefined,'#1d2128','#1f5fbf')") == "#1f5fbf"
+    assert run("wpColor('#8B0000','#ffffff','#1f5fbf')") == "#8B0000"
+
+
+def test_every_team_color_is_visible_and_keeps_its_hue_in_both_themes():
+    # Scranton's purple (#47176B) is 1.23:1 on the dark surface, and the chart drew it in the fallback red (2026-12-21).
+    colors = json.dumps(team_colors())
+    rows = run(f"Object.entries({colors}).flatMap(([t,c])=>['#1d2128','#ffffff'].map(s=>{{const o=wpColor(c,s,'none');"
+               "return [t,c,s,o,o==='none'?0:wpRatio(o,s),wpRatio(c,s),wpLch(c),o==='none'?[0,0,0]:wpLch(o)];}))")
+    assert len(rows) == 2 * len(team_colors()) > 800
+    for team, color, surface, out, ratio, before, (_, c0, h0), (_, c1, h1) in rows:
+        least = 3 if surface == '#1d2128' else 1.3
+        assert ratio >= least, (team, surface, out)
+        if before >= least:
+            assert out.lower() == color.lower(), (team, surface, out)
+        elif c0 > 0.03 and c1 > 0.03:
+            turn = abs((h1 - h0 + math.pi) % (2 * math.pi) - math.pi)
+            assert math.degrees(turn) < 5, (team, surface, color, out)
+        elif c0 > 0.03:
+            raise AssertionError(f"{team} lost its hue on {surface}: {color} to {out}")
+
+
+def test_a_light_surface_keeps_the_exact_brand_color_and_darkens_white():
+    assert run("wpColor('#FCD205','#ffffff','none')") == "#FCD205"
+    white = run("wpColor('#FFFFFF','#ffffff','none')")
+    assert white not in ("none", "#FFFFFF") and run(f"wpRatio('{white}','#ffffff')") >= 1.3
 
 
 def test_only_a_started_sidearm_game_with_a_line_offers_the_chart():

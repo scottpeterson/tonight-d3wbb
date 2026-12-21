@@ -1911,9 +1911,33 @@ function wpPoints(g,s){
   pts.push([wpElapsed(s.period,s.clock,s.regulation),s.complete?(lead>0?1:lead<0?0:0.5):winProb(g,lead,s.progress)]);
   return pts;
 }
-// A team color that stands off the dialog's surface, or the fallback.
+// A team's color for its side of the chart. On a dark surface, a color under 3:1 contrast (the WCAG minimum for graphics)
+// gets lighter in OKLCH, so it keeps the school's hue. On a light surface the school's exact color stays, because a gold
+// dark enough for 3:1 turns olive. There the ink line and the dot's ink outline give the fill its 3:1 edge. A color under
+// 1.3:1 on a light surface, such as white, gets darker until it shows. Only a team with no listed color gets the fallback.
 function wpLum(hex){const m=/^#?([0-9a-f]{6})$/i.exec(String(hex||'').trim());if(!m)return null;const n=parseInt(m[1],16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);};return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255);}
-function wpColor(hex,surface,fallback){const a=wpLum(hex),b=wpLum(surface);if(a==null||b==null)return fallback;const r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);return r>=1.25?'#'+/([0-9a-f]{6})$/i.exec(hex)[1]:fallback;}
+function wpRatio(a,b){a=wpLum(a);b=wpLum(b);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);}
+function wpLch(hex){
+  const n=parseInt(hex.slice(1),16),[r,g,b]=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);});
+  const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+  const A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;
+  return [.2104542553*l+.793617785*m-.0040720468*s,Math.hypot(A,B),Math.atan2(B,A)];
+}
+// The hex color at one lightness and hue. Where the screen cannot show the chroma, the chroma drops until it can.
+function wpHex(L,C,h){
+  for(;;C=Math.max(0,C-.004)){
+    const A=C*Math.cos(h),B=C*Math.sin(h),l=(L+.3963377774*A+.2158037573*B)**3,m=(L-.1055613458*A-.0638541728*B)**3,s=(L-.0894841775*A-1.291485548*B)**3;
+    const rgb=[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];
+    if(C===0||rgb.every(v=>v>=-.0005&&v<=1.0005))return '#'+rgb.map(v=>{v=Math.min(1,Math.max(0,v));return Math.round(255*(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055)).toString(16).padStart(2,'0');}).join('');
+  }
+}
+function wpColor(hex,surface,fallback){
+  if(wpLum(hex)==null||wpLum(surface)==null)return fallback;
+  hex='#'+/([0-9a-f]{6})$/i.exec(hex.trim())[1];
+  const dark=wpLum(surface)<.18,min=dark?3:1.3,step=dark?.005:-.005,[L0,C,h]=wpLch(hex);let out=hex;
+  for(let L=L0+step;L>0&&L<1&&wpRatio(out,surface)<min;L+=step)out=wpHex(L,C,h);
+  return out;
+}
 const wpImgs={};
 function wpLogo(name){const f=logoSlug(name);if(!LOGOS.has(f))return null;if(!wpImgs[f]){const i=new Image();i.src='logos/'+f+'.webp';wpImgs[f]=i;i.onload=()=>{if(wp.g)wpDraw();};}return wpImgs[f].complete&&wpImgs[f].naturalWidth?wpImgs[f]:null;}
 // A logo drawn on a white square shows as a pale box when faded behind the chart. Only a logo with a clear corner is drawn there.
@@ -1978,9 +2002,9 @@ function wpPaint(c,W,g,s){
   marks.forEach(([t],i)=>{if(i===0||i===marks.length-1)return;x.beginPath();x.moveTo(Math.round(X(t))+.5,T);x.lineTo(Math.round(X(t))+.5,T+ph);x.stroke();});
   x.setLineDash([]);x.textBaseline='top';x.fillStyle=muted;
   marks.forEach(([t,label],i)=>{if(narrow&&ot&&i>0&&i<marks.length-1&&!/Half|Reg/.test(label))return;x.textAlign=i===0?'left':i===marks.length-1?'right':'center';x.fillText(label,X(t),T+ph+8);});
-  // The line, and a dot at the latest point in the leader's color.
+  // The line, and a dot at the latest point in the leader's color with an ink outline.
   path();x.strokeStyle=ink;x.lineWidth=2;x.lineJoin='round';x.stroke();
-  const last=pts[pts.length-1];x.beginPath();x.arc(X(last[0]),Y(last[1]),5,0,2*Math.PI);x.fillStyle=last[1]>=0.5?colH:colA;x.fill();x.lineWidth=2;x.strokeStyle=surface;x.stroke();
+  const last=pts[pts.length-1];x.beginPath();x.arc(X(last[0]),Y(last[1]),5,0,2*Math.PI);x.fillStyle=last[1]>=0.5?colH:colA;x.fill();x.lineWidth=2;x.strokeStyle=ink;x.stroke();
   // Each team's name in its half, drawn last with a ring of the surface color so the line never hides it.
   x.font='600 13px '+font;x.textAlign='left';x.lineWidth=4;x.lineJoin='round';x.strokeStyle=surface;x.fillStyle=ink;
   [[g.away,T+6,'top'],[g.home,T+ph-6,'bottom']].forEach(([name,yy,base])=>{x.textBaseline=base;x.strokeText(name,L+8,yy);x.fillText(name,L+8,yy);});
