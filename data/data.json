@@ -1,9 +1,6 @@
 {
- "fetched_at": "2026-12-21T18:32:53+00:00",
- "errors": [
-  "Coe at SUNY Brockport feed: IncompleteRead(48801 bytes read, 230735 more expected)",
-  "Grove City at Shenandoah feed: IncompleteRead(48801 bytes read, 106474 more expected)"
- ],
+ "fetched_at": "2026-12-21T18:34:59+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
