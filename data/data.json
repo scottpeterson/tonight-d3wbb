@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-22T02:33:21+00:00",
- "errors": [],
+ "fetched_at": "2026-12-22T02:38:35+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Washington & Jefferson": "AQ",
-   "St. Lawrence": "AQ",
-   "Denison": "AQ",
-   "NYU": "AQ",
-   "Transylvania": "AQ",
-   "Penn St. Abington": "AQ",
-   "Wartburg": "AQ",
-   "Johnson & Wales Providence": "AQ",
    "Wisconsin Lutheran": "AQ",
-   "Gettysburg": "AQ",
-   "Immaculata": "AQ",
    "St. Joseph's Long Island": "AQ",
-   "Nazareth": "AQ",
-   "Whitman": "AQ",
-   "Pfeiffer": "AQ",
-   "Piedmont": "AQ",
-   "Berry": "AQ",
-   "Keene St.": "AQ",
-   "DeSales": "AQ",
-   "Scranton": "AQ",
-   "Bethany Lutheran": "AQ",
-   "Otterbein": "AQ",
-   "Amherst": "AQ",
-   "UW-Oshkosh": "AQ",
-   "SUNY Cortland": "AQ",
-   "Illinois Wesleyan": "AQ",
    "Christopher Newport": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Ozarks": "AQ",
-   "Rowan": "AQ",
-   "Bridgewater St.": "AQ",
-   "Hope": "AQ",
-   "Ripon": "AQ",
-   "Randolph-Macon": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Messiah": "AQ",
-   "Redlands": "AQ",
-   "Maine Maritime": "AQ",
-   "Webster": "AQ",
-   "Babson": "AQ",
-   "Brooklyn": "AQ",
    "Emmanuel": "AQ",
+   "Bridgewater St.": "AQ",
+   "Scranton": "AQ",
+   "Penn St. Abington": "AQ",
+   "Brooklyn": "AQ",
+   "Amherst": "AQ",
+   "Ozarks": "AQ",
+   "Gettysburg": "AQ",
+   "NYU": "AQ",
+   "Immaculata": "AQ",
+   "Maine Maritime": "AQ",
+   "Messiah": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Keene St.": "AQ",
+   "Rowan": "AQ",
+   "Otterbein": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Redlands": "AQ",
+   "SUNY Cortland": "AQ",
+   "Nazareth": "AQ",
+   "Webster": "AQ",
    "East Texas Baptist": "AQ",
+   "Transylvania": "AQ",
+   "Piedmont": "AQ",
+   "Randolph-Macon": "AQ",
+   "Babson": "AQ",
+   "Whitman": "AQ",
+   "Hope": "AQ",
+   "UW-Oshkosh": "AQ",
+   "St. Lawrence": "AQ",
+   "Wartburg": "AQ",
+   "Bethany Lutheran": "AQ",
+   "DeSales": "AQ",
+   "Pfeiffer": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Berry": "AQ",
+   "Denison": "AQ",
+   "Ripon": "AQ",
+   "Illinois Wesleyan": "AQ",
+   "Washington & Jefferson": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1296,8 +1298,8 @@
    "site": "away"
   },
   "Carroll": {
-   "date": "2026-12-21",
-   "opponent": "Wartburg",
+   "date": "2027-01-06",
+   "opponent": "North Park",
    "site": "away"
   },
   "Carthage": {
@@ -1381,9 +1383,9 @@
    "site": "away"
   },
   "Coe": {
-   "date": "2026-12-21",
-   "opponent": "SUNY Brockport",
-   "site": "neutral"
+   "date": "2027-01-02",
+   "opponent": "Carthage",
+   "site": "home"
   },
   "Colby": {
    "date": "2026-12-29",
@@ -1401,9 +1403,9 @@
    "site": "home"
   },
   "Concordia (IL)": {
-   "date": "2026-12-21",
-   "opponent": "Arizona Christian University",
-   "site": "away"
+   "date": "2027-01-06",
+   "opponent": "Rockford",
+   "site": "home"
   },
   "Concordia (MN)": {
    "date": "2026-12-28",
@@ -1546,19 +1548,19 @@
    "site": "home"
   },
   "Emerson": {
-   "date": "2026-12-21",
-   "opponent": "Whitman",
-   "site": "neutral"
-  },
-  "Emmanuel": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "opponent": "Lake Forest",
    "site": "neutral"
   },
-  "Emory": {
-   "date": "2026-12-21",
-   "opponent": "Scranton",
+  "Emmanuel": {
+   "date": "2026-12-22",
+   "opponent": "Whitman",
    "site": "neutral"
+  },
+  "Emory": {
+   "date": "2026-12-31",
+   "opponent": "Marymount",
+   "site": "away"
   },
   "Endicott": {
    "date": "2026-12-30",
@@ -1686,9 +1688,9 @@
    "site": "home"
   },
   "Hanover": {
-   "date": "2026-12-21",
-   "opponent": "Bluffton",
-   "site": "away"
+   "date": "2027-01-06",
+   "opponent": "Berea",
+   "site": "home"
   },
   "Hardin-Simmons": {
    "date": "2026-12-29",
@@ -1766,9 +1768,9 @@
    "site": "neutral"
   },
   "Illinois College": {
-   "date": "2026-12-21",
-   "opponent": "Redlands",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "North Central (IL)",
+   "site": "home"
   },
   "Illinois Tech": {
    "date": "2027-01-02",
@@ -1916,9 +1918,9 @@
    "site": "home"
   },
   "Lewis & Clark": {
-   "date": "2026-12-21",
-   "opponent": "UW-Whitewater",
-   "site": "neutral"
+   "date": "2026-12-30",
+   "opponent": "Pacific",
+   "site": "away"
   },
   "Linfield": {
    "date": "2026-12-29",
@@ -2036,9 +2038,9 @@
    "site": "neutral"
   },
   "Marymount": {
-   "date": "2026-12-21",
-   "opponent": "Ohio Northern",
-   "site": "neutral"
+   "date": "2026-12-31",
+   "opponent": "Emory",
+   "site": "home"
   },
   "Maryville": {
    "date": "2026-12-29",
@@ -2401,9 +2403,9 @@
    "site": "neutral"
   },
   "Redlands": {
-   "date": "2026-12-21",
-   "opponent": "Illinois College",
-   "site": "home"
+   "date": "2026-12-28",
+   "opponent": "St. Mary's (IN)",
+   "site": "neutral"
   },
   "Regis": {
    "date": "2027-01-01",
@@ -2791,8 +2793,8 @@
    "site": "neutral"
   },
   "UC Santa Cruz": {
-   "date": "2026-12-21",
-   "opponent": "Whitworth",
+   "date": "2026-12-28",
+   "opponent": "Puget Sound",
    "site": "home"
   },
   "UMass Boston": {
@@ -2836,9 +2838,9 @@
    "site": "neutral"
   },
   "UW-Stout": {
-   "date": "2026-12-21",
-   "opponent": "Simpson",
-   "site": "neutral"
+   "date": "2027-01-02",
+   "opponent": "UW-Stevens Point",
+   "site": "home"
   },
   "UW-Superior": {
    "date": "2026-12-28",
@@ -2846,9 +2848,9 @@
    "site": "away"
   },
   "UW-Whitewater": {
-   "date": "2026-12-21",
-   "opponent": "Lewis & Clark",
-   "site": "neutral"
+   "date": "2026-12-30",
+   "opponent": "Calvin",
+   "site": "home"
   },
   "Union": {
    "date": "2027-01-05",
@@ -2901,8 +2903,8 @@
    "site": "home"
   },
   "Wartburg": {
-   "date": "2026-12-21",
-   "opponent": "Carroll",
+   "date": "2026-12-29",
+   "opponent": "MSOE",
    "site": "home"
   },
   "WashU": {
@@ -2986,8 +2988,8 @@
    "site": "away"
   },
   "Whitman": {
-   "date": "2026-12-21",
-   "opponent": "Emerson",
+   "date": "2026-12-22",
+   "opponent": "Emmanuel",
    "site": "neutral"
   },
   "Whittier": {
@@ -2996,9 +2998,9 @@
    "site": "home"
   },
   "Whitworth": {
-   "date": "2026-12-21",
-   "opponent": "UC Santa Cruz",
-   "site": "away"
+   "date": "2026-12-29",
+   "opponent": "Chapman",
+   "site": "neutral"
   },
   "Widener": {
    "date": "2027-01-06",
