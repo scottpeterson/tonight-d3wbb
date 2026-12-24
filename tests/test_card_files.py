@@ -1,0 +1,219 @@
+"""The files in docs/card/: the facts of each game card, from the page's own functions."""
+import json
+import re
+import shutil
+import subprocess
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+import build_site as b
+from test_live_model import CONSTS, FUNCS, source
+
+needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
+
+# Rochester at Hamilton, 2026-12-04: a win at a 33.2% chance. The interest score is 54.48. The card shows 54, and a
+# score rounded to 54.5 shows as 55.
+FINISHED = {"id": "2026-12-04-rochester-at-hamilton", "date": "2026-12-04", "tip": "2026-12-05T00:00:00Z", "neutral": False,
+            "home": "Hamilton", "away": "Rochester", "home_rank": 82, "away_rank": 20, "home_lev": 4.99, "away_lev": 18.7,
+            "home_tourn": 0.029, "away_tourn": 0.809, "pregame_wp": 0.332, "pregame_margin": -4.8, "final": [73, 65],
+            "home_wl": [3, 2], "away_wl": [8, 0], "feed": None, "link": "https://example.com/box", "video": "https://example.com/watch",
+            "ripple": ["Rochester"], "height_gap": {"team": "Hamilton", "inches": 2.1}, "label": None, "off": None,
+            "home_roster": ["Jane Doe"], "top_lines": [{"team": "Hamilton", "name": "Jane Doe", "class": "SR", "gmsc": 20.0}],
+            "sat": [], "newcomer_games": []}
+# The two leverage values have the absolute sum 18.549999999999997, which the card shows as 18.5. The sum rounded to 18.55 shows as 18.6.
+FUTURE = dict(FINISHED, id="2099-01-02-calvin-at-hope", date="2099-01-02", tip="2099-01-02T00:00:00Z", home="Hope", away="Calvin",
+              home_rank=7, away_rank=71, home_lev=18.31, away_lev=-0.24, pregame_wp=0.8, pregame_margin=9.0, final=None,
+              home_wl=None, away_wl=[0, 3], link="https://www.statbroadcast.com/events/x", ripple=[], height_gap=None)
+OFF = dict(FUTURE, id="2099-01-02-trine-at-alma", home="Alma", away="Trine", off="Postponed")
+# UW-Whitewater at WashU, 2026-11-07: a win by the away team, so results.json has two entries in different orders.
+AWAY_WIN = dict(FINISHED, id="2026-11-07-uwwhitewater-at-washu", tip="2026-11-07T22:00:00Z", home="WashU", away="UW-Whitewater",
+                home_rank=4, away_rank=27, home_lev=0, away_lev=0, home_tourn=0.995, away_tourn=0.732, pregame_wp=0.859,
+                pregame_margin=11.9, final=[56, 58], home_wl=[1, 0], away_wl=[1, 0], ripple=[], height_gap=None)
+# Division II Union had the rank of the Division III team with the same name in the slate of 2026-10-31. The record here is
+# for the test: a slate can also give the other team a record.
+OTHER_HOME = dict(FINISHED, id="2026-10-31-lagrange-at-union", home="Union", away="LaGrange", division=2, d3="LaGrange",
+                  neutral=True, label="Exhibition", home_rank=150, away_rank=237, final=[70, 60], pregame_wp=0.5,
+                  pregame_margin=0.0, home_wl=[2, 1], away_wl=[1, 2])
+OTHER_AWAY = dict(OTHER_HOME, id="2026-11-01-union-at-lagrange", home="LaGrange", away="Union", division=1, home_rank=237, away_rank=150)
+IN_PROGRESS = dict(FUTURE, id="2099-01-02-olivet-at-adrian", home="Adrian", away="Olivet",
+                   snapshot={"home": 50, "away": 49, "status": "02:00 Q4", "at": "2099-01-02T01:30:00+00:00"})
+# A game with no tipoff time and no stats link, and a home team with punctuation in its name.
+NO_TIME = dict(FUTURE, id="2099-01-02-husson-at-stjosephsme", tip=None, home="St. Joseph's (ME)", away="Husson", link=None)
+GAMES = [FINISHED, AWAY_WIN, FUTURE, OFF, OTHER_HOME, OTHER_AWAY, IN_PROGRESS, NO_TIME]
+GAME_KEYS = {"id", "tip", "neutral", "away", "home", "final", "off", "label", "homeChance", "winnerChance", "interest", "leverage",
+             "upset", "ripple", "heightGap", "watch", "stats", "statsLabel"}
+
+
+@pytest.fixture
+def site(tmp_path, monkeypatch):
+    """Two slates, one with no games, and a schedule of three nights. Only the first slate is a night of the schedule."""
+    slates = tmp_path / "data"
+    slates.mkdir()
+    for day, games in (("2026-12-04", GAMES), ("2026-10-26", [])):
+        (slates / f"{day}.json").write_text(json.dumps({"date": day, "built": "2026-12-05T02:17:04+00:00", "games": games}))
+    logos = tmp_path / "docs" / "logos"
+    logos.mkdir(parents=True)
+    for name in ("hamilton", "st-joseph-s-me"):
+        (logos / f"{name}.webp").write_text("")
+    monkeypatch.setattr(b, "SLATES", slates)
+    monkeypatch.setattr(b, "OUT", tmp_path / "docs" / "index.html")
+    monkeypatch.setattr(b, "DATA", {"dates": {"2027-01-05": 9, "2026-12-04": 4, "2027-01-02": 1},
+                                    "conferences": {"Hope": "MIAA", "Hamilton": "NESCAC"},
+                                    "field": {"tags": {"Hope": "AQ"}}, "quality": {"Hope": 1.0}})
+    return tmp_path / "docs" / "card"
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def card_games(site):
+    """The games of the first slate's card file, by the fixture's order."""
+    return read(site / "2026-12-04.json")["games"]
+
+
+def page_cards(games):
+    """card() of the page for each game, as the browser draws it before it reads a live score."""
+    js = "\n".join(source(n) for n in dict.fromkeys(CONSTS + FUNCS + ["leverage", "card", "line", "logo", "fieldTag", "wlTag", "rootFor", "fmtTime", "ago"])) + """
+const BOOT={},LOGOS=new Set(),stars=new Set(),focusTeam='';
+const games=JSON.parse(require('fs').readFileSync(0,'utf8'));
+console.log(JSON.stringify(games.map(g=>{g.st=initState(g);return card(g);})));"""
+    out = subprocess.run(["node", "-e", js], input=json.dumps(games), capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    return json.loads(out.stdout)
+
+
+def test_each_slate_has_a_card_file_with_its_games_in_order(site):
+    b.write_card_files()
+    assert sorted(p.name for p in site.iterdir()) == ["2026-10-26.json", "2026-12-04.json", "index.json", "results.json"]
+    day = read(site / "2026-12-04.json")
+    assert (day["date"], day["built"]) == ("2026-12-04", "2026-12-05T02:17:04+00:00")
+    assert [g["id"] for g in day["games"]] == [g["id"] for g in GAMES]
+    assert read(site / "2026-10-26.json")["games"] == []
+
+
+def test_the_index_lists_the_nights_and_teams_of_the_page(site):
+    b.write_card_files()
+    assert read(site / "index.json") == {
+        "season": "2026-27",
+        # The count comes from the card file. A night with no file has the count of the schedule.
+        "days": [{"date": "2026-12-04", "games": 8, "file": True}, {"date": "2027-01-02", "games": 1, "file": False},
+                 {"date": "2027-01-05", "games": 9, "file": False}],
+        "teams": {"Hope": {"conference": "MIAA", "field": "AQ", "above54": 1.0},
+                  "Hamilton": {"conference": "NESCAC", "field": None, "above54": None}}}
+    assert read(site / "results.json") == [["Hamilton", "Rochester"], ["UW-Whitewater", "WashU"]]
+
+
+@needs_node
+def test_the_scores_and_flags_are_the_ones_on_the_page(site):
+    b.write_card_files()
+    games = card_games(site)
+    # A score read during a game stays out of the card file, so the page's card has none either.
+    cards = page_cards([dict(g, snapshot=None) for g in GAMES])
+    for g, card in zip(games, cards):
+        assert int(g["interest"]["rating"] + 0.5) == int(re.search(r'class="int">(\d+)<', card)[1]), g["id"]
+        assert g["upset"] == ('class="tag upset"' in card), g["id"]
+        lev = re.search(r"Lev ([\d.]+)<", card)
+        assert (f'{g["leverage"]:.1f}' if g["leverage"] else None) == (lev and lev[1]), g["id"]
+        assert (g["statsLabel"] or "") == "".join(re.findall(r'class="tag quiet">(stats on [^<]+|no live stats)<', card)), g["id"]
+    assert [g["upset"] for g in games] == [True, True, False, False, False, False, False, False]
+    assert [g["winnerChance"] for g in games] == [0.332, pytest.approx(0.141), None, None, None, None, None, None]
+    assert [g["statsLabel"] for g in games] == [None, None, "stats on StatBroadcast", None, None, None, "stats on StatBroadcast", "no live stats"]
+
+
+def test_a_game_has_only_the_facts_of_its_card(site):
+    b.write_card_files()
+    games = card_games(site)
+    for g in games:
+        assert set(g) == GAME_KEYS and set(g["interest"]) == {"rating"}
+        for side in ("away", "home"):
+            assert set(g[side]) == {"name", "division", "logo", "ranks", "record"} and set(g[side]["ranks"]) == {"rating"}
+    assert [g["final"] for g in games] == [[73, 65], [56, 58], None, None, [70, 60], [70, 60], None, None]  # 50-49 is a live score
+    first = games[0]
+    assert [g["tip"] for g in games] == ["2026-12-05T00:00:00Z", "2026-11-07T22:00:00Z", "2099-01-02T00:00:00Z", "2099-01-02T00:00:00Z",
+                                         "2026-12-05T00:00:00Z", "2026-12-05T00:00:00Z", "2099-01-02T00:00:00Z", None]
+    assert [g["homeChance"] for g in games] == [0.332, 0.859, 0.8, 0.8, None, None, 0.8, 0.8]
+    assert (first["ripple"], first["heightGap"]) == (["Rochester"], {"team": "Hamilton", "inches": 2.1})
+    assert (first["watch"], first["stats"], games[3]["off"]) == ("https://example.com/watch", "https://example.com/box", "Postponed")
+    assert [g["neutral"] for g in games] == [False, False, False, False, True, True, False, False]
+    assert [g["label"] for g in games] == [None, None, None, None, "Exhibition", "Exhibition", None, None]
+    assert (first["away"]["name"], first["away"]["division"], first["away"]["ranks"], first["away"]["record"]) == ("Rochester", 3, {"rating": 20}, [8, 0])
+
+
+@needs_node
+def test_a_final_from_the_first_45_minutes_does_not_count(site):
+    # canBeFinal() on the page: such a score is from the earlier game of the same feed.
+    tip = (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat()
+    early = dict(FINISHED, tip=tip)
+    (b.SLATES / "2026-12-04.json").write_text(json.dumps({"date": "2026-12-04", "built": tip, "games": [early]}))
+    b.write_card_files()
+    g = card_games(site)[0]
+    assert (g["final"], g["upset"], g["winnerChance"]) == (None, False, None)
+
+
+@needs_node
+def test_a_team_without_a_logo_file_has_no_logo(site):
+    b.write_card_files()
+    games = card_games(site)
+    assert (games[0]["home"]["logo"], games[0]["away"]["logo"]) == ("hamilton.webp", None)
+    assert (games[-1]["home"]["name"], games[-1]["home"]["logo"]) == ("St. Joseph's (ME)", "st-joseph-s-me.webp")
+
+
+def test_a_division_i_or_ii_team_has_no_rank_or_record_and_its_game_has_no_model(site):
+    b.write_card_files()
+    at_union, at_lagrange = card_games(site)[4:6]
+    lagrange = {"name": "LaGrange", "division": 3, "ranks": {"rating": 237}}
+    assert at_union["home"] == {"name": "Union", "division": 2, "logo": None, "ranks": {"rating": None}, "record": None}
+    assert at_union["away"] == {**lagrange, "logo": None, "record": [1, 2]}
+    assert at_lagrange["away"] == {"name": "Union", "division": 1, "logo": None, "ranks": {"rating": None}, "record": None}
+    assert at_lagrange["home"] == {**lagrange, "logo": None, "record": [2, 1]}
+    for g in (at_union, at_lagrange):
+        assert (g["homeChance"], g["winnerChance"], g["leverage"]) == (None, None, None)
+
+
+@pytest.mark.parametrize("fault", ["missing", "error", "slow"])
+def test_the_build_writes_the_files_when_node_fails(site, monkeypatch, capsys, fault):
+    if fault == "missing":
+        monkeypatch.setenv("PATH", "")
+    else:
+        def broken(args, **kw):
+            if fault == "slow":
+                raise subprocess.TimeoutExpired(args, 60)
+            return subprocess.CompletedProcess(args, 1, "", "SyntaxError")
+        monkeypatch.setattr(b.shutil, "which", lambda name: "/usr/bin/node")
+        monkeypatch.setattr(b.subprocess, "run", broken)
+    b.write_card_files()
+    message = {"missing": "", "error": "interest: node failed: SyntaxError\n", "slow": "interest: node took more than 60 seconds\n"}
+    assert capsys.readouterr().out == message[fault]
+    first = card_games(site)[0]
+    assert set(first) == GAME_KEYS
+    assert (first["interest"], first["upset"], first["leverage"], first["winnerChance"]) == ({"rating": None}, False, None, None)
+    assert (first["statsLabel"], first["home"]["logo"], first["final"]) == (None, None, [73, 65])
+
+
+def test_a_second_build_writes_the_same_files_and_deletes_a_day_without_a_slate(site):
+    b.write_card_files()
+    before = {p.name: p.read_bytes() for p in site.iterdir()}
+    (site / "2026-12-01.json").write_text("{}")
+    b.write_card_files()
+    assert {p.name: p.read_bytes() for p in site.iterdir()} == before
+
+
+def test_the_files_have_no_spaces_and_end_with_a_line_break(site):
+    b.write_card_files()
+    for path in site.iterdir():
+        assert path.read_text() == json.dumps(read(path), separators=(",", ":")) + "\n", path.name
+
+
+def test_the_build_writes_the_card_files(site, monkeypatch):
+    for name in ("copy_slates", "head", "sections", "footer"):
+        monkeypatch.setattr(b, name, lambda: "")
+    b.main()
+    assert (site / "2026-12-04.json").exists() and (site / "index.json").exists()
+
+
+@needs_node
+def test_the_live_file_keeps_its_interest_scores():
+    # The scores that write_live() got before run_page_js() existed: one before tipoff, one from the last read.
+    assert b.interests([dict(FUTURE, snapshot=None), IN_PROGRESS]) == [61.3, 94]

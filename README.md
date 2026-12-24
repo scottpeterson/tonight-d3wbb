@@ -36,6 +36,7 @@ This repository builds [www.tonightind3wbb.com](https://www.tonightind3wbb.com/)
 | `requirements.txt` | BeautifulSoup, for the Presto schedule templates |
 | `tests/` | Parser tests against saved pages and feeds in `tests/fixtures/`, and browser model tests that run `LIVE_JS` functions in Node |
 | `docs/` | The published page and slates. With a custom domain, `docs/CNAME` contains the domain name |
+| `docs/card/` | Small files for another program that draws the game cards. The fields are under [Card files](#card-files) |
 | `.github/workflows/update.yml` | Scheduled fetch, build, commit |
 
 ## Build
@@ -56,6 +57,32 @@ Two environment variables help with testing:
 Edit the generator, never `docs/index.html`.
 
 `measure_consistency.py` in the design skill reports one warning that the page keeps. The `icon-fill` warning names the Symbols list in Method and definitions. The live marker is a filled red dot. The other symbols are outline icons. A red dot is the usual sign of a live broadcast. The game cards draw the same dot.
+
+## Card files
+
+`write_card_files()` in `build_site.py` writes three kinds of files to `docs/card/`, with only the facts that a game card shows. An empty value is `null`.
+
+`YYYY-MM-DD.json` has the `date` of the slate, the time `built` of the slate, and its `games`. Each game has these fields:
+
+| Field | Content |
+|-------|---------|
+| `id`, `tip`, `neutral` | The game's ID, its tipoff in UTC, and true for a neutral site |
+| `away`, `home` | The team's `name`, `division` (1, 2, or 3), and `logo` (a file in `docs/logos/`). `ranks.rating` is its season rank. `record` has its wins and losses. A Division I or II team has no rank or record |
+| `final` | The home score and the away score |
+| `off`, `label` | Postponed or canceled, and a label such as Exhibition |
+| `homeChance`, `winnerChance` | The chance to win before tipoff, from 0 to 1, of the home team and of the winner |
+| `interest.rating` | The interest score, from 0 to 100 |
+| `leverage`, `upset` | Game Leverage, and true for an upset |
+| `ripple`, `heightGap` | The ripple teams, and the taller `team` with the gap in `inches` |
+| `watch`, `stats`, `statsLabel` | The video link, the stats link, and the note that the page cannot read the stats |
+
+`index.json` has the `season`, the `days`, and the `teams`. A day has a `date` and a number of `games`. Its `file` is true for a day with a card file. `teams` has only Division III teams. `conference` is the team's conference, and `field` is its place in the projected field. `above54` is its chance to end with an NPI above 54.
+
+`results.json` lists the winner and the loser of each finished game between Division III teams. It uses the `final` of the slate. In the first 45 minutes after tipoff, the page ignores a final, and a card file omits it. Thus the two files can differ during that time.
+
+The page's own functions calculate the interest score, the leverage, and the upset flag in Node. Thus a change to `LIVE_JS` also changes these files. A number that is rounded two times can differ from the one on the card. For that reason, the numbers in these files are not rounded.
+
+A game in progress has the values from before tipoff, and no live score. `docs/live/` has the live scores of only the games without a `feed` in the slate. For a game with a `feed`, the browser reads the score from the feed, and no small published file has it.
 
 ## Tests
 

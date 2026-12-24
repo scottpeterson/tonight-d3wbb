@@ -21,6 +21,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from fetch_data import SEASON_START_YEAR
 from player_names import match_player, name_line
 
 BASE = Path(__file__).resolve().parent
@@ -2153,20 +2154,30 @@ def tier(score):
     return "hot" if score >= HOT_INTEREST else "cold" if score < COLD_INTEREST else "warm"
 
 
-def interests(games):
-    """Each game's interest, as the page works it out from the slate: the pregame score before a read, the score of
-    the last read after. None for every game when Node is missing."""
+def run_page_js(parts, body, games):
+    """Run `body`, the body of a JavaScript function of one game `g`, for each game in Node, with the named parts of
+    LIVE_JS. None for every game when Node is missing, fails, or takes more than 60 seconds."""
     if not games or not shutil.which("node"):
         return [None] * len(games)
-    js = "\n".join(js_part(n) for n in INTEREST_PARTS) + """
+    js = "\n".join(js_part(n) for n in parts) + """
 const games=JSON.parse(require('fs').readFileSync(0,'utf8'));
-console.log(JSON.stringify(games.map(g=>{const st={wp:g.pregame_wp,progress:0,final:false,score:null};
-  if(g.snapshot)snapState(g,st,g.snapshot);return Math.round(interest(g,st)*10)/10;})));"""
-    out = subprocess.run(["node", "-e", js], input=json.dumps(games), capture_output=True, text=True, timeout=60)
+console.log(JSON.stringify(games.map(g=>{""" + body + "})));"
+    try:
+        out = subprocess.run(["node", "-e", js], input=json.dumps(games), capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        print("interest: node took more than 60 seconds")
+        return [None] * len(games)
     if out.returncode:
         print(f"interest: node failed: {out.stderr.strip()[:300]}")
         return [None] * len(games)
     return json.loads(out.stdout)
+
+
+def interests(games):
+    """Each game's interest, as the page works it out from the slate: the pregame score before a read, the score of
+    the last read after. None for every game when Node is missing."""
+    return run_page_js(INTEREST_PARTS, """const st={wp:g.pregame_wp,progress:0,final:false,score:null};
+  if(g.snapshot)snapState(g,st,g.snapshot);return Math.round(interest(g,st)*10)/10;""", games)
 
 
 def write_live(slate, dest):
@@ -2206,8 +2217,69 @@ def copy_slates():
             write_live(slate, OUT.parent / "live")
 
 
+# The functions of LIVE_JS that give a card its state, on top of the ones for the interest score.
+CARD_PARTS = INTEREST_PARTS + ["KEY", "FINAL_EARLIEST_MS", "UPSET_MAX_DOG", "tipMs", "todayET", "canBeFinal", "remembered", "liveSeen", "halfSeen", "newerSnap", "initState",
+                               "dogChance", "isUpset", "leverage", "winnerChance", "statsLabel", "logoSlug"]
+NO_CARD_VALUES = {"interest": None, "leverage": None, "upset": False, "winnerChance": None, "statsLabel": None, "away": None, "home": None}
+
+
+def card_values(games):
+    """What the page's own functions give for each game: finished, or before tipoff. A score read during a game is
+    left out: a card file has no live scores. JSON.stringify writes the Infinity of winnerChance() as null."""
+    values = run_page_js(CARD_PARTS, """g.snapshot=null;const st=initState(g);
+  return {final:st.final?st.score:null,interest:st.interest,leverage:g.division?null:leverage(g),upset:isUpset(g,st),
+    winnerChance:winnerChance(g,st),statsLabel:statsLabel(g,st),away:logoSlug(g.away),home:logoSlug(g.home)};""", games)
+    return [v or dict(NO_CARD_VALUES, final=g.get("final")) for g, v in zip(games, values)]
+
+
+def card_side(g, side, slug, logos):
+    """One team of a card. A Division I or II team has no season rank or record, even when a Division III team has its name."""
+    d3 = not g.get("division") or g[side] == g["d3"]
+    return {"name": g[side], "division": 3 if d3 else g["division"], "logo": f"{slug}.webp" if slug in logos else None,
+            "ranks": {"rating": g.get(f"{side}_rank") if d3 else None}, "record": g.get(f"{side}_wl") if d3 else None}
+
+
+def write_card_files():
+    """docs/card/: the facts of each game card, without the player data of the slates. One file for each slate, plus
+    index.json (the nights and the teams) and results.json (season_results()). README.md describes the fields."""
+    dest = OUT.parent / "card"
+    dest.mkdir(parents=True, exist_ok=True)
+    slates = [json.loads(path.read_text()) for path in sorted(SLATES.glob("*.json"))]
+    logos = {p.stem for p in (OUT.parent / "logos").glob("*.webp")}
+    values = iter(card_values([g for s in slates for g in s["games"]]))
+
+    def write(name, content):
+        (dest / f"{name}.json").write_text(json.dumps(content, separators=(",", ":")) + "\n")
+
+    counts = {}
+    for slate in slates:
+        games = []
+        for g in slate["games"]:
+            v = next(values)
+            games.append({
+                "id": g["id"], "tip": g.get("tip"), "neutral": bool(g.get("neutral")),
+                "away": card_side(g, "away", v["away"], logos), "home": card_side(g, "home", v["home"], logos),
+                "final": v["final"], "off": g.get("off"), "label": g.get("label"),
+                "homeChance": None if g.get("division") else g["pregame_wp"], "winnerChance": v["winnerChance"],
+                "interest": {"rating": v["interest"]}, "leverage": v["leverage"], "upset": v["upset"],
+                "ripple": g.get("ripple") or [], "heightGap": g.get("height_gap"),
+                "watch": g.get("video"), "stats": g.get("link"), "statsLabel": v["statsLabel"]})
+        write(slate["date"], {"date": slate["date"], "built": slate["built"], "games": games})
+        counts[slate["date"]] = len(games)
+    for path in dest.glob("????-??-??.json"):
+        if path.stem not in counts:
+            path.unlink()
+    dates, tags, quality = DATA.get("dates", {}), DATA.get("field", {}).get("tags", {}), DATA.get("quality", {})
+    write("index", {"season": f"{SEASON_START_YEAR}-{(SEASON_START_YEAR + 1) % 100:02d}",
+                    "days": [{"date": d, "games": counts.get(d, dates[d]), "file": d in counts} for d in sorted(dates)],
+                    "teams": {t: {"conference": c, "field": tags.get(t), "above54": quality.get(t)}
+                              for t, c in DATA.get("conferences", {}).items()}})
+    write("results", season_results())
+
+
 def main():
     copy_slates()
+    write_card_files()
     page = head() + sections() + footer()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page)
