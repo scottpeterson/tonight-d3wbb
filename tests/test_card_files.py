@@ -39,10 +39,12 @@ OTHER_AWAY = dict(OTHER_HOME, id="2026-11-01-union-at-lagrange", home="LaGrange"
 IN_PROGRESS = dict(FUTURE, id="2099-01-02-olivet-at-adrian", home="Adrian", away="Olivet",
                    snapshot={"home": 50, "away": 49, "status": "02:00 Q4", "at": "2099-01-02T01:30:00+00:00"})
 # A game with no tipoff time and no stats link, and a home team with punctuation in its name.
-NO_TIME = dict(FUTURE, id="2099-01-02-husson-at-stjosephsme", tip=None, home="St. Joseph's (ME)", away="Husson", link=None)
+# Its slate has no ratings for it (`modeled` false), so its margin of 0.0 is a placeholder.
+NO_TIME = dict(FUTURE, id="2099-01-02-husson-at-stjosephsme", tip=None, home="St. Joseph's (ME)", away="Husson", link=None,
+               modeled=False, pregame_margin=0.0)
 GAMES = [FINISHED, AWAY_WIN, FUTURE, OFF, OTHER_HOME, OTHER_AWAY, IN_PROGRESS, NO_TIME]
 GAME_KEYS = {"id", "tip", "neutral", "away", "home", "final", "off", "label", "homeChance", "winnerChance", "interest", "leverage",
-             "upset", "ripple", "heightGap", "watch", "stats", "statsLabel"}
+             "upset", "ripple", "heightGap", "watch", "stats", "statsLabel", "chart"}
 
 
 @pytest.fixture
@@ -57,6 +59,13 @@ def site(tmp_path, monkeypatch):
     for name in ("hamilton", "st-joseph-s-me"):
         (logos / f"{name}.webp").write_text("")
     monkeypatch.setattr(b, "SLATES", slates)
+    plays = tmp_path / "plays"
+    plays.mkdir()
+    # The first game has plays. The second has an entry with no plays, which copy_slates() leaves out of plays/.
+    (plays / "2026-12-04.json").write_text(json.dumps({FINISHED["id"]: {"regulation": 4, "plays": [[1, 589, 2, 0]]},
+                                                        AWAY_WIN["id"]: {"regulation": 4, "plays": []}}))
+    monkeypatch.setattr(b, "PLAYS", plays)
+    monkeypatch.setattr(b, "team_colors", lambda: {"Hamilton": "#002F86", "Rochester": "#FFD100", "Union": "#880000", "LaGrange": "#111111"})
     monkeypatch.setattr(b, "OUT", tmp_path / "docs" / "index.html")
     monkeypatch.setattr(b, "DATA", {"dates": {"2027-01-05": 9, "2026-12-04": 4, "2027-01-02": 1},
                                     "conferences": {"Hope": "MIAA", "Hamilton": "NESCAC"},
@@ -139,6 +148,21 @@ def test_a_game_has_only_the_facts_of_its_card(site):
     assert [g["neutral"] for g in games] == [False, False, False, False, True, True, False, False]
     assert [g["label"] for g in games] == [None, None, None, None, "Exhibition", "Exhibition", None, None]
     assert (first["away"]["name"], first["away"]["division"], first["away"]["ranks"], first["away"]["record"]) == ("Rochester", 3, {"rating": 20}, [8, 0])
+
+
+def test_a_game_has_the_values_of_its_win_probability_chart(site):
+    b.write_card_files()
+    games = card_games(site)
+    assert games[0]["chart"] == {"margin": -4.8, "plays": True, "awayColor": "#FFD100", "homeColor": "#002F86"}
+    # No plays were saved for this game, and its teams have no listed color.
+    assert games[1]["chart"] == {"margin": 11.9, "plays": False, "awayColor": None, "homeColor": None}
+    # The page draws no chart for a game with a Division I or II team, so the game has no margin. Division II Union does
+    # not get the color of the Division III team with the same name.
+    assert games[4]["chart"] == {"margin": None, "plays": False, "awayColor": "#111111", "homeColor": None}
+    assert games[5]["chart"] == {"margin": None, "plays": False, "awayColor": None, "homeColor": "#111111"}
+    # A real margin of 0.0 stays. The placeholder of a game without ratings does not.
+    assert b.card_chart(dict(FUTURE, pregame_margin=0.0), False, {})["margin"] == 0.0
+    assert games[7]["chart"]["margin"] is None
 
 
 @needs_node

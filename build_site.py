@@ -2239,6 +2239,15 @@ def card_side(g, side, slug, logos):
             "ranks": {"rating": g.get(f"{side}_rank") if d3 else None}, "record": g.get(f"{side}_wl") if d3 else None}
 
 
+def card_chart(g, has_plays, colors):
+    """The values of a game's win probability chart. As modeled() of the page, a game with a Division I or II team or with
+    `modeled` false has no margin. A Division I or II team has no color, even when a Division III team has its name."""
+    is_modeled = not g.get("division") and g.get("modeled") is not False
+    color = {side: colors.get(g[side]) if not g.get("division") or g[side] == g["d3"] else None for side in ("away", "home")}
+    return {"margin": g.get("pregame_margin") if is_modeled else None, "plays": has_plays,
+            "awayColor": color["away"], "homeColor": color["home"]}
+
+
 def write_card_files():
     """docs/card/: the facts of each game card, without the player data of the slates. One file for each slate, plus
     index.json (the nights and the teams) and results.json (season_results()). README.md describes the fields."""
@@ -2246,6 +2255,7 @@ def write_card_files():
     dest.mkdir(parents=True, exist_ok=True)
     slates = [json.loads(path.read_text()) for path in sorted(SLATES.glob("*.json"))]
     logos = {p.stem for p in (OUT.parent / "logos").glob("*.webp")}
+    colors = team_colors()
     values = iter(card_values([g for s in slates for g in s["games"]]))
 
     def write(name, content):
@@ -2254,6 +2264,9 @@ def write_card_files():
     counts = {}
     for slate in slates:
         games = []
+        # The games that plays/DATE.json has, as copy_slates() writes that file.
+        saved = PLAYS / f'{slate["date"]}.json'
+        charted = {k for k, v in (json.loads(saved.read_text()) if saved.exists() else {}).items() if v.get("plays")}
         for g in slate["games"]:
             v = next(values)
             games.append({
@@ -2263,7 +2276,8 @@ def write_card_files():
                 "homeChance": None if g.get("division") else g["pregame_wp"], "winnerChance": v["winnerChance"],
                 "interest": {"rating": v["interest"]}, "leverage": v["leverage"], "upset": v["upset"],
                 "ripple": g.get("ripple") or [], "heightGap": g.get("height_gap"),
-                "watch": g.get("video"), "stats": g.get("link"), "statsLabel": v["statsLabel"]})
+                "watch": g.get("video"), "stats": g.get("link"), "statsLabel": v["statsLabel"],
+                "chart": card_chart(g, g["id"] in charted, colors)})
         write(slate["date"], {"date": slate["date"], "built": slate["built"], "games": games})
         counts[slate["date"]] = len(games)
     for path in dest.glob("????-??-??.json"):

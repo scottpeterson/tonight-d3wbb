@@ -75,6 +75,7 @@ Edit the generator, never `docs/index.html`.
 | `leverage`, `upset` | Game Leverage, and true for an upset |
 | `ripple`, `heightGap` | The ripple teams, and the taller `team` with the gap in `inches` |
 | `watch`, `stats`, `statsLabel` | The video link, the stats link, and the note that the page cannot read the stats |
+| `chart` | The values of the win probability chart. `margin` is the expected final margin of the home team before tipoff, in points. A game that the page does not model has none. `plays` is true if `docs/plays/` has the scoring plays of the game. `awayColor` and `homeColor` are the team colors of `data/team_colors.csv`. A Division I or II team has none |
 
 `index.json` has the `season`, the `days`, and the `teams`. A day has a `date` and a number of `games`. Its `file` is true for a day with a card file. `teams` has only Division III teams. `conference` is the team's conference, and `field` is its place in the projected field. `above54` is its chance to end with an NPI above 54.
 
