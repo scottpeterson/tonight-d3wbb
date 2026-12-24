@@ -2,7 +2,7 @@
 
 # 003: Chart values in the card files
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Depends on: nothing
 Checked against commit: 62e13b2f4d9cf260b94de7f6742c3acc9ce13d5b
@@ -117,19 +117,19 @@ None.
 
 Run each block with `bash`. Edit only the copy of the spec in `WORK`. **Run** and **Live check** can each take more than 10 minutes. Run them in the background.
 
-- [ ] 1. Create the worktree from the trial branch
+- [x] 1. Create the worktree from the trial branch
   - Action: run the block **Worktree**
   - If the rebase stops with a conflict, run `git rebase --abort` and set the status to `Blocked`.
   - Check: the block prints `no other file changed`. `git diff --name-only 62e13b2f4d9cf260b94de7f6742c3acc9ce13d5b origin/main -- ':!data' ':!docs' ':!specs'` prints no file name. If it prints one, read that change. If it changes `write_card_files()`, `card_chart()`, `team_colors()`, or `tests/test_card_files.py`, set the status to `Blocked`. Then the test command prints `293 passed, 1 skipped`, or a higher number of passed tests with no failure
-- [ ] 2. Push the code
+- [x] 2. Push the code
   - Action: run the block **Push**. It prints `HASH` one time. Write that value under **Results**. Later rebases do not change it
   - If GitHub refuses the push because `main` moved, run the block again. After 3 refused pushes, set the status to `Blocked`.
-- [ ] 3. Build the site and check the public files
+- [x] 3. Build the site and check the public files
   - Action: run the block **Run**
   - Check: the block prints the ID of a successful run. Then the block **Live check** prints `live check passed`
   - If the block prints `none` and a listed run has the conclusion `failure`, read `gh run view ID --log-failed`. If the error is in `build_site.py`, do the Rollback and set the status to `Blocked`. For each other `none`, run **Run** one more time. If it prints `none` again, set the status to `Blocked` without a rollback.
   - If **Live check** prints `live check failed`, the result is the same: Rollback, then `Blocked`.
-- [ ] 4. Record the results
+- [x] 4. Record the results
   - Action: in the copy of the spec in `WORK`, write **Results** and **Lessons**, check the boxes, and set the status to `Done`. Then run the block **Record**
   - If GitHub refuses the push, run the block again from the line `git fetch origin`.
   - Check: the last three lines of the output are `Status: Done`, `not in unimplemented`, and `main checkout updated`. If the last line is missing, write the output of `git -C ~/projects/tonight-d3wbb status --short` in the final report, and do not change the main checkout. Then do the Cleanup
@@ -276,5 +276,10 @@ git push origin HEAD:main || echo "push refused"
 ## Blocked on
 
 ## Results
+
+- `HASH` is `13363118222e6c29efc8cec0baaae06a64f7d2b7`, pushed on 2026-12-24. The rebase had no conflict, and `git range-diff` shows no change
+- The test command printed `293 passed, 1 skipped`. The local build printed `no other file changed`
+- The successful run of `update.yml` is 51684024283. Run 51683988129 started before the push by mistake, so there was one more run than planned
+- The live check printed `live check passed` on its first try
 
 ## Lessons
