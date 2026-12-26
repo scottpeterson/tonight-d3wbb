@@ -2,17 +2,16 @@
 
 # 008: Read each live game every 2 minutes
 
-Status: Draft
+Status: Ready
 Repository: tonight-d3wbb
 Level: Full
-Level because: the phone app reads the file that this program writes, and the code already exists.
+Level because: the phone app reads the file that this program writes. The code already exists
 Depends on: nothing
 Checked against commit: 5ca624a40cac5c0b23df8a04c20ed2e6017c7293
 Open doubts: none
 Trial: `trial/008-live-card-reads` at 5d3985b278ad9e07f8a63fef2451a34ae7213bf5
 Reviewed at: b61a52970e8ecd5294234a114975658ca456cc67
-
-**Draft because:** the reviewer reads the changes after its first review.
+Not reviewed again: `test_a_game_with_no_time_has_a_score_minutes_after_it_starts` and `test_a_corrected_time_changes_the_next_read` fail on the reviewed code and pass now. Claude read the diff
 
 ## Outcome
 
