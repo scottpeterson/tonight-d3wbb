@@ -28,6 +28,7 @@ BASE = Path(__file__).resolve().parent
 SITE = json.loads((BASE / "site.json").read_text())
 DATA = json.loads((BASE / "data" / "data.json").read_text())
 SLATES = BASE / "data" / "slates"
+LATER = BASE / "data" / "later.json"
 PLAYS = BASE / "data" / "plays"
 OUT = BASE / SITE.get("output", "docs/index.html")
 HOME_TZ = ZoneInfo(SITE["timezones"][0]["id"])
@@ -2275,11 +2276,15 @@ def card_parts(entry, final):
 
 
 def write_card_files():
-    """docs/card/: the facts of each game card, without the player data of the slates. One file for each slate, plus
+    """docs/card/: the facts of each game card, without the player data of the slates. One file for each slate and for
+    each day of data/later.json, plus
     index.json (the nights and the teams), results.json (season_results()), and matchups.json (the teams of each night). README.md describes the fields."""
     dest = OUT.parent / "card"
     dest.mkdir(parents=True, exist_ok=True)
     slates = [json.loads(path.read_text()) for path in sorted(SLATES.glob("*.json"))]
+    # A day that has a slate now can still be in later.json, if the last fetch had no ratings.
+    newest = max((s["date"] for s in slates), default="")
+    slates += [s for s in (json.loads(LATER.read_text()) if LATER.exists() else []) if s["date"] > newest]
     logos = {p.stem for p in (OUT.parent / "logos").glob("*.webp")}
     colors = team_colors()
     values = iter(card_values([g for s in slates for g in s["games"]]))

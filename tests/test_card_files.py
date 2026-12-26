@@ -66,6 +66,7 @@ def site(tmp_path, monkeypatch):
     (plays / "2026-12-04.json").write_text(json.dumps({FINISHED["id"]: {"regulation": 4, "plays": [[1, 589, 2, 0]]},
                                                         AWAY_WIN["id"]: {"regulation": 4, "plays": []}}))
     monkeypatch.setattr(b, "PLAYS", plays)
+    monkeypatch.setattr(b, "LATER", tmp_path / "later.json")
     monkeypatch.setattr(b, "team_colors", lambda: {"Hamilton": "#002F86", "Rochester": "#FFD100", "Union": "#880000", "LaGrange": "#111111"})
     monkeypatch.setattr(b, "OUT", tmp_path / "docs" / "index.html")
     monkeypatch.setattr(b, "DATA", {"dates": {"2027-01-05": 9, "2026-12-04": 4, "2027-01-02": 1},
@@ -116,6 +117,16 @@ def test_the_index_lists_the_nights_and_teams_of_the_page(site):
         "teams": {"Hope": {"conference": "MIAA", "field": "AQ", "above54": 1.0},
                   "Hamilton": {"conference": "NESCAC", "field": None, "above54": None}}}
     assert read(site / "results.json") == [["Hamilton", "Rochester"], ["UW-Whitewater", "WashU"]]
+
+
+def test_a_later_day_has_a_card_file_until_it_has_a_slate(site):
+    later = dict(FUTURE, id="2027-01-02-calvin-at-hope", date="2027-01-02", tip=None)
+    old = dict(FUTURE, id="2026-12-04-old", date="2026-12-04")
+    b.LATER.write_text(json.dumps([{"date": day, "built": "2026-12-26T17:07:00+00:00", "games": [g]} for day, g in (("2026-12-04", old), ("2027-01-02", later))]))
+    b.write_card_files()
+    assert [(g["id"], g["tip"], g["homeChance"]) for g in read(site / "2027-01-02.json")["games"]] == [("2027-01-02-calvin-at-hope", None, 0.8)]
+    assert [g["id"] for g in card_games(site)] == [g["id"] for g in GAMES]
+    assert [d["file"] for d in read(site / "index.json")["days"]] == [True, True, False]
 
 
 def test_the_matchups_come_from_the_card_file_and_then_from_the_schedule(site):

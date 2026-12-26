@@ -78,6 +78,7 @@ DATA = BASE / "data"
 SLATES = DATA / "slates"
 PLAYS = DATA / "plays"  # one file per day: {game id: {"regulation", "plays"}} for the win probability chart
 OUT = DATA / "data.json"
+LATER = DATA / "later.json"  # the slates of the days after tomorrow, for docs/card/
 # A game gets a height gap when the two teams' minutes-weighted heights
 # (data/team_heights.csv, tools/make_team_data.py) differ by this many inches or more.
 HEIGHT_GAP_INCHES = 1.75
@@ -124,6 +125,7 @@ ZONES = {"ET": "America/New_York", "EST": "America/New_York", "EDT": "America/Ne
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 SEASON_START_YEAR = 2026
 SLATE_DAYS_AHEAD = 1  # today and tomorrow
+CARD_DAYS = 7  # the days with games, from today, that get a file in docs/card/, as for the other sports
 FINALS_DAYS_BACK = 3  # schools post a box score link hours or a day late
 BOX_PAGE_AFTER = timedelta(hours=2, minutes=30)  # past this, the game is over and its box score page is the record
 FINAL_EARLIEST = timedelta(minutes=45)  # no game ends sooner after tipoff, so a final before that is not this game's
@@ -3187,6 +3189,38 @@ def restamp_defense(defense, written):
             path.write_text(json.dumps(slate, separators=(",", ":")))
 
 
+def records_before(day, finals):
+    """{team: [wins, losses]} before `day`. `finals` has a (date, home, away, score) for each game, in order."""
+    wl = {}
+    for played, home, away, (hs, aws) in finals:
+        if played >= day:
+            break
+        if hs == aws:
+            continue
+        winner, loser = (home, away) if hs > aws else (away, home)
+        wl.setdefault(winner, [0, 0])[0] += 1
+        wl.setdefault(loser, [0, 0])[1] += 1
+    return wl
+
+
+def season_finals(games):
+    return sorted((g["date"], g["home"], g["away"], g["final"]) for g in games if g.get("final"))
+
+
+def write_later(days, placed, schools, pages, tourn, ranks, members, links, d3_games):
+    """data/later.json: a slate for each day of `days`, for the card files only. A slate has no rosters, because no game
+    of these days can have a live score. It makes no request, because `pages` already has each schedule page."""
+    finals, slates = season_finals(d3_games), []
+    for d in days:
+        known = placed[d]
+        slate = build_slate(d, known + page_games(d, schools, pages, known, ranks, members), schools, pages, tourn, {}, None, links)
+        wl = records_before(d.isoformat(), finals)
+        for g in slate["games"]:
+            g["home_wl"], g["away_wl"] = wl.get(d3_team(g, "home")), wl.get(d3_team(g, "away"))
+        slates.append(slate)
+    LATER.write_text(json.dumps(slates, separators=(",", ":")))
+
+
 def stamp_records(games):
     """Write each team's Division III wins and losses before the slate's date into every stored slate.
 
@@ -3194,20 +3228,12 @@ def stamp_records(games):
     III teams: the games NPI counts. A game gets ``home_wl`` and ``away_wl`` as [wins, losses]. The value is
     None for a team with no final before that date. A slate is rewritten only when a record changes.
     """
-    finals = sorted((g["date"], g["home"], g["away"], g["final"]) for g in games if g.get("final"))
+    finals = season_finals(games)
     for path in sorted(SLATES.glob("*.json")):
         slate = read_json(path)
         if not slate:
             continue
-        wl = {}
-        for day, home, away, (hs, aws) in finals:
-            if day >= path.stem:
-                break
-            if hs == aws:
-                continue
-            winner, loser = (home, away) if hs > aws else (away, home)
-            wl.setdefault(winner, [0, 0])[0] += 1
-            wl.setdefault(loser, [0, 0])[1] += 1
+        wl = records_before(path.stem, finals)
         changed = False
         for g in slate.get("games", []):
             pair = wl.get(d3_team(g, "home")), wl.get(d3_team(g, "away"))
@@ -3367,6 +3393,9 @@ def collect(previous):
         path.write_text(json.dumps(slate, separators=(",", ":")))
     restamp_defense(defense, {d.isoformat() for d in window})
     stamp_records(d3_games)
+
+    later = [d for d in sorted({date.fromisoformat(day) for day in by_day if day >= today.isoformat()})[:CARD_DAYS] if d not in window]
+    write_later(later, place_games(games, later, pages, resolve, out["notes"]), schools, pages, tourn, ranks, members, extra.get("links"), d3_games)
 
     record_finals(out, today, pages, extra.get("links"))
     return out

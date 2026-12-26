@@ -11,7 +11,7 @@ This repository builds [www.tonightind3wbb.com](https://www.tonightind3wbb.com/)
 | File | Purpose |
 |------|---------|
 | `site.json` | Name, domain, analytics code, time zones, accent colors |
-| `fetch_data.py` | Builds `data/slates/YYYY-MM-DD.json` for today and tomorrow and writes `data/data.json`. The rules are under [Slates](#slates) |
+| `fetch_data.py` | Builds `data/slates/YYYY-MM-DD.json` for today and tomorrow and writes `data/data.json`. `data/later.json` has the slates of the days after tomorrow, for `docs/card/` only. The rules are under [Slates](#slates) |
 | `player_names.py` | Maps a box line to its roster player for the fetcher, the builder, and the page (as `matchNewcomer()`). The rules are under [Player names](#player-names) |
 | `build_site.py` season lists | Three lists under the games, from `season_lines()`. The rules are under [Season lists](#season-lists) |
 | `build_site.py` | Renders `docs/index.html`, embeds the default night's slate, and copies the slates to `docs/slates/`. `LIVE_JS` is the browser model and scheduler |
@@ -61,6 +61,8 @@ Edit the generator, never `docs/index.html`.
 ## Card files
 
 `write_card_files()` in `build_site.py` writes four kinds of files to `docs/card/`, with only the facts that a game card shows. An empty value is `null`.
+
+A card file exists for each slate, and for each later day in the next 7 days with games. A game of a later day can have no `tip`, because its schools add the time later.
 
 `YYYY-MM-DD.json` has the `date` of the slate, the time `built` of the slate, and its `games`. Each game has these fields:
 

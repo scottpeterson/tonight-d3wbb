@@ -2466,3 +2466,19 @@ def test_the_poll_numbers_continue_with_the_team_rating():
     assert out["poll"] == {"NYU": 1, "Trine": 2, "Bowdoin": 3, "Alma": 4}
     assert out["npi"] == {"Bowdoin": 1, "NYU": 2}
     assert out["source"] == {"name": "D3hoops.com", "edition": "Week 4", "url": "https://example.com/week4", "ranked": 1, "voted": 2}
+
+
+def test_a_later_slate_has_the_games_of_both_sources_with_times_and_records(monkeypatch, tmp_path):
+    monkeypatch.setattr(f, "LATER", tmp_path / "later.json")
+    day = date(2027, 1, 2)
+    schools = {t: {"team": t, "type": "Presto", "schedule": f"https://{t.lower()}.example.com/sports/womens-basketball/schedule", "tz": "America/New_York"}
+               for t in ("Hope", "Calvin", "Alma", "Trine")}
+    pages = {"Hope": [f.row(day, (15, 0, "America/New_York"), True, False, "Calvin", {}, "", "")],
+             "Alma": [f.row(day, None, True, False, "Trine", {}, "", "")]}
+    listed = {"date": "2027-01-02", "home": "Hope", "away": "Calvin", "neutral": False, "pregame_wp": 0.8, "pregame_margin": 9.0}
+    finals = [{"date": "2026-12-01", "home": "Calvin", "away": "Alma", "final": [70, 60]},
+              {"date": "2027-01-02", "home": "Calvin", "away": "Alma", "final": [70, 60]}]
+    f.write_later([day], {day: [listed]}, schools, pages, {}, {}, MEMBERS, None, finals)
+    [slate] = json.loads(f.LATER.read_text())
+    assert [(g["away"], g["home"], g["tip"], g["pregame_wp"], g["modeled"], g["away_wl"], g["home_wl"]) for g in slate["games"]] == [
+        ("Calvin", "Hope", "2027-01-02T20:00:00Z", 0.8, True, [1, 0], None), ("Trine", "Alma", None, 0.5, False, None, [0, 1])]
