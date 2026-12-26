@@ -2,7 +2,7 @@
 
 # 005: No Division III rank for another division
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Depends on: nothing
@@ -59,13 +59,13 @@ Run each block with `bash`. `MAIN` is `~/projects/tonight-d3wbb`. `WORK` is a wo
 | Push to `main` of this repository | Not needed: routine release | The checks of **Validation** pass | Step 1 | GitHub rejects 3 pushes |
 | Run the workflow `update.yml` one time | Not needed: the documented release | Step 1 | Step 2 | **Live check** fails |
 
-- [ ] 1. Push the code and the data
+- [x] 1. Push the code and the data
   - Action:
     1. In `WORK`, do **Implementation notes**, run the checks of **Validation**, and commit with the subject `Give no Division III values to a team of another division`.
     2. Run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main`, then push again. After 3 rejected pushes, or for a conflict, set the status to `Blocked`.
     3. Write the full hash, the result of `git rev-parse HEAD`, under **Results**. It is `HASH`.
   - Check: `git fetch origin` and `git merge-base --is-ancestor HEAD origin/main` exit 0
-- [ ] 2. Build the site and check the public files
+- [x] 2. Build the site and check the public files
   - Action: run `gh workflow run update.yml -f mode=full`, then the block **Live check** in the background. It tries for 15 minutes.
   - Check: `live check passed`. If it prints `live check failed`, read the log of the full run with `gh run view ID --log`. For a Python traceback, do the **Rollback** and set the status to `Blocked`. For another failure, do step 2 one more time. After a second failure, set the status to `Blocked`.
 
@@ -112,5 +112,9 @@ PY
 ## Blocked on
 
 ## Results
+
+- `HASH`: `8621b12e297c04ee774229643eba33f847e57546`
+- The patch had no conflict. 212 tests passed. The second run of `fix_slates.py` printed `changed: []` for both games
+- The workflow run 51956754827 built the site. The live check printed `live check passed` on 2026-12-26, with 2.62 and 3.71
 
 ## Lessons
