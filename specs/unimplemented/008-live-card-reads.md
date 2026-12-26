@@ -85,7 +85,7 @@ The code of spec 007 is on `main`, from its steps 1 and 2. Its step 3 waits for 
 
 | Check | Fault that it finds | Command or observation, with the number of tests | Expected result | What it reads |
 |---|---|---|---|---|
-| The tests of the program, the page model, and the card files | A long wait, a game with no reads, a wrong period, a wrong number of teams, or a changed number of the page | `uv run --with pytest --with beautifulsoup4 pytest tests/test_live_card.py tests/test_live_model.py tests/test_card_files.py tests/test_build_site.py -q`, 145 tests, about 90 seconds. They play whole nights in simulated time | 145 passed | `build_site.py`, `live_card.py`, `live_card.js`, `tests/test_live_card.py`, `tests/fixtures/sidearm_full_men_asbury.json` |
+| The tests of the program, the page model, and the card files | A long wait, a game with no reads, a wrong period, a wrong number of teams, or a changed number of the page | `uv run --with pytest --with beautifulsoup4 --with pillow pytest tests/test_live_card.py tests/test_live_model.py tests/test_card_files.py tests/test_build_site.py -q`, 145 tests, about 90 seconds. They play whole nights in simulated time | 145 passed | `build_site.py`, `live_card.py`, `live_card.js`, `tests/test_live_card.py`, `tests/fixtures/sidearm_full_men_asbury.json` |
 | The old rule in the README | The README still says that the program reads a feed as often as an open page. That text is on `origin/main` one time | `grep -c "no more often than one open page" README.md` | 0 | `README.md` |
 
 ## Trial plan
