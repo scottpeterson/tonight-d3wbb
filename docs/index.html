@@ -322,7 +322,9 @@ function icon(n){return '<svg class="ic ic-'+n+'" viewBox="0 0 24 24" fill="none
 // That read must come within HALF_SEEN_MS of a read with the clock running in the period before halftime. Near the end of that period and at the
 // end of halftime, checks come every HALF_POLL_MS.
 const HALF_MS=15*60000,HALF_SEEN_MS=3*60000,HALF_POLL_MS=30000,HALF_NEAR_SEC=120;
-const SD=11;                       // points, full-game spread of the final margin
+// The numbers of this sport: the full-game spread of the final margin in points, the last season rank minus 1, and the
+// name of the school's own feed folder. live_card.py can give the numbers of another sport.
+const SD=11,RANK_SPAN=409,OWN_FOLDER='wbball';
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let night=BOOT.night,games=[],timer=null,sortKey='interest',finalKey='board',onlyMine=false,onlyRipple=false,onlyClose=false,onlyUpset=false,findText='',focusTeam='',relKey='',relTeams=null;
@@ -368,7 +370,7 @@ function winProb(g,lead,progress){
 // leverage 23) ranked below RIT at Rochester (39 at 54) on 2026-11-07. The second game was a little closer.
 // The weaker team counts 60% and the better team 40%, so a game needs two good teams to score high (Scott, 2026-12-20:
 // "are both teams good?"). Before that day the better team counted 60%.
-function teamQuality(r){return r?Math.pow(1-(r-1)/409,3):0.125;}
+function teamQuality(r){return r?Math.pow(1-(r-1)/RANK_SPAN,3):0.125;}
 function quality(g){const q1=teamQuality(g.home_rank),q2=teamQuality(g.away_rank);return 0.4*Math.max(q1,q2)+0.6*Math.min(q1,q2);}
 // Two terms outside the tournament-chance multiplier (Scott, 2026-12-20). A ripple game moves the chances of the
 // ripple teams' conference mates: ripple_swing is that change in expected bids, in percentage points, from the
@@ -476,7 +478,7 @@ function probeFeeds(g){
   // Last, the same school's wbball feed. TCNJ's page linked sidearmstats/wbb, which showed a 2021 game. The crew ran
   // Montclair St. at TCNJ on wbball (2026-12-12). find_sibling() in fetch_data.py tries the same feed.
   const m=g.feed&&g.feed.type==='sidearm'?/^(https:\/\/sidearmstats\.com\/[^/]+\/)([a-z]+\d*)\/game\.json$/.exec(g.feed.url):null;
-  if(m&&m[2]!=='wbball'){const f={type:'sidearm',url:m[1]+'wbball/game.json'};if(!out.some(o=>o.feed.url===f.url))out.push({feed:f,link:siblingLink(g.link,f)});}
+  if(m&&m[2]!==OWN_FOLDER){const f={type:'sidearm',url:m[1]+OWN_FOLDER+'/game.json'};if(!out.some(o=>o.feed.url===f.url))out.push({feed:f,link:siblingLink(g.link,f)});}
   return out;
 }
 function siblingLink(link,f){const m=/\/([a-z]+?\d*)\/game\.json$/.exec(f.url);return link&&m?link.replace(/\/sidearmstats\/[a-z]+?\d*\//,'/sidearmstats/'+m[1]+'/'):link;}
@@ -973,16 +975,17 @@ async function refreshSlate(){
   });
   renderNewcomers();render();
 }
+// A game with no read yet comes first, then by interest. On 2026-12-12 at 2 PM, 60 games were on and the page reads
+// BUDGET_PER_MIN feeds a minute. Live games with high interest took the reads again and again, and 2 PM games
+// stayed under "Not started" for minutes after tipoff.
+function dueOrder(a,b){return (a.st.seen?1:0)-(b.st.seen?1:0)||b.st.interest-a.st.interest;}
 async function tick(){
   if(document.hidden||!isToday())return;
   const now=Date.now();
   if(now-slateAt>=SLATE_MS)refreshSlate();
   const lw=liveWait(now);if(lw!=null&&now-liveAt>=lw)refreshLive();
   while(tokens.length&&tokens[0]<now-60000)tokens.shift();
-  // A game with no read yet comes first, then by interest. On 2026-12-12 at 2 PM, 60 games were on and the page reads
-  // BUDGET_PER_MIN feeds a minute. Live games with high interest took the reads again and again, and 2 PM games
-  // stayed under "Not started" for minutes after tipoff.
-  const due=games.filter(g=>g.feed&&g.st.nextAt&&g.st.nextAt<=now).sort((a,b)=>(a.st.seen?1:0)-(b.st.seen?1:0)||b.st.interest-a.st.interest);
+  const due=games.filter(g=>g.feed&&g.st.nextAt&&g.st.nextAt<=now).sort(dueOrder);
   const room=Math.max(0,BUDGET_PER_MIN-tokens.length);
   const batch=due.slice(0,room);
   if(!batch.length){if(games.some(g=>halfText(g,g.st,now)))render();else renderNext();return;}
@@ -1603,7 +1606,7 @@ document.addEventListener('tzchange',render);
 go(defaultNight());
 tick();timer=setInterval(tick,5000);
 })();
-</script><footer>Updated December 26, 2026, 6:29 PM ET. Tonight in D3 WBB is not affiliated with any organization it describes.</footer></main><script>
+</script><footer>Updated December 26, 2026, 6:34 PM ET. Tonight in D3 WBB is not affiliated with any organization it describes.</footer></main><script>
 (function(){
 const root=document.documentElement,KEY='tonight-d3wbb';
 // Theme: the viewer's choice wins. With no choice, the page follows the device. Dark Reader is locked out in <head>.
