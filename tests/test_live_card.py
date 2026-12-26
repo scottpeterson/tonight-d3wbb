@@ -260,3 +260,83 @@ def test_a_second_copy_stops_at_once(tmp_path):
         done = subprocess.run([sys.executable, "live_card.py", "--out", str(tmp_path / "out"), "--source", str(tmp_path), "--state", str(tmp_path / "state.json")],
                               cwd=live_card.ROOT, capture_output=True, text=True, timeout=20)
     assert done.returncode == live_card.TRY_LATER and "runs already" in done.stdout and not list((tmp_path / "out").iterdir())
+
+
+# A men's game: Adrian at Asbury on 2026-12-21, 58-67. Only the date of the feed is changed, to DAY.
+MEN = json.loads((Path(__file__).parent / "fixtures" / "sidearm_full_men_asbury.json").read_text())
+MEN_FEED = "https://sidearmstats.com/asbury/mbball/game.json"
+MEN_GAME = dict(GAME, id="2026-02-28-adrian-at-asbury", home="Asbury", away="Adrian", home_rank=5, away_rank=402, pregame_wp=0.8, pregame_margin=10.84,
+                feed={"type": "sidearm", "url": MEN_FEED}, link=None)
+MEN_NUMBERS = {"marginSd": 12.88, "teams": 402, "folder": "mbball"}
+
+
+def men_feed(plays, clock=None):
+    """The feed after the first `plays` scoring plays of the game, or at the end of the game."""
+    j = copy.deepcopy(MEN)
+    j["Game"]["Date"] = "2/28/2026"
+    if plays:
+        play_now = [p for p in j["Plays"] if p["Score"]][plays - 1]
+        j["Game"].update(IsComplete=False, Period=play_now["Period"], ClockSeconds=play_now["ClockSeconds"] if clock is None else clock)
+        for side in ("HomeTeam", "VisitingTeam"):
+            j["Game"][side]["Score"] = play_now["Score"][side]
+    return j
+
+
+def test_a_mens_game_has_halves_and_the_numbers_of_its_sport(tmp_path):
+    scoring = [p for p in MEN["Plays"] if p["Score"]]
+    first_half = sum(1 for p in scoring if p["Period"] == 1)
+    night = [[0, men_feed(5)], [40, men_feed(first_half, clock=0)], [70, men_feed(first_half + 10)], [110, men_feed(None)]]
+    ranked = dict(MEN_GAME, away_rank=20)
+    r = play(tmp_path, {MEN_FEED: night}, [ranked], sport=MEN_NUMBERS)
+    early, half, late, last = (at(r, m) for m in (20, 55, 100, 400))
+    assert early["live"]["period"] == "1st half" and early["live"]["score"] == [scoring[4]["Score"][s] for s in ("HomeTeam", "VisitingTeam")]
+    assert (half["live"]["period"], half["live"]["clock"]) == ("Halftime", None)
+    assert late["live"]["period"] == "2nd half" and late["live"]["score"] == [scoring[first_half + 9]["Score"][s] for s in ("HomeTeam", "VisitingTeam")]
+    assert (last["status"], last["final"]) == ("final", [67, 58])
+    # Worked out by hand from the formula of the interest score, with 402 teams and a spread of 12.88. With 410 teams it is 56.90.
+    assert half["live"]["interest"]["rating"] == pytest.approx(56.837, abs=0.01)
+    # The same lead decides less in a men's game: its margins have a wider spread. So the closer game is more interesting.
+    (tmp_path / "women").mkdir()
+    women = play(tmp_path / "women", {MEN_FEED: night}, [ranked])
+    assert half["live"]["interest"]["rating"] > at(women, 55)["live"]["interest"]["rating"]
+
+
+LOW = dict(GAME, home_rank=390, away_rank=400, home_lev=0, away_lev=0, home_tourn=0, away_tourn=0)
+
+
+def test_a_game_of_low_interest_is_read_each_two_minutes_until_its_final(tmp_path):
+    # Ranks 390 and 400: the page's rule waits more than an hour. The final comes after the expected end of 2 hours, where
+    # the page reads every 15 minutes.
+    r = play(tmp_path, {FEED: [[0, feed(9, 8, 1, 300)], [131, feed(66, 58, 4, 0, True)]]}, [LOW])
+    reads = [m for m, _ in r["requests"] if m > 6]
+    assert max(b - a for a, b in zip(reads, reads[1:])) <= 2.2 and at(r, 134)["status"] == "final"
+
+
+def test_a_game_with_no_time_has_a_score_minutes_after_it_starts(tmp_path):
+    r = play(tmp_path, {FEED: [[4, feed(9, 8, 1, 300)]]}, [dict(LOW, tip=None)], until=30)
+    assert "live" not in at(r, 3) and at(r, 10)["live"]["score"] == [9, 8]
+
+
+def test_a_corrected_time_changes_the_next_read(tmp_path):
+    # The slate has a tipoff 90 minutes late, and the right one 8 minutes before the game.
+    right = [str(tmp_path / "site" / "slates" / f"{DAY}.json"), json.dumps({"date": DAY, "games": [LOW]})]
+    r = play(tmp_path, {FEED: [[0, feed(9, 8, 1, 300)]]}, [dict(LOW, tip="2026-02-28T21:30:00Z")], until=30, events=[[-8, [right]]])
+    assert at(r, 8)["live"]["score"] == [9, 8]
+
+
+def test_with_too_many_games_each_one_waits_the_same_time(tmp_path):
+    # 100 games at one time need 50 reads a minute, and the budget is 40. The first 40 games are the most interesting.
+    games = [dict(GAME, id=f"{DAY}-game{i}", home_rank=2 if i < 40 else 390, away_rank=9 if i < 40 else 400,
+                  feed={"type": "sidearm", "url": f"https://sidearmstats.com/s{i}/wbball/game.json"}) for i in range(100)]
+    r = play(tmp_path, {g["feed"]["url"]: [[0, feed(9, 8, 1, 300)]] for g in games}, games, until=30)
+    for game in games:
+        reads = [m for m, u in r["requests"] if u.startswith(game["feed"]["url"]) and m > 10]
+        assert max(b - a for a, b in zip(reads, reads[1:])) <= 4, game["id"]
+
+
+def test_a_mens_game_never_gets_the_score_of_the_womens_game(tmp_path):
+    # The two teams of a school can play the same opponent on the same day. The men's feed gives no answer here.
+    women = "https://sidearmstats.com/asbury/wbball/game.json"
+    r = play(tmp_path, {women: [[0, men_feed(5)]]}, [dict(MEN_GAME, home_roster=[], away_roster=[])], until=60, sport=MEN_NUMBERS)
+    assert r["requests"] and women not in {u.split("?")[0] for _, u in r["requests"]}
+    assert at(r, 60)["status"] == "scheduled"
