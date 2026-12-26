@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-26T11:01:44+00:00",
- "errors": [
-  "Huntingdon schedule: HTTP Error 405: Not Allowed"
- ],
+ "fetched_at": "2026-12-26T11:56:01+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
