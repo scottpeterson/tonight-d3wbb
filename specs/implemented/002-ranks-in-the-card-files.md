@@ -2,7 +2,7 @@
 
 # 002: Ranks and quarters in the card files
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: another program reads the new fields, so a wrong field name or number shows there and not on the page
@@ -107,10 +107,10 @@ New field `poll` of `docs/card/index.json`:
 | Push to `main` of `tonight-d3wbb` | Not needed: routine release | The checks of **Validation** pass | The live check passes | The live check fails |
 | One run of `update.yml` | Not needed: it is free and sends no email | The push | The run ends with success | The error is in the changed code |
 
-- [ ] 1. Move the trial to the current `main`
+- [x] 1. Move the trial to the current `main`
   - Action: rename the branch of **Trial** to `spec/002-ranks-in-the-card-files`. In `MAIN`, run `git fetch origin` and `git worktree add WORK spec/002-ranks-in-the-card-files`. In `WORK`, run `git rebase origin/main`. For a conflict, run `git rebase --abort` and set the status to `Blocked`. Then run the block **Compare** in `WORK`
   - Check: **Compare** prints `0 other differences`. The checks of **Validation** pass
-- [ ] 2. Push, and build the site
+- [x] 2. Push, and build the site
   - Action: in `WORK`, run `git fetch origin && git rebase origin/main && git push origin HEAD:main`. If GitHub rejects the push, run the line again. After 3 rejected pushes, set the status to `Blocked`. Write `HASH`, the output of `git rev-parse HEAD`, under **Results**. Then run `gh workflow run update.yml -f mode=full`
   - Check: a run that started after the push ends with success. `gh run list --workflow update.yml -L 5` lists it. A run takes about 1 minute. Then the block **Live check** prints `live check passed`. It tries for 15 minutes
 
@@ -197,3 +197,8 @@ PY
 ## Blocked on
 
 ## Results
+
+- `HASH`: `a60bec87b725179afdf7d2b560bfb74897156486`. The rebase had no conflict. The code is the same as in the trial
+- **Compare** printed `2023 games, 1909 with parts, 0 other differences`
+- 198 and 85 tests passed
+- The run 51901627006 of `update.yml` ended with success. **Live check** printed `live check passed`
