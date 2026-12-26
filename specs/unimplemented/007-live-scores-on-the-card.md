@@ -2,7 +2,7 @@
 
 # 007: Write live scores to the card files
 
-Status: Draft
+Status: Ready
 Repository: tonight-d3wbb
 Level: Full
 Level because: it changes a contract that another repository reads, and it starts a program that runs during games
@@ -10,8 +10,6 @@ Depends on: nothing
 Checked against commit: 8eed56a1dbaaa2643c5a19d80a314817bf4347e7
 Open doubts: none
 Trial: `trial/007-live-card` at d4863ae7af41f3fbe02d5912dedf0b59976b3ede
-
-**Draft because:** the main conversation reads the corrections to the 9 findings of the review and sets `Ready`.
 
 ## Outcome
 
@@ -28,7 +26,8 @@ Scott, 2026-12-26: "It should be given a data payload that indicates that the ga
 - **Included:**
   - A program that reads the live feeds
   - `status` in the site's card files
-  - The start of the program by the 5-minute job, and a notification after repeated faults
+  - The start of the program by the 5-minute job
+  - A notification after repeated faults
 - **Excluded:**
   - The upload to the API and the choice between the two card files. Spec 001 of `d3-bball-npi` has them, game by game. If the saved card has a final, it wins. If not, the live card counts, for 1 hour with no new read. A score with `over` stays until the saved card has the final
   - A change of the phone app. It ignores the new fields until its own spec reads them
@@ -132,11 +131,11 @@ The order of the games is that of the site's card file.
 |---|---|---|
 | One feed fails or does not answer | The read ends after 10 seconds. The other games continue | `test_a_feed_that_fails_does_not_stop_the_others` |
 | It runs twice | The second copy stops with exit code 75 | `test_a_second_copy_stops_at_once` |
-| The program ends with a fault | The next start is 5 to about 14 minutes later, because launchd counts the 5 minutes from the end of the last run. The second fault gives a notification, and then each twelfth | `test_the_second_fault_and_then_each_twelfth_give_a_notification` |
+| The program ends with a fault | launchd counts 5 minutes from the end of the last run. The next start is 5 to about 14 minutes later. The second fault and then each twelfth fault give a notification | `test_the_second_fault_and_then_each_twelfth_give_a_notification` |
 | The site does not answer at the start | Exit code 75 with a line in the log. The next cycle tries again, with no notification | Not tested. The branch is one line |
 | The program stops in the middle of a write | The program renames only a finished file. A reader sees the earlier file | `test_a_game_from_before_tipoff_to_an_overtime_final` reads only renamed files |
 | The feed shows the next game after a restart | The final from `logs/live_card_state.json` stays | `test_a_restart_keeps_a_final_that_the_feed_no_longer_shows` |
-| A feed has an unknown form, or the code has a fault | A `TypeError` goes to the log, and the other games continue. A `ReferenceError` ends the program with exit code 1 | `test_a_fault_of_the_code_stops_the_script_and_a_strange_feed_does_not` |
+| A feed has an unknown form, or the code has a fault | A `TypeError` goes to the log. The other games continue. A `ReferenceError` ends the program with exit code 1 | `test_a_fault_of_the_code_stops_the_script_and_a_strange_feed_does_not` |
 | The last file cannot be written | A line in the log and exit code 1. The next start writes the file, if a game is still due | `test_the_script_ends_with_a_fault_if_the_last_file_cannot_be_written` |
 | The log grows | A start cuts a log of more than 1 MB to 500 KB | `test_a_large_log_keeps_its_last_part` |
 
@@ -214,7 +213,7 @@ The search `git grep -l -e build_site -e dispatch_finals -- tests` prints 6 file
   - Check:
     1. Take 3 games with a score on the page, or all of them if there are fewer. The score is the same. The period and the clock are the same, or differ by one read. The two read the feed at different times
     2. `find logs -name live_card.faults` prints nothing, `grep -c fault logs/live_card.log` prints 0, and `grep -c TypeError logs/live_card.log` prints 0. For a `TypeError`, compare the feed of that game with the page
-    3. The command compares each final that the program read from a feed with the site's card file. It prints `0 different`, and the number of finals is above 0. The live file takes the final of the site when there is one, so it is no evidence
+    3. The command compares each final that the program read from a feed with the site's card file. It prints `0 different`. The number of finals is above 0. The live file takes the final of the site when there is one, so it is no evidence
 
 ```bash
 curl -s "https://www.tonightind3wbb.com/card/2026-12-28.json?t=$(date +%s)" | python3 -c "
