@@ -2,7 +2,7 @@
 
 # 006: Card files for later days
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Depends on: none
@@ -90,17 +90,17 @@ Each of the 281 games has an interest score and both records. The check looked f
 
 Run each block with `bash`. `MAIN` is `~/projects/tonight-d3wbb`. `WORK` is a worktree of `origin/main` on the branch `spec/006-games-of-later-days`, in a new folder in the scratchpad.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. In `WORK`, run `git apply --3way --index MAIN/specs/unimplemented/006-data/006.patch`. For a conflict, set the status to `Blocked`.
     2. Run the first check of **Validation**, and commit with the subject `Write card files for the next 7 days with games`.
     3. Run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main`, then push again. After 3 rejected pushes, set the status to `Blocked`.
     4. Write the result of `git rev-parse HEAD` under **Results**. It is `HASH`.
   - Check: `git fetch origin` and `git merge-base --is-ancestor HEAD origin/main` exit 0
-- [ ] 2. Build the site and check the public files
+- [x] 2. Build the site and check the public files
   - Action: run `gh workflow run update.yml -f mode=full`, then the block **Live check** in the background. It tries for 15 minutes. The five runs of 2026-12-26 took 23 to 48 seconds.
   - Check: `live check passed`. If it prints `live check failed`, read the log of the full run with `gh run view ID --log`. For a Python traceback, do the **Rollback** and set the status to `Blocked`. For another failure, do step 2 one more time. After a second failure, set the status to `Blocked`.
-- [ ] 3. Run `git worktree remove WORK`, then `git branch -d spec/006-games-of-later-days`
+- [x] 3. Run `git worktree remove WORK`, then `git branch -d spec/006-games-of-later-days`
   - Check: `git worktree list` does not list `WORK`
 
 **Live check:**
@@ -152,5 +152,10 @@ PY
 ## Blocked on
 
 ## Results
+
+- `HASH`: `6a1662d691be07cd76834575c8e88f2d76670dae`
+- The patch applied with no conflict, and 214 tests passed
+- The full run 51992453923 built the site
+- On 2026-12-26 at 13:52, the live check passed. The files of 7 later days, 2026-12-28 to 2027-01-03, have 281 games, and 280 of them have a tipoff time
 
 ## Lessons
