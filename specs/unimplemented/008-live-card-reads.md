@@ -1,0 +1,83 @@
+<!-- ste-allow: ET, API, JSON -->
+
+# 008: Read each live game every 2 minutes
+
+Status: Draft
+Repository: tonight-d3wbb
+Level: Short
+Depends on: 007
+Checked against commit: 5ca624a40cac5c0b23df8a04c20ed2e6017c7293
+Open doubts: none
+Trial: none, Short spec
+
+**Draft because:** Scott's coordinating session sets `Ready`.
+
+## Outcome
+
+`live_card.py` reads each game in progress every 2 minutes at the latest, until its final. The phone app then has a new score for a game of low interest too. The program can also read the feeds of another sport.
+
+## Scope
+
+- **Included:** the time between two reads in `live_card.py`, the order of the reads when too many games are on, and the option `--sport`.
+- **Excluded:** the web page. It keeps its rule for the time and the order of its reads.
+- **Files and components:** `build_site.py`, `live_card.py`, `live_card.js`, `README.md`, `tests/test_live_card.py`, `tests/fixtures/sidearm_full_men_asbury.json`
+
+## Acceptance
+
+The fault: the program has the page's rule, which waits longer for a game of low interest. The phone app drops a live score that is an hour old, and shows the game as not started.
+
+| Scenario or behavior | Check | Result on `origin/main` now | Expected result |
+|---|---|---|---|
+| Tied at halftime, team 390 and team 400 of the ratings | `waitMs()` of `LIVE_JS` | 56 minutes to the next read | 2 minutes |
+| A lead of 30 points at halftime, team 100 and team 300 | The same function, with the limit in `nextCheck()` | The next read is 2 hours after tipoff, about an hour later | 2 minutes |
+| The 144 games with a feed on 2026-12-05, in simulated time | The longest time between two reads of each game | Median 55 minutes, longest 110 minutes. 54 games wait an hour or more | Median 3.1 minutes, longest 3.2 minutes |
+| A final that comes 11 minutes after the expected end | `test_a_game_of_low_interest_is_read_each_two_minutes_until_its_final` | The test fails | The final is in the file after 3 minutes |
+| A men's game with no answer from the men's feed | `test_a_mens_game_never_gets_the_score_of_the_womens_game` | `--sport` does not exist | No request to `wbball` |
+
+## Risks and limits
+
+- **Existing behavior at risk:** the page and its interest score. `build_site.py` has the same numbers in one new statement, and the order of the reads in a function of its own. Nothing else in the page changes.
+- **Reads per minute:** the limit of 40 stays. At 2 minutes, 40 reads serve 80 games. With more games on, each game waits about the same time.
+
+| Day | Games with a feed | Most games on at one time | Reads per minute | Longest time between two reads |
+|---|---|---|---|---|
+| 2026-12-05, women, the busiest day so far | 144 | 102 | 40 | 3.2 minutes |
+| 2027-02-13, women, the busiest day of the season: 180 games | 180 at most | About 128, from the tipoff times of 2026-12-05 | 40 | 4.2 minutes, in simulated time |
+| 2027-01-23, men, the busiest day of the season: 170 games | 154, from 90.6% with a known feed | About 109, from the same tipoff times | 40 | Less than 4.2 minutes |
+
+- **Two sports at one time:** each program has its own limit of 40, so the total is 80 reads a minute at most. All of them go to one host, `sidearmstats.com`. Two open pages of the website can send as many.
+- **Not covered, and why:** the answer of the host to 80 reads a minute from one address. No test sends that many. The program tries a failed read again. The log has the number of reads.
+- **Judgment calls:**
+  - A limit of 2 minutes. At that limit, 40 reads a minute serve 80 games. Claude decided.
+  - The game that is due the longest comes first. Claude decided. With the order of the page, 28 of the 144 games waited more than 5 minutes, and one waited 57 minutes.
+
+## Implementation notes
+
+The code is in the local branch `trial/008-live-card-reads` at b61a52970e8ecd5294234a114975658ca456cc67. It is one commit on `origin/main`.
+
+- `live_card.js` replaces `nextCheck()` and `dueOrder()` of the page, as it already replaces `check()`. `dueOrder()` is the sort of `tick()`, moved to a function.
+- The statement `const SD=11,RANK_SPAN=409,OWN_FOLDER='wbball';` has the numbers of women's basketball. `SD` is the spread of the margin, and `RANK_SPAN` is the last rank minus 1. `OWN_FOLDER` is the feed folder.
+- `--sport '{"marginSd": 12.88, "teams": 402, "folder": "mbball"}'` replaces that statement for a run. Without the option, the program reads women's basketball.
+- `probeFeeds()` tries the school's main folder last. It used `wbball` for each sport. A men's game could then get the score of a women's game of the same two schools on that day. It now uses `OWN_FOLDER`.
+
+## Validation
+
+| Check | Fault that it finds | Command or observation, with the number of tests | Expected result | What it reads |
+|---|---|---|---|---|
+| The tests of the program, the page model, and the card files | A long wait, a game with no reads, a wrong period, or a changed number of the page | `uv run --with pytest --with beautifulsoup4 pytest tests/test_live_card.py tests/test_live_model.py tests/test_card_files.py tests/test_build_site.py -q`, 143 tests, about 2 minutes. They play whole nights in simulated time | 143 passed | `build_site.py`, `live_card.py`, `live_card.js`, `tests/test_live_card.py`, `tests/fixtures/sidearm_full_men_asbury.json` |
+| The text of the read rule | An old statement about the time between two reads | `grep -c "every 2 minutes at the latest" README.md` | 1 | `README.md` |
+
+## Steps
+
+Finish them before 2026-12-28 at 1:00 PM ET, when the next women's games start. Do not start them while `lsof -t logs/live_card_state.lock` prints a process: that program keeps the old code until its night ends.
+
+- [ ] 1. Push the code
+  - Action: in the branch, run `git fetch origin` and `git rebase origin/main`. Run the first check of **Validation**, then `git push origin HEAD:main`. In the main checkout, run `git merge --ff-only origin/main`. `tools/dispatch_finals.sh` starts the program from there.
+  - Check: `grep -c MAX_WAIT_MS live_card.js` in the main checkout prints 2 or more
+- [ ] 2. Look at the first night
+  - Action: 30 minutes after the first tipoff of 2026-12-28, read `live-card/card/2026-12-28.json` and `logs/live_card.log`.
+  - Check: each game with a feed that shows it has the score of its statistics page. The log has no fault
+
+## Rollback
+
+`git revert --no-edit HASH`, the first check of **Validation**, and `git push origin HEAD:main`. In the main checkout, run `git merge --ff-only origin/main`, then `kill $(lsof -t logs/live_card_state.lock)`. The second command stops the program and its Node process. The next run of `tools/dispatch_finals.sh` starts the old code.
