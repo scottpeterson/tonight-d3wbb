@@ -2,7 +2,7 @@
 
 # 004: Teams of each day in a card file
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: it adds a contract that another repository reads
@@ -80,7 +80,7 @@ Run each block with `bash`. `WORK` is `/private/tmp/spec-004-teams`.
 | Push to `main` of this repository | Not needed: routine release | The checks of **Validation** pass | Step 1 | GitHub rejects 3 pushes |
 | Run the workflow `update.yml` one time | Not needed: the documented release | Step 1 | Step 2 | **Live check** fails |
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
 
     ```bash
@@ -98,7 +98,7 @@ Run each block with `bash`. `WORK` is `/private/tmp/spec-004-teams`.
     ```
   - If GitHub rejects the push, run `git fetch origin`, `git rebase origin/main`, and the push again. After 3 rejected pushes, set the status to `Blocked`.
   - Check: the block prints `HASH`. Write the value under **Results**
-- [ ] 2. Build the site and check the public file
+- [x] 2. Build the site and check the public file
   - Action: run `gh workflow run update.yml -f mode=full`, then the block **Live check** in the background. A full run and the server of the site need some minutes, so the block tries for 15 minutes.
   - Check: `live check passed`. If it prints `live check failed`, find the full run with `gh run list --workflow update.yml -L 10`, and read its log with `gh run view ID --log`. A fault of `fetch_data.py` does not make the run fail, so the log is the only place that shows it.
     - If the log has a Python traceback, do the **Rollback** and set the status to `Blocked`.
@@ -172,5 +172,9 @@ The old file `docs/card/matchups.json` can stay. No program reads it before spec
 | `/private/tmp/spec-004-teams` and its branch | `git worktree remove /private/tmp/spec-004-teams`, then `git branch -d spec/004-teams-of-each-day` after the push | `git worktree list` |
 
 ## Results
+
+- `HASH`: `0570ad5dc7d20409e7053fbe9d8283a425a683a1`. The rebase had no conflict, and none of the four code and test files had changed on `main`
+- The full run 51878583779 succeeded in 46 seconds. The live check then printed `live check passed` on the first try
+- `https://www.tonightind3wbb.com/card/matchups.json` has 104 days and 4,950 games
 
 ## Lessons
