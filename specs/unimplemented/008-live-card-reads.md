@@ -4,13 +4,14 @@
 
 Status: Draft
 Repository: tonight-d3wbb
-Level: Short
+Level: Full
+Level because: the phone app reads the file that this program writes, and the code already exists
 Depends on: 007
 Checked against commit: 5ca624a40cac5c0b23df8a04c20ed2e6017c7293
 Open doubts: none
-Trial: none, Short spec
+Trial: `trial/008-live-card-reads` at b61a52970e8ecd5294234a114975658ca456cc67
 
-**Draft because:** Scott's coordinating session sets `Ready`.
+**Draft because:** a reviewer reads the trial.
 
 ## Outcome
 
@@ -66,6 +67,23 @@ The code is in the local branch `trial/008-live-card-reads` at b61a52970e8ecd529
 |---|---|---|---|---|
 | The tests of the program, the page model, and the card files | A long wait, a game with no reads, a wrong period, or a changed number of the page | `uv run --with pytest --with beautifulsoup4 pytest tests/test_live_card.py tests/test_live_model.py tests/test_card_files.py tests/test_build_site.py -q`, 143 tests, about 2 minutes. They play whole nights in simulated time | 143 passed | `build_site.py`, `live_card.py`, `live_card.js`, `tests/test_live_card.py`, `tests/fixtures/sidearm_full_men_asbury.json` |
 | The text of the read rule | An old statement about the time between two reads | `grep -c "every 2 minutes at the latest" README.md` | 1 | `README.md` |
+
+## Trial plan
+
+- **Question that the trial answers:** whether a limit of 2 minutes is enough when 102 games are on at one time
+- **Base commit and data:** 5ca624a and the 144 games with a feed on 2026-12-05
+- **Checks that decide it:** the longest time between two reads of each game, in simulated time
+- **Decision that changes with the answer:** the order of the reads
+- **Answer:** no. With the order of the page, one game waited 57 minutes. The game that is due the longest is now read first
+
+## Review plan
+
+- **Questions for the reviewer:**
+  - Can a game in progress still wait an hour, or never get its final?
+  - Did the web page change its reads or its interest score?
+  - Can a men's game get the score of a women's game?
+- **What the reviewer gets:** this spec and the trial branch
+- **A second review is necessary if:** a fix changes the order or the time of the reads
 
 ## Steps
 
