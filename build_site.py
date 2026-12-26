@@ -21,7 +21,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from fetch_data import SEASON_START_YEAR
+from fetch_data import SEASON_START_YEAR, d3_team
 from player_names import match_player, name_line
 
 BASE = Path(__file__).resolve().parent
@@ -2227,7 +2227,7 @@ def ranks_of(g, ranking):
     """{"home", "away"}: the number of each team in one ranking of data.json. A Division I or II team has none, even when
     a Division III team has its name."""
     numbers = (DATA.get("rankings") or {}).get(ranking) or {}
-    return {side: numbers.get(g[side]) if not g.get("division") or g[side] == g["d3"] else None for side in ("home", "away")}
+    return {side: numbers.get(d3_team(g, side)) for side in ("home", "away")}
 
 
 def card_values(games):
@@ -2243,7 +2243,7 @@ def card_values(games):
 
 def card_side(g, side, slug, logos):
     """One team of a card. A Division I or II team has no season rank or record, even when a Division III team has its name."""
-    d3 = not g.get("division") or g[side] == g["d3"]
+    d3 = d3_team(g, side) is not None
     return {"name": g[side], "division": 3 if d3 else g["division"], "logo": f"{slug}.webp" if slug in logos else None,
             "ranks": {"rating": g.get(f"{side}_rank") if d3 else None, **{r: ranks_of(g, r)[side] for r in ("poll", "npi")}}, "record": g.get(f"{side}_wl") if d3 else None}
 
@@ -2252,7 +2252,7 @@ def card_chart(g, has_plays, colors):
     """The values of a game's win probability chart. As modeled() of the page, a game with a Division I or II team or with
     `modeled` false has no margin. A Division I or II team has no color, even when a Division III team has its name."""
     is_modeled = not g.get("division") and g.get("modeled") is not False
-    color = {side: colors.get(g[side]) if not g.get("division") or g[side] == g["d3"] else None for side in ("away", "home")}
+    color = {side: colors.get(d3_team(g, side)) for side in ("away", "home")}
     return {"margin": g.get("pregame_margin") if is_modeled else None, "plays": has_plays,
             "awayColor": color["away"], "homeColor": color["home"]}
 

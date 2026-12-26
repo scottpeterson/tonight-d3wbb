@@ -3155,6 +3155,12 @@ def finals_only(previous):
     return out
 
 
+def d3_team(g, side):
+    """The name of one team of a slate's game, or None for a Division I or II team. Union of Division II has the name of a
+    Division III team, so a table of Division III teams must not be read by its name."""
+    return g[side] if not g.get("division") or g[side] == g["d3"] else None
+
+
 def restamp_defense(defense, written):
     """Write the current defense factors into every stored slate not written this run.
 
@@ -3173,7 +3179,7 @@ def restamp_defense(defense, written):
             continue
         changed = False
         for g in slate.get("games", []):
-            factors = defense.get(g["home"]), defense.get(g["away"])
+            factors = defense.get(d3_team(g, "home")), defense.get(d3_team(g, "away"))
             if (g.get("home_def"), g.get("away_def")) != factors:
                 g["home_def"], g["away_def"] = factors
                 changed = True
@@ -3204,7 +3210,7 @@ def stamp_records(games):
             wl.setdefault(loser, [0, 0])[1] += 1
         changed = False
         for g in slate.get("games", []):
-            pair = wl.get(g["home"]), wl.get(g["away"])
+            pair = wl.get(d3_team(g, "home")), wl.get(d3_team(g, "away"))
             if (g.get("home_wl"), g.get("away_wl")) != pair:
                 g["home_wl"], g["away_wl"] = pair
                 changed = True
@@ -3243,7 +3249,7 @@ def matchups_by_day(games):
     can have the name of a Division III team."""
     days = {}
     for g in games:
-        teams = [g[side] if not g.get("division") or g[side] == g["d3"] else None for side in ("away", "home")]
+        teams = [d3_team(g, side) for side in ("away", "home")]
         days.setdefault(g["date"], []).append(teams)
     return days
 

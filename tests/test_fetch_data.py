@@ -1700,6 +1700,19 @@ def test_restamp_defense_rewrites_old_slates_with_the_current_factors(monkeypatc
     assert (tmp_path / "2026-11-06.json").stat().st_mtime_ns == stamp   # no factors: nothing rewritten
 
 
+def test_a_division_ii_team_gets_no_values_of_the_division_iii_team_with_its_name(monkeypatch, tmp_path):
+    # LaGrange at Division II Union, 2026-10-31. Union of Division III had a factor of 1.391.
+    monkeypatch.setattr(f, "SLATES", tmp_path)
+    slate = {"date": "2026-11-10", "games": [{"id": "x", "home": "Union", "away": "LaGrange", "division": 2, "d3": "LaGrange"},
+                                             {"id": "y", "home": "Hope", "away": "Union"}]}
+    (tmp_path / "2026-11-10.json").write_text(json.dumps(slate))
+    f.restamp_defense({"Union": 1.391, "LaGrange": 0.736, "Hope": 0.9}, set())
+    f.stamp_records([{"date": "2026-11-06", "home": "Union", "away": "LaGrange", "final": [70, 60]}])
+    other, league = json.loads((tmp_path / "2026-11-10.json").read_text())["games"]
+    assert (other["home_def"], other["away_def"], other["home_wl"], other["away_wl"]) == (None, 0.736, None, [0, 1])
+    assert (league["away_def"], league["away_wl"]) == (1.391, [1, 0])
+
+
 def test_a_link_to_another_members_site_overrules_the_name_match():
     # NC Wesleyan's page listed "Johnson & Wales (N.C.)" linking charlotte.jwuathletics.com on 2026-11-15. Without
     # its parenthetical, the name fit Johnson & Wales Providence. The slate then had a game Providence never
