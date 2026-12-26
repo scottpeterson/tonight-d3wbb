@@ -69,7 +69,8 @@ def site(tmp_path, monkeypatch):
     monkeypatch.setattr(b, "OUT", tmp_path / "docs" / "index.html")
     monkeypatch.setattr(b, "DATA", {"dates": {"2027-01-05": 9, "2026-12-04": 4, "2027-01-02": 1},
                                     "conferences": {"Hope": "MIAA", "Hamilton": "NESCAC"},
-                                    "field": {"tags": {"Hope": "AQ"}}, "quality": {"Hope": 1.0}})
+                                    "field": {"tags": {"Hope": "AQ"}}, "quality": {"Hope": 1.0},
+                                    "matchups": {"2026-12-04": [["Calvin", "Hope"]], "2027-01-02": [["Hope", None]]}})
     return tmp_path / "docs" / "card"
 
 
@@ -95,7 +96,7 @@ console.log(JSON.stringify(games.map(g=>{g.st=initState(g);return card(g);})));"
 
 def test_each_slate_has_a_card_file_with_its_games_in_order(site):
     b.write_card_files()
-    assert sorted(p.name for p in site.iterdir()) == ["2026-10-26.json", "2026-12-04.json", "index.json", "results.json"]
+    assert sorted(p.name for p in site.iterdir()) == ["2026-10-26.json", "2026-12-04.json", "index.json", "matchups.json", "results.json"]
     day = read(site / "2026-12-04.json")
     assert (day["date"], day["built"]) == ("2026-12-04", "2026-12-05T02:17:04+00:00")
     assert [g["id"] for g in day["games"]] == [g["id"] for g in GAMES]
@@ -112,6 +113,15 @@ def test_the_index_lists_the_nights_and_teams_of_the_page(site):
         "teams": {"Hope": {"conference": "MIAA", "field": "AQ", "above54": 1.0},
                   "Hamilton": {"conference": "NESCAC", "field": None, "above54": None}}}
     assert read(site / "results.json") == [["Hamilton", "Rochester"], ["UW-Whitewater", "WashU"]]
+
+
+def test_the_matchups_come_from_the_card_file_and_then_from_the_schedule(site):
+    b.write_card_files()
+    # The schedule of 2026-12-04 has Calvin at Hope, and the card file has other games. 2027-01-05 has no teams yet.
+    assert read(site / "matchups.json") == {
+        "2026-12-04": [["Rochester", "Hamilton"], ["UW-Whitewater", "WashU"], ["Calvin", "Hope"], ["Trine", "Alma"],
+                       ["LaGrange", None], [None, "LaGrange"], ["Olivet", "Adrian"], ["Husson", "St. Joseph's (ME)"]],
+        "2027-01-02": [["Hope", None]]}
 
 
 @needs_node

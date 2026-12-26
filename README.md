@@ -60,7 +60,7 @@ Edit the generator, never `docs/index.html`.
 
 ## Card files
 
-`write_card_files()` in `build_site.py` writes three kinds of files to `docs/card/`, with only the facts that a game card shows. An empty value is `null`.
+`write_card_files()` in `build_site.py` writes four kinds of files to `docs/card/`, with only the facts that a game card shows. An empty value is `null`.
 
 `YYYY-MM-DD.json` has the `date` of the slate, the time `built` of the slate, and its `games`. Each game has these fields:
 
@@ -78,6 +78,8 @@ Edit the generator, never `docs/index.html`.
 | `chart` | The values of the win probability chart. `margin` is the expected final margin of the home team before tipoff, in points. A game that the page does not model has none. `plays` is true if `docs/plays/` has the scoring plays of the game. `awayColor` and `homeColor` are the team colors of `data/team_colors.csv`. A Division I or II team has none |
 
 `index.json` has the `season`, the `days`, and the `teams`. A day has a `date` and a number of `games`. Its `file` is true for a day with a card file. `teams` has only Division III teams. `conference` is the team's conference, and `field` is its place in the projected field. `above54` is its chance to end with an NPI above 54.
+
+`matchups.json` has the away and the home team of each game, by date, for each day of `index.json`. It lets a program count the games of a team on a day with no card file. A Division I or II team is `null`, because it can have the name of a Division III team.
 
 `results.json` lists the winner and the loser of each finished game between Division III teams. It uses the `final` of the slate. In the first 45 minutes after tipoff, the page ignores a final, and a card file omits it. Thus the two files can differ during that time.
 

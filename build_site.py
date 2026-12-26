@@ -2250,7 +2250,7 @@ def card_chart(g, has_plays, colors):
 
 def write_card_files():
     """docs/card/: the facts of each game card, without the player data of the slates. One file for each slate, plus
-    index.json (the nights and the teams) and results.json (season_results()). README.md describes the fields."""
+    index.json (the nights and the teams), results.json (season_results()), and matchups.json (the teams of each night). README.md describes the fields."""
     dest = OUT.parent / "card"
     dest.mkdir(parents=True, exist_ok=True)
     slates = [json.loads(path.read_text()) for path in sorted(SLATES.glob("*.json"))]
@@ -2261,7 +2261,7 @@ def write_card_files():
     def write(name, content):
         (dest / f"{name}.json").write_text(json.dumps(content, separators=(",", ":")) + "\n")
 
-    counts = {}
+    counts, matchups = {}, {}
     for slate in slates:
         games = []
         # The games that plays/DATE.json has, as copy_slates() writes that file.
@@ -2280,6 +2280,7 @@ def write_card_files():
                 "chart": card_chart(g, g["id"] in charted, colors)})
         write(slate["date"], {"date": slate["date"], "built": slate["built"], "games": games})
         counts[slate["date"]] = len(games)
+        matchups[slate["date"]] = [[t["name"] if t["division"] == 3 else None for t in (g["away"], g["home"])] for g in games]
     for path in dest.glob("????-??-??.json"):
         if path.stem not in counts:
             path.unlink()
@@ -2289,6 +2290,8 @@ def write_card_files():
                     "teams": {t: {"conference": c, "field": tags.get(t), "above54": quality.get(t)}
                               for t, c in DATA.get("conferences", {}).items()}})
     write("results", season_results())
+    planned = DATA.get("matchups", {})
+    write("matchups", {d: matchups.get(d, planned.get(d)) for d in sorted(dates) if d in matchups or d in planned})
 
 
 def main():

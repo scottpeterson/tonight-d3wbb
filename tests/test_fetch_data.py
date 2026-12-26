@@ -2435,3 +2435,10 @@ def test_statbroadcast_short_links_are_game_pages():
     assert f.unshorten("http://statb.us/b/686646") == "https://stats.statbroadcast.com/broadcast/?id=686646"
     block = '<a href="http://statb.us/b/686646">Live Stats</a>'
     assert f.links_in(block, "https://mcscots.com/") == {"live_stats": "https://stats.statbroadcast.com/broadcast/?id=686646"}
+
+
+def test_matchups_by_day_leaves_out_the_name_of_a_team_of_another_division():
+    games = [{"date": "2027-01-02", "away": "Calvin", "home": "Hope"},
+             {"date": "2027-01-02", "away": "Union", "home": "LaGrange", "division": 2, "d3": "LaGrange"},
+             {"date": "2027-01-05", "away": "Hope", "home": "Alma", "division": None}]
+    assert f.matchups_by_day(games) == {"2027-01-02": [["Calvin", "Hope"], [None, "LaGrange"]], "2027-01-05": [["Hope", "Alma"]]}

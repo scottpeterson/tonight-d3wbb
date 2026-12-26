@@ -3222,6 +3222,16 @@ def next_games(pages, today, resolve, previous=None):
     return out
 
 
+def matchups_by_day(games):
+    """The away and the home team of each game of the schedule, by date. A Division I or II team is None, because it
+    can have the name of a Division III team."""
+    days = {}
+    for g in games:
+        teams = [g[side] if not g.get("division") or g[side] == g["d3"] else None for side in ("away", "home")]
+        days.setdefault(g["date"], []).append(teams)
+    return days
+
+
 def collect(previous):
     out = {"fetched_at": now().isoformat(timespec="seconds"), "errors": [], "stale": {}}
     SLATES.mkdir(parents=True, exist_ok=True)
@@ -3243,6 +3253,7 @@ def collect(previous):
         out["errors"].append(f"The D3 Stat Lab: {exc}")
         out["stale"]["statlab"] = previous.get("stale", {}).get("statlab") or previous.get("fetched_at")
         out["dates"] = previous.get("dates", {})
+        out["matchups"] = previous.get("matchups", {})
         out["conferences"] = previous.get("conferences", {})
         out["quality"] = previous.get("quality", {})
         out["field"] = previous.get("field", {})
@@ -3256,9 +3267,8 @@ def collect(previous):
         if margin is not None:
             g["pregame_wp"] = round(0.5 * (1 + math.erf(margin / 11 / math.sqrt(2))), 3)
     games = games + extra.get("games", [])
-    out["dates"] = {}
-    for g in games:
-        out["dates"][g["date"]] = out["dates"].get(g["date"], 0) + 1
+    out["matchups"] = matchups_by_day(games)
+    out["dates"] = {day: len(teams) for day, teams in out["matchups"].items()}
 
     today = date.fromisoformat(TODAY) if TODAY else datetime.now(EASTERN).date()
     by_day = {}
