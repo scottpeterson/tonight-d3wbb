@@ -1,0 +1,108 @@
+diff --git i/build_site.py w/build_site.py
+index 8debd96d..f5ee965d 100755
+--- i/build_site.py
++++ w/build_site.py
+@@ -21,7 +21,7 @@ from datetime import date, datetime, timedelta
+ from pathlib import Path
+ from zoneinfo import ZoneInfo
+ 
+-from fetch_data import SEASON_START_YEAR
++from fetch_data import SEASON_START_YEAR, d3_team
+ from player_names import match_player, name_line
+ 
+ BASE = Path(__file__).resolve().parent
+@@ -2227,7 +2227,7 @@ def ranks_of(g, ranking):
+     """{"home", "away"}: the number of each team in one ranking of data.json. A Division I or II team has none, even when
+     a Division III team has its name."""
+     numbers = (DATA.get("rankings") or {}).get(ranking) or {}
+-    return {side: numbers.get(g[side]) if not g.get("division") or g[side] == g["d3"] else None for side in ("home", "away")}
++    return {side: numbers.get(d3_team(g, side)) for side in ("home", "away")}
+ 
+ 
+ def card_values(games):
+@@ -2243,7 +2243,7 @@ def card_values(games):
+ 
+ def card_side(g, side, slug, logos):
+     """One team of a card. A Division I or II team has no season rank or record, even when a Division III team has its name."""
+-    d3 = not g.get("division") or g[side] == g["d3"]
++    d3 = d3_team(g, side) is not None
+     return {"name": g[side], "division": 3 if d3 else g["division"], "logo": f"{slug}.webp" if slug in logos else None,
+             "ranks": {"rating": g.get(f"{side}_rank") if d3 else None, **{r: ranks_of(g, r)[side] for r in ("poll", "npi")}}, "record": g.get(f"{side}_wl") if d3 else None}
+ 
+@@ -2252,7 +2252,7 @@ def card_chart(g, has_plays, colors):
+     """The values of a game's win probability chart. As modeled() of the page, a game with a Division I or II team or with
+     `modeled` false has no margin. A Division I or II team has no color, even when a Division III team has its name."""
+     is_modeled = not g.get("division") and g.get("modeled") is not False
+-    color = {side: colors.get(g[side]) if not g.get("division") or g[side] == g["d3"] else None for side in ("away", "home")}
++    color = {side: colors.get(d3_team(g, side)) for side in ("away", "home")}
+     return {"margin": g.get("pregame_margin") if is_modeled else None, "plays": has_plays,
+             "awayColor": color["away"], "homeColor": color["home"]}
+ 
+diff --git i/fetch_data.py w/fetch_data.py
+index c22de390..e716e585 100755
+--- i/fetch_data.py
++++ w/fetch_data.py
+@@ -3155,6 +3155,12 @@ def finals_only(previous):
+     return out
+ 
+ 
++def d3_team(g, side):
++    """The name of one team of a slate's game, or None for a Division I or II team. Union of Division II has the name of a
++    Division III team, so a table of Division III teams must not be read by its name."""
++    return g[side] if not g.get("division") or g[side] == g["d3"] else None
++
++
+ def restamp_defense(defense, written):
+     """Write the current defense factors into every stored slate not written this run.
+ 
+@@ -3173,7 +3179,7 @@ def restamp_defense(defense, written):
+             continue
+         changed = False
+         for g in slate.get("games", []):
+-            factors = defense.get(g["home"]), defense.get(g["away"])
++            factors = defense.get(d3_team(g, "home")), defense.get(d3_team(g, "away"))
+             if (g.get("home_def"), g.get("away_def")) != factors:
+                 g["home_def"], g["away_def"] = factors
+                 changed = True
+@@ -3204,7 +3210,7 @@ def stamp_records(games):
+             wl.setdefault(loser, [0, 0])[1] += 1
+         changed = False
+         for g in slate.get("games", []):
+-            pair = wl.get(g["home"]), wl.get(g["away"])
++            pair = wl.get(d3_team(g, "home")), wl.get(d3_team(g, "away"))
+             if (g.get("home_wl"), g.get("away_wl")) != pair:
+                 g["home_wl"], g["away_wl"] = pair
+                 changed = True
+@@ -3243,7 +3249,7 @@ def matchups_by_day(games):
+     can have the name of a Division III team."""
+     days = {}
+     for g in games:
+-        teams = [g[side] if not g.get("division") or g[side] == g["d3"] else None for side in ("away", "home")]
++        teams = [d3_team(g, side) for side in ("away", "home")]
+         days.setdefault(g["date"], []).append(teams)
+     return days
+ 
+diff --git i/tests/test_fetch_data.py w/tests/test_fetch_data.py
+index 3ff48ec5..8efd853f 100644
+--- i/tests/test_fetch_data.py
++++ w/tests/test_fetch_data.py
+@@ -1700,6 +1700,19 @@ def test_restamp_defense_rewrites_old_slates_with_the_current_factors(monkeypatc
+     assert (tmp_path / "2026-11-06.json").stat().st_mtime_ns == stamp   # no factors: nothing rewritten
+ 
+ 
++def test_a_division_ii_team_gets_no_values_of_the_division_iii_team_with_its_name(monkeypatch, tmp_path):
++    # LaGrange at Division II Union, 2026-10-31. Union of Division III had a factor of 1.391.
++    monkeypatch.setattr(f, "SLATES", tmp_path)
++    slate = {"date": "2026-11-10", "games": [{"id": "x", "home": "Union", "away": "LaGrange", "division": 2, "d3": "LaGrange"},
++                                             {"id": "y", "home": "Hope", "away": "Union"}]}
++    (tmp_path / "2026-11-10.json").write_text(json.dumps(slate))
++    f.restamp_defense({"Union": 1.391, "LaGrange": 0.736, "Hope": 0.9}, set())
++    f.stamp_records([{"date": "2026-11-06", "home": "Union", "away": "LaGrange", "final": [70, 60]}])
++    other, league = json.loads((tmp_path / "2026-11-10.json").read_text())["games"]
++    assert (other["home_def"], other["away_def"], other["home_wl"], other["away_wl"]) == (None, 0.736, None, [0, 1])
++    assert (league["away_def"], league["away_wl"]) == (1.391, [1, 0])
++
++
+ def test_a_link_to_another_members_site_overrules_the_name_match():
+     # NC Wesleyan's page listed "Johnson & Wales (N.C.)" linking charlotte.jwuathletics.com on 2026-11-15. Without
+     # its parenthetical, the name fit Johnson & Wales Providence. The slate then had a game Providence never
