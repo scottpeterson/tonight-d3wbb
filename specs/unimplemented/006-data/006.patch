@@ -1,0 +1,196 @@
+diff --git c/README.md w/README.md
+index 8e1aeb81..0dfc1530 100644
+--- c/README.md
++++ w/README.md
+@@ -11,7 +11,7 @@ This repository builds [www.tonightind3wbb.com](https://www.tonightind3wbb.com/)
+ | File | Purpose |
+ |------|---------|
+ | `site.json` | Name, domain, analytics code, time zones, accent colors |
+-| `fetch_data.py` | Builds `data/slates/YYYY-MM-DD.json` for today and tomorrow and writes `data/data.json`. The rules are under [Slates](#slates) |
++| `fetch_data.py` | Builds `data/slates/YYYY-MM-DD.json` for today and tomorrow and writes `data/data.json`. `data/later.json` has the slates of the days after tomorrow, for `docs/card/` only. The rules are under [Slates](#slates) |
+ | `player_names.py` | Maps a box line to its roster player for the fetcher, the builder, and the page (as `matchNewcomer()`). The rules are under [Player names](#player-names) |
+ | `build_site.py` season lists | Three lists under the games, from `season_lines()`. The rules are under [Season lists](#season-lists) |
+ | `build_site.py` | Renders `docs/index.html`, embeds the default night's slate, and copies the slates to `docs/slates/`. `LIVE_JS` is the browser model and scheduler |
+@@ -62,6 +62,8 @@ Edit the generator, never `docs/index.html`.
+ 
+ `write_card_files()` in `build_site.py` writes four kinds of files to `docs/card/`, with only the facts that a game card shows. An empty value is `null`.
+ 
++A card file exists for each slate, and for each later day in the next 7 days with games. A game of a later day can have no `tip`, because its schools add the time later.
++
+ `YYYY-MM-DD.json` has the `date` of the slate, the time `built` of the slate, and its `games`. Each game has these fields:
+ 
+ | Field | Content |
+diff --git c/build_site.py w/build_site.py
+index f5ee965d..bd5d48cc 100755
+--- c/build_site.py
++++ w/build_site.py
+@@ -28,6 +28,7 @@ BASE = Path(__file__).resolve().parent
+ SITE = json.loads((BASE / "site.json").read_text())
+ DATA = json.loads((BASE / "data" / "data.json").read_text())
+ SLATES = BASE / "data" / "slates"
++LATER = BASE / "data" / "later.json"
+ PLAYS = BASE / "data" / "plays"
+ OUT = BASE / SITE.get("output", "docs/index.html")
+ HOME_TZ = ZoneInfo(SITE["timezones"][0]["id"])
+@@ -2275,11 +2276,15 @@ def card_parts(entry, final):
+ 
+ 
+ def write_card_files():
+-    """docs/card/: the facts of each game card, without the player data of the slates. One file for each slate, plus
++    """docs/card/: the facts of each game card, without the player data of the slates. One file for each slate and for
++    each day of data/later.json, plus
+     index.json (the nights and the teams), results.json (season_results()), and matchups.json (the teams of each night). README.md describes the fields."""
+     dest = OUT.parent / "card"
+     dest.mkdir(parents=True, exist_ok=True)
+     slates = [json.loads(path.read_text()) for path in sorted(SLATES.glob("*.json"))]
++    # A day that has a slate now can still be in later.json, if the last fetch had no ratings.
++    newest = max((s["date"] for s in slates), default="")
++    slates += [s for s in (json.loads(LATER.read_text()) if LATER.exists() else []) if s["date"] > newest]
+     logos = {p.stem for p in (OUT.parent / "logos").glob("*.webp")}
+     colors = team_colors()
+     values = iter(card_values([g for s in slates for g in s["games"]]))
+diff --git c/fetch_data.py w/fetch_data.py
+index e716e585..014cadc9 100755
+--- c/fetch_data.py
++++ w/fetch_data.py
+@@ -78,6 +78,7 @@ DATA = BASE / "data"
+ SLATES = DATA / "slates"
+ PLAYS = DATA / "plays"  # one file per day: {game id: {"regulation", "plays"}} for the win probability chart
+ OUT = DATA / "data.json"
++LATER = DATA / "later.json"  # the slates of the days after tomorrow, for docs/card/
+ # A game gets a height gap when the two teams' minutes-weighted heights
+ # (data/team_heights.csv, tools/make_team_data.py) differ by this many inches or more.
+ HEIGHT_GAP_INCHES = 1.75
+@@ -124,6 +125,7 @@ ZONES = {"ET": "America/New_York", "EST": "America/New_York", "EDT": "America/Ne
+ MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+ SEASON_START_YEAR = 2026
+ SLATE_DAYS_AHEAD = 1  # today and tomorrow
++CARD_DAYS = 7  # the days with games, from today, that get a file in docs/card/, as for the other sports
+ FINALS_DAYS_BACK = 3  # schools post a box score link hours or a day late
+ BOX_PAGE_AFTER = timedelta(hours=2, minutes=30)  # past this, the game is over and its box score page is the record
+ FINAL_EARLIEST = timedelta(minutes=45)  # no game ends sooner after tipoff, so a final before that is not this game's
+@@ -3187,6 +3189,38 @@ def restamp_defense(defense, written):
+             path.write_text(json.dumps(slate, separators=(",", ":")))
+ 
+ 
++def records_before(day, finals):
++    """{team: [wins, losses]} before `day`. `finals` has a (date, home, away, score) for each game, in order."""
++    wl = {}
++    for played, home, away, (hs, aws) in finals:
++        if played >= day:
++            break
++        if hs == aws:
++            continue
++        winner, loser = (home, away) if hs > aws else (away, home)
++        wl.setdefault(winner, [0, 0])[0] += 1
++        wl.setdefault(loser, [0, 0])[1] += 1
++    return wl
++
++
++def season_finals(games):
++    return sorted((g["date"], g["home"], g["away"], g["final"]) for g in games if g.get("final"))
++
++
++def write_later(days, placed, schools, pages, tourn, ranks, members, links, d3_games):
++    """data/later.json: a slate for each day of `days`, for the card files only. A slate has no rosters, because no game
++    of these days can have a live score. It makes no request, because `pages` already has each schedule page."""
++    finals, slates = season_finals(d3_games), []
++    for d in days:
++        known = placed[d]
++        slate = build_slate(d, known + page_games(d, schools, pages, known, ranks, members), schools, pages, tourn, {}, None, links)
++        wl = records_before(d.isoformat(), finals)
++        for g in slate["games"]:
++            g["home_wl"], g["away_wl"] = wl.get(d3_team(g, "home")), wl.get(d3_team(g, "away"))
++        slates.append(slate)
++    LATER.write_text(json.dumps(slates, separators=(",", ":")))
++
++
+ def stamp_records(games):
+     """Write each team's Division III wins and losses before the slate's date into every stored slate.
+ 
+@@ -3194,20 +3228,12 @@ def stamp_records(games):
+     III teams: the games NPI counts. A game gets ``home_wl`` and ``away_wl`` as [wins, losses]. The value is
+     None for a team with no final before that date. A slate is rewritten only when a record changes.
+     """
+-    finals = sorted((g["date"], g["home"], g["away"], g["final"]) for g in games if g.get("final"))
++    finals = season_finals(games)
+     for path in sorted(SLATES.glob("*.json")):
+         slate = read_json(path)
+         if not slate:
+             continue
+-        wl = {}
+-        for day, home, away, (hs, aws) in finals:
+-            if day >= path.stem:
+-                break
+-            if hs == aws:
+-                continue
+-            winner, loser = (home, away) if hs > aws else (away, home)
+-            wl.setdefault(winner, [0, 0])[0] += 1
+-            wl.setdefault(loser, [0, 0])[1] += 1
++        wl = records_before(path.stem, finals)
+         changed = False
+         for g in slate.get("games", []):
+             pair = wl.get(d3_team(g, "home")), wl.get(d3_team(g, "away"))
+@@ -3368,6 +3394,9 @@ def collect(previous):
+     restamp_defense(defense, {d.isoformat() for d in window})
+     stamp_records(d3_games)
+ 
++    later = [d for d in sorted({date.fromisoformat(day) for day in by_day if day >= today.isoformat()})[:CARD_DAYS] if d not in window]
++    write_later(later, place_games(games, later, pages, resolve, out["notes"]), schools, pages, tourn, ranks, members, extra.get("links"), d3_games)
++
+     record_finals(out, today, pages, extra.get("links"))
+     return out
+ 
+diff --git c/tests/test_card_files.py w/tests/test_card_files.py
+index e3e9c872..5bb7e806 100644
+--- c/tests/test_card_files.py
++++ w/tests/test_card_files.py
+@@ -66,6 +66,7 @@ def site(tmp_path, monkeypatch):
+     (plays / "2026-12-04.json").write_text(json.dumps({FINISHED["id"]: {"regulation": 4, "plays": [[1, 589, 2, 0]]},
+                                                         AWAY_WIN["id"]: {"regulation": 4, "plays": []}}))
+     monkeypatch.setattr(b, "PLAYS", plays)
++    monkeypatch.setattr(b, "LATER", tmp_path / "later.json")
+     monkeypatch.setattr(b, "team_colors", lambda: {"Hamilton": "#002F86", "Rochester": "#FFD100", "Union": "#880000", "LaGrange": "#111111"})
+     monkeypatch.setattr(b, "OUT", tmp_path / "docs" / "index.html")
+     monkeypatch.setattr(b, "DATA", {"dates": {"2027-01-05": 9, "2026-12-04": 4, "2027-01-02": 1},
+@@ -118,6 +119,16 @@ def test_the_index_lists_the_nights_and_teams_of_the_page(site):
+     assert read(site / "results.json") == [["Hamilton", "Rochester"], ["UW-Whitewater", "WashU"]]
+ 
+ 
++def test_a_later_day_has_a_card_file_until_it_has_a_slate(site):
++    later = dict(FUTURE, id="2027-01-02-calvin-at-hope", date="2027-01-02", tip=None)
++    old = dict(FUTURE, id="2026-12-04-old", date="2026-12-04")
++    b.LATER.write_text(json.dumps([{"date": day, "built": "2026-12-26T17:07:00+00:00", "games": [g]} for day, g in (("2026-12-04", old), ("2027-01-02", later))]))
++    b.write_card_files()
++    assert [(g["id"], g["tip"], g["homeChance"]) for g in read(site / "2027-01-02.json")["games"]] == [("2027-01-02-calvin-at-hope", None, 0.8)]
++    assert [g["id"] for g in card_games(site)] == [g["id"] for g in GAMES]
++    assert [d["file"] for d in read(site / "index.json")["days"]] == [True, True, False]
++
++
+ def test_the_matchups_come_from_the_card_file_and_then_from_the_schedule(site):
+     b.write_card_files()
+     # The schedule of 2026-12-04 has Calvin at Hope, and the card file has other games. 2027-01-05 has no teams yet.
+diff --git c/tests/test_fetch_data.py w/tests/test_fetch_data.py
+index 8efd853f..7b1a5084 100644
+--- c/tests/test_fetch_data.py
++++ w/tests/test_fetch_data.py
+@@ -2466,3 +2466,19 @@ def test_the_poll_numbers_continue_with_the_team_rating():
+     assert out["poll"] == {"NYU": 1, "Trine": 2, "Bowdoin": 3, "Alma": 4}
+     assert out["npi"] == {"Bowdoin": 1, "NYU": 2}
+     assert out["source"] == {"name": "D3hoops.com", "edition": "Week 4", "url": "https://example.com/week4", "ranked": 1, "voted": 2}
++
++
++def test_a_later_slate_has_the_games_of_both_sources_with_times_and_records(monkeypatch, tmp_path):
++    monkeypatch.setattr(f, "LATER", tmp_path / "later.json")
++    day = date(2027, 1, 2)
++    schools = {t: {"team": t, "type": "Presto", "schedule": f"https://{t.lower()}.example.com/sports/womens-basketball/schedule", "tz": "America/New_York"}
++               for t in ("Hope", "Calvin", "Alma", "Trine")}
++    pages = {"Hope": [f.row(day, (15, 0, "America/New_York"), True, False, "Calvin", {}, "", "")],
++             "Alma": [f.row(day, None, True, False, "Trine", {}, "", "")]}
++    listed = {"date": "2027-01-02", "home": "Hope", "away": "Calvin", "neutral": False, "pregame_wp": 0.8, "pregame_margin": 9.0}
++    finals = [{"date": "2026-12-01", "home": "Calvin", "away": "Alma", "final": [70, 60]},
++              {"date": "2027-01-02", "home": "Calvin", "away": "Alma", "final": [70, 60]}]
++    f.write_later([day], {day: [listed]}, schools, pages, {}, {}, MEMBERS, None, finals)
++    [slate] = json.loads(f.LATER.read_text())
++    assert [(g["away"], g["home"], g["tip"], g["pregame_wp"], g["modeled"], g["away_wl"], g["home_wl"]) for g in slate["games"]] == [
++        ("Calvin", "Hope", "2027-01-02T20:00:00Z", 0.8, True, [1, 0], None), ("Trine", "Alma", None, 0.5, False, None, [0, 1])]
