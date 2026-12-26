@@ -109,7 +109,7 @@ The code of spec 007 is on `main`, from its steps 1 and 2. Its step 3 waits for 
 
 Finish them before 2026-12-28 at 1:00 PM ET, when the next women's games start. Do not start them while `lsof -t logs/live_card_state.lock` prints a process: that program keeps the old code until its night ends.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action: run `git worktree add WORK trial/008-live-card-reads`, with `WORK` as a new folder in the scratchpad. In `WORK`, run `git fetch origin` and `git rebase origin/main`. Run the first check of **Validation**, then `git push origin HEAD:main`. In the main checkout, run `git merge --ff-only origin/main`. `tools/dispatch_finals.sh` starts the program from there.
   - Check: `grep -c MAX_WAIT_MS live_card.js` in the main checkout prints 2 or more
 - [ ] 2. Look at the first night
@@ -119,3 +119,9 @@ Finish them before 2026-12-28 at 1:00 PM ET, when the next women's games start. 
 ## Rollback
 
 `git revert --no-edit HASH`, the first check of **Validation**, and `git push origin HEAD:main`. If the men's job of d3-bball-npi spec 083 runs, first stop it: `launchctl bootout gui/$(id -u)/com.scottpeterson.d3-live-mbb`, then `lsof -t ~/projects/d3-bball-npi/live-card/mbb/state.lock | xargs kill`. It needs the option `--sport`. In the main checkout, run `git merge --ff-only origin/main`, then `lsof -t logs/live_card_state.lock | xargs kill`. That command stops the program and its Node process. The next run of `tools/dispatch_finals.sh` starts the old code.
+
+## Results
+
+- `HASH`: `c8606eb1db508f2f1f0a0b9d51dda05d4f1b27dc`. The patch is equal to the trial
+- 145 tests passed. The old rule is not in `README.md`
+- Step 2 waits for the games of 2026-12-28
