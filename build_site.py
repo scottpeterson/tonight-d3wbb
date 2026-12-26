@@ -2220,15 +2220,24 @@ def copy_slates():
 # The functions of LIVE_JS that give a card its state, on top of the ones for the interest score.
 CARD_PARTS = INTEREST_PARTS + ["KEY", "FINAL_EARLIEST_MS", "UPSET_MAX_DOG", "tipMs", "todayET", "canBeFinal", "remembered", "liveSeen", "halfSeen", "newerSnap", "initState",
                                "dogChance", "isUpset", "leverage", "winnerChance", "statsLabel", "logoSlug"]
-NO_CARD_VALUES = {"interest": None, "leverage": None, "upset": False, "winnerChance": None, "statsLabel": None, "away": None, "home": None}
+NO_CARD_VALUES = {"interest": None, "poll": None, "npi": None, "leverage": None, "upset": False, "winnerChance": None, "statsLabel": None, "away": None, "home": None}
+
+
+def ranks_of(g, ranking):
+    """{"home", "away"}: the number of each team in one ranking of data.json. A Division I or II team has none, even when
+    a Division III team has its name."""
+    numbers = (DATA.get("rankings") or {}).get(ranking) or {}
+    return {side: numbers.get(g[side]) if not g.get("division") or g[side] == g["d3"] else None for side in ("home", "away")}
 
 
 def card_values(games):
     """What the page's own functions give for each game: finished, or before tipoff. A score read during a game is
     left out: a card file has no live scores. JSON.stringify writes the Infinity of winnerChance() as null."""
+    ranked = [{**g, "other_ranks": {r: ranks_of(g, r) for r in ("poll", "npi")}} for g in games]
     values = run_page_js(CARD_PARTS, """g.snapshot=null;const st=initState(g);
-  return {final:st.final?st.score:null,interest:st.interest,leverage:g.division?null:leverage(g),upset:isUpset(g,st),
-    winnerChance:winnerChance(g,st),statsLabel:statsLabel(g,st),away:logoSlug(g.away),home:logoSlug(g.home)};""", games)
+  const by=r=>r.home||r.away?interest({...g,home_rank:r.home,away_rank:r.away},st):null;
+  return {final:st.final?st.score:null,interest:st.interest,poll:by(g.other_ranks.poll),npi:by(g.other_ranks.npi),leverage:g.division?null:leverage(g),upset:isUpset(g,st),
+    winnerChance:winnerChance(g,st),statsLabel:statsLabel(g,st),away:logoSlug(g.away),home:logoSlug(g.home)};""", ranked)
     return [v or dict(NO_CARD_VALUES, final=g.get("final")) for g, v in zip(games, values)]
 
 
@@ -2236,7 +2245,7 @@ def card_side(g, side, slug, logos):
     """One team of a card. A Division I or II team has no season rank or record, even when a Division III team has its name."""
     d3 = not g.get("division") or g[side] == g["d3"]
     return {"name": g[side], "division": 3 if d3 else g["division"], "logo": f"{slug}.webp" if slug in logos else None,
-            "ranks": {"rating": g.get(f"{side}_rank") if d3 else None}, "record": g.get(f"{side}_wl") if d3 else None}
+            "ranks": {"rating": g.get(f"{side}_rank") if d3 else None, **{r: ranks_of(g, r)[side] for r in ("poll", "npi")}}, "record": g.get(f"{side}_wl") if d3 else None}
 
 
 def card_chart(g, has_plays, colors):
@@ -2246,6 +2255,23 @@ def card_chart(g, has_plays, colors):
     color = {side: colors.get(g[side]) if not g.get("division") or g[side] == g["d3"] else None for side in ("away", "home")}
     return {"margin": g.get("pregame_margin") if is_modeled else None, "plays": has_plays,
             "awayColor": color["away"], "homeColor": color["home"]}
+
+
+def card_parts(entry, final):
+    """The points of each quarter, with overtime, as [[home, away], ...]. `entry` is the game's part of
+    data/plays/DATE.json. None if there are no plays, or if the last play does not have the final score."""
+    plays = (entry or {}).get("plays")
+    if not plays or not final or plays[-1][2:] != list(final):
+        return None
+    ends = {period: (home, away) for period, _, home, away in plays}
+    scores, before = [], (0, 0)
+    for period in range(1, max(entry["regulation"], *ends) + 1):
+        end = ends.get(period, before)
+        scores.append([end[0] - before[0], end[1] - before[1]])
+        before = end
+    if min(n for part in scores for n in part) < 0:
+        return None
+    return {"part": "half" if entry["regulation"] == 2 else "quarter", "regulation": entry["regulation"], "scores": scores}
 
 
 def write_card_files():
@@ -2266,7 +2292,7 @@ def write_card_files():
         games = []
         # The games that plays/DATE.json has, as copy_slates() writes that file.
         saved = PLAYS / f'{slate["date"]}.json'
-        charted = {k for k, v in (json.loads(saved.read_text()) if saved.exists() else {}).items() if v.get("plays")}
+        plays = json.loads(saved.read_text()) if saved.exists() else {}
         for g in slate["games"]:
             v = next(values)
             games.append({
@@ -2274,10 +2300,11 @@ def write_card_files():
                 "away": card_side(g, "away", v["away"], logos), "home": card_side(g, "home", v["home"], logos),
                 "final": v["final"], "off": g.get("off"), "label": g.get("label"),
                 "homeChance": None if g.get("division") else g["pregame_wp"], "winnerChance": v["winnerChance"],
-                "interest": {"rating": v["interest"]}, "leverage": v["leverage"], "upset": v["upset"],
+                "interest": {"rating": v["interest"], "poll": v["poll"], "npi": v["npi"]}, "leverage": v["leverage"], "upset": v["upset"],
                 "ripple": g.get("ripple") or [], "heightGap": g.get("height_gap"),
                 "watch": g.get("video"), "stats": g.get("link"), "statsLabel": v["statsLabel"],
-                "chart": card_chart(g, g["id"] in charted, colors)})
+                "chart": card_chart(g, bool((plays.get(g["id"]) or {}).get("plays")), colors),
+                "parts": card_parts(plays.get(g["id"]), v["final"])})
         write(slate["date"], {"date": slate["date"], "built": slate["built"], "games": games})
         counts[slate["date"]] = len(games)
         matchups[slate["date"]] = [[t["name"] if t["division"] == 3 else None for t in (g["away"], g["home"])] for g in games]
@@ -2286,6 +2313,7 @@ def write_card_files():
             path.unlink()
     dates, tags, quality = DATA.get("dates", {}), DATA.get("field", {}).get("tags", {}), DATA.get("quality", {})
     write("index", {"season": f"{SEASON_START_YEAR}-{(SEASON_START_YEAR + 1) % 100:02d}",
+                    "poll": (DATA.get("rankings") or {}).get("source"),
                     "days": [{"date": d, "games": counts.get(d, dates[d]), "file": d in counts} for d in sorted(dates)],
                     "teams": {t: {"conference": c, "field": tags.get(t), "above54": quality.get(t)}
                               for t, c in DATA.get("conferences", {}).items()}})

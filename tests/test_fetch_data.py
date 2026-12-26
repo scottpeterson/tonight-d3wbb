@@ -2442,3 +2442,14 @@ def test_matchups_by_day_leaves_out_the_name_of_a_team_of_another_division():
              {"date": "2027-01-02", "away": "Union", "home": "LaGrange", "division": 2, "d3": "LaGrange"},
              {"date": "2027-01-05", "away": "Hope", "home": "Alma", "division": None}]
     assert f.matchups_by_day(games) == {"2027-01-02": [["Calvin", "Hope"], [None, "LaGrange"]], "2027-01-05": [["Hope", "Alma"]]}
+
+
+def test_the_poll_numbers_continue_with_the_team_rating():
+    source = {"poll": {"source": "D3hoops.com", "edition": "Week 4", "url": "https://example.com/week4", "teams": [
+                  {"team": "NYU", "order": 1, "rank": 1, "votes": 617}, {"team": "Trine", "order": 2, "rank": None, "votes": 3}]},
+              "npi": {"teams": [{"team": "Bowdoin", "rank": 1}, {"team": "NYU", "rank": 2}]}}
+    games = [{"home": "NYU", "away": "Alma", "home_rank": 1, "away_rank": 90}, {"home": "Trine", "away": "Bowdoin", "home_rank": 200, "away_rank": 2}]
+    out = f.team_rankings(source, games)
+    assert out["poll"] == {"NYU": 1, "Trine": 2, "Bowdoin": 3, "Alma": 4}
+    assert out["npi"] == {"Bowdoin": 1, "NYU": 2}
+    assert out["source"] == {"name": "D3hoops.com", "edition": "Week 4", "url": "https://example.com/week4", "ranked": 1, "voted": 2}

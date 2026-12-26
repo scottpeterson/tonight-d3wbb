@@ -324,6 +324,22 @@ def load_schools():
         return {r["team"]: r for r in csv.DictReader(f)}
 
 
+def team_rankings(source, games):
+    """{"poll", "npi", "source"} from teamRanks.json. The first two are {team: number}.
+
+    The teams with votes come first in the D3hoops.com poll, in the order of teamRanks.json. All other teams come
+    after them, by the Team Rating in gameLeverages.json (`home_rank` and `away_rank`). No two teams have the same
+    number in the poll. In the NPI, teams with the same value do.
+    """
+    rating = {g[side]: g[f"{side}_rank"] for g in games for side in ("home", "away") if g.get(f"{side}_rank")}
+    poll = {t["team"]: t["order"] for t in source["poll"]["teams"]}
+    rest = sorted((r, team) for team, r in rating.items() if team not in poll)
+    return {"poll": {**poll, **{team: len(poll) + i for i, (_, team) in enumerate(rest, 1)}},
+            "npi": {t["team"]: t["rank"] for t in source["npi"]["teams"]},
+            "source": {"name": source["poll"]["source"], "edition": source["poll"]["edition"], "url": source["poll"]["url"],
+                       "ranked": sum(t["rank"] is not None for t in source["poll"]["teams"]), "voted": len(poll)}}
+
+
 def tournament_chance(rows):
     """Team -> share of simulations that reach the NCAA tournament, 0 to 1, from seasonSimulations.json rows."""
     out = {}
@@ -3257,7 +3273,13 @@ def collect(previous):
         out["conferences"] = previous.get("conferences", {})
         out["quality"] = previous.get("quality", {})
         out["field"] = previous.get("field", {})
+        out["rankings"] = previous.get("rankings", {})
         return out
+    try:
+        out["rankings"] = team_rankings(statlab("teamRanks.json"), games)
+    except (*FETCH_ERRORS, KeyError, TypeError) as exc:
+        out["errors"].append(f"The D3 Stat Lab, teamRanks.json: {exc!r}")
+        out["rankings"] = previous.get("rankings", {})
     extra = read_json(EXTRA, {"schools": {}, "games": []})
     names, rosters, classes = team_names(), team_rosters(), team_classes()
     for name, school in extra.get("schools", {}).items():

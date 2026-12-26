@@ -42,9 +42,10 @@ IN_PROGRESS = dict(FUTURE, id="2099-01-02-olivet-at-adrian", home="Adrian", away
 # Its slate has no ratings for it (`modeled` false), so its margin of 0.0 is a placeholder.
 NO_TIME = dict(FUTURE, id="2099-01-02-husson-at-stjosephsme", tip=None, home="St. Joseph's (ME)", away="Husson", link=None,
                modeled=False, pregame_margin=0.0)
+POLL = {"name": "D3hoops.com", "edition": "Week 4", "url": "https://example.com/week4", "ranked": 25, "voted": 44}
 GAMES = [FINISHED, AWAY_WIN, FUTURE, OFF, OTHER_HOME, OTHER_AWAY, IN_PROGRESS, NO_TIME]
 GAME_KEYS = {"id", "tip", "neutral", "away", "home", "final", "off", "label", "homeChance", "winnerChance", "interest", "leverage",
-             "upset", "ripple", "heightGap", "watch", "stats", "statsLabel", "chart"}
+             "upset", "ripple", "heightGap", "watch", "stats", "statsLabel", "chart", "parts"}
 
 
 @pytest.fixture
@@ -70,6 +71,8 @@ def site(tmp_path, monkeypatch):
     monkeypatch.setattr(b, "DATA", {"dates": {"2027-01-05": 9, "2026-12-04": 4, "2027-01-02": 1},
                                     "conferences": {"Hope": "MIAA", "Hamilton": "NESCAC"},
                                     "field": {"tags": {"Hope": "AQ"}}, "quality": {"Hope": 1.0},
+                                    "rankings": {"poll": {"Rochester": 3, "Hamilton": 60, "LaGrange": 250, "Union": 5},
+                                                 "npi": {"Rochester": 1, "Hamilton": 30, "LaGrange": 9, "Union": 4}, "source": POLL},
                                     "matchups": {"2026-12-04": [["Calvin", "Hope"]], "2027-01-02": [["Hope", None]]}})
     return tmp_path / "docs" / "card"
 
@@ -106,7 +109,7 @@ def test_each_slate_has_a_card_file_with_its_games_in_order(site):
 def test_the_index_lists_the_nights_and_teams_of_the_page(site):
     b.write_card_files()
     assert read(site / "index.json") == {
-        "season": "2026-27",
+        "season": "2026-27", "poll": POLL,
         # The count comes from the card file. A night with no file has the count of the schedule.
         "days": [{"date": "2026-12-04", "games": 8, "file": True}, {"date": "2027-01-02", "games": 1, "file": False},
                  {"date": "2027-01-05", "games": 9, "file": False}],
@@ -145,9 +148,9 @@ def test_a_game_has_only_the_facts_of_its_card(site):
     b.write_card_files()
     games = card_games(site)
     for g in games:
-        assert set(g) == GAME_KEYS and set(g["interest"]) == {"rating"}
+        assert set(g) == GAME_KEYS and set(g["interest"]) == {"rating", "poll", "npi"}
         for side in ("away", "home"):
-            assert set(g[side]) == {"name", "division", "logo", "ranks", "record"} and set(g[side]["ranks"]) == {"rating"}
+            assert set(g[side]) == {"name", "division", "logo", "ranks", "record"} and set(g[side]["ranks"]) == {"rating", "poll", "npi"}
     assert [g["final"] for g in games] == [[73, 65], [56, 58], None, None, [70, 60], [70, 60], None, None]  # 50-49 is a live score
     first = games[0]
     assert [g["tip"] for g in games] == ["2026-12-05T00:00:00Z", "2026-11-07T22:00:00Z", "2099-01-02T00:00:00Z", "2099-01-02T00:00:00Z",
@@ -157,7 +160,7 @@ def test_a_game_has_only_the_facts_of_its_card(site):
     assert (first["watch"], first["stats"], games[3]["off"]) == ("https://example.com/watch", "https://example.com/box", "Postponed")
     assert [g["neutral"] for g in games] == [False, False, False, False, True, True, False, False]
     assert [g["label"] for g in games] == [None, None, None, None, "Exhibition", "Exhibition", None, None]
-    assert (first["away"]["name"], first["away"]["division"], first["away"]["ranks"], first["away"]["record"]) == ("Rochester", 3, {"rating": 20}, [8, 0])
+    assert (first["away"]["name"], first["away"]["division"], first["away"]["ranks"], first["away"]["record"]) == ("Rochester", 3, {"rating": 20, "poll": 3, "npi": 1}, [8, 0])
 
 
 def test_a_game_has_the_values_of_its_win_probability_chart(site):
@@ -197,13 +200,49 @@ def test_a_team_without_a_logo_file_has_no_logo(site):
 def test_a_division_i_or_ii_team_has_no_rank_or_record_and_its_game_has_no_model(site):
     b.write_card_files()
     at_union, at_lagrange = card_games(site)[4:6]
-    lagrange = {"name": "LaGrange", "division": 3, "ranks": {"rating": 237}}
-    assert at_union["home"] == {"name": "Union", "division": 2, "logo": None, "ranks": {"rating": None}, "record": None}
+    lagrange = {"name": "LaGrange", "division": 3, "ranks": {"rating": 237, "poll": 250, "npi": 9}}
+    assert at_union["home"] == {"name": "Union", "division": 2, "logo": None, "ranks": {"rating": None, "poll": None, "npi": None}, "record": None}
     assert at_union["away"] == {**lagrange, "logo": None, "record": [1, 2]}
-    assert at_lagrange["away"] == {"name": "Union", "division": 1, "logo": None, "ranks": {"rating": None}, "record": None}
+    assert at_lagrange["away"] == {"name": "Union", "division": 1, "logo": None, "ranks": {"rating": None, "poll": None, "npi": None}, "record": None}
     assert at_lagrange["home"] == {**lagrange, "logo": None, "record": [2, 1]}
     for g in (at_union, at_lagrange):
         assert (g["homeChance"], g["winnerChance"], g["leverage"]) == (None, None, None)
+
+
+@needs_node
+def test_each_ranking_has_its_interest_score(site):
+    """The score of the poll and of the NPI is the page's score of the same game with those ranks."""
+    b.write_card_files()
+    finished, at_union = card_games(site)[0], card_games(site)[4]
+    for ranking, home, away in (("poll", 60, 3), ("npi", 30, 1)):
+        same = b.card_values([dict(FINISHED, home_rank=home, away_rank=away)])[0]["interest"]
+        assert finished["interest"][ranking] == same
+    assert finished["interest"]["rating"] < finished["interest"]["poll"] < finished["interest"]["npi"]
+    # Division II Union must not get the rank of the Division III team with its name.
+    assert at_union["interest"]["poll"] == b.card_values([dict(OTHER_HOME, home_rank=None, away_rank=250)])[0]["interest"]
+
+
+def test_the_files_have_no_other_ranks_before_the_first_fetch(site, monkeypatch):
+    monkeypatch.delitem(b.DATA, "rankings")
+    b.write_card_files()
+    first = card_games(site)[0]
+    assert (first["home"]["ranks"], first["interest"]["poll"]) == ({"rating": 82, "poll": None, "npi": None}, None)
+    assert read(site / "index.json")["poll"] is None
+
+
+@pytest.mark.parametrize("regulation, plays, final, expected", [
+    # Overtime, and no points in the second quarter.
+    (4, [[1, 5, 10, 8], [3, 9, 12, 20], [4, 0, 30, 30], [5, 1, 35, 38]], [35, 38], ("quarter", [[10, 8], [0, 0], [2, 12], [18, 10], [5, 8]])),
+    (2, [[1, 5, 10, 8], [2, 0, 30, 29]], [30, 29], ("half", [[10, 8], [20, 21]])),
+    (4, [[1, 5, 10, 8]], [35, 38], None),   # the plays end before the final score
+    (4, [[1, 5, 10, 8], [4, 0, 8, 30]], [8, 30], None),   # a correction gives a quarter with fewer than 0 points
+    (4, [], [35, 38], None),
+    (4, [[1, 5, 10, 8]], None, None),
+])
+def test_the_points_of_each_quarter(regulation, plays, final, expected):
+    parts = b.card_parts({"regulation": regulation, "plays": plays}, final)
+    assert parts == (expected and {"part": expected[0], "regulation": regulation, "scores": expected[1]})
+    assert b.card_parts(None, final) is None
 
 
 @pytest.mark.parametrize("fault", ["missing", "error", "slow"])
@@ -222,7 +261,7 @@ def test_the_build_writes_the_files_when_node_fails(site, monkeypatch, capsys, f
     assert capsys.readouterr().out == message[fault]
     first = card_games(site)[0]
     assert set(first) == GAME_KEYS
-    assert (first["interest"], first["upset"], first["leverage"], first["winnerChance"]) == ({"rating": None}, False, None, None)
+    assert (first["interest"], first["upset"], first["leverage"], first["winnerChance"]) == ({"rating": None, "poll": None, "npi": None}, False, None, None)
     assert (first["statsLabel"], first["home"]["logo"], first["final"]) == (None, None, [73, 65])
 
 

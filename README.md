@@ -67,17 +67,18 @@ Edit the generator, never `docs/index.html`.
 | Field | Content |
 |-------|---------|
 | `id`, `tip`, `neutral` | The game's ID, its tipoff in UTC, and true for a neutral site |
-| `away`, `home` | The team's `name`, `division` (1, 2, or 3), and `logo` (a file in `docs/logos/`). `ranks.rating` is its season rank. `record` has its wins and losses. A Division I or II team has no rank or record |
+| `away`, `home` | The team's `name`, `division` (1, 2, or 3), and `logo` (a file in `docs/logos/`). `ranks` has its number in three rankings. `rating` is its season rank when the slate was built. `poll` and `npi` are its numbers in the newest `teamRanks.json`, for each date. In `poll`, the teams with no votes come after the teams with votes, by season rank. `record` has its wins and losses. A Division I or II team has no rank or record |
 | `final` | The home score and the away score |
 | `off`, `label` | Postponed or canceled, and a label such as Exhibition |
 | `homeChance`, `winnerChance` | The chance to win before tipoff, from 0 to 1, of the home team and of the winner |
-| `interest.rating` | The interest score, from 0 to 100 |
+| `interest` | The interest score, from 0 to 100, with the team quality of each ranking: `rating`, `poll`, and `npi`. The page shows `rating` |
 | `leverage`, `upset` | Game Leverage, and true for an upset |
 | `ripple`, `heightGap` | The ripple teams, and the taller `team` with the gap in `inches` |
 | `watch`, `stats`, `statsLabel` | The video link, the stats link, and the note that the page cannot read the stats |
+| `parts` | The points of each quarter and overtime. `part` is `quarter`, or `half` for a game of two periods. `regulation` is the number of parts without overtime, and each entry of `scores` has the points of the home and the away team. It is `null` if `data/plays/` has no plays of the game, or if they do not end at the final score |
 | `chart` | The values of the win probability chart. `margin` is the expected final margin of the home team before tipoff, in points. A game that the page does not model has none. `plays` is true if `docs/plays/` has the scoring plays of the game. `awayColor` and `homeColor` are the team colors of `data/team_colors.csv`. A Division I or II team has none |
 
-`index.json` has the `season`, the `days`, and the `teams`. A day has a `date` and a number of `games`. Its `file` is true for a day with a card file. `teams` has only Division III teams. `conference` is the team's conference, and `field` is its place in the projected field. `above54` is its chance to end with an NPI above 54.
+`index.json` has the `season`, the `poll`, the `days`, and the `teams`. `poll` has the `name`, `edition`, and `url` of the poll. `ranked` is the number of teams with a rank in it, and `voted` is the number of teams with votes. A day has a `date` and a number of `games`. Its `file` is true for a day with a card file. `teams` has only Division III teams. `conference` is the team's conference, and `field` is its place in the projected field. `above54` is its chance to end with an NPI above 54.
 
 `matchups.json` has the away and the home team of each game, by date, for each day of `index.json`. It lets a program count the games of a team on a day with no card file. A Division I or II team is `null`, because it can have the name of a Division III team.
 
