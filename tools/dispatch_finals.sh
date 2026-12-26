@@ -18,6 +18,9 @@
 # - Before the Presto reads, tools/open_game_tabs.py opens a Chrome tab for each game in progress that has no
 #   fresh score and a Presto or StatBroadcast link.
 #
+# Before all of that, it starts live_card.py if a game is on (tools/start_live_card.sh). That program runs until the
+# games of the night are over.
+#
 # With --reads (launchd com.scottpeterson.tonight-d3wbb-reads, every 2 minutes), it runs tools/open_game_tabs.py, pushes
 # the Chrome reads, and dispatches a finals run, and only while a game in the live file (docs/live, from build_site.py) is in the hot
 # interest tier. Warm and cold games wait for the 5-minute cycle. A run of the 5-minute cycle holds the lock, so the
@@ -58,6 +61,8 @@ for day in (today, today - datetime.timedelta(days=1)):
 sys.exit(1)
 PY
 }
+
+[ $READS_ONLY = 0 ] && [ $season = 1 ] && "$(dirname "$0")/start_live_card.sh"
 
 mode=""
 slot="$(date -u +%F-%H)"

@@ -45,7 +45,7 @@ NO_TIME = dict(FUTURE, id="2099-01-02-husson-at-stjosephsme", tip=None, home="St
 POLL = {"name": "D3hoops.com", "edition": "Week 4", "url": "https://example.com/week4", "ranked": 25, "voted": 44}
 GAMES = [FINISHED, AWAY_WIN, FUTURE, OFF, OTHER_HOME, OTHER_AWAY, IN_PROGRESS, NO_TIME]
 GAME_KEYS = {"id", "tip", "neutral", "away", "home", "final", "off", "label", "homeChance", "winnerChance", "interest", "leverage",
-             "upset", "ripple", "heightGap", "watch", "stats", "statsLabel", "chart", "parts"}
+             "upset", "ripple", "heightGap", "watch", "stats", "statsLabel", "chart", "parts", "status"}
 
 
 @pytest.fixture
@@ -159,6 +159,7 @@ def test_a_game_has_only_the_facts_of_its_card(site):
     b.write_card_files()
     games = card_games(site)
     for g in games:
+        assert g["status"] == ("final" if g["final"] else "scheduled")
         assert set(g) == GAME_KEYS and set(g["interest"]) == {"rating", "poll", "npi"}
         for side in ("away", "home"):
             assert set(g[side]) == {"name", "division", "logo", "ranks", "record"} and set(g[side]["ranks"]) == {"rating", "poll", "npi"}

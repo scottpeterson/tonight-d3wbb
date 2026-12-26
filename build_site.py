@@ -2221,6 +2221,8 @@ def copy_slates():
 # The functions of LIVE_JS that give a card its state, on top of the ones for the interest score.
 CARD_PARTS = INTEREST_PARTS + ["KEY", "FINAL_EARLIEST_MS", "UPSET_MAX_DOG", "tipMs", "todayET", "canBeFinal", "remembered", "liveSeen", "halfSeen", "newerSnap", "initState",
                                "dogChance", "isUpset", "leverage", "winnerChance", "statsLabel", "logoSlug"]
+# The state of a game in a card file. The browser does not use it. live_card.js calls the same function with the live values.
+CARD_STATUS_JS = "const cardStatus=(final,live)=>final?'final':live?'live':'scheduled';"
 NO_CARD_VALUES = {"interest": None, "poll": None, "npi": None, "leverage": None, "upset": False, "winnerChance": None, "statsLabel": None, "away": None, "home": None}
 
 
@@ -2235,11 +2237,11 @@ def card_values(games):
     """What the page's own functions give for each game: finished, or before tipoff. A score read during a game is
     left out: a card file has no live scores. JSON.stringify writes the Infinity of winnerChance() as null."""
     ranked = [{**g, "other_ranks": {r: ranks_of(g, r) for r in ("poll", "npi")}} for g in games]
-    values = run_page_js(CARD_PARTS, """g.snapshot=null;const st=initState(g);
+    values = run_page_js(CARD_PARTS, CARD_STATUS_JS + """g.snapshot=null;const st=initState(g);
   const by=r=>r.home||r.away?interest({...g,home_rank:r.home,away_rank:r.away},st):null;
-  return {final:st.final?st.score:null,interest:st.interest,poll:by(g.other_ranks.poll),npi:by(g.other_ranks.npi),leverage:g.division?null:leverage(g),upset:isUpset(g,st),
+  return {final:st.final?st.score:null,status:cardStatus(st.final,null),interest:st.interest,poll:by(g.other_ranks.poll),npi:by(g.other_ranks.npi),leverage:g.division?null:leverage(g),upset:isUpset(g,st),
     winnerChance:winnerChance(g,st),statsLabel:statsLabel(g,st),away:logoSlug(g.away),home:logoSlug(g.home)};""", ranked)
-    return [v or dict(NO_CARD_VALUES, final=g.get("final")) for g, v in zip(games, values)]
+    return [v or dict(NO_CARD_VALUES, final=g.get("final"), status="final" if g.get("final") else "scheduled") for g, v in zip(games, values)]
 
 
 def card_side(g, side, slug, logos):
@@ -2303,7 +2305,7 @@ def write_card_files():
             games.append({
                 "id": g["id"], "tip": g.get("tip"), "neutral": bool(g.get("neutral")),
                 "away": card_side(g, "away", v["away"], logos), "home": card_side(g, "home", v["home"], logos),
-                "final": v["final"], "off": g.get("off"), "label": g.get("label"),
+                "status": v["status"], "final": v["final"], "off": g.get("off"), "label": g.get("label"),
                 "homeChance": None if g.get("division") else g["pregame_wp"], "winnerChance": v["winnerChance"],
                 "interest": {"rating": v["interest"], "poll": v["poll"], "npi": v["npi"]}, "leverage": v["leverage"], "upset": v["upset"],
                 "ripple": g.get("ripple") or [], "heightGap": g.get("height_gap"),

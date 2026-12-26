@@ -76,6 +76,7 @@ A card file exists for each slate, and for each later day in the next 7 days wit
 | `interest` | The interest score, from 0 to 100, with the team quality of each ranking: `rating`, `poll`, and `npi`. The page shows `rating` |
 | `leverage`, `upset` | Game Leverage, and true for an upset |
 | `ripple`, `heightGap` | The ripple teams, and the taller `team` with the gap in `inches` |
+| `status` | `scheduled` or `final`. A postponed or canceled game is `scheduled`, and `off` has the word. A file with live scores also has `live` |
 | `watch`, `stats`, `statsLabel` | The video link, the stats link, and the note that the page cannot read the stats |
 | `parts` | The points of each quarter and overtime. `part` is `quarter`, or `half` for a game of two periods. `regulation` is the number of parts without overtime, and each entry of `scores` has the points of the home and the away team. It is `null` if `data/plays/` has no plays of the game, or if they do not end at the final score |
 | `chart` | The values of the win probability chart. `margin` is the expected final margin of the home team before tipoff, in points. A game that the page does not model has none. `plays` is true if `docs/plays/` has the scoring plays of the game. `awayColor` and `homeColor` are the team colors of `data/team_colors.csv`. A Division I or II team has none |
@@ -89,6 +90,22 @@ A card file exists for each slate, and for each later day in the next 7 days wit
 The page's own functions calculate the interest score, the leverage, and the upset flag in Node. Thus a change to `LIVE_JS` also changes these files. A number that is rounded two times can differ from the one on the card. For that reason, the numbers in these files are not rounded.
 
 A game in progress has the values from before tipoff, and no live score. `docs/live/` has the live scores of only the games without a `feed` in the slate. For a game with a `feed`, the browser reads the score from the feed, and no small published file has it.
+
+### Live scores on the card file
+
+`live_card.py` writes the card file of the night while games are on, to `live-card/card/<date>.json`. Git ignores that folder. `tools/dispatch_finals.sh` starts it through `tools/start_live_card.sh` when a game is on or tips off in the next 20 minutes. The log is `logs/live_card.log`. The file has the fields above, and a game in progress has the `status` `live` and one more field, `live`:
+
+| Field of `live` | Content |
+|---|---|
+| `score` | The points of the home and the away team |
+| `period`, `clock` | Text such as `3rd quarter` and `6:40`. `clock` is `null` between periods |
+| `over` | True for a game that ended with no confirmed final. Its `period` is `Final pending` |
+| `updated` | The UTC time of the read that first gave these values |
+| `interest` | The interest score of this moment, with the three values of the card |
+
+`live_card.py` runs the feed reader and the scheduler of `LIVE_JS` in Node, so it reads a feed no more often than one open page. It sends no request to Presto. `docs/live/` has the scores that the Mac's jobs read, only for games with no `feed` in the slate. A game with a Presto `feed` is `scheduled` until its final. The program stops when no game of the night can be live, at the latest 4 hours after the last tipoff.
+
+A tool that publishes the card files chooses game by game. If the site's card file has a final, that game wins. If not, the game of `live-card/card/` counts, for 1 hour with no new read.
 
 ## Tests
 

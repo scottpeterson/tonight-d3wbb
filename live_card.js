@@ -1,0 +1,155 @@
+// The part of live_card.py that takes the place of the browser. live_card.py puts the functions of LIVE_JS above this
+// text, inside one function. Those functions use the names that this file declares: fetch, localStorage, document,
+// games, night, render, and the lists of players, which a card file does not have.
+const fs=require('fs'),path=require('path');
+const REQUEST_MS=10000,TICK_MS=5000,DUE_MS=20*60000;
+const document={hidden:false};
+let night=OPT.day,games=[],base=null,slate=null,written=null,reads=0;
+const readAt={};                   // by game id: the values of the last read, and when they first came
+function renderNext(){}
+function renderNewcomers(){}
+function readBox(){}
+function gameTotals(){return null;}
+function log(t){console.log(new Date().toISOString().slice(0,19).replace('T',' ')+' '+t);}
+function save(file,text){const tmp=file+'.tmp';fs.writeFileSync(tmp,text);fs.renameSync(tmp,file);}
+function saved(file){try{return fs.readFileSync(file,'utf8');}catch(e){return null;}}
+
+// What the browser remembers across a reload stays in one file, so a restart keeps the finals that a feed showed.
+const store=JSON.parse(saved(OPT.state)||'{}');let storeText=JSON.stringify(store);
+const localStorage={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v);}};
+function saveStore(){const t=JSON.stringify(store);if(t!==storeText){save(OPT.state,t);storeText=t;}}
+
+// A request ends after REQUEST_MS, with the whole answer. Node gives a TypeError for a failed connection. It becomes a
+// plain Error here, so that a TypeError in the log is a fault of the code or an answer in an unknown form.
+async function request(url){
+  try{
+    const r=await globalThis.fetch(url,{cache:'no-store',headers:{'User-Agent':OPT.agent},signal:AbortSignal.timeout(REQUEST_MS)}),body=await r.arrayBuffer();
+    return new Response(body.byteLength?body:null,{status:r.status});
+  }catch(e){throw new Error('no answer: '+e.message);}
+}
+// A path with no host is a file of the built site.
+async function siteFile(name){
+  if(/^https?:/.test(OPT.source)){const r=await request(OPT.source.replace(/\/*$/,'/')+name+'?t='+Date.now());return {status:r.status,ok:r.ok,value:r.ok?await r.json():null};}
+  const t=saved(path.join(OPT.source,name));return {status:t==null?404:200,ok:t!=null,value:t==null?null:JSON.parse(t)};
+}
+// The Mac's jobs are the only readers of Presto. A game with a Presto feed keeps the scores that those jobs save.
+function withoutPresto(slate){
+  const isPresto=f=>!!f&&f.type==='presto';
+  slate.games.forEach(g=>{
+    if(isPresto(g.feed)){g.feed=null;g.presto=true;}
+    if(g.alt_feeds)g.alt_feeds=g.alt_feeds.filter(a=>!isPresto(a.feed));
+  });
+  return slate;
+}
+async function fetch(url){
+  if(/^https?:/.test(url)){reads++;return request(url);}
+  const r=await siteFile(url);
+  if(r.ok&&url.startsWith('slates/')){
+    slate=withoutPresto(r.value);
+    // The slate and the card file come from the same build.
+    const c=await siteFile('card/'+night+'.json');if(c.ok&&c.value.date===night)base=c.value;
+  }
+  return {ok:r.ok,status:r.status,json:async()=>r.value};
+}
+
+// ---------- the card file
+// The three interest scores of a card, as card_values() in build_site.py works them out.
+function interests(g,st,c){
+  const by=k=>{const h=c.home.ranks[k],a=c.away.ranks[k];return h||a?interest(Object.assign({},g,{home_rank:h,away_rank:a}),st):null;};
+  return {rating:interest(g,st),poll:by('poll'),npi:by('npi')};
+}
+// The period and the clock as text, from the page's status text: "2:30 OT2" gives "2nd overtime" and "2:30". A saved score
+// has a status such as "04:55 Q4". A status in another form is the period, and the clock is null.
+const ordinal=n=>n+(['th','st','nd','rd'][n]||'th');
+function periodText(status){
+  const m=/^(?:(\d+:\d+)|(End))\s+(?:Q(\d+)|OT(\d*)|(\d\w\w half))$/.exec(status);
+  if(!m)return {period:status,clock:null};
+  const name=m[3]?ordinal(+m[3])+' quarter':m[5]||(m[4]?ordinal(+m[4])+' overtime':'Overtime');
+  return m[2]?{period:'End of '+name,clock:null}:{period:name,clock:m[1].replace(/^0(?=\d:)/,'')};
+}
+// The live values of a game in progress, or null. A game that ended with no confirmed final has `over` and the period "Final pending".
+function liveOf(g,st,c,now){
+  if(st.final||g.off||!st.score||!(st.live||st.ended||snapLive(st,now)))return null;
+  const text=periodText(st.ended?'Final pending':atHalf(st)?'Halftime':st.live?st.status:st.snap.status);
+  const v={score:st.score,period:text.period,clock:text.clock,over:!!st.ended,interest:interests(g,st,c)};
+  const key=JSON.stringify(v),last=readAt[g.id];
+  if(!last||last.key!==key)readAt[g.id]={key,at:new Date(!st.live&&st.snap?st.snap.at:now).toISOString()};
+  return {score:v.score,period:v.period,clock:v.clock,over:v.over,updated:readAt[g.id].at,interest:v.interest};
+}
+// Each game has a status: scheduled, live, or final. A postponed or canceled game is scheduled, and `off` has the word.
+function cardOf(c,g,now){
+  if(!g||c.final)return Object.assign({},c,{status:cardStatus(c.final,null)});
+  const st=g.st,live=liveOf(g,st,c,now),out=Object.assign({},c,{status:cardStatus(st.final,live),off:g.off||null,stats:g.link||null,statsLabel:g.presto?c.statsLabel:statsLabel(g,st)});
+  if(st.final)return Object.assign(out,{final:st.score,winnerChance:winnerChance(g,st),interest:interests(g,st,c),upset:isUpset(g,st)});
+  return live?Object.assign(out,{live}):out;
+}
+function render(){
+  const now=Date.now(),byId=new Map(games.map(g=>[g.id,g]));
+  const text=JSON.stringify(Object.assign({},base,{games:base.games.map(c=>cardOf(c,byId.get(c.id),now))}))+'\n';
+  saveStore();
+  if(text===written)return;
+  save(path.join(OPT.out,night+'.json'),text);written=text;
+  log('wrote '+night+'.json: '+games.filter(g=>g.st.live||snapLive(g.st,now)).length+' live, '+games.filter(g=>g.st.final).length+' final, '+reads+' feed reads');
+}
+
+// ---------- the run
+function stop(e){log('stopped: '+e.stack);process.exit(1);}
+// check() ignores each error of a read, as the page does. A ReferenceError is always a fault of the code, so it stops the
+// program. A TypeError can come from one school's feed in an unknown form. The log has it, and the other games continue.
+const pageRead=readFeed,logged=new Set();
+readFeed=async function(g,full){
+  try{return await pageRead(g,full);}catch(e){
+    if(e instanceof ReferenceError)stop(e);
+    if(e instanceof TypeError&&!logged.has(g.id)){logged.add(g.id);log(g.id+': '+e.stack);}
+    throw e;
+  }
+};
+// The page adds no game to an open board. A game that the slate gets during the night comes in here.
+const pageRefresh=refreshSlate;
+refreshSlate=async function(){
+  await pageRefresh();
+  const known=new Set(games.map(g=>g.id)),added=slate.date===night?slate.games.filter(g=>!known.has(g.id)):[];
+  if(!added.length)return;
+  added.forEach(g=>{g.st=initState(g);g.st.nextAt=firstCheck(g,Date.now());});
+  games=games.concat(added);render();
+};
+// The page calls check() again for a game whose read did not end yet, because it sets the time of the next check only
+// after the read. Here a game has one read at a time. Each result is written at once, so a slow feed delays only its game.
+const pageCheck=check,busy=new Set();
+check=async function(g){
+  if(busy.has(g.id))return;
+  busy.add(g.id);
+  try{await pageCheck(g);}catch(e){if(e instanceof ReferenceError)stop(e);log(g.id+': '+e.message);g.st.nextAt=Date.now()+RETRY_MS;}finally{busy.delete(g.id);}
+  render();
+};
+// No read of a game can count after LAST_LOOK_MS. A game with no time can start until the night ends, at 09:00 UTC.
+function canBeLive(g,now){
+  if(g.st.final||g.off)return false;
+  const tip=tipMs(g);return now<(tip?tip+LAST_LOOK_MS:Date.parse(prevDay(g.date)+'T09:00:00Z')+2*86400000);
+}
+// A game with no time is not due. When a program runs for another game, it reads that game too.
+function isDue(g,now){const tip=tipMs(g);return !!tip&&now>=tip-DUE_MS&&canBeLive(g,now);}
+function finish(){
+  // A score that no read can change any more is not live.
+  games.forEach(g=>{const st=g.st;if(!st.final&&(st.live||snapLive(st))){st.live=false;st.ended=true;}});
+  // With no file, the next start tries again.
+  try{render();}catch(e){stop(e);}
+  log('done: no game of '+night+' can be live, '+reads+' feed reads');process.exit(0);
+}
+async function step(){
+  if(!games.some(g=>canBeLive(g,Date.now()))){finish();return;}
+  await tick();render();
+}
+(async function(){
+  let r;try{r=await fetch('slates/'+night+'.json');}catch(e){r={ok:false,status:e.message};}
+  if(r.status===404){if(!OPT.ifDue)log('no games on '+night);return;}
+  if(!r.ok){log('the slate of '+night+' did not load: '+r.status);process.exitCode=OPT.tryLater;return;}
+  if(!base){log('there is no card file of '+night);process.exitCode=1;return;}
+  games=(await r.json()).games.map(g=>Object.assign(g,{st:initState(g)}));
+  if(OPT.ifDue&&!games.some(g=>isDue(g,Date.now())))return;
+  written=saved(path.join(OPT.out,night+'.json'));
+  games.forEach(g=>{g.st.nextAt=firstCheck(g,Date.now());});
+  render();
+  const next=()=>step().catch(e=>{if(e instanceof ReferenceError)stop(e);log(e.message);});
+  next();setInterval(next,TICK_MS);
+})();
