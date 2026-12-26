@@ -194,7 +194,7 @@ The search `git grep -l -e build_site -e dispatch_finals -- tests` prints 6 file
 
 `WORK` is the worktree of the `spec/` branch, a new folder in the scratchpad. `MAIN` is the main checkout. launchd runs the script of `MAIN`.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. Run `git branch -m trial/007-live-card spec/007-live-card`, `git worktree add WORK spec/007-live-card`, and, in `WORK`, `git rebase --onto origin/main 8eed56a1dbaaa2643c5a19d80a314817bf4347e7`. If a worktree of the trial already has the branch, use that worktree as `WORK`.
     2. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, `main` has a local commit that is not on GitHub. Set the status to `Blocked`.
@@ -203,7 +203,7 @@ The search `git grep -l -e build_site -e dispatch_finals -- tests` prints 6 file
     5. Write the output of `git rev-parse HEAD` in `WORK` under **Results**.
     6. In `MAIN`, run `git merge --ff-only origin/main`. If git refuses the merge, write the name of the file under **Results**, and set the status to `Blocked`. A later session continues with this action and does not push again.
   - Check: in `WORK`, `git fetch origin` and `git merge-base --is-ancestor HEAD origin/main` exit 0
-- [ ] 2. Check the site's card files and the job
+- [x] 2. Check the site's card files and the job
   - Action: run `date -u +%FT%TZ`, then `gh workflow run update.yml -f mode=finals`. Run `gh run list --workflow update.yml --limit 5 --json databaseId,createdAt,status`. Take the oldest run whose `createdAt` is after the printed time, and run `gh run watch NUMBER --exit-status`. An earlier run can have the old code. If GitHub cancels the run for a newer one, take the newer one
   - Check:
     1. `curl -s "https://www.tonightind3wbb.com/card/2026-12-22.json?t=$(date +%s)" | python3 -c "import json,sys; print({g['status'] for g in json.load(sys.stdin)['games']})"` prints `{'final'}`. The server can send an old copy for 10 minutes, so repeat a failed check each 5 minutes
@@ -237,3 +237,10 @@ print(len(both), 'finals of', len(live), 'from feeds,', sum(live[i] != site[i] f
 | What the work starts or creates | How to stop or delete it | How to confirm it is gone |
 |---|---|---|
 | The worktree `WORK` and the branch `spec/007-live-card` | `git worktree remove WORK`, then `git branch -d spec/007-live-card` | `git worktree list` |
+
+## Results
+
+- `HASH`: `e96b44881e0d78a68bf86aa4f2e55f3399fe67bd`
+- `git range-diff` showed no change to the trial. 29, 7, and 25 tests passed
+- Step 2: the update run 52015995767 passed. The live card file of 2026-12-22 has only `final`, and the 5-minute job wrote `logs/live_card.log`
+- Step 3 waits for the games of 2026-12-28
