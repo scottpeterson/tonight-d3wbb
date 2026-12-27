@@ -2,7 +2,7 @@
 // text, inside one function. Those functions use the names that this file declares: fetch, localStorage, document,
 // games, night, render, and the lists of players, which a card file does not have.
 const fs=require('fs'),path=require('path');
-const REQUEST_MS=10000,TICK_MS=5000,DUE_MS=20*60000,NO_TIP_WAIT_MS=5*60000;
+const REQUEST_MS=10000,TICK_MS=5000,DUE_MS=20*60000,NO_TIP_WAIT_MS=5*60000,MAX_WAIT_MS=30*60000;
 const document={hidden:false};
 let night=OPT.day,games=[],base=null,slate=null,written=null,reads=0;
 const readAt={};                   // by game id: the values of the last read, and when they first came
@@ -145,13 +145,14 @@ check=async function(g){
   if(status&&st.final&&(st.ended||st.noStats))Object.assign(st,{ended:false,noStats:false,status});
   render();
 };
-// The interest score of a game sets the time of its next read, as on the page. A game with no time can start at any moment,
-// so before its first score it is read after NO_TIP_WAIT_MS at the latest.
+// The interest score of a game sets the time of its next read, as on the page, but a game in progress is read again after
+// MAX_WAIT_MS at the latest. A game with no time can start at any moment, so before its first score it is read after
+// NO_TIP_WAIT_MS at the latest.
 const pageNext=nextCheck;
 nextCheck=function(g,st,now){
   if(st.final)return watched(g,now)?now+CLOCK_FINAL_MS:null;
   const at=pageNext(g,st,now);
-  return at&&!st.seen&&!tipMs(g)?Math.min(at,now+NO_TIP_WAIT_MS):at;
+  return at&&Math.min(at,now+(st.live?MAX_WAIT_MS:!st.seen&&!tipMs(g)?NO_TIP_WAIT_MS:Infinity));
 };
 // With more games on than BUDGET_PER_MIN reads can serve, the game that is due the longest comes first. By interest, the
 // games at the end of the list got no read for up to 57 minutes (the 144 games of 2026-12-05, simulated).

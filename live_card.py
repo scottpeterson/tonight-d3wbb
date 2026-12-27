@@ -4,8 +4,8 @@
     python3 live_card.py --out FOLDER [--day 2026-12-28]
 
 The script runs the page's own functions (LIVE_JS in build_site.py) in one Node process: the scheduler, the feed
-reader, the win probability, the interest score, and the final rules. So it gives the values of the page. It has its
-own rule for the time between two reads of a game: 2 minutes at most, or the same time for all games when too many are on. live_card.js replaces the browser: it gives the functions the slate, and
+reader, the win probability, the interest score, and the final rules. So it gives the values of the page. The interest
+score sets the time between two reads of a game, with 30 minutes at most, or the same time for all games when too many are on. live_card.js replaces the browser: it gives the functions the slate, and
 it writes FOLDER/<date>.json in place of drawing cards. README.md describes `status` and `live`.
 
 With --if-due it stops at once unless a game tips off in the next 20 minutes or can be live now. tools/start_live_card.sh

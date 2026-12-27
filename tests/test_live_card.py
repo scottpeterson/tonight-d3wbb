@@ -304,9 +304,9 @@ def test_a_mens_game_has_halves_and_the_numbers_of_its_sport(tmp_path):
 LOW = dict(GAME, home_rank=390, away_rank=400, home_lev=0, away_lev=0, home_tourn=0, away_tourn=0)
 
 
-@pytest.mark.parametrize("game, least, most", [(LOW, 60, 120), (dict(GAME, away_rank=9), 3, 5)], ids=["low", "high"])
+@pytest.mark.parametrize("game, least, most", [(LOW, 29, 31), (dict(GAME, away_rank=9), 3, 5)], ids=["low", "high"])
 def test_the_interest_of_a_game_sets_the_time_between_its_reads(tmp_path, game, least, most):
-    # The first read is 5 minutes after tipoff. Two hours after tipoff, there is always a read.
+    # The first read is 5 minutes after tipoff. A game of low interest is read again after 30 minutes at the latest.
     r = play(tmp_path, {FEED: [[0, feed(9, 8, 1, 300)], [131, feed(66, 58, 4, 0, True)]]}, [game])
     reads = [m for m, _ in r["requests"] if 4 < m < 121]
     assert least <= max(b - a for a, b in zip(reads, reads[1:])) <= most and at(r, 160)["status"] == "final"
