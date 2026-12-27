@@ -1,7 +1,10 @@
 """Parsers in fetch_data.py, run against saved pages and feeds in tests/fixtures/."""
 import json
+import re
+import subprocess
+import sys
 import xml.etree.ElementTree as ET
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -760,17 +763,107 @@ def test_espn_game_stays_only_when_the_hosts_page_links_the_d3_team():
     assert not f.espn_confirmed(g, day, ESPN_SCHOOLS, {})
 
 
-def test_sidearm_over_without_is_complete():
-    game = {"IsComplete": False, "Period": 4, "ClockSeconds": 0, "Rules": {"PeriodMinutes": 10},
-            "HomeTeam": {"Score": 114}, "VisitingTeam": {"Score": 26}}
-    assert f.sidearm_over(game)
-    assert not f.sidearm_over(dict(game, ClockSeconds=39))
-    assert not f.sidearm_over(dict(game, Period=3))
-    assert not f.sidearm_over(dict(game, VisitingTeam={"Score": 114}))  # tied: overtime comes next
-    assert not f.sidearm_over(dict(game, ClockSeconds=None))
-    # The game clock read 0:00 while the newest play was at 1:15 (St. Mary's (MD) vs Goucher, 2026-12-19).
-    assert not f.sidearm_over(dict(game, LastPlays=[{"Period": 4, "ClockSeconds": 75}]))
-    assert f.sidearm_over(dict(game, LastPlays=[{"Period": 4, "ClockSeconds": 0, "Narrative": "Goucher GAME"}]))
+ENDED = {"IsComplete": False, "Period": 4, "ClockSeconds": 0, "Rules": {"PeriodMinutes": 10},
+         "HomeTeam": {"Score": 114}, "VisitingTeam": {"Score": 26}}
+
+
+def over_after(monkeypatch, *reads, tip="2026-12-19T18:00:00Z"):
+    """What sidearm_over() says for each (minutes after 19:40 UTC, feed game) of one slate game."""
+    game, start, out = {"tip": tip, "date": "2026-12-19"}, datetime(2026, 12, 19, 19, 40, tzinfo=timezone.utc), []
+    for minutes, feed in reads:
+        monkeypatch.setattr(f, "now", lambda at=start + timedelta(minutes=minutes): at)
+        out.append(f.sidearm_over(game, feed))
+        game = json.loads(json.dumps(game))  # each pass reads the slate from its file
+    return out
+
+
+def test_a_clock_at_zero_is_a_final_in_a_pass_four_minutes_later(monkeypatch):
+    # The last play can be above 0:00: 1,561 of 1,827 box scores of 2026-27 end that way.
+    for last in ([], [{"Period": 4, "ClockSeconds": 3}], [{"Period": 4, "ClockSeconds": 0}]):
+        feed = dict(ENDED, LastPlays=last)
+        assert over_after(monkeypatch, (0, feed), (3, feed), (4, feed)) == [False, False, True]
+
+
+def test_a_game_that_goes_on_after_a_clock_at_zero_is_no_final(monkeypatch):
+    # St. Mary's (MD) vs Goucher read over at 64-38 with time left. The game ended 66-40 (2026-12-19).
+    first = dict(ENDED, LastPlays=[{"Period": 4, "ClockSeconds": 75}])
+    later = dict(first, HomeTeam={"Score": 116})
+    play = dict(first, LastPlays=[{"Period": 4, "ClockSeconds": 30}])
+    assert over_after(monkeypatch, (0, first), (5, later), (10, dict(later, ClockSeconds=20)), (15, later), (20, later)) == [False] * 4 + [True]
+    assert over_after(monkeypatch, (0, first), (5, play)) == [False, False]
+
+
+def test_a_clock_at_zero_that_is_no_end(monkeypatch):
+    for change in ({"ClockSeconds": 39}, {"Period": 3}, {"VisitingTeam": {"Score": 114}}, {"ClockSeconds": None},
+                   {"LastPlays": [{"Period": 3, "ClockSeconds": 0}]}):
+        feed = {**ENDED, **change}
+        assert over_after(monkeypatch, (0, feed), (5, feed)) == [False, False], change
+    # In the first 45 minutes, the feed still shows the host's last game.
+    early = "2026-12-19T19:30:00Z"
+    assert over_after(monkeypatch, (0, ENDED), (5, ENDED), tip=early) == [False, False]
+
+
+def finals_after(monkeypatch, tmp_path, *reads):
+    """(final, box_read) of one game after each finals pass, for (minutes after 19:40 UTC, changes of the NYU feed)."""
+    full, start, out = json.loads((FIX / "sidearm_full_nyu.json").read_text()), datetime(2026, 11, 7, 19, 40, tzinfo=timezone.utc), []
+    full["Game"].update(Date="11/7/2026", IsComplete=False, Period=4, ClockSeconds=0, LastPlays=[{"Period": 4, "ClockSeconds": 75}])
+    monkeypatch.setattr(f, "SLATES", tmp_path)
+    monkeypatch.setattr(f, "record_plays", lambda *a: None)
+    monkeypatch.setattr(f, "refresh_feed", lambda *a: None)
+    monkeypatch.setattr(f, "box_link", lambda *a: (None, None))
+    monkeypatch.setattr(f, "no_stats_reason", lambda *a: None)
+    path = tmp_path / "2026-11-07.json"
+    path.write_text(json.dumps({"date": "2026-11-07", "games": [nyu_game(id="g", date="2026-11-07", tip="2026-11-07T18:00:00Z")]}))
+    for minutes, change in reads:
+        monkeypatch.setattr(f, "now", lambda at=start + timedelta(minutes=minutes): at)
+        monkeypatch.setattr(f, "get", lambda *a, feed={**full, "Game": {**full["Game"], **change}}, **k: feed)
+        run = {"errors": []}
+        f.record_finals(run, date(2026, 11, 7), {})
+        assert run["errors"] == []
+        game = json.loads(path.read_text())["games"][0]
+        out.append((game.get("final"), bool(game.get("box_read"))))
+    return out
+
+
+def test_a_final_from_the_clock_is_read_again_and_goes_when_play_goes_on(monkeypatch, tmp_path):
+    score = lambda n: {"HomeTeam": {**full["HomeTeam"], "Score": n}}
+    full = json.loads((FIX / "sidearm_full_nyu.json").read_text())["Game"]
+    # The feed stopped at 0:00 for 5 minutes. Then play went on, and the crew closed the feed at 84.
+    assert finals_after(monkeypatch, tmp_path, (0, {}), (5, {}), (10, {"ClockSeconds": 40}), (15, {**score(84), "IsComplete": True})) == [
+        (None, False), ([80, 58], False), (None, False), ([84, 58], True)]
+    # The crew adds the end of the game as a play. A feed in an earlier period shows the host's next game. The final stays,
+    # and its box score counts after 15 more minutes.
+    end, following = {"LastPlays": [{"Period": 4, "ClockSeconds": 0}]}, {**score(0), "Period": 1, "ClockSeconds": 600}
+    assert finals_after(monkeypatch, tmp_path, (0, {}), (5, {}), (10, end), (15, following), (25, following)) == [
+        (None, False), ([80, 58], False), ([80, 58], False), ([80, 58], False), ([80, 58], True)]
+    # The feed stays at 0:00: after 15 more minutes the final stands.
+    assert finals_after(monkeypatch, tmp_path, (0, {}), (5, {}), (20, {})) == [(None, False), ([80, 58], False), ([80, 58], True)]
+
+
+@pytest.mark.parametrize("game, pending", [({}, True), ({"final": [80, 58]}, False), ({"final": [80, 58], "clock_end": {"final": True}}, True),
+                                           ({"clock_end": {}, "off": "Postponed"}, False)])
+def test_a_pass_starts_for_a_game_whose_final_came_from_the_clock(tmp_path, game, pending):
+    script = (Path(f.__file__).parent / "tools" / "dispatch_finals.sh").read_text().split("<<'PY'\n")[1].split("\nPY\n")[0]
+    tip = (datetime.now(timezone.utc) - timedelta(hours=2)).isoformat()
+    (tmp_path / "slate.json").write_text(json.dumps({"games": [{"tip": tip, **game}]}))
+    script = re.sub(r'urlopen\(f".*?", timeout=20\)', f'urlopen("{(tmp_path / "slate.json").as_uri()}")', script)
+    assert "file://" in script
+    assert (subprocess.run([sys.executable, "-c", script]).returncode == 0) is pending
+
+
+def test_another_courts_feed_with_other_players_gives_no_final(monkeypatch):
+    # The other court's feed names one of our teams. Its players are on neither roster.
+    full = json.loads((FIX / "sidearm_full_nyu.json").read_text())
+    idle = {"Game": {**full["Game"], "HasStarted": False, "IsComplete": False, "HomeTeam": {"Name": "Hope"}, "VisitingTeam": {"Name": "Calvin"}}}
+    monkeypatch.setattr(f, "get", lambda url, **k: full if "/wbball2/" in url else idle)
+    monkeypatch.setattr(f, "house_feed", lambda school: None)
+    others = [f"Player Stranger{x}" for x in "abcdefgh"]
+    game = nyu_game(home_roster=others, away_roster=others)
+    assert f.read_final(game) is None and game["feed"]["url"].endswith("/wbball/game.json")
+
+
+def test_a_complete_feed_is_a_final_at_once(monkeypatch):
+    assert over_after(monkeypatch, (0, dict(ENDED, IsComplete=True))) == [True]
 
 
 def test_should_flip_trusts_team_code_over_swapped_names():
@@ -931,6 +1024,53 @@ def test_lines_a_crew_named_after_the_other_team_are_dropped():
     # With one roster unpublished, the rule waits: the line stays.
     kept = f.box_result({**game, "away_roster": []}, 83, 52, sides, lines)
     assert len([x for x in kept["top"] if x["team"] == "Babson"]) == 9
+
+
+SHARED = json.loads((Path(__file__).parent / "fixtures" / "shared_last_names.json").read_text())
+
+
+def shared_game(number, first=99):
+    """A game of SHARED as (the slate's game, the feed's sides, the feed's lines), with the first players of each side."""
+    g = SHARED["games"][number]
+    game = {"home": g["home"], "away": g["away"], "home_names": [g["home"]], "away_names": [g["away"]],
+            "home_roster": SHARED["rosters"].get(g["home"], []), "away_roster": SHARED["rosters"].get(g["away"], [])}
+    lines = {k: [{"first": "", "last": "", "abbr": n} for n in g["players"][k][:first]] for k in "HV"}
+    return game, {"H": {"name": g["home"]}, "V": {"name": g["away"]}}, lines
+
+
+def test_shared_last_names_do_not_make_another_game_ours():
+    for ours, other in ((0, 1), (2, 3)):
+        assert not f.feed_is_game(shared_game(ours)[0], *shared_game(other)[1:])
+
+
+def test_the_real_game_counts_from_its_first_players_on():
+    for number, first in ((0, 99), (0, 3), (2, 99), (2, 3)):
+        game, sides, lines = shared_game(number, first)
+        assert f.feed_is_game(game, sides, lines) and f.feed_is_game(game, {}, lines)
+        assert f.feed_is_game(game, {"H": sides["V"], "V": sides["H"]}, {"H": lines["V"], "V": lines["H"]})
+
+
+def test_a_box_score_with_half_wrong_names_needs_both_team_names():
+    game, sides, lines = shared_game(0)
+    for line in lines["H"][4:]:
+        line["abbr"] = "Some Stranger"
+    assert f.feed_is_game(game, sides, lines) and not f.feed_is_game(game, {}, lines)
+
+
+def test_a_whole_name_in_the_last_name_field_still_matches_the_roster():
+    # Cedar Crest at Gwynedd Mercy, 2026-11-06: the Presto page had no first names for the home team.
+    game, sides, lines = shared_game(0)
+    for line in lines["H"]:
+        line["last"] = line["abbr"]
+    assert f.feed_is_game(game, sides, lines)
+    assert f.line_last({"first": "Ana", "last": "De La Cruz"}) == "cruz" and f.line_last({"abbr": ""}) == ""
+
+
+def test_the_page_and_the_saved_finals_use_the_same_numbers():
+    page = (Path(f.__file__).parent / "build_site.py").read_text()
+    assert f"const OUR_SHARE={f.OUR_SHARE},OUR_SHARE_NAMED={f.OUR_SHARE_NAMED};" in page
+    assert f"const CLOCK_WATCH_MS={f.CLOCK_WATCH // timedelta(minutes=1)}*60000" in (Path(f.__file__).parent / "live_card.js").read_text()
+    assert f"const CLOCK_FINAL_MS={f.CLOCK_FINAL // timedelta(minutes=1)}*60000," in page
 
 
 def test_players_outrank_names():
@@ -1111,6 +1251,14 @@ def test_postponed_on_either_page_wins_over_canceled():
     assert f.game_off_status(canceled, time) == "Canceled"
     assert f.game_off_status(None, canceled) == "Canceled"
     assert f.game_off_status(time, None) is None
+
+
+def test_a_full_run_keeps_the_final_from_the_clock_and_its_state():
+    game = {"date": "2026-11-07", "home": "Hendrix", "away": "Rhodes", "neutral": False}
+    end = {"at": "2026-11-07T20:00:00+00:00", "read": [70, 60, 4, "{}"], "final": True}
+    old = {"id": "2026-11-07-rhodes-at-hendrix", "final": [70, 60], "clock_end": end}
+    built = f.build_slate(date(2026, 11, 7), [game], {}, {}, {}, {}, {"games": [old]})["games"][0]
+    assert (built["final"], built["clock_end"]) == ([70, 60], end)
 
 
 def test_a_postponed_game_shows_no_final_and_the_finals_pass_skips_it(monkeypatch, tmp_path):
@@ -1400,7 +1548,8 @@ def test_the_finals_pass_tries_the_alternative_feeds(monkeypatch):
             return live
         raise f.FETCH_ERRORS[0]("404")
     monkeypatch.setattr(f, "get", get)
-    found = f.find_sibling(game, date(2026, 11, 7))
+    found, full = f.find_sibling(game, date(2026, 11, 7))
+    assert full is live
     assert found == game["alt_feeds"][0]["feed"]
     assert seen[:2] == ["https://sidearmstats.com/cnu/wbball2/game.json", "https://sidearmstats.com/cnu/wbball3/game.json"]
     f.adopt_feed(game, found)
@@ -1418,16 +1567,16 @@ def test_the_finals_pass_tries_the_home_schools_own_feed_last(monkeypatch):
 
     def get(url, **k):
         seen.append(url)
-        if url == house["url"]:
+        if url.startswith(house["url"]):
             return live
         raise f.FETCH_ERRORS[0]("404")
     monkeypatch.setattr(f, "get", get)
     monkeypatch.setattr(f, "house_feed", lambda school: house if school and school["team"] == "TCNJ" else None)
     monkeypatch.setattr(f, "_SCHOOLS", {"TCNJ": {"team": "TCNJ", "type": "Sidearm"}})
-    assert f.find_sibling(game, date(2026, 12, 12)) == house
+    assert f.find_sibling(game, date(2026, 12, 12)) == (house, live)
     f.adopt_feed(game, house)
     assert game["feed"] == house and game["passed_over"] == ["https://sidearmstats.com/tcnj/wbb/game.json"]
-    assert seen[-1] == house["url"] and seen[:2] == ["https://sidearmstats.com/tcnj/wbb2/game.json",
+    assert seen[-2:] == [house["url"], house["url"] + "?detail=full"] and seen[:2] == ["https://sidearmstats.com/tcnj/wbb2/game.json",
                                                      "https://sidearmstats.com/tcnj/wbb3/game.json"]
 
 

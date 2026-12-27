@@ -1076,7 +1076,8 @@ async function feedJson(r){return JSON.parse(await r.text(),(k,v)=>repair(v));}
 // Lowercase with accents removed, so the roster's "Pe\u00f1a" and a box score's "Pena" agree (norm() in player_names.py).
 function unaccent(n){return repair(String(n||'')).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function nameWords(n){return new Set((unaccent(n).replace(/['\u2019]/g,'').match(/[a-z]+/g)||[]).filter(w=>!GENERIC_WORDS.has(w)));}
-function lineLast(l){const a=String(l.abbr||'').trim();return unaccent(String(l.last||'').trim()||(a.includes(',')?a.split(',')[0]:a.split(/\s+/).pop())).replace(/[^a-z]/g,'');}
+// The last word of a line's last name. A feed can have the whole name in `last` ("Layla Verbit"), or a name of two words.
+function lineLast(l){const a=String(l.abbr||'').trim(),last=String(l.last||'').trim()||(a.includes(',')?a.split(',')[0]:a);return unaccent(last.trim().split(/\s+/).pop()).replace(/[^a-z]/g,'');}
 function rosterOf(g,t){const r=g[t+'_roster']||[];return r.length>=MIN_ROSTER?r:null;}
 function rosterHits(lines,roster){const last=new Set((roster||[]).map(n=>unaccent(String(n).trim().split(/\s+/).pop()).replace(/[^a-z]/g,'')));return (lines||[]).filter(l=>last.has(lineLast(l))).length;}
 function namesTeam(side,g,t){

@@ -341,6 +341,13 @@ def test_a_box_score_with_half_wrong_names_is_ours_when_the_feed_names_both_team
     assert is_ours(0, feed) is True and is_ours(0, dict(feed, sides={})) is False
 
 
+def test_a_whole_name_in_the_last_name_field_still_matches_the_roster():
+    feed = shared_feed(0)
+    for line in feed["lines"]["H"]:
+        line["last"] = line["abbr"]
+    assert is_ours(0, feed) is True
+
+
 def test_an_open_page_reads_a_game_at_zero_again_four_minutes_later():
     # Without IsComplete, the page needs two reads for a final. The usual wait past the expected end is 15 minutes.
     g = {"id": "2026-12-26-a-b", "feed": {"url": "x"}, "tip": "2026-12-26T18:00:00Z", "date": "2026-12-26"}

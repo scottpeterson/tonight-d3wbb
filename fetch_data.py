@@ -198,12 +198,11 @@ def name_words(name):
 
 
 def line_last(line):
-    """A box line's last name, letters only. It comes from 'last', else 'Last, First', else 'F.
-    Last'.
-    """
+    """The last word of a box line's last name, letters only. The name comes from 'last', else 'Last, First', else
+    'F. Last'. Some Presto pages have the whole name in 'last' ("Layla Verbit"), and roster_hits() compares last words."""
     abbr = (line.get("abbr") or "").strip()
     last = (line.get("last") or "").strip() or (abbr.split(",")[0] if "," in abbr else (abbr.split() or [""])[-1])
-    return norm(last)
+    return norm((last.split() or [""])[-1])
 
 
 def roster_of(game, t):
@@ -226,28 +225,37 @@ def names_team(side, game, t):
     return False
 
 
+# Two teams can share a common last name. So this share of a side's listed players must be on our roster. With both of our
+# teams named by the feed, the lower share is enough, because a crew can type a team's players wrong. build_site.py has
+# the same numbers, and tests/test_fetch_data.py compares them.
+OUR_SHARE, OUR_SHARE_NAMED = 0.4, 0.3
+
+
 def feed_is_game(game, sides, lines):
     """Return False when the feed shows another game. A host's crew can run one feed for every game of its tournament.
     On 2026-11-06, St. Joseph's Brooklyn ran Pratt's game, then Medgar Evers vs St. Joseph's Long Island, on one
     feed.
 
-    The function checks players first. Two of our teams' players in the box score make it ours. None make it
-    someone else's. Without them, one feed side has to match one of our teams by name or code."""
+    The function checks players first, with the rule of feedIsGame() in build_site.py. Each of our teams is on one side
+    of the feed, and the crew can have them the other way around. A side that lists nobody says nothing. A team with too
+    few of its players on its side is not playing: Principia's tournament feed (2026-11-07) showed Aurora vs Westminster,
+    and Aurora's players alone must not make it the phantom Aurora at Principia. With no rosters or players, one feed side
+    has to match one of our teams by name or code."""
     known = [t for t in ("home", "away") if roster_of(game, t)]
     if known and sum(len(lines.get(k, [])) for k in "HV") >= MIN_ROSTER:
-        hits = {t: sum(roster_hits(lines.get(k, []), roster_of(game, t)) for k in "HV") for t in known}
-        if sum(hits.values()) == 0:
-            return False
-        # Both rosters known and both sides listed: a team with no player in the box score is not playing. Principia's
-        # tournament feed (2026-11-07) showed Aurora vs Westminster, and Aurora's players alone must not make it the
-        # phantom Aurora at Principia.
-        if len(known) == 2 and all(lines.get(k) for k in "HV") and min(hits.values()) == 0:
-            return False
-        if sum(hits.values()) >= 2:
-            return True
+        return any(players_fit(game, sides, lines, known, h, v) for h, v in ("HV", "VH"))
     if not any(s.get("name") or s.get("id") for s in sides.values()):
         return True
     return any(names_team(sides[k], game, t) for k in "HV" if k in sides for t in ("home", "away"))
+
+
+def players_fit(game, sides, lines, known, home_side, away_side):
+    """True when the players on the two sides are our teams' players, with our home team on `home_side`."""
+    named = names_team(sides.get(home_side) or {}, game, "home") and names_team(sides.get(away_side) or {}, game, "away")
+    share = OUR_SHARE_NAMED if named else OUR_SHARE
+    listed = [(lines.get(home_side if t == "home" else away_side) or [], roster_of(game, t)) for t in known]
+    seen = [(len(players), roster_hits(players, roster)) for players, roster in listed if players]
+    return bool(seen) and all(hits >= min(2, n) and hits > share * n for n, hits in seen)
 
 
 def side_fit(side, game, t, lines):
@@ -1578,7 +1586,8 @@ def sidearm_sides(g):
 
 def find_sibling(game, day):
     """The host's other feed, an alternative feed the pages gave, or a school's own wbball feed, that shows this game
-    today, or None. Reads each candidate's game.json (about 4 KB).
+    today, with its full read, or (None, None). Reads each candidate's game.json (about 4 KB) for the names, then the
+    full file for the players. A host's other court can have a game of the same team name.
 
     The own feed covers a schedule link to an old folder. TCNJ's page linked sidearmstats/wbb, which still showed
     a 2021 game. The crew ran Montclair St. at TCNJ on wbball (2026-12-12)."""
@@ -1604,9 +1613,12 @@ def find_sibling(game, day):
             g = get(feed["url"], as_json=True)["Game"]
         except (*FETCH_ERRORS, TypeError, AttributeError):
             continue
-        if g.get("HasStarted") and sidearm_date_matches(g.get("Date"), day) and feed_is_game(game, sidearm_sides(g), {}):
-            return feed
-    return None
+        if not (g.get("HasStarted") and sidearm_date_matches(g.get("Date"), day) and feed_is_game(game, sidearm_sides(g), {})):
+            continue
+        full = get(feed["url"] + "?detail=full", as_json=True)
+        if feed_is_game(game, sidearm_sides(full["Game"]), sidearm_lines(full)):
+            return feed, full
+    return None, None
 
 
 def adopt_feed(game, feed):
@@ -1621,18 +1633,61 @@ def adopt_feed(game, feed):
     game["feed"] = feed
 
 
-def sidearm_over(g):
+CLOCK_FINAL = timedelta(minutes=4)  # as CLOCK_FINAL_MS in build_site.py
+CLOCK_WATCH = timedelta(minutes=15)  # as CLOCK_WATCH_MS in live_card.js
+
+
+def sidearm_over(game, g):
     """True when a Sidearm feed's game is over. Some crews never set IsComplete (Butler, 2026-10-28). So the clock at
-    0:00 in the last period of regulation or later, with no tie, also counts.
-    """
+    0:00 in the last period of regulation or later, with no tie, also counts, when a pass at least CLOCK_FINAL later
+    reads the same score and the same newest play. `clock_end` of the slate's game keeps the first read.
+
+    The game clock can read 0:00 while play goes on. St. Mary's (MD) vs Goucher read over at 64-38 with time left, and
+    the site kept that final. The game ended 66-40 (2026-12-19). A newest play above 0:00 is no sign of that: most
+    games end with their last play before 0:00."""
+    if g.get("IsComplete"):
+        return True
     regulation = 2 if num((g.get("Rules") or {}).get("PeriodMinutes")) >= 20 else 4
-    # The game clock can read 0:00 while play goes on. St. Mary's (MD) vs Goucher read over at 64-38 with time left,
-    # and the site kept that final. The game ended 66-40 (2026-12-19). So the newest play must be at 0:00 too.
-    # LastPlays lists the newest play first.
-    newest = (g.get("LastPlays") or [{}])[0]
-    return bool(g.get("IsComplete")) or (num(g.get("Period")) >= regulation and g.get("ClockSeconds") == 0
-                                         and newest.get("ClockSeconds") in (0, None)
-                                         and num(g["HomeTeam"].get("Score")) != num(g["VisitingTeam"].get("Score")))
+    home, away = num(g["HomeTeam"].get("Score")), num(g["VisitingTeam"].get("Score"))
+    period = num(g.get("Period"))
+    newest = (g.get("LastPlays") or [{}])[0]  # LastPlays lists the newest play first
+    same_period = newest.get("Period") in (None, g.get("Period"))
+    ended = period >= regulation and g.get("ClockSeconds") == 0 and home != away and same_period
+    first = game.get("clock_end")
+    if first and first.get("final"):
+        # The rule of afterFinal() in live_card.js. A feed in an earlier period shows the host's next game.
+        if period < first["read"][2]:
+            return False
+        if ended and [home, away] == first["read"][:2]:
+            return True
+        drop_final(game)  # play went on after the final from the clock
+        game.pop("clock_end", None)
+        first = None
+    if not ended:
+        game.pop("clock_end", None)
+        return False
+    if not final_can_exist(game):
+        return False  # too early for an end: the feed still shows the host's last game
+    read = [home, away, period, json.dumps(newest, sort_keys=True)]
+    if not first or first["read"] != read:
+        game["clock_end"] = {"at": now().isoformat(timespec="seconds"), "read": read}
+        return False
+    return now() - datetime.fromisoformat(first["at"]) >= CLOCK_FINAL
+
+
+def watch_over(end):
+    """True when CLOCK_WATCH has passed since the final from the clock."""
+    return now() - datetime.fromisoformat(end["at"]) >= CLOCK_FINAL + CLOCK_WATCH
+
+
+def watch_clock_final(game, g):
+    """True for CLOCK_WATCH after a final from the clock. The next passes then read the feed again."""
+    end = game.get("clock_end")
+    if g.get("IsComplete") or not end or watch_over(end):
+        game.pop("clock_end", None)
+        return False
+    end["final"] = True
+    return True
 
 
 def house_feed(school):
@@ -2244,7 +2299,7 @@ def sidearm_date_matches(feed_date, day):
 
 def read_final(game):
     """Read a game's feed once. Returns {'home','away','newcomers':[...]} when the feed reports it complete."""
-    feed = game.get("feed")
+    feed, watch = game.get("feed"), False
     if not feed:
         return None
     day = date.fromisoformat(game["date"])
@@ -2273,16 +2328,16 @@ def read_final(game):
         g = full["Game"] if full else {}
         if not full or not sidearm_date_matches(g.get("Date"), day) or not feed_is_game(game, sidearm_sides(g), sidearm_lines(full)):
             # The feed shows another game, or none. A tournament host runs the other game on another court's feed.
-            sibling = find_sibling(game, day)
+            sibling, full = find_sibling(game, day)
             if not sibling:
                 return None
             adopt_feed(game, sibling)
             game.pop("feed_404", None)
-            full = get(sibling["url"] + "?detail=full", as_json=True)
             g = full["Game"]
-        if not sidearm_over(g):
+        if not sidearm_over(game, g):
             note_half(game, g)
             return None
+        watch = watch_clock_final(game, g)
         home_score, away_score = num(g["HomeTeam"]["Score"]), num(g["VisitingTeam"]["Score"])
         feed_sides, lines = sidearm_sides(g), sidearm_lines(full)
         if game.get("id"):
@@ -2301,7 +2356,9 @@ def read_final(game):
         lines = presto_lines(root)
         if not feed_is_game(game, feed_sides, lines):
             return None
-    return box_result(game, home_score, away_score, feed_sides, lines)
+    result = box_result(game, home_score, away_score, feed_sides, lines)
+    result["watch"] = watch
+    return result
 
 
 # ---------------------------------------------------------------- slates
@@ -3011,6 +3068,8 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
             # Both rosters with class years. The page shows the class beside a box line.
             "home_classes": classes.get(g["home"], []), "away_classes": classes.get(g["away"], []),
         }
+        if old.get("clock_end"):
+            entry["clock_end"] = old["clock_end"]  # sidearm_over() needs it in the next finals pass
         if off or (entry["final"] and not final_can_exist(entry)):
             drop_final(entry)
         out.append(entry)
@@ -3139,8 +3198,14 @@ def record_finals(out, today, pages, links=None):
                     g["newcomer_games"] = result["newcomers"]
                     g["top_lines"] = result["top"]
                     g["sat"] = result["sat"]
-                    g["newcomers_read"] = g["box_read"] = True
+                    g["newcomers_read"] = g["box_read"] = not result.get("watch")
                     g.pop("snapshot", None)
+                    if g["box_read"]:
+                        g.pop("clock_end", None)
+                elif (g.get("clock_end") or {}).get("final") and watch_over(g["clock_end"]):
+                    # The feed moved on after the final from the clock. The box score of that read stands.
+                    g["newcomers_read"] = g["box_read"] = True
+                    del g["clock_end"]
         path.write_text(json.dumps(slate, separators=(",", ":")))
     record_plays(out, [today - timedelta(days=i) for i in range(FINALS_DAYS_BACK + 1)])
 

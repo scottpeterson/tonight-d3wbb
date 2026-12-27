@@ -39,7 +39,7 @@ season=0
 case $month in 11|12|1|2|3) season=1 ;; esac
 
 # Exit 0 when a game in today's or yesterday's live slate (Eastern dates) tipped off 0 to 4 hours ago.
-# The game must also lack a final and a postponement.
+# The game must also lack a final and a postponement. A final from the clock (clock_end) is read again for 15 minutes.
 games_pending() {
   /usr/bin/python3 - <<'PY'
 import datetime, json, sys, urllib.request
@@ -53,7 +53,7 @@ for day in (today, today - datetime.timedelta(days=1)):
     except Exception:
         continue
     for g in games:
-        if g.get("final") or g.get("off") or not g.get("tip"):
+        if (g.get("final") and not g.get("clock_end")) or g.get("off") or not g.get("tip"):
             continue
         age = now - datetime.datetime.fromisoformat(g["tip"].replace("Z", "+00:00"))
         if datetime.timedelta(0) <= age <= datetime.timedelta(hours=4):
