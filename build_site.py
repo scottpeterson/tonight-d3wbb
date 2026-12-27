@@ -1031,6 +1031,9 @@ function nextCheck(g,st,now){
   // host's feed shows the earlier game first. Some crews also start late. A feed that moved on gets the same looks,
   // so a game ended by one bad read comes back when the feed shows it again.
   if(st.noStats||st.ended){const tip=tipMs(g);return tip&&now<tip+LAST_LOOK_MS?now+RETRY_MS:null;}
+  // clockFinal() needs one more read after CLOCK_FINAL_MS. If that read fails, there is one each minute, for 4 minutes.
+  const over=clockEnds[g.id];
+  if(st.live&&over&&now<over.at+2*CLOCK_FINAL_MS)return Math.max(now+60000,over.at+CLOCK_FINAL_MS);
   const tip=tipMs(g);
   if(tip&&now<tip+5*60000&&!st.live)return tip+5*60000;
   const end=(tip||now)+GAME_MS;
@@ -1081,17 +1084,24 @@ function namesTeam(side,g,t){
   return (g[t+'_names']||[g[t]]).some(n=>{const v=nameWords(n);return codeHit(side.id,n)||(w.size&&v.size&&([...w].every(x=>v.has(x))||[...v].every(x=>w.has(x))));});
 }
 // A host's crew can run one feed for every game of its tournament (St. Joseph's Brooklyn, 2026-11-06). So a feed
-// counts only when it shows this game. Two or more players from our teams' rosters in the box score make it ours.
-// None make it another game's. Without players, one feed side must match one of our teams by name or code.
+// counts only when it shows this game. The players decide it. A listed side is our team when it has two or more last
+// names of our roster, and they are more than 40% of its players. If the feed also names both teams, 30% is enough. One
+// name from each team was enough before, and Millikin vs Augsburg then counted as Methodist at Averett (2026-11-13).
+// In 3,877 box scores of 2026-27, the right side matched 50% or more, except in two that listed players under wrong
+// names (36% and 38%). Another game matched 38% at most. Without players, one feed side must match one of our teams by
+// name or code.
+const OUR_SHARE=0.4,OUR_SHARE_NAMED=0.3;
 function feedIsGame(g,s){
   const L=s.lines||{},S=s.sides||{},known=['home','away'].filter(t=>rosterOf(g,t));
   if(known.length&&(L.H||[]).length+(L.V||[]).length>=MIN_ROSTER){
-    const hits=known.map(t=>['H','V'].reduce((n,k)=>n+rosterHits(L[k],rosterOf(g,t)),0)),total=hits.reduce((a,b)=>a+b,0);
-    if(total===0)return false;
-    // Both rosters known and both sides listed: a team with no player in the box score is not playing. Principia's
-    // tournament feed showed Aurora vs Westminster. Aurora's players alone must not make it Aurora at Principia.
-    if(known.length===2&&(L.H||[]).length&&(L.V||[]).length&&Math.min(...hits)===0)return false;
-    if(total>=2)return true;
+    // Each team is on one side of the feed, and the crew can have them the other way around. A team whose side lists nobody
+    // yet says nothing. A team with no player on its side is not playing: Principia's tournament feed showed Aurora vs
+    // Westminster, and Aurora's players alone must not make it Aurora at Principia.
+    return [['H','V'],['V','H']].some(([h,v])=>{
+      const named=!!S[h]&&!!S[v]&&namesTeam(S[h],g,'home')&&namesTeam(S[v],g,'away');
+      const seen=known.map(t=>{const lines=L[t==='home'?h:v]||[];return {n:lines.length,hits:rosterHits(lines,rosterOf(g,t))};}).filter(x=>x.n);
+      return seen.length>0&&seen.every(x=>x.hits>=Math.min(2,x.n)&&x.hits>(named?OUR_SHARE_NAMED:OUR_SHARE)*x.n);
+    });
   }
   if(!Object.values(S).some(x=>x&&(x.name||x.id)))return true;
   return ['H','V'].some(k=>S[k]&&['home','away'].some(t=>namesTeam(S[k],g,t)));
@@ -1190,6 +1200,19 @@ function espnLines(j){
   return out;
 }
 // One read of a game's feed. Returns null when the feed shows a different game or did not start yet.
+// A game that reads as over from the clock alone (`byClock`) is final when a read shows the same score and the same newest
+// play CLOCK_FINAL_MS later. Until then it is live. The clock can read 0:00 while play goes on (Goucher at St. Mary's (MD),
+// 2026-12-19), and a crew can correct the last shot before overtime. The newest play can stay above 0:00 after the end.
+const CLOCK_FINAL_MS=4*60000,clockEnds={};   // by game id: the first read of that score and play
+function clockFinal(g,s,now){
+  if(g.st.final)return s;
+  if(!s.byClock){delete clockEnds[g.id];return s;}
+  if(!canBeFinal(g))return null;   // too early for an end: the feed still shows the host's last game
+  const end=clockEnds[g.id],same=end&&end.home===s.home&&end.away===s.away&&end.period===s.period&&end.newest===s.newest;
+  if(same&&now-end.at>=CLOCK_FINAL_MS)return s;
+  if(!same)clockEnds[g.id]={home:s.home,away:s.away,period:s.period,newest:s.newest,at:now};
+  s.complete=false;return s;
+}
 async function readFeed(g,full){
   const f=g.feed;tokens.push(Date.now());
   const url=f.type==='espn'?(full?f.full:f.url):f.type==='sidearm'&&full?f.url+'?detail=full':f.url;
@@ -1210,9 +1233,11 @@ async function readFeed(g,full){
     if(!G.HasStarted)return null;
     if(!dated&&!(ours&&(!G.IsComplete||g.st.live)))return null;
     const regulation=num((G.Rules||{}).PeriodMinutes)>=20?2:4,period=num(G.Period),clock=num(G.ClockSeconds);
-    // Some crews never set IsComplete (Butler, 2026-10-28). The clock at 0:00 in the last period with no tie is a final.
-    const complete=!!G.IsComplete||(period>=regulation&&G.ClockSeconds===0&&num(G.HomeTeam.Score)!==num(G.VisitingTeam.Score));
-    s={home:num(G.HomeTeam.Score),away:num(G.VisitingTeam.Score),sides:{H:{name:G.HomeTeam.Name,id:G.HomeTeam.Id},V:{name:G.VisitingTeam.Name,id:G.VisitingTeam.Id}},complete,period,regulation,clock,
+    // Some crews never set IsComplete (Butler, 2026-10-28). The clock at 0:00 in the last period with a leader can then be the
+    // end. clockFinal() decides it. LastPlays lists the newest play first. A play of an earlier period: this one did not start.
+    const newest=(G.LastPlays||[])[0]||{},byClock=!G.IsComplete&&period>=regulation&&G.ClockSeconds===0&&(newest.Period==null||num(newest.Period)===period)&&num(G.HomeTeam.Score)!==num(G.VisitingTeam.Score);
+    const complete=!!G.IsComplete||byClock;
+    s={home:num(G.HomeTeam.Score),away:num(G.VisitingTeam.Score),sides:{H:{name:G.HomeTeam.Name,id:G.HomeTeam.Id},V:{name:G.VisitingTeam.Name,id:G.VisitingTeam.Id}},complete,byClock,newest:JSON.stringify(newest),period,regulation,clock,
        progress:complete?1:progressOf(period,clock,regulation),status:statusText(period,clock,regulation),lines:full?sidearmLines(j):null,totals:full?sidearmTotals(j):null};
     // The full feed lists every play. A scoring play gives the score after it: [period, clock seconds, home, away].
     if(full){s.plays=(j.Plays||[]).filter(p=>p&&p.Score).map(p=>[num(p.Period),num(p.ClockSeconds),num(p.Score.HomeTeam),num(p.Score.VisitingTeam)]);}
@@ -1232,7 +1257,7 @@ async function readFeed(g,full){
   // The stat crew's home side can differ from the schedule's, and so can its labels. Flip the sides when the evidence says so.
   if(orientFit(g,s,true)>orientFit(g,s,false)){[s.home,s.away]=[s.away,s.home];if(s.lines)s.lines={H:s.lines.V||[],V:s.lines.H||[]};if(s.totals)s.totals={H:s.totals.V,V:s.totals.H};
     if(s.plays)s.plays=s.plays.map(([p,c,h,a])=>[p,c,a,h]);}
-  return s;
+  return clockFinal(g,s,Date.now());
 }
 
 // ---------- newcomers

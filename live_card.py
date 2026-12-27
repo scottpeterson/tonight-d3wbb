@@ -31,8 +31,8 @@ TRY_LATER = 75
 READ_PARTS = [
     "BUDGET_PER_MIN", "GAME_MS", "HALF_MS", "tokens", "WAIT_CURVE", "waitMs", "SIBLING_FEEDS", "siblingFeeds", "siblingLink", "probeFeeds", "nextCheck",
     "teamTokens", "overlap", "initials", "codeHit", "GENERIC_WORDS", "CP1252", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf",
-    "rosterHits", "namesTeam", "feedIsGame", "otherGame", "sideFit", "orientFit", "mdy", "feedDateOk", "periodName", "statusText", "num", "ma",
-    "sidearmLines", "sidearmTotals", "espnState", "espnLines", "readFeed", "norm", "words", "lineWords", "matchNewcomer",
+    "rosterHits", "namesTeam", "OUR_SHARE", "feedIsGame", "otherGame", "sideFit", "orientFit", "mdy", "feedDateOk", "periodName", "statusText", "num", "ma",
+    "sidearmLines", "sidearmTotals", "espnState", "espnLines", "CLOCK_FINAL_MS", "clockFinal", "readFeed", "norm", "words", "lineWords", "matchNewcomer",
     "rememberLive", "rememberHalf", "remember", "halfUpdate", "atHalf", "halfStart", "halfText", "SNAP_LIVE_MS", "snapLive",
     "feedMovedOn", "check", "isToday", "prevDay", "firstCheck", "SLATE_MS", "dueOrder", "LIVE_POLL", "liveTier", "liveWait", "refreshLive", "refreshSlate", "tick"]
 

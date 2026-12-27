@@ -8,8 +8,8 @@
 # If the program ends with a fault, the next call starts it again. logs/live_card.faults counts the faults. The second
 # fault gives a notification, and then each twelfth one. A run that ends well deletes the count.
 #
-# For a test: LIVE_CARD_PROGRAM is a program to start in place of live_card.py, LIVE_CARD_LOGS is another log folder,
-# and LIVE_CARD_NOTIFY is a program that gets the text of the notification.
+# LIVE_CARD_PROGRAM is a program to start in place of live_card.py, and LIVE_CARD_LOGS is another log folder. The
+# notification names the log of that folder. For a test, LIVE_CARD_NOTIFY is a program that gets its text.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LOGS="${LIVE_CARD_LOGS:-$ROOT/logs}"
@@ -44,11 +44,11 @@ count=$(( $(cat "$FAULTS" 2>/dev/null || echo 0) + 1 ))
 echo "$count" > "$FAULTS"
 echo "$(date -u '+%F %T') fault $count: exit code $code" >> "$LOG"
 if [ $count = 2 ] || [ $(( count % 12 )) = 0 ]; then
-  text="The live scores for the app stopped $count times. See logs/live_card.log."
+  text="The live scores for the app stopped $count times. See $LOG."
   if [ -n "${LIVE_CARD_NOTIFY:-}" ]; then
     "$LIVE_CARD_NOTIFY" "$text"
   else
-    /usr/bin/osascript -e "display notification \"$text\" with title \"Tonight in D3 WBB\""
+    /usr/bin/osascript -e "display notification \"$text\" with title \"Live scores\""
   fi
 fi
 exit 0

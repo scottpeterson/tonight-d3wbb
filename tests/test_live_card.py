@@ -304,12 +304,12 @@ def test_a_mens_game_has_halves_and_the_numbers_of_its_sport(tmp_path):
 LOW = dict(GAME, home_rank=390, away_rank=400, home_lev=0, away_lev=0, home_tourn=0, away_tourn=0)
 
 
-def test_a_game_of_low_interest_is_read_each_two_minutes_until_its_final(tmp_path):
-    # Ranks 390 and 400: the page's rule waits more than an hour. The final comes after the expected end of 2 hours, where
-    # the page reads every 15 minutes.
-    r = play(tmp_path, {FEED: [[0, feed(9, 8, 1, 300)], [131, feed(66, 58, 4, 0, True)]]}, [LOW])
-    reads = [m for m, _ in r["requests"] if m > 6]
-    assert max(b - a for a, b in zip(reads, reads[1:])) <= 2.2 and at(r, 134)["status"] == "final"
+@pytest.mark.parametrize("game, least, most", [(LOW, 60, 120), (dict(GAME, away_rank=9), 3, 5)], ids=["low", "high"])
+def test_the_interest_of_a_game_sets_the_time_between_its_reads(tmp_path, game, least, most):
+    # The first read is 5 minutes after tipoff. Two hours after tipoff, there is always a read.
+    r = play(tmp_path, {FEED: [[0, feed(9, 8, 1, 300)], [131, feed(66, 58, 4, 0, True)]]}, [game])
+    reads = [m for m, _ in r["requests"] if 4 < m < 121]
+    assert least <= max(b - a for a, b in zip(reads, reads[1:])) <= most and at(r, 160)["status"] == "final"
 
 
 def test_a_game_with_no_time_has_a_score_minutes_after_it_starts(tmp_path):
@@ -325,13 +325,13 @@ def test_a_corrected_time_changes_the_next_read(tmp_path):
 
 
 def test_with_too_many_games_each_one_waits_the_same_time(tmp_path):
-    # 100 games at one time need 50 reads a minute, and the budget is 40. The first 40 games are the most interesting.
-    games = [dict(GAME, id=f"{DAY}-game{i}", home_rank=2 if i < 40 else 390, away_rank=9 if i < 40 else 400,
-                  feed={"type": "sidearm", "url": f"https://sidearmstats.com/s{i}/wbball/game.json"}) for i in range(100)]
+    # 240 games at one time need more than the 40 reads a minute of the budget. The first 80 games are the most interesting.
+    games = [dict(GAME, id=f"{DAY}-game{i}", home_rank=2, away_rank=9 if i < 80 else 20,
+                  feed={"type": "sidearm", "url": f"https://sidearmstats.com/s{i}/wbball/game.json"}) for i in range(240)]
     r = play(tmp_path, {g["feed"]["url"]: [[0, feed(9, 8, 1, 300)]] for g in games}, games, until=30)
     for game in games:
         reads = [m for m, u in r["requests"] if u.startswith(game["feed"]["url"]) and m > 10]
-        assert max(b - a for a, b in zip(reads, reads[1:])) <= 4, game["id"]
+        assert max(b - a for a, b in zip(reads, reads[1:])) <= 8, game["id"]
 
 
 def test_a_mens_game_never_gets_the_score_of_the_womens_game(tmp_path):
@@ -340,3 +340,120 @@ def test_a_mens_game_never_gets_the_score_of_the_womens_game(tmp_path):
     r = play(tmp_path, {women: [[0, men_feed(5)]]}, [dict(MEN_GAME, home_roster=[], away_roster=[])], until=60, sport=MEN_NUMBERS)
     assert r["requests"] and women not in {u.split("?")[0] for _, u in r["requests"]}
     assert at(r, 60)["status"] == "scheduled"
+
+
+# ---------- another game's feed, and a final from the clock
+SHARED = json.loads((Path(__file__).parent / "fixtures" / "shared_last_names.json").read_text())
+
+
+def named_feed(number, home, away, period, clock, date):
+    """The feed of one game of the real box scores in shared_last_names.json. The crew did not close it."""
+    j, g = feed(home, away, period, clock), SHARED["games"][number]
+    j["Game"]["Date"], j["Game"]["LastPlays"] = date, [{"Period": period, "ClockSeconds": clock}]
+    for side, key, team in (("HomeTeam", "H", g["home"]), ("VisitingTeam", "V", g["away"])):
+        j["Game"][side].update(Name=team, Id="")
+        j["Stats"][side]["Players"] = []
+        j["Stats"][side]["PlayerGroups"]["Players"]["Values"] = [{"Name": n, "Minutes": "20", "Points": "2"} for n in g["players"][key]]
+    return j
+
+
+def test_the_unclosed_feed_of_the_last_game_never_gives_a_score(tmp_path):
+    # Gwynedd Mercy vs Arcadia. The feed still shows Arcadia's game with TCNJ, and three last names are on both teams' rosters.
+    ours = SHARED["games"][2]
+    game = dict(GAME, home=ours["home"], away=ours["away"], home_roster=SHARED["rosters"][ours["home"]], away_roster=SHARED["rosters"][ours["away"]])
+    old, new = named_feed(3, 48, 70, 4, 0, "11/7/2026"), named_feed(2, 9, 8, 1, 300, "2/28/2026")
+    r = play(tmp_path, {FEED: [[0, old], [70, new]]}, [game], until=90)
+    scores = [f["games"][0].get("final") or (f["games"][0].get("live") or {}).get("score") for _, f in r["files"]]
+    assert [s for s in scores if s] and {tuple(s) for s in scores if s} == {(9, 8)}
+
+
+def test_an_old_feed_gives_no_score_when_a_roster_is_missing(tmp_path):
+    # The feed shows the host's game of two days before at 0:00, and the crew did not close it. With one roster missing,
+    # nothing in the feed says that it is another game. A game cannot end in its first 45 minutes.
+    game = dict(GAME, home_roster=[], away_roster=[])
+    r = play(tmp_path, {FEED: [[0, late(70, 48, 4, 0)], [20, late(30, 28, 2, 300)], [90, late(60, 61, 4, 0, done=True)]]}, [game])
+    assert statuses(r) == [("scheduled", ()), ("live", (30, 28)), ("final", (60, 61))]
+
+
+def late(home, away, period, clock, play_clock=None, done=False):
+    j = feed(home, away, period, clock, done)
+    j["Game"]["LastPlays"][0].update(Period=period, ClockSeconds=clock if play_clock is None else play_clock)
+    return j
+
+
+def statuses(result):
+    """The status and the score of the game, one time for each change."""
+    out = []
+    for _, f in result["files"]:
+        g = f["games"][0]
+        now = (g["status"], tuple(g["final"] or (g.get("live") or {}).get("score") or ()))
+        if out[-1:] != [now]:
+            out.append(now)
+    return out
+
+
+def test_a_clock_at_zero_while_play_goes_on_is_not_the_end(tmp_path):
+    # Goucher at St. Mary's (MD), 2026-12-19: 64-38 at 0:00, and the newest play was at 1:15. The game ended 66-40.
+    r = play(tmp_path, {FEED: [[90, late(64, 38, 4, 0, play_clock=75)], [93, late(64, 38, 4, 0, play_clock=50)],
+                              [96, late(64, 38, 4, 0, play_clock=20)], [99, late(66, 40, 4, 0, done=True)]]}, start=90)
+    assert statuses(r) == [("scheduled", ()), ("live", (64, 38)), ("final", (66, 40))]
+
+
+def test_a_shot_at_the_end_and_then_overtime_is_no_final(tmp_path):
+    # The feed shows a leader at 0:00 for three minutes. Then the crew corrects the shot.
+    r = play(tmp_path, {FEED: [[0, late(60, 58, 4, 30)], [90, late(60, 61, 4, 0)], [93, late(61, 61, 4, 0)], [95, late(61, 61, 5, 300)], [110, late(70, 66, 5, 0, done=True)]]})
+    assert statuses(r) == [("scheduled", ()), ("live", (60, 58)), ("live", (60, 61)), ("live", (61, 61)), ("final", (70, 66))]
+
+
+def test_a_final_from_the_clock_needs_the_same_score_four_minutes_later(tmp_path):
+    r = play(tmp_path, {FEED: [[0, late(60, 58, 4, 30)], [90, late(60, 61, 4, 0)]]})
+    first = next(m for m, u in r["requests"] if m >= 90)
+    final = next(m for m, f in r["files"] if f["games"][0]["status"] == "final")
+    assert first + 4 <= final <= first + 6.5 and at(r, 400)["final"] == [60, 61]
+    # The program looks at the game for 15 minutes more, and then it ends.
+    assert r["exit"] == 0 and first + 19 <= r["end"] <= first + 20
+
+
+def test_an_unclosed_game_is_final_when_its_last_play_was_before_the_end(tmp_path):
+    # In 1,561 of 1,827 box scores of 2026-27, the last play is above 0:00.
+    r = play(tmp_path, {FEED: [[0, late(60, 58, 4, 30)], [90, late(60, 61, 4, 0, play_clock=3)]]})
+    assert statuses(r)[-2:] == [("live", (60, 61)), ("final", (60, 61))]
+    assert next(m for m, f in r["files"] if f["games"][0]["status"] == "final") <= 97
+
+
+def test_a_clock_at_zero_before_the_last_quarter_starts_is_no_final(tmp_path):
+    before = late(50, 40, 4, 0)
+    before["Game"]["LastPlays"][0]["Period"] = 3
+    r = play(tmp_path, {FEED: [[90, before], [97, late(52, 40, 4, 500)], [125, late(60, 58, 4, 0, done=True)]]}, start=90)
+    assert statuses(r) == [("scheduled", ()), ("live", (50, 40)), ("live", (52, 40)), ("final", (60, 58))]
+
+
+def test_is_complete_is_a_final_at_once(tmp_path):
+    r = play(tmp_path, {FEED: [[0, late(60, 58, 4, 30)], [90, late(60, 61, 4, 0, done=True)]]})
+    first = next(m for m, u in r["requests"] if m >= 90)
+    assert next(m for m, f in r["files"] if f["games"][0]["status"] == "final") - first < 0.2 and r["end"] < first + 1
+
+
+def test_a_game_that_goes_on_after_a_final_from_the_clock_is_live_again(tmp_path):
+    night = [[0, late(60, 58, 4, 30)], [90, late(60, 61, 4, 0)], [100, late(61, 61, 5, 280)], [108, late(64, 63, 5, 100)], [119, late(70, 66, 5, 0, done=True)]]
+    whole = play(tmp_path, {FEED: night})
+    assert statuses(whole) == [("scheduled", ()), ("live", (60, 58)), ("live", (60, 61)), ("final", (60, 61)), ("live", (61, 61)), ("live", (64, 63)), ("final", (70, 66))]
+    # The same after a stop and a start of the program before the overtime, and in it.
+    for stop in (98, 104):
+        again = tmp_path / str(stop)
+        again.mkdir()
+        play(again, {FEED: night}, until=stop)
+        assert statuses(play(again, {FEED: night}, start=stop, ifDue=True))[-2:] == [("live", (64, 63)), ("final", (70, 66))]
+
+
+def test_an_overtime_final_keeps_its_interest_when_the_feed_moves_on(tmp_path):
+    # The feed names two other teams 2 hours after tipoff. An overtime final has more interest than one in regulation.
+    r = play(tmp_path, {FEED: [[0, late(60, 60, 5, 30)], [130, late(60, 61, 5, 0)], [141, feed(4, 2, 1, 400, HomeTeam="Pratt", VisitingTeam="Hunter")]]})
+    ends = [f["games"][0]["interest"] for _, f in r["files"] if f["games"][0]["status"] == "final"]
+    assert ends and all(x == ends[0] for x in ends)
+
+
+@pytest.mark.parametrize("after", ["fail", feed(4, 2, 1, 400, HomeTeam="Pratt", VisitingTeam="Hunter"), late(4, 2, 1, 400)])
+def test_a_final_from_the_clock_stays_when_the_feed_ends_or_shows_the_next_game(tmp_path, after):
+    r = play(tmp_path, {FEED: [[0, late(60, 58, 4, 30)], [90, late(60, 61, 4, 0)], [98, after]]})
+    assert statuses(r) == [("scheduled", ()), ("live", (60, 58)), ("live", (60, 61)), ("final", (60, 61))]

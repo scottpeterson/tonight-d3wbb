@@ -2,7 +2,7 @@
 // text, inside one function. Those functions use the names that this file declares: fetch, localStorage, document,
 // games, night, render, and the lists of players, which a card file does not have.
 const fs=require('fs'),path=require('path');
-const REQUEST_MS=10000,TICK_MS=5000,DUE_MS=20*60000,MAX_WAIT_MS=2*60000,NO_TIP_WAIT_MS=5*60000;
+const REQUEST_MS=10000,TICK_MS=5000,DUE_MS=20*60000,NO_TIP_WAIT_MS=5*60000;
 const document={hidden:false};
 let night=OPT.day,games=[],base=null,slate=null,written=null,reads=0;
 const readAt={};                   // by game id: the values of the last read, and when they first came
@@ -17,6 +17,8 @@ function saved(file){try{return fs.readFileSync(file,'utf8');}catch(e){return nu
 // What the browser remembers across a reload stays in one file, so a restart keeps the finals that a feed showed.
 const store=JSON.parse(saved(OPT.state)||'{}');let storeText=JSON.stringify(store);
 const localStorage={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v);}};
+// The page keeps clockEnds in memory. Here a restart keeps it too.
+store.clockEnds=Object.assign(clockEnds,store.clockEnds);
 function saveStore(){const t=JSON.stringify(store);if(t!==storeText){save(OPT.state,t);storeText=t;}}
 
 // A request ends after REQUEST_MS, with the whole answer. Node gives a TypeError for a failed connection. It becomes a
@@ -94,11 +96,26 @@ function render(){
 
 // ---------- the run
 function stop(e){log('stopped: '+e.stack);process.exit(1);}
+// After a final from the clock (clockFinal() of the page), the program reads the game for CLOCK_WATCH_MS more. If the game
+// goes on or the score changes, it is live again.
+const CLOCK_WATCH_MS=15*60000;
+function watched(g,now){const end=clockEnds[g.id];return !!end&&!g.final&&now<end.at+CLOCK_FINAL_MS+CLOCK_WATCH_MS;}
+function forgetFinal(g){const all=remembered();delete all[g.id];localStorage.setItem(KEY+'-finals',JSON.stringify(all));g.st.final=false;g.st.finalRead=false;}
+function afterFinal(g,s,now){
+  const end=clockEnds[g.id];
+  if(!g.st.final||!end)return s;
+  // A feed in an earlier period than the final shows the host's next game.
+  if(s.period<end.period)return null;
+  if(s.complete&&!s.byClock){delete clockEnds[g.id];return s;}
+  if(s.byClock&&end.home===s.home&&end.away===s.away)return s;
+  forgetFinal(g);log(g.id+': the game goes on after a final from the clock');
+  return clockFinal(g,s,now);
+}
 // check() ignores each error of a read, as the page does. A ReferenceError is always a fault of the code, so it stops the
 // program. A TypeError can come from one school's feed in an unknown form. The log has it, and the other games continue.
 const pageRead=readFeed,logged=new Set();
 readFeed=async function(g,full){
-  try{return await pageRead(g,full);}catch(e){
+  try{const s=await pageRead(g,full);return s&&afterFinal(g,s,Date.now());}catch(e){
     if(e instanceof ReferenceError)stop(e);
     if(e instanceof TypeError&&!logged.has(g.id)){logged.add(g.id);log(g.id+': '+e.stack);}
     throw e;
@@ -122,24 +139,27 @@ const pageCheck=check,busy=new Set();
 check=async function(g){
   if(busy.has(g.id))return;
   busy.add(g.id);
+  const st=g.st,status=st.final?st.status:null;
   try{await pageCheck(g);}catch(e){if(e instanceof ReferenceError)stop(e);log(g.id+': '+e.message);g.st.nextAt=Date.now()+RETRY_MS;}finally{busy.delete(g.id);}
+  // A read with no answer or of another game changes nothing in a final.
+  if(status&&st.final&&(st.ended||st.noStats))Object.assign(st,{ended:false,noStats:false,status});
   render();
 };
-// The page can wait more than an hour between two reads of a game of low interest, because a person looks at the other
-// games. The phone app shows every game, and it drops a live score that is an hour old. So a game in progress
-// is read again after MAX_WAIT_MS at the latest. A game with no time can start at any moment, so before its first score it
-// is read after NO_TIP_WAIT_MS at the latest.
+// The interest score of a game sets the time of its next read, as on the page. A game with no time can start at any moment,
+// so before its first score it is read after NO_TIP_WAIT_MS at the latest.
 const pageNext=nextCheck;
 nextCheck=function(g,st,now){
-  const at=pageNext(g,st,now),most=st.live?MAX_WAIT_MS:!st.seen&&!tipMs(g)?NO_TIP_WAIT_MS:Infinity;
-  return at&&Math.min(at,now+most);
+  if(st.final)return watched(g,now)?now+CLOCK_FINAL_MS:null;
+  const at=pageNext(g,st,now);
+  return at&&!st.seen&&!tipMs(g)?Math.min(at,now+NO_TIP_WAIT_MS):at;
 };
 // With more games on than BUDGET_PER_MIN reads can serve, the game that is due the longest comes first. By interest, the
 // games at the end of the list got no read for up to 57 minutes (the 144 games of 2026-12-05, simulated).
 dueOrder=function(a,b){return (a.st.seen?1:0)-(b.st.seen?1:0)||a.st.nextAt-b.st.nextAt;};
 // No read of a game can count after LAST_LOOK_MS. A game with no time can start until the night ends, at 09:00 UTC.
 function canBeLive(g,now){
-  if(g.st.final||g.off)return false;
+  if(g.st.final)return watched(g,now);
+  if(g.off)return false;
   const tip=tipMs(g);return now<(tip?tip+LAST_LOOK_MS:Date.parse(prevDay(g.date)+'T09:00:00Z')+2*86400000);
 }
 // A game with no time is not due. When a program runs for another game, it reads that game too.
@@ -163,7 +183,8 @@ async function step(){
   games=(await r.json()).games.map(g=>Object.assign(g,{st:initState(g)}));
   if(OPT.ifDue&&!games.some(g=>isDue(g,Date.now())))return;
   written=saved(path.join(OPT.out,night+'.json'));
-  games.forEach(g=>{g.st.nextAt=firstCheck(g,Date.now());});
+  Object.keys(clockEnds).forEach(id=>{if(id.slice(0,10)<prevDay(night))delete clockEnds[id];});
+  games.forEach(g=>{const now=Date.now();g.st.nextAt=g.st.final?nextCheck(g,g.st,now):firstCheck(g,now);});
   render();
   const next=()=>step().catch(e=>{if(e instanceof ReferenceError)stop(e);log(e.message);});
   next();setInterval(next,TICK_MS);

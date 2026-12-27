@@ -13,9 +13,9 @@ from build_site import LIVE_JS, team_colors
 FUNCS = ["logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
-         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpFit", "wpBoxed", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
+         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "clockFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpFit", "wpBoxed", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
-          "QUALITY_GATE", "ODDS_FROM", "RIPPLE_WEIGHT", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS"]
+          "QUALITY_GATE", "ODDS_FROM", "RIPPLE_WEIGHT", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS", "OUR_SHARE", "CLOCK_FINAL_MS"]
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
 
@@ -303,6 +303,52 @@ def test_a_team_with_no_player_on_the_feed_is_not_playing():
     one_side = dict(feed, lines={"H": feed["lines"]["H"]})
     assert run(f"[feedIsGame({json.dumps(real)},{json.dumps(feed)}),feedIsGame({json.dumps(phantom)},{json.dumps(feed)}),"
                f"feedIsGame({json.dumps(phantom)},{json.dumps(one_side)})]") == [True, False, True]
+
+
+# Real box scores of 2026-27: another game of the same day, and the last game of a team, share common last names with ours.
+SHARED = json.loads((Path(__file__).parent / "fixtures" / "shared_last_names.json").read_text())
+
+
+def shared_feed(number, names=True, first=99):
+    """The feed of one game of SHARED, with the first players that each side lists."""
+    g = SHARED["games"][number]
+    lines = {side: [{"first": "", "last": "", "abbr": n} for n in g["players"][side][:first]] for side in "HV"}
+    return {"sides": {"H": {"name": g["home"]}, "V": {"name": g["away"]}} if names else {}, "lines": lines}
+
+
+def is_ours(number, feed):
+    g, rosters = SHARED["games"][number], SHARED["rosters"]
+    ours = tourney(g["home"], g["away"], rosters[g["home"]], rosters[g["away"]], [g["home"]], [g["away"]])
+    return run(f"feedIsGame({json.dumps(ours)},{json.dumps(feed)})")
+
+
+@pytest.mark.parametrize("ours, other", [(0, 1), (2, 3)])
+def test_shared_last_names_do_not_make_another_game_ours(ours, other):
+    assert is_ours(ours, shared_feed(other)) is False
+
+
+@pytest.mark.parametrize("ours", [0, 2])
+@pytest.mark.parametrize("first", [99, 5, 3])
+def test_the_real_game_counts_from_its_first_players_on_and_with_no_team_names(ours, first):
+    assert is_ours(ours, shared_feed(ours, first=first)) is True and is_ours(ours, shared_feed(ours, names=False, first=first)) is True
+
+
+def test_a_box_score_with_half_wrong_names_is_ours_when_the_feed_names_both_teams():
+    # SUNY Brockport's side of a box score listed 7 of 11 players under wrong names (2026-12-19).
+    feed = shared_feed(0)
+    for line in feed["lines"]["H"][4:]:
+        line["abbr"] = "Some Stranger"
+    assert is_ours(0, feed) is True and is_ours(0, dict(feed, sides={})) is False
+
+
+def test_an_open_page_reads_a_game_at_zero_again_four_minutes_later():
+    # Without IsComplete, the page needs two reads for a final. The usual wait past the expected end is 15 minutes.
+    g = {"id": "2026-12-26-a-b", "feed": {"url": "x"}, "tip": "2026-12-26T18:00:00Z", "date": "2026-12-26"}
+    s = {"home": 61, "away": 60, "period": 4, "newest": "a", "byClock": True, "complete": True}
+    now = 1798315200000  # 2 hours and 40 minutes after tipoff
+    assert run(f"(()=>{{const g={json.dumps(g)},st=g.st={{live:true}},n={now},read=(at,more)=>clockFinal(g,Object.assign({json.dumps(s)},more),at).complete;"
+               "const first=read(n),next=nextCheck(g,st,n)-n,early=read(n+2*60000),other=read(n+4*60000,{newest:'b'}),again=read(n+8*60000,{newest:'b'});"
+               "return [first,next,early,other,again]})()") == [False, 240000, False, False, True]
 
 
 STORE = ("(()=>{const m={};globalThis.KEY='t';globalThis.localStorage={getItem:k=>k in m?m[k]:null,"

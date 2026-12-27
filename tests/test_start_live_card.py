@@ -46,6 +46,13 @@ def test_the_second_fault_and_then_each_twelfth_give_a_notification(tmp_path):
     assert counts == [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]
 
 
+def test_the_notification_names_the_log_that_has_the_fault(tmp_path):
+    start(tmp_path, "exit 3", "--wait")
+    start(tmp_path, "echo the fault; exit 3", "--wait")
+    log = Path(lines(tmp_path / "notes")[0].split("See ")[1].rstrip("."))
+    assert log == tmp_path / "logs" / "live_card.log" and "the fault" in lines(log)
+
+
 def test_a_copy_that_runs_keeps_the_count_and_a_good_run_deletes_it(tmp_path):
     count = tmp_path / "logs" / "live_card.faults"
     start(tmp_path, "exit 3", "--wait")

@@ -1,0 +1,47 @@
+{
+ "source": "Box scores of the four games on the schools' sites, and data/rosters.csv of 2026-12-26",
+ "games": [
+  {
+   "date": "2026-11-13",
+   "away": "Methodist",
+   "home": "Averett",
+   "players": {
+    "V": ["Kayleen Grullon", "Korin Gladden", "Giavonna Dunlap", "Taylor Watford", "Elise Robbins", "Taya Simpkins", "Jada Richardson", "Reagan Norris", "Anaya Williams", "Janiah McBryde", "Kenya Atterbury", "Chloe Hall", "Kennedy Leggett"],
+    "H": ["DaiShaundria Giggetts", "Crishya Sellers", "Lily Strittmatter", "Kiera Perkins", "Mariah Eberhardt", "Samiyah Jackson", "JaKayla Gay", "Nicole Hester", "Egypt Phillips", "Alyia Roberts", "Natalie Roberson", "Selah Johnson"]
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "away": "Millikin",
+   "home": "Augsburg",
+   "players": {
+    "V": ["Natalie Gartlan", "Amya Porchia", "Christina Rice", "Kay Kay Williams", "Kyleigh Heimsness", "Lizzy Murphy", "Lauryn Jackson", "Ava Harris", "Avelina McKinzie", "Ari Williams", "Bre Grayson", "Kelis Morris"],
+    "H": ["Saylor Gallagher", "Katy Devine", "Jada Stanford", "Sydney Hazuga", "Evelyn Perkins", "Kendyl Jackson", "Alexiah LaRose", "Macaria Person", "LaiLoni Harris"]
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "away": "Arcadia",
+   "home": "Gwynedd Mercy",
+   "players": {
+    "V": ["Taylor Koenig", "Maggie O'Shea", "Delaney Finn", "Olivia Serfass", "Anastasia Bowman", "Ava Gumienny", "Elaina Foley", "Madelyn Weaver", "Chloe Engler", "Kennadi Johnson", "Allie Dieckmann", "Natalie Kunkle"],
+    "H": ["Azzy Crumpton", "Layla Verbit", "Leah Harrington", "Kailyn Bell", "Nya Brown", "Morgan Volz", "Peyton Attivo", "Truly Heft", "Julianna Difebbo", "Lianna Martir", "Brianna McFadden", "Lana Savage", "Brinley Snyder"]
+   }
+  },
+  {
+   "date": "2026-11-07",
+   "away": "TCNJ",
+   "home": "Arcadia",
+   "players": {
+    "V": ["Brooke McFadden", "Brooklynn Bell", "Amanda Baylock", "Maddie Bernhardt", "Izzy Augustine", "Riley Ahrens", "Cassidy Brown", "BellaRose Marino"],
+    "H": ["Maggie O'Shea", "Abby Arnold", "Taylor Koenig", "Delaney Finn", "Anastasia Bowman", "Olivia Serfass", "Madelyn Weaver", "Elaina Foley", "Kennadi Johnson", "Ava Gumienny"]
+   }
+  }
+ ],
+ "rosters": {
+  "Averett": ["Alyia Roberts", "Crishya Sellers", "DaiShaundria Giggetts", "Egypt Phillips", "JaKayla Gay", "Jaliyah Mitchell", "Kiera Perkins", "Lily Strittmatter", "Mariah Eberhardt", "Natalie Roberson", "Nicole Hester", "Samiyah Jackson", "Selah Johnson"],
+  "Methodist": ["Anaya Williams", "Chloe Hall", "Elise Robbins", "Giavonna Dunlap", "Jada Richardson", "Jamirica Everhardt", "Janiah McBryde", "Kayleen Grullon", "Kennedy Leggett", "Kenya Atterbury", "Korin Gladden", "Miqushia Patterson", "Mya Blackshear", "Reagan Norris", "Taya Simpkins", "Taylor Watford", "Tori Coleman"],
+  "Arcadia": ["Abby Arnold", "Allie Dieckmann", "Anastasia Bowman", "Ava Gumienny", "Ava Morton", "Chloe Engler", "Chloe Hunold", "Delaney Finn", "Elaina Foley", "Ella Henritzy", "Kennadi Johnson", "Madelyn Weaver", "Maggie O'Shea", "Natalie Kunkle", "Olivia Serfass", "Taylor Koenig"],
+  "Gwynedd Mercy": ["Azzy Crumpton", "Brianna McFadden", "Brinley Snyder", "Julianna DiFebbo", "Kailyn Bell", "Lana Savage", "Layla Verbit", "Leah Harrington", "Lianna Martir", "Morgan Volz", "Nya Brown", "Peyton Attivo", "Rachel Dunn", "Truly Heft"]
+ }
+}
