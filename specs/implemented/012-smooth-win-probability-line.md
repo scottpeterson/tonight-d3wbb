@@ -2,7 +2,7 @@
 
 # 012: Smooth win probability line
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Depends on: none
@@ -71,7 +71,7 @@ Do not start them while `lsof -t logs/live_card_state.lock` prints a process.
 |---|---|---|---|---|
 | Push the commit of tonight-d3wbb to `main` | Not needed: routine release | The check of **Validation** passes | `git merge-base --is-ancestor HEAD origin/main` exits 0 | The run of `update.yml` fails |
 
-- [ ] 1. Push the code and build the page
+- [x] 1. Push the code and build the page
   - Action: in a worktree of `spec/012-smooth-win-probability-line`, apply the patch and run the check of **Validation**. A local build also changes files in `docs/`. Commit `build_site.py` and `tests/test_live_model.py` only. Run `git push origin HEAD:main`. In the main checkout, run `git merge --ff-only origin/main`. Then run `gh workflow run update.yml -R scottpeterson/tonight-d3wbb -f mode=finals` and wait for the run
   - Check: the run passes. After `git fetch`, `git show origin/main:docs/index.html | grep -cF "wpSmooth(pts,reg*len)"` prints 1
 
@@ -81,4 +81,8 @@ In a worktree of `main`, run `git revert --no-edit HASH` and `git push origin HE
 
 ## Results
 
-## Lessons
+`HASH` is `09d689fc8a642283b09b568d293d5b001ab0b0fe`.
+
+- The patch applied with no conflict. The commit has the 2 files of **Scope**.
+- 98 tests passed in 31 seconds.
+- Run 52080949183 of `update.yml` passed. The built page and the live page each have `wpSmooth(pts,reg*len)` one time.
