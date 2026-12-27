@@ -16,7 +16,7 @@ Not reviewed again: test_an_old_feed_gives_no_score_when_a_roster_is_missing fai
 
 ## Outcome
 
-A live game does not show the score of another game. It becomes final a few minutes after its end, and not before its end. The program reads each game as often as the page does.
+A live game does not show the score of another game. It becomes final a few minutes after its end, and not before its end. The program reads each game as often as the page does, but during a game it waits 30 minutes at most.
 
 ## Scope
 
@@ -43,7 +43,7 @@ The five faults are on `origin/main`:
 | A shot at the end, a correction, then overtime | `test_a_shot_at_the_end_and_then_overtime_is_no_final` | `final` with 60-61 | `live`, then the score after overtime |
 | The crew never closes the feed, and the last play is at 0:03 | `test_an_unclosed_game_is_final_when_its_last_play_was_before_the_end` | `final` at the first read | `live`, then `final` after 4 minutes |
 | An old feed at 0:00 in the first 45 minutes, for a game with a missing roster | `test_an_old_feed_gives_no_score_when_a_roster_is_missing` | No score | No score |
-| Two reads of a game with a low interest score | `test_the_interest_of_a_game_sets_the_time_between_its_reads` | 2 minutes apart | 60 minutes or more apart. A game with a high score: 3 to 5 minutes |
+| Two reads of a game with a low interest score | `test_the_interest_of_a_game_sets_the_time_between_its_reads` | 2 minutes apart | 29 to 31 minutes apart. A game with a high score: 3 to 5 minutes |
 | A fault of a program with another log folder | `test_the_notification_names_the_log_that_has_the_fault` | The text names `logs/live_card.log` | The text names the log of that folder |
 
 ## Risks and limits
@@ -55,7 +55,7 @@ The five faults are on `origin/main`:
 - **The saved finals of the site:** `sidearm_over()` in `fetch_data.py` accepts 0:00 with no wait until spec 010 is `Done`. The page and the program take a saved final, so a corrected shot can still give a wrong final from there.
 - **A late correction:** the program reads a game for 15 more minutes after a final from the clock. The page does not. A correction after that time comes only from the saved final, and an open page shows it after a reload.
 - **A feed that moves on in the 4 minutes:** the game says "Final pending" until the site saves its final.
-- **A game with a low interest score:** an hour or more can pass between two reads. The final then also comes later: up to 15 minutes later after the expected end. Until spec 086 in d3-bball-npi is `Done`, the API deletes a live score that is an hour old.
+- **A game with a low interest score:** up to 30 minutes can pass between two reads. The final then also comes later: up to 15 minutes later after the expected end. Until spec 086 in d3-bball-npi is `Done`, the API deletes a live score that is an hour old.
 - **Names:** `rosterHits()` uses the last word of a name. "Jr.", "III", and "De La Cruz" never match. With one or two listed players, a right game can wait for its next read.
 - **Not covered, and why:** a real feed during a game. The next women's games are on 2026-12-28, and step 2 reads them.
 - **Judgment calls,** all by Claude:
@@ -120,3 +120,4 @@ In a worktree of `main`, run `git revert --no-edit HASH` and the first two check
 - The rebase changed no line of the code. The first check gave 82 passed, the second gave 57 passed, and the third gave 1
 - The run 52036290474 of `update.yml` passed. `docs/index.html` has `OUR_SHARE` in 2 lines, and `live_card.js` of the main checkout has `afterFinal` in 2 lines
 - No live program ran during the push
+- Scott, 2026-12-27: "Can we keep most of the current logic but reduce some of the longest potential time durations between updates just a little?" Claude chose 30 minutes. Commit `4d22cfbcb008d67700240657d8a8635f4f288cc0` added the limit: `test_live_card.py` gave 49 passed, and the changed test failed on the old code. Before it, the longest wait was 60 minutes or more
