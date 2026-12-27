@@ -1,0 +1,80 @@
+diff --git i/build_site.py w/build_site.py
+index 0572d959..4c5acf97 100755
+--- i/build_site.py
++++ w/build_site.py
+@@ -1943,6 +1943,21 @@ function wpPoints(g,s){
+   pts.push([wpElapsed(s.period,s.clock,s.regulation),s.complete?(lead>0?1:lead<0?0:0.5):winProb(g,lead,s.progress)]);
+   return pts;
+ }
++// The line that the chart draws from the points of wpPoints. Each point is an average of the chances near it, weighted by
++// a normal distribution, so the line has fewer small jumps. The average gets shorter as the game goes on. The last eighth
++// of regulation (5 of 40 minutes) and the overtimes stay exact, because the large swings are there. During a game, the
++// last eighth of the time played stays exact. smoothed() of the phone app is the same calculation. Scott, 2026-12-26.
++function wpSmooth(pts,regulation){
++  const end=Math.min(pts[pts.length-1][0],regulation),exact=end*.875,samples=150,steps=12;
++  if(!(end>0))return pts;
++  // Two plays can have one time. The chance there is the one after them.
++  const at=t=>{let i=pts.findIndex(p=>p[0]>t);if(i<0)return pts[pts.length-1][1];const a=pts[Math.max(0,i-1)],b=pts[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);};
++  const average=(t,spread)=>{let sum=0,total=0;for(let k=-steps;k<=steps;k++){const w=Math.exp(-((k/4)**2)/2);total+=w;sum+=w*at(Math.max(0,t+spread*k/4));}return sum/total;};
++  const out=[pts[0]];
++  for(let i=1;i<samples;i++){const t=exact*i/samples;out.push([t,average(t,Math.min(end/48*Math.min(1,(exact-t)/(end*.3)),t/2))]);}
++  out.push([exact,at(exact)]);
++  return out.concat(pts.filter(p=>p[0]>exact));
++}
+ // A team's color for its side of the chart. On a dark surface, a color under 3:1 contrast (the WCAG minimum for graphics)
+ // gets lighter in OKLCH, so it keeps the school's hue. On a light surface the school's exact color stays, because a gold
+ // dark enough for 3:1 turns olive. There the ink line and the dot's ink outline give the fill its 3:1 edge. A color under
+@@ -2040,9 +2055,9 @@ function wpPaint(c,W,g,s){
+     if(im&&wpClearLogo(im)){const e=wpEdged(im,sz,dpr,dark);x.globalAlpha=.16;x.drawImage(e.c,L+pw*0.25-e.w/2,yy-e.h/2,e.w,e.h);x.globalAlpha=1;}
+   });
+   // Fill between the line and 50%: the away color above, the home color below.
+-  // A smooth curve through the points. Plays at the same second keep the last one. The curve is a monotone cubic
++  // A smooth curve through the points of wpSmooth. Plays at the same second keep the last one. The curve is a monotone cubic
+   // (Fritsch-Carlson), so it never swings past a real value between two points.
+-  const P=[];pts.forEach(([t,p])=>{const q=[X(t),Y(p)];if(P.length&&Math.abs(P[P.length-1][0]-q[0])<0.01)P[P.length-1]=q;else P.push(q);});
++  const P=[];wpSmooth(pts,reg*len).forEach(([t,p])=>{const q=[X(t),Y(p)];if(P.length&&Math.abs(P[P.length-1][0]-q[0])<0.01)P[P.length-1]=q;else P.push(q);});
+   const path=()=>{x.beginPath();x.moveTo(P[0][0],P[0][1]);wpCurve(P).forEach(c=>x.bezierCurveTo(...c));};
+   [[colA,T,T+ph/2],[colH,T+ph/2,T+ph]].forEach(([col,y0,y1])=>{
+     x.save();x.beginPath();x.rect(L,y0,pw,y1-y0);x.clip();
+diff --git i/tests/test_live_model.py w/tests/test_live_model.py
+index f8a47753..72548693 100644
+--- i/tests/test_live_model.py
++++ w/tests/test_live_model.py
+@@ -13,7 +13,7 @@ from build_site import LIVE_JS, team_colors
+ FUNCS = ["logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
+          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
+          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
+-         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "clockFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpFit", "wpBoxed", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
++         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "clockFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpSmooth", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpFit", "wpBoxed", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
+ CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
+           "QUALITY_GATE", "ODDS_FROM", "RIPPLE_WEIGHT", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS", "OUR_SHARE", "CLOCK_FINAL_MS"]
+ 
+@@ -754,6 +754,28 @@ def test_win_probability_chart_points_follow_the_scoring_plays():
+     assert all(0 <= p[1] <= 1 for p in pts)
+ 
+ 
++# The home team's chance goes up and down by 20 points, two times each minute.
++JAGGED = [[t, 0.4 if t % 30 == 0 else 0.6] for t in range(0, 2701, 15)]
++
++
++def test_drawn_line_has_no_small_jumps_early_and_stays_exact_at_the_end():
++    drawn = run(f"wpSmooth({json.dumps(JAGGED)},2400)")
++    early = [p for t, p in drawn if 300 <= t <= 1300]
++    assert len(early) > 60 and all(abs(p - 0.5) < 0.01 for p in early)
++    assert [p for p in drawn if p[0] >= 2100] == [p for p in JAGGED if p[0] >= 2100]
++    assert drawn[0] == JAGGED[0]
++    assert all(a[0] <= b[0] for a, b in zip(drawn, drawn[1:]))
++
++
++def test_drawn_line_of_a_game_in_progress_ends_at_the_latest_chance():
++    # After 20 minutes, the last 2.5 minutes stay exact.
++    played = [p for p in JAGGED if p[0] <= 1200]
++    drawn = run(f"wpSmooth({json.dumps(played)},2400)")
++    assert [p for p in drawn if p[0] >= 1050] == [p for p in played if p[0] >= 1050]
++    # At tipoff, no time is played.
++    assert run("wpSmooth([[0,.6],[0,.6]],2400)") == [[0, 0.6], [0, 0.6]]
++
++
+ def test_elapsed_seconds_count_quarters_halves_and_overtime():
+     assert run("wpElapsed(1,600,4)") == 0
+     assert run("wpElapsed(3,300,4)") == 1500
