@@ -3,6 +3,7 @@
 # 007: Write live scores to the card files
 
 Status: Ready
+Final check: 2026-12-28 1:33 PM ET: Live scores of the first 3 women's games, compared with tonightind3wbb.com
 Repository: tonight-d3wbb
 Level: Full
 Level because: it changes a contract that another repository reads, and it starts a program that runs during games

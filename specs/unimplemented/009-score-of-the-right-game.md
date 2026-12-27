@@ -3,6 +3,7 @@
 # 009: Live scores only from the right game
 
 Status: Ready
+Final check: 2026-12-28 1:37 PM ET: Live scores of the first women's games, compared with the pages of their schools
 Repository: tonight-d3wbb
 Level: Full
 Level because: real data is necessary to choose the rule that accepts a feed, and the web page and the phone app use it

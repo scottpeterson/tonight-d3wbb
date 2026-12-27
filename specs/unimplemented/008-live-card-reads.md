@@ -3,6 +3,7 @@
 # 008: Read each live game every 2 minutes
 
 Status: Ready
+Final check: 2026-12-28 1:33 PM ET: Live scores of the first women's games, compared with their statistics pages
 Repository: tonight-d3wbb
 Level: Full
 Level because: the phone app reads the file that this program writes. The code already exists
