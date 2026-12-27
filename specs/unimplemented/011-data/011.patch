@@ -1,0 +1,33 @@
+diff --git i/build_site.py w/build_site.py
+index 219ac986..0572d959 100755
+--- i/build_site.py
++++ w/build_site.py
+@@ -2005,7 +2005,8 @@ function wpDateText(day){const [y,m,d]=day.split('-').map(Number);return new Dat
+ // Draw the chart into canvas c at width W (CSS pixels). The top half is the away team's side, the bottom half the home team's.
+ function wpPaint(c,W,g,s){
+   const css=getComputedStyle(document.documentElement),v=n=>css.getPropertyValue(n).trim(),font=v('--font-sans');
+-  const narrow=W<520,H=narrow?Math.round(W*0.95):Math.round(W*0.6),dpr=Math.max(2,window.devicePixelRatio||1);
++  // The first line names the sport, so that a copied picture says what the chart is.
++  const title=22,narrow=W<520,H=title+Math.round(W*(narrow?0.95:0.6)),dpr=Math.max(2,window.devicePixelRatio||1);
+   c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.style.height=H+'px';
+   const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+   const surface=v('--surface'),ink=v('--ink'),muted=v('--muted'),line=v('--line'),ctl=v('--ctl-line');
+@@ -2013,7 +2014,7 @@ function wpPaint(c,W,g,s){
+   const dark=wpLum(surface)<.18;
+   const colA=wpColor(COLORS[g.away],surface,v('--neg')),colH=wpColor(COLORS[g.home],surface,v('--link'));
+   // Header: logo, score, score, logo. Then the status and the date.
+-  const ls=narrow?28:34,scoreF=narrow?26:32,cy=narrow?30:36;
++  const ls=narrow?28:34,scoreF=narrow?26:32,cy=title+(narrow?30:36);
+   x.textBaseline='middle';x.font='600 '+scoreF+'px '+font;
+   const sa=String(s.away),sh=String(s.home),dash='–',gap=narrow?10:14;
+   const wa=x.measureText(sa).width,wh=x.measureText(sh).width;x.font='400 '+scoreF+'px '+font;const wd=x.measureText(dash).width;
+@@ -2025,7 +2026,8 @@ function wpPaint(c,W,g,s){
+   x.font='400 '+scoreF+'px '+font;x.fillStyle=muted;x.fillText(dash,hx,cy);hx+=wd+gap;
+   x.font='600 '+scoreF+'px '+font;x.fillStyle=lead>0||!s.complete?ink:muted;x.fillText(sh,hx,cy);hx+=wh+gap;
+   logoAt(g.home,hx);
+-  x.textAlign='center';x.font='600 14px '+font;x.fillStyle=s.complete?muted:v('--live');
++  x.textAlign='center';x.font='600 14px '+font;x.fillStyle=ink;x.fillText("Women's Basketball win probability",W/2,title-6);
++  x.font='600 14px '+font;x.fillStyle=s.complete?muted:v('--live');
+   x.fillText(s.complete?'Final'+(s.period>s.regulation?' (OT)':''):s.status,W/2,cy+(narrow?28:32));
+   x.font='400 13px '+font;x.fillStyle=muted;x.fillText(wpDateText(g.date),W/2,cy+(narrow?47:52));
+   // Plot area
