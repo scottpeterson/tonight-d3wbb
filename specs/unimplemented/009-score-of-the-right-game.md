@@ -6,7 +6,7 @@ Status: Ready
 Repository: tonight-d3wbb
 Level: Full
 Level because: real data is necessary to choose the rule that accepts a feed, and the web page and the phone app use it
-Depends on: 008
+Depends on: nothing
 Checked against commit: 5d3985b278ad9e07f8a63fef2451a34ae7213bf5
 Open doubts: none
 Trial: `trial/009-score-of-the-right-game` at 2db303a4a8e80a83a0013d6187bc2c240aa0092a
@@ -101,7 +101,7 @@ Do not start them while `lsof -t logs/live_card_state.lock` prints a process. Th
 |---|---|---|---|---|
 | Push the commit of tonight-d3wbb to `main` | Not needed: routine release | The checks of **Validation** pass | `git merge-base --is-ancestor HEAD origin/main` exits 0 | The run of `update.yml` fails |
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action: `WORK` is the worktree of `spec/009-score-of-the-right-game`, which step 2 of the implementation made. In `WORK`, run `git fetch origin` and `git rebase --onto origin/main 5d3985b278ad9e07f8a63fef2451a34ae7213bf5`. Run the first two checks of **Validation**, then `git push origin HEAD:main`. In the main checkout, run `git merge --ff-only origin/main`. `tools/dispatch_finals.sh` starts the program from there. Then build the page again: `gh workflow run update.yml -R scottpeterson/tonight-d3wbb -f mode=finals`, and wait for the run
   - Check: `grep -c afterFinal live_card.js` in the main checkout prints 2 or more. After `git fetch`, `git show origin/main:docs/index.html | grep -c OUR_SHARE` prints 1 or more (now 0)
 - [ ] 2. Look at the first night with games
@@ -111,3 +111,11 @@ Do not start them while `lsof -t logs/live_card_state.lock` prints a process. Th
 ## Rollback
 
 In a worktree of `main`, run `git revert --no-edit HASH` and the first two checks of **Validation**. Then run `git push origin HEAD:main` and the `gh workflow run` command of step 1. In the main checkout, run `git merge --ff-only origin/main`, then `lsof -t logs/live_card_state.lock | xargs kill`. The next run of `tools/dispatch_finals.sh` starts the old code.
+
+## Results
+
+- `HASH`: `a4d559bf1dcced0f734144ab20e6ccd561f00664`
+- The code of spec 008 was on `main`, and only its look at the games of 2026-12-28 was open. Scott, 2026-12-26: "We don't need to wait for Dec 28! We can't wait." For that reason, this spec started before 008 was `Done`, and its **Depends on** line changed
+- The rebase changed no line of the code. The first check gave 82 passed, the second gave 57 passed, and the third gave 1
+- The run 52036290474 of `update.yml` passed. `docs/index.html` has `OUR_SHARE` in 2 lines, and `live_card.js` of the main checkout has `afterFinal` in 2 lines
+- No live program ran during the push
