@@ -42,11 +42,14 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Fetch data and build the page
+        id: build
         run: |
           mode=""
           case "${{ github.event.schedule }}" in "*/20"*) mode="--finals" ;; esac
           if [ "${{ github.event.inputs.mode }}" = "finals" ]; then mode="--finals"; fi
-          python fetch_data.py $mode || echo "fetch reported errors; building with what it got"
+          fetch=0
+          python fetch_data.py $mode || fetch=$?
+          echo "fetch=$fetch" >> "$GITHUB_OUTPUT"
           python build_site.py
       - name: Commit and push when anything changed
         run: |
@@ -63,3 +66,9 @@ jobs:
             done
             exit 1
           fi
+      # Exit 3 means that some pages did not answer. Every other code is a crash.
+      - name: Fail after a crash of fetch_data.py
+        if: steps.build.outputs.fetch != '0' && steps.build.outputs.fetch != '3'
+        run: |
+          echo "::error::fetch_data.py crashed with exit ${{ steps.build.outputs.fetch }}. The site was built from the earlier data."
+          exit 1

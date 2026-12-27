@@ -2631,3 +2631,15 @@ def test_a_later_slate_has_the_games_of_both_sources_with_times_and_records(monk
     [slate] = json.loads(f.LATER.read_text())
     assert [(g["away"], g["home"], g["tip"], g["pregame_wp"], g["modeled"], g["away_wl"], g["home_wl"]) for g in slate["games"]] == [
         ("Calvin", "Hope", "2027-01-02T20:00:00Z", 0.8, True, [1, 0], None), ("Trine", "Alma", None, 0.5, False, None, [0, 1])]
+
+
+# ---------------------------------------------------------------- the exit code, which update.yml reads
+
+@pytest.mark.parametrize("errors,code", [(["Huntingdon schedule: HTTP Error 405: Not Allowed"], 3), ([], 0)])
+def test_a_page_that_fails_is_not_a_crash(monkeypatch, tmp_path, errors, code):
+    monkeypatch.setattr(f, "BASE", tmp_path)
+    monkeypatch.setattr(f, "DATA", tmp_path)
+    monkeypatch.setattr(f, "OUT", tmp_path / "data.json")
+    monkeypatch.setattr(f, "finals_only", lambda previous: {"errors": errors})
+    monkeypatch.setattr(sys, "argv", ["fetch_data.py", "--finals"])
+    assert f.main() == code

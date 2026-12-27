@@ -3466,6 +3466,10 @@ def collect(previous):
     return out
 
 
+# Python ends a crash with 1. This code says that the data is written and some pages did not answer.
+SOME_PAGES_FAILED = 3
+
+
 def main():
     DATA.mkdir(exist_ok=True)
     if "--presto" in sys.argv[1:] or "--presto-live" in sys.argv[1:]:
@@ -3491,7 +3495,7 @@ def main():
         print(f"  note: {note}")
     if out["errors"]:
         print(f"{len(out['errors'])} errors:", *out["errors"][:40], sep="\n  ", file=sys.stderr)
-        return 1
+        return SOME_PAGES_FAILED
     return 0
 
 

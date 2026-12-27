@@ -295,6 +295,7 @@ Presto feeds:
 ### Schedule
 
 - GitHub Actions runs `fetch_data.py` and `build_site.py` at 6 a.m., noon, and 4 p.m. Eastern standard time (`7 11,17,21 * * *`).
+- If `fetch_data.py` crashes, the run still builds and pushes the site, and then fails. If only some pages do not answer, the program ends with exit 3 and the run passes. The log lists those pages.
 - It also runs them at 2:37 a.m. from November through March to record finals (`37 7 * 11,12,1,2,3 *`).
 - On game nights in that season it runs `fetch_data.py --finals` every 20 minutes from 6 p.m. to 1 a.m. Eastern standard time. On weekends the finals pass also runs in the afternoon from noon.
 - The finals pass records finals, box score lines, and live score snapshots from Presto box score pages. It reads only the schedule pages those games need, in about 80 seconds.
