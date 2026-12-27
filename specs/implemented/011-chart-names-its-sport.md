@@ -1,6 +1,6 @@
 # 011: Win probability chart names its sport
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Depends on: none
@@ -54,7 +54,7 @@ Do not start them while `lsof -t logs/live_card_state.lock` prints a process.
 |---|---|---|---|---|
 | Push the commit of tonight-d3wbb to `main` | Not needed: routine release | The check of **Validation** passes | `git merge-base --is-ancestor HEAD origin/main` exits 0 | The run of `update.yml` fails |
 
-- [ ] 1. Push the code and build the page
+- [x] 1. Push the code and build the page
   - Action: in a worktree of `spec/011-chart-names-its-sport`, apply the patch and run the check of **Validation**. A local build also changes files in `docs/`. Commit `build_site.py` only. Run `git push origin HEAD:main`. In the main checkout, run `git merge --ff-only origin/main`. Then run `gh workflow run update.yml -R scottpeterson/tonight-d3wbb -f mode=finals` and wait for the run
   - Check: the run passes. After `git fetch`, `git show origin/main:docs/index.html | grep -c "Women's Basketball win probability"` prints 1
 
@@ -64,7 +64,11 @@ In a worktree of `main`, run `git revert --no-edit HASH` and `git push origin HE
 
 ## Results
 
-None yet.
+`HASH` is `b4f5b20fdd67c7104a51dd081d8c7704066ac593`.
+
+- The patch had no conflict, and only `build_site.py` changed. The 96 tests passed in 31 seconds.
+- Run 52049888308 of `update.yml` passed. `docs/index.html` of `origin/main` has the new line one time.
+- The public page had the new line at 10:21 PM on 2026-12-26.
 
 ## Lessons
 
