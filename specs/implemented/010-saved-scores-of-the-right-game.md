@@ -2,7 +2,7 @@
 
 # 010: Saved finals only from the right game
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: the change decides which scores the site saves as finals
@@ -101,7 +101,7 @@ Do not start them while `lsof -t logs/live_card_state.lock` prints a process.
 |---|---|---|---|---|
 | Push the commit of tonight-d3wbb to `main` | Not needed: routine release | The checks of **Validation** pass | `git merge-base --is-ancestor HEAD origin/main` exits 0 | The run of `update.yml` fails |
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action: `WORK` is the worktree of `spec/010-saved-scores-of-the-right-game`. In `WORK`, run `git fetch origin` and `git rebase --onto origin/main a2b61e27789c046f2511e14009d43ab2589e5bb2`. Run the first two checks of **Validation**, then `git push origin HEAD:main`. In the main checkout, run `git merge --ff-only origin/main`. Then build the page again: `gh workflow run update.yml -R scottpeterson/tonight-d3wbb -f mode=finals`, and wait for the run
   - Check: the run passes. It also passes if `fetch_data.py` stops with an error. For that reason, read `data/data.json` of `origin/main`. `fetched_at` is after the push, and `errors` has no `TypeError`, `KeyError`, `AttributeError`, or `ValueError`. After `git fetch`, `git show origin/main:fetch_data.py | grep -c OUR_SHARE_NAMED` prints 2. `python3 -B specs/unimplemented/010-data/compare_finals.py HASH origin/main` exits 0: the run changed no saved final. `HASH` is the commit of the push. If a final changed, compare it with the box score page of the school. If the new final is wrong, do **Rollback**
 
@@ -115,8 +115,14 @@ In a worktree of `main`, run `git revert --no-edit HASH` and the first two check
 |---|---|---|
 | `WORK` and its branch | `git worktree remove WORK`, then `git branch -d spec/010-saved-scores-of-the-right-game` | `git worktree list` |
 
-## Blocked on
-
 ## Results
 
+- `HASH`: `ec949d999d52d46cde3397c040b951189ecc436b`
+- The rebase changed no line of the code. The checks gave 191, 83, 49, and 8 passed. The README has the old sentence 0 times
+- The run 52038364497 of `update.yml` passed. In `data/data.json`, `fetched_at` is 20 seconds after the start of the run, and `errors` is empty
+- `fetch_data.py` of `origin/main` has `OUR_SHARE_NAMED` in 2 lines
+- `compare_finals.py` exits 0: 1,990 finals before, 1,990 after, and 0 changed
+
 ## Lessons
+
+None.
