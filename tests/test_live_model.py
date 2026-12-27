@@ -13,7 +13,7 @@ from build_site import LIVE_JS, team_colors
 FUNCS = ["logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
-         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "clockFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpFit", "wpBoxed", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
+         "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "clockFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpSmooth", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpFit", "wpBoxed", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
           "QUALITY_GATE", "ODDS_FROM", "RIPPLE_WEIGHT", "SCORE_DECIDED", "CLOSE_WP", "SNAP_LIVE_MS", "SORTS", "SAT_N", "HALF_MS", "ICONS", "OUR_SHARE", "CLOCK_FINAL_MS"]
 
@@ -752,6 +752,28 @@ def test_win_probability_chart_points_follow_the_scoring_plays():
     assert pts[-1] == [2400, 1]
     assert all(a[0] <= b[0] for a, b in zip(pts, pts[1:]))
     assert all(0 <= p[1] <= 1 for p in pts)
+
+
+# The home team's chance goes up and down by 20 points, two times each minute.
+JAGGED = [[t, 0.4 if t % 30 == 0 else 0.6] for t in range(0, 2701, 15)]
+
+
+def test_drawn_line_has_no_small_jumps_early_and_stays_exact_at_the_end():
+    drawn = run(f"wpSmooth({json.dumps(JAGGED)},2400)")
+    early = [p for t, p in drawn if 300 <= t <= 1300]
+    assert len(early) > 60 and all(abs(p - 0.5) < 0.01 for p in early)
+    assert [p for p in drawn if p[0] >= 2100] == [p for p in JAGGED if p[0] >= 2100]
+    assert drawn[0] == JAGGED[0]
+    assert all(a[0] <= b[0] for a, b in zip(drawn, drawn[1:]))
+
+
+def test_drawn_line_of_a_game_in_progress_ends_at_the_latest_chance():
+    # After 20 minutes, the last 2.5 minutes stay exact.
+    played = [p for p in JAGGED if p[0] <= 1200]
+    drawn = run(f"wpSmooth({json.dumps(played)},2400)")
+    assert [p for p in drawn if p[0] >= 1050] == [p for p in played if p[0] >= 1050]
+    # At tipoff, no time is played.
+    assert run("wpSmooth([[0,.6],[0,.6]],2400)") == [[0, 0.6], [0, 0.6]]
 
 
 def test_elapsed_seconds_count_quarters_halves_and_overtime():
