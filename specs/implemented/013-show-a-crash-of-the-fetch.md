@@ -2,7 +2,7 @@
 
 # 013: Show a crash of the fetch in GitHub Actions
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Depends on: none
@@ -94,10 +94,19 @@ Do not start the step while `lsof -t logs/live_card_state.lock` prints a process
 |---|---|---|---|---|
 | Push the commit of tonight-d3wbb to `main` | Not needed: routine release | The checks of **Validation** pass | `git merge-base --is-ancestor HEAD origin/main` exits 0 | The run of `update.yml` fails |
 
-- [ ] 1. Push the code and run the workflow
+- [x] 1. Push the code and run the workflow
   - Action: `WORK` is a worktree of the new branch `spec/013-show-a-crash-of-the-fetch` from `origin/main`. Make the change there and run the checks of **Validation**. Run `git push origin HEAD:main`. In the main checkout, run `git merge --ff-only origin/main`. Then run `gh workflow run update.yml -R scottpeterson/tonight-d3wbb -f mode=full`, and wait for the run with `gh run watch ID --exit-status`
   - Check: the run passes, and the step **Fail after a crash of fetch_data.py** is skipped
 
 ## Rollback
 
 In a worktree of `main`, run `git revert --no-edit HASH` and `git push origin HEAD:main`. `HASH` is the commit of step 1. Then run the `gh workflow run` command of step 1.
+
+## Results
+
+`HASH` is `329da01d53057cf4d97becaad8f57144ec2dd75d`, on `main` on 2026-12-27 at 1:15 PM.
+
+- The new test failed on the old code with exit 1 in place of 3. It passes on the new code, 2 tests.
+- The shell lines printed `fetch=0`, `fetch=1`, and `fetch=3`, each with `built`.
+- Run 52150850314 of `update.yml` passed at 1:17 PM in 2 min 8 s. Huntingdon answered `HTTP Error 405`, and the step **Fail after a crash of fetch_data.py** was skipped.
+- The test also replaces `BASE`, because `main()` prints the path of `OUT` from there.
