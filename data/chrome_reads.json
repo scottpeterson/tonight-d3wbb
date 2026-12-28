@@ -1,7 +1,7 @@
 {
  "boxes": {
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": {
-   "at": "2026-12-28T21:15:10+00:00",
+   "at": "2026-12-28T21:17:10+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -10,7 +10,7 @@
     },
     "score": {
      "H": 11,
-     "V": 8
+     "V": 10
     },
     "sides": {
      "H": {
@@ -20,7 +20,7 @@
       "name": "Alfred"
      }
     },
-    "status": "03:32 Q1"
+    "status": "02:22 Q1"
    },
    "source": "presto",
    "url": "https://larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml#tonight-auto"
@@ -53,7 +53,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=680455#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691450": {
-   "at": "2026-12-28T21:14:43+00:00",
+   "at": "2026-12-28T21:16:45+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -62,7 +62,7 @@
     },
     "score": {
      "H": 66,
-     "V": 41
+     "V": 46
     },
     "sides": {
      "H": {
@@ -74,7 +74,7 @@
       "name": "SAINT MARY'S (IN)"
      }
     },
-    "status": "01:42 Q3"
+    "status": "00:28 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691450"
@@ -89,9 +89,9 @@
   }
  },
  "seen": {
-  "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T21:15:10+00:00",
+  "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T21:17:10+00:00",
   "statbroadcast.com/events/central.php": "2026-12-28T20:01:25+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
-  "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:14:43+00:00"
+  "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:16:45+00:00"
  }
 }
