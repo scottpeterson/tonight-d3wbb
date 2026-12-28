@@ -2,7 +2,7 @@
 
 # 015: Give a close finish a high interest score
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Depends on: nothing
@@ -69,11 +69,20 @@ The author ran the three test files with the new formula. Only the four tests un
 | Push to `main` of this repository | Not needed: routine release | The checks of **Validation** pass | `curl -s https://www.tonightind3wbb.com/ | grep -c "A lead of 3 points or less counts in full"` prints 1 | A score of the page is not a number |
 | Restart the women's and the men's live programs on this Mac, so that the app gets the new score | Needed at the time of the restart, if a game is on. With no game on, no restart is necessary: each program starts with the new code | `MAIN` has the new commit | `logs/live_card.log` has a new line that starts with `wrote` | |
 
-- [ ] 1. Push the code with the commands of step 1 in the `/spec` template. `MAIN` is the main checkout
+- [x] 1. Push the code with the commands of step 1 in the `/spec` template. `MAIN` is the main checkout
   - Check: `git merge-base --is-ancestor HEAD origin/main` exits 0
-- [ ] 2. Wait until the site has the new page. A run on GitHub builds it every few minutes during games. If no run starts in 20 minutes, run `gh workflow run update.yml -f mode=finals`
+- [x] 2. Wait until the site has the new page. A run on GitHub builds it every few minutes during games. If no run starts in 20 minutes, run `gh workflow run update.yml -f mode=finals`
   - Check: the `curl` command of the table prints 1
 
 ## Rollback
 
 `git revert --no-edit HASH`, the two checks of **Validation**, and the push of step 1.
+
+## Results
+
+- `HASH`: `57b03a9d62f1e8aa8b3c0bdd781b87fdcf407284`
+- The six rows failed on the old formula. After the change, 85 and 75 tests passed
+- No file of **Scope** changed between the commit in **Checked against commit** and the push
+- Step 2, 2026-12-28 at 3:13:57 PM ET: the `curl` command printed 1
+- Scott approved the restart of the two live programs. They stopped at 20:11:40 UTC and wrote again at 20:11:42. `logs/live_card.log` and the log of the men's program each have a line `fault 1: exit code 241` for this stop
+- After the restart, the men's file had no final for Benedictine at St. Vincent and Cairn at Drexel until 20:12:42 UTC. Those finals come from the schools' pages, and the program adds them one minute after its start
