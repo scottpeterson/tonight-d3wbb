@@ -73,10 +73,12 @@ function periodText(status){
 function liveOf(g,st,c,now){
   if(st.final||g.off||!st.score||!(st.live||st.ended||snapLive(st,now)))return null;
   const text=periodText(st.ended?'Final pending':atHalf(st)?'Halftime':st.live?st.status:st.snap.status);
-  const v={score:st.score,period:text.period,clock:text.clock,over:!!st.ended,interest:interests(g,st,c)};
+  // The chance of the page. A saved score with no readable clock would get the chance of an older score, so it gets null.
+  const homeChance=modeled(g)&&(!st.snap||periodText(st.snap.status).clock!==null)?st.wp:null;
+  const v={score:st.score,period:text.period,clock:text.clock,over:!!st.ended,interest:interests(g,st,c),homeChance};
   const key=JSON.stringify(v),last=readAt[g.id];
   if(!last||last.key!==key)readAt[g.id]={key,at:new Date(!st.live&&st.snap?st.snap.at:now).toISOString()};
-  return {score:v.score,period:v.period,clock:v.clock,over:v.over,updated:readAt[g.id].at,interest:v.interest};
+  return {score:v.score,period:v.period,clock:v.clock,over:v.over,updated:readAt[g.id].at,interest:v.interest,homeChance};
 }
 // Each game has a status: scheduled, live, or final. A postponed or canceled game is scheduled, and `off` has the word.
 function cardOf(c,g,now){

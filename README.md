@@ -102,6 +102,7 @@ A game in progress has the values from before tipoff, and no live score. `docs/l
 | `over` | True for a game that ended with no confirmed final. Its `period` is `Final pending` |
 | `updated` | The UTC time of the read that first gave these values |
 | `interest` | The interest score of this moment, with the three values of the card |
+| `homeChance` | The home team's win probability at this moment, from 0 to 1. `null` for a game that the ratings do not include, and for a saved score with no readable clock |
 
 `live_card.py` runs the feed reader and the scheduler of `LIVE_JS` in Node. The interest score sets the time between two reads of a game, as on the page: from 1 minute to 11 minutes. It reads a game with no tipoff time every 5 minutes until its first score. The limit is 40 checks a minute, as on the page. The first check of a game can send more than one request, because it also looks at the other feeds of the two schools. With more than 80 games on, the game that is due the longest comes first, so all games wait about the same time. `--sport` gives the program the numbers of another sport, which needs its own `--source`, `--out`, and `--state`. With a `--source` folder on this Mac, it reads the slate again each minute. It sends no request to Presto. `docs/live/` has the scores that the Mac's jobs read, only for games with no `feed` in the slate. A game with a Presto `feed` is `scheduled` until its final. The program stops when no game of the night can be live, at the latest 4 hours after the last tipoff.
 

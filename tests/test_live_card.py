@@ -110,7 +110,7 @@ def test_a_game_from_before_tipoff_to_an_overtime_final(tmp_path):
     assert last["status"] == "final" and last["final"] == [66, 71] and last["upset"] is True and last["winnerChance"] == pytest.approx(0.1)
     for game in (f["games"][0] for _, f in r["files"]):
         assert (game["status"] == "live") == ("live" in game) and (game["status"] == "final") == (game["final"] is not None)
-        assert "live" not in game or set(game["live"]) == {"score", "period", "clock", "over", "updated", "interest"}
+        assert "live" not in game or set(game["live"]) == {"score", "period", "clock", "over", "updated", "interest", "homeChance"}
     # The script ends at the final, long before the night does.
     assert r["exit"] == 0 and r["end"] < 130
 
@@ -135,6 +135,31 @@ def test_live_interest_equals_the_page(tmp_path):
     # The NPI ranks of the card file are 3 and 80.
     assert live["interest"]["npi"] == page(f"interest({json.dumps(dict(GAME, home_rank=3, away_rank=80))},{state})")
     assert live["interest"]["npi"] != live["interest"]["rating"]
+
+
+def test_a_live_game_has_the_win_probability_of_the_page(tmp_path):
+    r = play(tmp_path, {FEED: NIGHT})
+    assert at(r, 45)["live"]["homeChance"] == pytest.approx(0.9856, abs=0.0001)
+    assert at(r, 75)["live"]["homeChance"] == pytest.approx(0.8933, abs=0.0001)
+    # The ratings do not include one of the teams.
+    (tmp_path / "other").mkdir()
+    other = at(play(tmp_path / "other", {FEED: NIGHT}, [dict(GAME, modeled=False)]), 75)["live"]
+    assert other["score"] == [44, 41] and other["homeChance"] is None
+
+
+def test_a_saved_score_never_has_the_chance_of_an_older_score(tmp_path):
+    path = tmp_path / "site" / "slates" / f"{DAY}.json"
+    saved = dict(GAME, feed=None, link="https://stats.statbroadcast.com/broadcast/?id=680455")
+
+    def slate(minute, home, away, status):
+        snap = {"home": home, "away": away, "status": status, "at": (TIP + timedelta(minutes=minute)).isoformat()}
+        return [minute, [[str(path), json.dumps({"date": DAY, "games": [dict(saved, snapshot=snap)]})]]]
+
+    r = play(tmp_path, {}, [saved], events=[slate(30, 20, 28, "04:55 Q2"), slate(50, 30, 28, "Halftime"), slate(75, 44, 41, "06:40 Q3")], until=80)
+    early, half, late = (at(r, m)["live"] for m in (32, 52, 77))
+    assert early["score"] == [20, 28] and early["homeChance"] == pytest.approx(0.5331, abs=0.0001)
+    assert half["score"] == [30, 28] and half["homeChance"] is None
+    assert late["score"] == [44, 41] and late["homeChance"] == pytest.approx(0.8933, abs=0.0001)
 
 
 def test_a_postponed_game_is_scheduled(tmp_path):
@@ -173,8 +198,8 @@ def test_two_games_of_one_team_on_one_day(tmp_path):
     assert at(r, 190, 0)["final"] == [66, 71] and at(r, 190, 1)["live"]["score"] == [5, 7] and at(r, 190, 1)["final"] is None
 
 
-@pytest.mark.parametrize("status, period, clock", [("04:55 Q3", "3rd quarter", "4:55"), ("00:00 Q2", "Halftime", None)])
-def test_a_presto_game_gets_the_saved_score_and_no_request(tmp_path, status, period, clock):
+@pytest.mark.parametrize("status, period, clock, chance", [("04:55 Q3", "3rd quarter", "4:55", 0.8588), ("00:00 Q2", "Halftime", None, 0.8764), ("Halftime", "Halftime", None, None)])
+def test_a_presto_game_gets_the_saved_score_and_no_request(tmp_path, status, period, clock, chance):
     presto = dict(GAME, feed=None, link="https://nyu.example/sports/wbkb/2025-26/boxscores/20260228_x1y2.xml")
     # docs/live/ has no game with a feed, so this game has no score until the slate has its final.
     direct = dict(GAME, id="2026-02-28-hunter-at-juniata", feed={"type": "presto", "url": "https://data.prestolivestats.com/x.xml"})
@@ -183,6 +208,8 @@ def test_a_presto_game_gets_the_saved_score_and_no_request(tmp_path, status, per
     live = at(r, 90)["live"]
     assert (live["score"], live["period"], live["clock"], live["updated"]) == ([30, 28], period, clock, "2026-02-28T21:10:00.000Z")
     assert r["requests"] == [] and at(r, 90, 1)["status"] == "scheduled"
+    # A status with no clock gives no chance. The one from before the game is wrong next to a score.
+    assert live["homeChance"] == (chance and pytest.approx(chance, abs=0.001))
 
 
 def test_forty_requests_a_minute_at_most(tmp_path):
