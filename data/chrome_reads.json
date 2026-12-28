@@ -28,7 +28,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=680455#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691450": {
-   "at": "2026-12-28T20:22:50+00:00",
+   "at": "2026-12-28T20:25:52+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -36,8 +36,8 @@
      "V": []
     },
     "score": {
-     "H": 21,
-     "V": 22
+     "H": 24,
+     "V": 24
     },
     "sides": {
      "H": {
@@ -49,7 +49,7 @@
       "name": "SAINT MARY'S (IN)"
      }
     },
-    "status": "10:00 Q2"
+    "status": "08:40 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691450"
@@ -66,6 +66,6 @@
  "seen": {
   "statbroadcast.com/events/central.php": "2026-12-28T20:01:25+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
-  "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T20:22:50+00:00"
+  "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T20:25:52+00:00"
  }
 }
