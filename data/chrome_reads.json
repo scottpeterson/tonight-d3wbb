@@ -1,7 +1,7 @@
 {
  "boxes": {
   "stats.statbroadcast.com/broadcast?id=680455": {
-   "at": "2026-12-28T18:49:30+00:00",
+   "at": "2026-12-28T18:51:30+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -10,7 +10,7 @@
     },
     "score": {
      "H": 117,
-     "V": 43
+     "V": 46
     },
     "sides": {
      "H": {
@@ -22,7 +22,7 @@
       "name": "CRN"
      }
     },
-    "status": "02:51 Q2"
+    "status": "01:28 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=680455#tonight-auto"
@@ -30,6 +30,6 @@
  },
  "follow": {},
  "seen": {
-  "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:49:30+00:00"
+  "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:51:30+00:00"
  }
 }
