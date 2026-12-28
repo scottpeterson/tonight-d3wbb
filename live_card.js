@@ -54,6 +54,35 @@ async function fetch(url){
   return {ok:r.ok,status:r.status,json:async()=>r.value};
 }
 
+// ---------- the win probability lines
+// lines/<night>.json has the line of each game whose feed lists its plays. README.md describes the fields. A fault here
+// goes to the log one time, and the live scores go on.
+const lineFile=path.join(OPT.out,'lines',night+'.json'),lineFaults=new Set(),lastRead={};   // lastRead: by game id, the read of the present check
+let lines={},linesWritten=saved(lineFile);
+if(linesWritten)try{lines=JSON.parse(linesWritten);}catch(e){log('the lines of '+night+' are damaged: '+e.message);}
+function lineFault(e){if(e instanceof ReferenceError)stop(e);if(!lineFaults.has(e.message)){lineFaults.add(e.message);log('the win probability lines: '+e.message);}}
+function addLine(g){
+  const st=g.st,s=lastRead[g.id];
+  // check() did not accept a read whose score or state the game does not have.
+  if(!s||!modeled(g)||!(s.complete?st.final:st.live)||!st.score||st.score[0]!==s.home||st.score[1]!==s.away)return;
+  if(!(s.plays||[]).length){
+    // A read with no plays has no new line. A line with another score is older than the card.
+    if(lines[g.id]&&String(lines[g.id].score)!==String(st.score))delete lines[g.id];
+    return;
+  }
+  const n=s.regulation,parts=Math.max(n,s.period),end=wpElapsed(parts,0,n),starts=[];
+  for(let p=1;p<=parts;p++)starts.push(p===1?0:wpElapsed(p-1,0,n));
+  // The last point of wpPoints is the present state. A stat crew can correct the clock, so a play can be after it.
+  const points=wpPoints(g,s),[at,chance]=points.pop(),now=s.complete?end:at;
+  const all=points.filter(p=>p[0]<=now).sort((a,b)=>a[0]-b[0]).concat([[now,chance]]).map(([t,c])=>[t,Math.round(c*1000)/1000]);
+  if(all.length>1)lines[g.id]={part:n===2?'half':'quarter',regulation:n,starts,end,points:all,score:[s.home,s.away],complete:s.complete};
+}
+function saveLines(){
+  const text=JSON.stringify(lines)+'\n';
+  if(text===linesWritten||(linesWritten==null&&!Object.keys(lines).length))return;
+  fs.mkdirSync(path.dirname(lineFile),{recursive:true});save(lineFile,text);linesWritten=text;
+}
+
 // ---------- the card file
 // The three interest scores of a card, as card_values() in build_site.py works them out.
 function interests(g,st,c){
@@ -91,6 +120,8 @@ function render(){
   const now=Date.now(),byId=new Map(games.map(g=>[g.id,g]));
   const text=JSON.stringify(Object.assign({},base,{games:base.games.map(c=>cardOf(c,byId.get(c.id),now))}))+'\n';
   saveStore();
+  // The lines come first, so a reader that sees a new score finds a line that is at least as new.
+  try{saveLines();}catch(e){lineFault(e);}
   if(text===written)return;
   save(path.join(OPT.out,night+'.json'),text);written=text;
   log('wrote '+night+'.json: '+games.filter(g=>g.st.live||snapLive(g.st,now)).length+' live, '+games.filter(g=>g.st.final).length+' final, '+reads+' feed reads');
@@ -113,11 +144,12 @@ function afterFinal(g,s,now){
   forgetFinal(g);log(g.id+': the game goes on after a final from the clock');
   return clockFinal(g,s,now);
 }
+// Each read asks for the full feed, which lists the plays. After a final, the page asks for the small one.
 // check() ignores each error of a read, as the page does. A ReferenceError is always a fault of the code, so it stops the
 // program. A TypeError can come from one school's feed in an unknown form. The log has it, and the other games continue.
 const pageRead=readFeed,logged=new Set();
 readFeed=async function(g,full){
-  try{const s=await pageRead(g,full);return s&&afterFinal(g,s,Date.now());}catch(e){
+  try{const s=await pageRead(g,true);return lastRead[g.id]=s&&afterFinal(g,s,Date.now());}catch(e){
     if(e instanceof ReferenceError)stop(e);
     if(e instanceof TypeError&&!logged.has(g.id)){logged.add(g.id);log(g.id+': '+e.stack);}
     throw e;
@@ -154,7 +186,8 @@ check=async function(g){
   if(busy.has(g.id))return;
   busy.add(g.id);
   const st=g.st,status=st.final?st.status:null;
-  try{await pageCheck(g);}catch(e){if(e instanceof ReferenceError)stop(e);log(g.id+': '+e.message);g.st.nextAt=Date.now()+RETRY_MS;}finally{busy.delete(g.id);}
+  delete lastRead[g.id];
+  try{await pageCheck(g);try{addLine(g);}catch(e){lineFault(e);}}catch(e){if(e instanceof ReferenceError)stop(e);log(g.id+': '+e.message);g.st.nextAt=Date.now()+RETRY_MS;}finally{busy.delete(g.id);}
   // A read with no answer or of another game changes nothing in a final.
   if(status&&st.final&&(st.ended||st.noStats))Object.assign(st,{ended:false,noStats:false,status});
   render();

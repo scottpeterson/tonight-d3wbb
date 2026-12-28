@@ -27,9 +27,9 @@ GAME = {"id": "2026-02-28-brandeis-at-nyu", "date": DAY, "tip": "2026-02-28T20:0
 STAGE = """
 const S=%s,Real=Date,startMs=Real.parse(S.start);let clock=startMs;
 Date=class extends Real{constructor(...a){a.length?super(...a):super(clock);}static now(){return clock;}};
-const minute=()=>(clock-Real.parse(S.tip))/60000,requests=[],files=[];
+const minute=()=>(clock-Real.parse(S.tip))/60000,requests=[],files=[],lines=[];
 const FS=require('fs'),rename=FS.renameSync;
-FS.renameSync=(a,b)=>{if(b.endsWith(S.day+'.json'))files.push([minute(),JSON.parse(FS.readFileSync(a,'utf8'))]);rename(a,b);};
+FS.renameSync=(a,b)=>{if(b.endsWith(S.day+'.json'))(b.includes('/lines/')?lines:files).push([minute(),JSON.parse(FS.readFileSync(a,'utf8'))]);rename(a,b);};
 globalThis.fetch=(url,options)=>{
   requests.push([minute(),url]);
   const now=(S.feeds[url.split('?')[0]]||[]).filter(x=>x[0]<=minute()).pop();
@@ -44,7 +44,7 @@ setInterval=async(f,ms)=>{while(minute()<S.until){clock+=ms;
     if(action==='lock')FS.chmodSync(S.out,0o500);else for(const [file,text] of action)FS.writeFileSync(file,text);}
   f();await new Promise(r=>setImmediate(()=>setTimeout(r,0)));}
   process.exit(9);};
-process.on('exit',()=>FS.writeFileSync(S.result,JSON.stringify({requests,files,end:minute()})));
+process.on('exit',()=>FS.writeFileSync(S.result,JSON.stringify({requests,files,lines,end:minute()})));
 """
 
 
@@ -160,6 +160,65 @@ def test_a_saved_score_never_has_the_chance_of_an_older_score(tmp_path):
     assert early["score"] == [20, 28] and early["homeChance"] == pytest.approx(0.5331, abs=0.0001)
     assert half["score"] == [30, 28] and half["homeChance"] is None
     assert late["score"] == [44, 41] and late["homeChance"] == pytest.approx(0.8933, abs=0.0001)
+
+
+def line(result, minute, game=GAME):
+    """The line of a game in the newest file of lines at one minute after tipoff."""
+    return [f for m, f in result["lines"] if m <= minute][-1][game["id"]]
+
+
+def test_the_line_of_a_game_grows_until_its_final(tmp_path):
+    r = play(tmp_path, {FEED: NIGHT})
+    third, extra, last = (line(r, m) for m in (75, 114, 400))
+    points = third.pop("points")
+    assert third == {"part": "quarter", "regulation": 4, "starts": [0, 600, 1200, 1800], "end": 2400, "score": [44, 41], "complete": False}
+    assert len(points) == 54 and points[:2] == [[0, 0.898], [69, 0.925]] and points[-1] == [1400, 0.893]
+    assert points == sorted(points, key=lambda p: p[0])
+    assert (extra["starts"][-1], extra["end"], extra["points"][-1], extra["score"], extra["complete"]) == (2400, 2700, [2550, 0], [64, 66], False)
+    assert (last["starts"][-1], last["end"], last["points"][-1], last["score"], last["complete"]) == (2400, 2700, [2700, 0], [66, 71], True)
+    # A reader that sees a new score finds the line of that score.
+    seen = [(m, f["games"][0]) for m, f in r["files"]]
+    scores = [(m, g["final"] or g["live"]["score"]) for m, g in seen if g["final"] or "live" in g]
+    assert len(scores) > 5 and all(line(r, m)["score"] == score for m, score in scores)
+
+
+def test_a_restart_keeps_the_line(tmp_path):
+    play(tmp_path, {FEED: NIGHT}, until=75)
+    path = tmp_path / "out" / "lines" / f"{DAY}.json"
+    before = json.loads(path.read_text())
+    play(tmp_path, {FEED: [[0, "fail"]]}, start=76, until=90)
+    assert before[GAME["id"]]["score"] == [44, 41] and json.loads(path.read_text()) == before
+    # A damaged file starts empty, and the next read writes the line again.
+    path.write_text('{"2026')
+    r = play(tmp_path, {FEED: NIGHT}, start=76, until=95)
+    assert "are damaged" in r["log"] and line(r, 95)["score"] == [44, 41]
+
+
+def test_a_game_with_no_model_or_no_plays_has_no_line(tmp_path):
+    snap = {"home": 44, "away": 41, "status": "06:40 Q3", "at": "2026-02-28T21:15:00+00:00"}
+    for name, game in (("a", dict(GAME, modeled=False)), ("b", dict(GAME, feed=None, snapshot=snap, link="https://nyu.example/boxscores/1.xml"))):
+        (tmp_path / name).mkdir()
+        r = play(tmp_path / name, {FEED: NIGHT}, [game], start=74, until=80)
+        assert at(r, 80)["live"]["score"] == [44, 41]
+        assert r["lines"] == [] and not (tmp_path / name / "out" / "lines").exists()
+
+
+def test_a_line_goes_away_when_the_score_changes_and_the_feed_lists_no_plays(tmp_path):
+    third = feed(44, 41, 3, 400)
+    empty = copy.deepcopy(third)
+    empty["Plays"] = []
+    changed = copy.deepcopy(empty)
+    changed["Game"]["HomeTeam"]["Score"] += 2
+    r = play(tmp_path, {FEED: [[0, third], [80, empty], [90, changed]]}, start=74, until=100)
+    assert line(r, 88)["score"] == [44, 41]
+    assert at(r, 99)["live"]["score"] == [46, 41] and r["lines"][-1][1] == {}
+
+
+def test_a_line_that_cannot_be_written_does_not_stop_the_scores(tmp_path):
+    (tmp_path / "out").mkdir()
+    (tmp_path / "out" / "lines").write_text("")
+    r = play(tmp_path, {FEED: NIGHT}, until=80)
+    assert at(r, 75)["live"]["score"] == [44, 41] and r["lines"] == [] and r["log"].count("win probability lines") == 1
 
 
 def test_a_postponed_game_is_scheduled(tmp_path):
@@ -320,6 +379,8 @@ def test_a_mens_game_has_halves_and_the_numbers_of_its_sport(tmp_path):
     assert (half["live"]["period"], half["live"]["clock"]) == ("Halftime", None)
     assert late["live"]["period"] == "2nd half" and late["live"]["score"] == [scoring[first_half + 9]["Score"][s] for s in ("HomeTeam", "VisitingTeam")]
     assert (last["status"], last["final"]) == ("final", [67, 58])
+    chart = line(r, 100, ranked)
+    assert (chart["part"], chart["regulation"], chart["starts"], chart["end"]) == ("half", 2, [0, 1200], 2400)
     # Worked out by hand from the formula of the interest score, with 402 teams and a spread of 12.88.
     assert half["live"]["interest"]["rating"] == pytest.approx(57.881, abs=0.01)
     # The same lead decides less in a men's game: its margins have a wider spread. So the closer game is more interesting.
@@ -465,6 +526,9 @@ def test_a_game_that_goes_on_after_a_final_from_the_clock_is_live_again(tmp_path
     night = [[0, late(60, 58, 4, 30)], [90, late(60, 61, 4, 0)], [100, late(61, 61, 5, 280)], [108, late(64, 63, 5, 100)], [119, late(70, 66, 5, 0, done=True)]]
     whole = play(tmp_path, {FEED: night})
     assert statuses(whole) == [("scheduled", ()), ("live", (60, 58)), ("live", (60, 61)), ("final", (60, 61)), ("live", (61, 61)), ("live", (64, 63)), ("final", (70, 66))]
+    # The line goes on too.
+    minute = next(m for m, f in whole["files"] if f["games"][0].get("live", {}).get("score") == [61, 61])
+    assert (line(whole, minute)["score"], line(whole, minute)["complete"]) == ([61, 61], False)
     # The same after a stop and a start of the program before the overtime, and in it.
     for stop in (98, 104):
         again = tmp_path / str(stop)

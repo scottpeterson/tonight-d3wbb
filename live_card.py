@@ -34,7 +34,8 @@ READ_PARTS = [
     "rosterHits", "namesTeam", "OUR_SHARE", "feedIsGame", "otherGame", "sideFit", "orientFit", "mdy", "feedDateOk", "periodName", "statusText", "num", "ma",
     "sidearmLines", "sidearmTotals", "espnState", "espnLines", "CLOCK_FINAL_MS", "clockFinal", "readFeed", "norm", "words", "lineWords", "matchNewcomer",
     "rememberLive", "rememberHalf", "remember", "halfUpdate", "atHalf", "halfStart", "halfText", "SNAP_LIVE_MS", "snapLive",
-    "feedMovedOn", "check", "isToday", "prevDay", "firstCheck", "SLATE_MS", "dueOrder", "LIVE_POLL", "liveTier", "liveWait", "refreshLive", "refreshSlate", "tick"]
+    "feedMovedOn", "check", "isToday", "prevDay", "firstCheck", "SLATE_MS", "dueOrder", "LIVE_POLL", "liveTier", "liveWait", "refreshLive", "refreshSlate", "tick",
+    "wpElapsed", "wpPoints"]
 
 
 def sport_line(sport):

@@ -104,6 +104,18 @@ A game in progress has the values from before tipoff, and no live score. `docs/l
 | `interest` | The interest score of this moment, with the three values of the card |
 | `homeChance` | The home team's win probability at this moment, from 0 to 1. `null` for a game that the ratings do not include, and for a saved score with no readable clock |
 
+`live_card.py` also writes `live-card/card/lines/<date>.json` with the win probability line of each game whose Sidearm feed lists its plays. The key is the ID of the game. A game that the ratings do not include has no line.
+
+| Field of a line | Content |
+|---|---|
+| `part` | `quarter` or `half` |
+| `regulation` | The number of parts without the overtimes |
+| `starts` | The place where each part starts, in seconds from tipoff. An overtime is there from its start |
+| `end` | The place where the game ends, as far as known: regulation plus each overtime that started |
+| `points` | `[seconds from tipoff, home team's chance]` for each score, in order of time. The last point is the current state |
+| `score` | The home score, then the away score |
+| `complete` | True after the final |
+
 `live_card.py` runs the feed reader and the scheduler of `LIVE_JS` in Node. The interest score sets the time between two reads of a game, as on the page: from 1 minute to 11 minutes. It reads a game with no tipoff time every 5 minutes until its first score. The limit is 40 checks a minute, as on the page. The first check of a game can send more than one request, because it also looks at the other feeds of the two schools. With more than 80 games on, the game that is due the longest comes first, so all games wait about the same time. `--sport` gives the program the numbers of another sport, which needs its own `--source`, `--out`, and `--state`. With a `--source` folder on this Mac, it reads the slate again each minute. It sends no request to Presto. `docs/live/` has the scores that the Mac's jobs read, only for games with no `feed` in the slate. A game with a Presto `feed` is `scheduled` until its final. The program stops when no game of the night can be live, at the latest 4 hours after the last tipoff.
 
 Some stat crews never close a feed. A feed at 0:00 of the last period with a leader then also gives a final, on the page and in `live_card.py`. Two reads at least 4 minutes apart must have the same score and the same newest play. Until then the game is `live`. `live_card.py` then reads the game for 15 more minutes. If the game goes on, for example in overtime after a corrected shot, its `status` changes from `final` back to `live`. A feed that says the game is complete gives a final at once. The finals pass of `fetch_data.py` has the same rule for its saved finals. Its second read is the next pass. For 15 minutes after such a final, each pass reads the feed again. If the game goes on, the final goes away.
