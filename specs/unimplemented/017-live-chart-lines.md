@@ -2,16 +2,15 @@
 
 # 017: Win probability line during a game
 
-Status: Draft
+Status: Ready
 Repository: tonight-d3wbb
 Level: Full
 Level because: the phone app reads the file that this program writes
 Depends on: 016
 Checked against commit: 644944df9a1e180891c167478aba8e0f3abe9441
 Open doubts: none
+Reviewed at: 644944df9a1e180891c167478aba8e0f3abe9441
 Trial: none, the page already calculates the points, and the change writes them to a file
-
-**Draft because:** the review is not finished. Claude does it.
 
 ## Outcome
 
@@ -35,11 +34,14 @@ The test game is Brandeis at NYU of `tests/test_live_card.py`, with the night `N
 | The final, 66-71 after overtime | The same file at the end | No file | `complete` is `true`, `score` is `[66, 71]`, and the last point is `[2700, 0]` |
 | A restart after minute 75, with no answer from the feed | The file after the restart | No file | The line of minute 75 is still there |
 | A game with `"modeled": False`, and a game with only a saved score | The file | No file | No entry for the game. With no entry at all, there is no file |
+| The folder `lines` cannot be written, because a file has that name | A new test with `out/lines` as a file | No such folder | The card file has the score of minute 75. The log has the error one time |
+| A game that goes on after a final from the clock, with the feeds of `test_a_game_that_goes_on_after_a_final_from_the_clock_is_live_again` | At the first card that is `live` with 61-61 after the final: the file | No file | `score` is `[61, 61]` and `complete` is `false` |
 | The men's game of the present men's test | The file of the men's program | No file | `part` is `half`, `regulation` 2, `starts` `[0, 1200]`, `end` 2400 |
 
 ## Risks and limits
 
 - **Existing behavior at risk:** the card file. The line comes after the read and changes no value of the card. The present tests of `tests/test_live_card.py` read it
+- **A fault in the new code or a full disk:** the live scores must not stop for a chart. The program writes the error to the log and then writes the card
 - **A play after the clock of the feed:** the line omits it. A stat crew can correct the clock, and the chart must end at the current time
 - **Plays in the wrong order:** the program sorts them by time. The app looks for a point by its place
 - **A game that the program stops reading before its end:** its line stays with `complete` `false`. Spec 103 in d3-bball-npi does not use such a line for a final
@@ -49,7 +51,7 @@ The test game is Brandeis at NYU of `tests/test_live_card.py`, with the night `N
 
 ## Data contract
 
-`lines/DATE.json` is an object. The key is the ID of the game. It is the form of `card/lines/DATE.json` of the other sports, plus `score` and `complete`.
+`lines/DATE.json` is an object. The key is the ID of the game. It has the fields of `card/lines/DATE.json` of the other sports, plus `score` and `complete`. Two things differ: a place is in seconds and not in parts of the game, and a point has two numbers and not four. The app reads both forms, because it scales by `starts` and reads the first two numbers.
 
 | Field | Source | Type and unit | Can be empty | Real example |
 |---|---|---|---|---|
@@ -66,7 +68,8 @@ The test game is Brandeis at NYU of `tests/test_live_card.py`, with the night `N
 - `live_card.py`: add `wpElapsed` and `wpPoints` to `READ_PARTS`.
 - `live_card.js`: keep the last read of each game in the replacement of `readFeed()`. In the replacement of `check()`, clear it before `pageCheck(g)`. After `pageCheck(g)`, make the line if all of these are true: the game is `modeled(g)`, the read has plays, `st.live` or `st.final` is true, and `st.score` is the score of the read. The last rule omits a read that `check()` did not accept.
 - The line: take `wpPoints(g,s)`. Its last point is the current state. Sort the other points by time, and drop each one after the current time. For a finished game, the current time is `end`. Round each chance to 3 decimals.
-- `render()`: write `lines/DATE.json` with `save()` if its text changed, **before** the card file. A reader that sees a new score then finds a line that is at least as new. Create the folder `lines` at the first write.
+- In the replacement of `readFeed()`, call `pageRead(g,true)` for each read. After a final from the clock, the page asks for the small feed, which has no plays. The line then stays at the old score when the game goes on. Only a game that the program still watches is read after a final.
+- `render()`: write `lines/DATE.json` with `save()` if its text changed, **before** the card file. A reader that sees a new score then finds a line that is at least as new. Create the folder `lines` at the first write. Catch an error of the calculation and of the write, and write it to the log one time for each message. Then write the card. A `ReferenceError` calls `stop(e)`, as in the other parts of the program.
 - At the start, read the file of the same night. If it is damaged, start with no lines and write that to the log.
 - `README.md`: in **Live scores on the card file**, add the table of **Data contract**.
 - `tests/test_live_card.py`: `STAGE` records each renamed file that ends with the day. Record a file of the folder `lines` in its own list. Otherwise `at()` reads it as a card file.
@@ -77,7 +80,7 @@ The test game is Brandeis at NYU of `tests/test_live_card.py`, with the night `N
 
 | Check | Fault that it finds | Command or observation, with the number of tests | Expected result | What it reads |
 |---|---|---|---|---|
-| The tests of the live card | A line of the wrong team, a point after the current time, a lost line after a restart, or a changed card file | `uv run --with pytest --with beautifulsoup4 --with pillow pytest tests/test_live_card.py -q` | All pass | `live_card.py`, `live_card.js`, `tests/test_live_card.py` |
+| The tests of the live card | A line of the wrong team, a point after the current time, a lost line after a restart, a changed card file, or a chart that stops the scores | `uv run --with pytest --with beautifulsoup4 --with pillow pytest tests/test_live_card.py -q` | All pass | `live_card.py`, `live_card.js`, `tests/test_live_card.py` |
 
 ## Review plan
 
