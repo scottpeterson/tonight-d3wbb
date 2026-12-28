@@ -39,6 +39,8 @@ Quality is most of the score. An even game between two top-ten teams scores abou
 
 Closeness counts for more late in the game. Rank and leverage fade as the result becomes certain. So a blowout between two top teams drops below a close game. Stakes multiply the whole score, so a game between two 0% teams scores near 0 and gets checked about twice a game.
 
+Late in a game, the score moves toward 100 by `(100 - interest) * P^2 * reach * min(1, 2Q) * S`. `reach = exp(-(max(0, |lead| - 3) / (SD * sqrt(1 - P)))^2 / 4)`, so a lead of 3 or less counts in full.
+
 ## Win probability
 
 The pregame expected margin is the preseason efficiency margin difference, converted to 70 possessions, plus 3 points for the home team. The live model treats the rest of the game as a normal draw:

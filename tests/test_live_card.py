@@ -293,8 +293,8 @@ def test_a_mens_game_has_halves_and_the_numbers_of_its_sport(tmp_path):
     assert (half["live"]["period"], half["live"]["clock"]) == ("Halftime", None)
     assert late["live"]["period"] == "2nd half" and late["live"]["score"] == [scoring[first_half + 9]["Score"][s] for s in ("HomeTeam", "VisitingTeam")]
     assert (last["status"], last["final"]) == ("final", [67, 58])
-    # Worked out by hand from the formula of the interest score, with 402 teams and a spread of 12.88. With 410 teams it is 56.90.
-    assert half["live"]["interest"]["rating"] == pytest.approx(56.837, abs=0.01)
+    # Worked out by hand from the formula of the interest score, with 402 teams and a spread of 12.88.
+    assert half["live"]["interest"]["rating"] == pytest.approx(57.881, abs=0.01)
     # The same lead decides less in a men's game: its margins have a wider spread. So the closer game is more interesting.
     (tmp_path / "women").mkdir()
     women = play(tmp_path / "women", {MEN_FEED: night}, [ranked])
@@ -473,7 +473,7 @@ def test_a_local_slate_gives_its_saved_scores_each_minute(tmp_path):
         game = dict(MEN_GAME, feed=None, link=stats, snapshot=snap, **final)
         return [minute, [[str(path), json.dumps({"date": DAY, "games": [game]})]]]
 
-    events = [saved("15:46 1st half", 10), saved("00:00 1st half", 45), saved("05:00 2nd half", 90), saved("00:10 2nd half", 110, final=[80, 71])]
+    events = [saved("15:46 1st half", 10), saved("00:00 1st half", 45), saved("01:00 2nd half", 90), saved("00:10 2nd half", 110, final=[80, 71])]
     r = play(tmp_path, {MEN_FEED: [[0, other]]}, [MEN_GAME], sport=MEN_NUMBERS, events=events, until=130)
     early, half, late, last = (at(r, m) for m in (12, 47, 92, 112))
     assert (early["live"]["score"], early["live"]["period"], early["live"]["clock"]) == ([40, 30], "1st half", "15:46")

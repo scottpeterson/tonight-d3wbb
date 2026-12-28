@@ -725,7 +725,7 @@ HOW = f"""<dl class="terms">
 <li><b>Ripple:</b> for a <a href="#ripple">ripple game</a>, the change in the expected tournament bids of the ripple team's conference, from the season simulations. A change of 12 percentage points adds about 9.5 points. A game with two ripple teams adds both changes. The ripple part fades when the result becomes certain.</li>
 <li><b>Unbeaten or winless:</b> the chance that the game ends an unbeaten or winless NPI record, up to 10 points. The NPI rates teams better with fewer of these records.</li>
 </ul>
-<p>Late in a game, a score within reach moves the game toward 100. Within reach means the margin is small for the time left. A 2-point margin with three minutes left counts almost in full. A 6-point margin with one minute left counts for almost nothing.</p>
+<p>Late in a game, a score within reach moves the game toward 100. Within reach means the margin is small for the time left. A lead of 3 points or less counts in full. A 6-point lead with one minute left counts about half. A 10-point lead with one minute left counts for almost nothing.</p>
 <p>This late-game boost is small before halftime and largest in the last minutes. The boost counts in full for a game between good teams. It adds little to a game between low-ranked teams or a game that is not close.</p>
 <p>Team quality is the largest part of the score. Before tipoff, an even game between two top-ten teams scores about 86, and a 60-40 game between the 5th and 12th teams about 78. Game Leverage adds up to 10 points.</p>
 <p>The page multiplies every part except Ripple and Unbeaten or winless by the better of the two teams' tournament chances. A game between two teams with almost no chance scores near 0 unless one of those two parts applies.</p>
@@ -958,8 +958,10 @@ function interest(g,st){
   // "Within reach" compares the margin to the time left, with no pregame line. With the line, #159 Bethany Lutheran,
   // down 2 to #30 St. Mary's (MN) with 3:07 left, had a 23% chance, and the game scored 40 (2026-11-18). The lift
   // grows with the square of the share played and with team quality, in full once quality reaches 0.5. So a blowout, or a game between two low-ranked teams, gains almost nothing in the fourth quarter.
+  // A lead of 3 or less is one shot, so it is always within reach. Only the points above 3 count. On 2026-12-28,
+  // Ripon led UW-Platteville 63-60 with 30 seconds left, and the game scored 33 (Scott).
   const lead=st.score?st.score[0]-st.score[1]:null,left=Math.max(0.02,1-P);
-  const reach=lead==null?C:Math.exp(-Math.pow(lead/(SD*Math.sqrt(left)),2)/4);
+  const reach=lead==null?C:Math.exp(-Math.pow(Math.max(0,Math.abs(lead)-3)/(SD*Math.sqrt(left)),2)/4);
   return base+(100-base)*P*P*reach*Math.min(1,2*Q)*S;
 }
 // Minutes to wait before the next check: LOW_WAIT^((1 - I/100)^WAIT_CURVE). That is 1 at interest 100 and 5 at

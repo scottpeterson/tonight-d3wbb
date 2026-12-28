@@ -301,4 +301,4 @@ def test_the_build_writes_the_card_files(site, monkeypatch):
 @needs_node
 def test_the_live_file_keeps_its_interest_scores():
     # The scores that write_live() got before run_page_js() existed: one before tipoff, one from the last read.
-    assert b.interests([dict(FUTURE, snapshot=None), IN_PROGRESS]) == [61.3, 94]
+    assert b.interests([dict(FUTURE, snapshot=None), IN_PROGRESS]) == [61.3, 95.5]

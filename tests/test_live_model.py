@@ -85,10 +85,16 @@ def test_interest_lifts_a_close_finish_between_good_teams_only():
     close = late(bl, [65, 67], 187)
     assert close > 70 and close > run(f"interest({json.dumps(bl)},{{progress:0.1,wp:0.293,score:[4,6]}})") + 20
     # Not close: no lift in the fourth quarter.
-    assert late(bl, [55, 67], 187) < 10 and late(bl, [61, 67], 60) < 10
+    assert late(bl, [55, 67], 187) < 12 and late(bl, [57, 67], 60) < 10
     # Low-ranked teams: the same score and clock gain little.
     low = dict(bl, home_rank=300, away_rank=280)
     assert late(low, [65, 67], 187) < late(low, [4, 6], 2200) + 8
+    # 2026-12-28: #22 Ripon led #200 UW-Platteville 63-60 with 30 seconds left, and the game scored 33. A lead of 3 or less
+    # is one shot, so it counts in full.
+    ripon = dict(GAME, home_rank=22, away_rank=200, pregame_wp=0.939, pregame_margin=17, home_lev=1.19, away_lev=0, home_tourn=0.999, away_tourn=0)
+    got = [late(*x) for x in ((ripon, [63, 59], 89), (ripon, [63, 60], 30), (ripon, [63, 53], 60),
+                              (bl, [61, 67], 60), (bl, [57, 67], 60), (low, [63, 60], 30))]
+    assert got == pytest.approx([74.3, 81.9, 1.7, 41.6, 2.0, 6.5], abs=0.1)
 
 
 def test_interest_rewards_an_upset_in_progress():
