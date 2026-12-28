@@ -2,16 +2,15 @@
 
 # 016: Live win probability in the card file
 
-Status: Draft
+Status: Ready
 Repository: tonight-d3wbb
 Level: Full
 Level because: the phone app reads the file that this program writes
 Depends on: nothing
 Checked against commit: 644944df9a1e180891c167478aba8e0f3abe9441
 Open doubts: none
+Reviewed at: 644944df9a1e180891c167478aba8e0f3abe9441
 Trial: none, the page already has the number, and the change copies it into the file
-
-**Draft because:** the review is not finished. Claude does it.
 
 ## Outcome
 
@@ -79,7 +78,7 @@ The field `homeChance` of the game, outside `live`, keeps the chance from before
 | Action and target | Scott's approval | Precondition | Check after the action | Stop or rollback condition |
 |---|---|---|---|---|
 | Push to `main` of this repository | Not needed: routine release | The check of **Validation** passes | Step 1 | |
-| Stop the women's and the men's live programs on this Mac. The jobs that run every 5 minutes start them again with the new code | Needed directly before the stop. With no answer, do not stop them. Each program ends by itself after the last game of the night, and the next start has the new code | `MAIN` has the new commit | Step 2 | A program does not run again 10 minutes after the stop |
+| Stop the women's and the men's live programs on this Mac. The jobs that run every 5 minutes start them again with the new code | Needed directly before the stop. With no answer, do not stop them. Each program ends by itself after the last game of the night, and the next start has the new code | `MAIN` has the new commit | Step 2 | A program does not run again in the time of step 2 |
 
 `WORK` is the worktree of the `spec/` branch, a new folder in the scratchpad. `MAIN` is the main checkout. The programs run the code of `MAIN`.
 
@@ -87,8 +86,8 @@ The field `homeChance` of the game, outside `live`, keeps the chance from before
   - Action: in `WORK`, run `git fetch origin`, `git rebase origin/main`, and `git push origin HEAD:main`. GitHub Actions pushes to this repository every few minutes, so repeat the three commands after a rejected push. After 3 rejected pushes, set the status to `Blocked`. Write the output of `git rev-parse HEAD` under **Results**. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`.
   - Check: `grep -c homeChance live_card.js` in `MAIN` prints 1 or more
 - [ ] 2. Start the new code
-  - Action: a running program keeps its old code, also between two games. In `MAIN`, run `lsof -t logs/live_card_state.lock ../d3-bball-npi/live-card/mbb/state.lock`. It prints the process IDs of both programs, two for each. If it prints nothing, no program runs, and this step is done. Otherwise, ask Scott for approval, and then run `kill` with exactly those IDs. If you stop only the Python process, the old Node process goes on and blocks the new program.
-  - Check: the same `lsof` command prints new IDs in 10 minutes or less. Write the time of the stop under **Results**
+  - Action: a running program keeps its old code, also between two games. In `MAIN`, run `lsof -t logs/live_card_state.lock ../d3-bball-npi/live-card/mbb/state.lock`. It prints the process IDs of both programs, two for each. If it prints nothing, no program runs, and this step is done. Otherwise, ask Scott for approval. Tell them that a notification "The live scores for the app stopped 2 times" can come for each program, because the start script counts the stop as a fault. Also tell them that a final of the men's card can be missing for about one minute, as in the restart for spec 015. After the approval, run the `lsof` command again, and then run `kill` with exactly the IDs that it prints. If you stop only the Python process, the old Node process goes on and blocks the new program.
+  - Check: the same `lsof` command prints new IDs. If a game is on, or tips off in 20 minutes or less, that takes 10 minutes at most. Otherwise, a program starts in the 20 minutes before the next tipoff of its sport. Write the time of the stop under **Results**
 - [ ] 3. Read the first live game after the programs start with the new code
   - Action: run `python3 -c "import json,glob;[print(f[-15:],g['id'],g['live']['score'],g['live']['period'],g['live'].get('homeChance','MISSING')) for f in (sorted(glob.glob('live-card/card/*.json'))[-1],sorted(glob.glob('../d3-bball-npi/live-card/mbb/live/*.json'))[-1]) for g in json.load(open(f))['games'] if g['status']=='live']"` in `MAIN`.
   - Check: no line has `MISSING`, and a team with a large lead late in a game has a chance near 0 or 1. If no game is on, add the line `Final check:` with the time of the next game
