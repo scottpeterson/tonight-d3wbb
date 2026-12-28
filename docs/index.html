@@ -852,7 +852,7 @@ function halfUpdate(st,s,now){
   st.halfAt=null;st.q2At=s.period===s.regulation/2?now:null;
 }
 // A snapshot from the Mac's Chrome reads (Presto, StatBroadcast) shows halftime as "00:00 Q2".
-function atHalf(st){return st.live?st.status==='Halftime':!!(st.snap&&/^0?0:00\s+Q2$|^half/i.test((st.snap.status||'').trim()));}
+function atHalf(st){return st.live?st.status==='Halftime':!!(st.snap&&/^0?0:00\s+(?:Q2|1st half)$|^half/i.test((st.snap.status||'').trim()));}
 // When halftime began. This browser's own read comes first. Then the Mac's Chrome read, which is exact when it saw the
 // second quarter a few minutes before. Then the first finals pass that read the feed at halftime, up to 5 minutes late.
 function halfStart(g,st){
@@ -1073,8 +1073,9 @@ function snapLive(st,now){return !!st.snap&&!st.final&&!st.ended&&(now||Date.now
 // Take a snapshot into the state: the score, and the win probability from the clock when the status reads like "04:55 Q4".
 function snapState(g,st,snap){
   st.snap=snap;st.score=[snap.home,snap.away];
-  const m=/^(\d+:\d+)\s+(?:Q(\d+)|OT(\d*))$/.exec(snap.status||'');
-  if(m){st.progress=progressOf(m[2]?+m[2]:4+(+m[3]||1),clockToSec(m[1]),4);if(modeled(g))st.wp=winProb(g,snap.home-snap.away,st.progress);}
+  // A sport with halves has "15:46 2nd half" (tools/read_other_sport.py).
+  const m=/^(\d+:\d+)\s+(?:Q(\d+)|OT(\d*)|([12])(?:st|nd) half)$/.exec(snap.status||'');
+  if(m){st.progress=m[4]?progressOf(+m[4],clockToSec(m[1]),2):progressOf(m[2]?+m[2]:4+(+m[3]||1),clockToSec(m[1]),4);if(modeled(g))st.wp=winProb(g,snap.home-snap.away,st.progress);}
 }
 function groupOf(st){return st.live||snapLive(st)?0:(st.final||st.ended)?2:1;}
 function leverage(g){return Math.abs(g.home_lev)+Math.abs(g.away_lev);}
@@ -1649,7 +1650,7 @@ document.addEventListener('tzchange',render);
 go(defaultNight());
 tick();timer=setInterval(tick,5000);
 })();
-</script><footer>Updated December 28, 2026, 2:01 PM ET. Tonight in D3 WBB is not affiliated with any organization it describes.</footer></main><script>
+</script><footer>Updated December 28, 2026, 2:03 PM ET. Tonight in D3 WBB is not affiliated with any organization it describes.</footer></main><script>
 (function(){
 const root=document.documentElement,KEY='tonight-d3wbb';
 // Theme: the viewer's choice wins. With no choice, the page follows the device. Dark Reader is locked out in <head>.
