@@ -26,10 +26,46 @@
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=680455#tonight-auto"
+  },
+  "stats.statbroadcast.com/broadcast?id=691450": {
+   "at": "2026-12-28T20:02:32+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 0,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "id": "RED",
+      "name": "REDLANDS"
+     },
+     "V": {
+      "id": "SMC",
+      "name": "SAINT MARY'S (IN)"
+     }
+    },
+    "status": "09:59 Q1"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=691450#tonight-auto"
   }
  },
- "follow": {},
+ "follow": {
+  "statbroadcast.com/events/central.php#St. Mary's (IN)|Redlands": {
+   "at": "2026-12-28T20:01:25+00:00",
+   "date": "2026-12-28",
+   "teams": "St. Mary's (IN)|Redlands",
+   "to": "https://stats.statbroadcast.com/broadcast/?id=691450"
+  }
+ },
  "seen": {
-  "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00"
+  "statbroadcast.com/events/central.php": "2026-12-28T20:01:25+00:00",
+  "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
+  "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T20:02:32+00:00"
  }
 }
