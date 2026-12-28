@@ -1,7 +1,7 @@
 {
  "boxes": {
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": {
-   "at": "2026-12-28T22:22:26+00:00",
+   "at": "2026-12-28T22:23:26+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -9,7 +9,7 @@
      "V": []
     },
     "score": {
-     "H": 42,
+     "H": 45,
      "V": 64
     },
     "sides": {
@@ -20,7 +20,7 @@
       "name": "Alfred"
      }
     },
-    "status": "07:07 Q4"
+    "status": "06:02 Q4"
    },
    "source": "presto",
    "url": "https://larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml#tonight-auto"
@@ -80,7 +80,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691450"
   },
   "stats.statbroadcast.com/broadcast?id=691451": {
-   "at": "2026-12-28T22:22:13+00:00",
+   "at": "2026-12-28T22:24:13+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -88,7 +88,7 @@
      "V": []
     },
     "score": {
-     "H": 17,
+     "H": 20,
      "V": 7
     },
     "sides": {
@@ -101,7 +101,7 @@
       "name": "CHAPMAN"
      }
     },
-    "status": "00:59 Q1"
+    "status": "10:00 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691451#tonight-auto"
@@ -122,10 +122,10 @@
   }
  },
  "seen": {
-  "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:22:26+00:00",
+  "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:23:26+00:00",
   "statbroadcast.com/events/central.php": "2026-12-28T22:02:06+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
-  "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T22:22:13+00:00"
+  "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T22:24:13+00:00"
  }
 }
