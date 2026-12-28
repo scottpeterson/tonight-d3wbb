@@ -3,6 +3,7 @@
 # 016: Live win probability in the card file
 
 Status: Ready
+Final check: 2026-12-29 11:30 AM ET: the first live women's and men's games with the new code
 Repository: tonight-d3wbb
 Level: Full
 Level because: the phone app reads the file that this program writes
@@ -82,7 +83,7 @@ The field `homeChance` of the game, outside `live`, keeps the chance from before
 
 `WORK` is the worktree of the `spec/` branch, a new folder in the scratchpad. `MAIN` is the main checkout. The programs run the code of `MAIN`.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action: in `WORK`, run `git fetch origin`, `git rebase origin/main`, and `git push origin HEAD:main`. GitHub Actions pushes to this repository every few minutes, so repeat the three commands after a rejected push. After 3 rejected pushes, set the status to `Blocked`. Write the output of `git rev-parse HEAD` under **Results**. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`.
   - Check: `grep -c homeChance live_card.js` in `MAIN` prints 1 or more
 - [ ] 2. Start the new code
@@ -97,3 +98,6 @@ The field `homeChance` of the game, outside `live`, keeps the chance from before
 `git revert --no-edit HASH`, the check of **Validation**, and the push of step 1. The app then shows no chance on a live card, as now.
 
 ## Results
+
+- Published: `52fac963`, 2026-12-28.
+- 57 tests passed. `grep -c homeChance live_card.js` in `MAIN` prints 1 or more.
