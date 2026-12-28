@@ -3,6 +3,9 @@
 # 008: Read each live game every 2 minutes
 
 Status: Done
+
+**Not in use:** Scott rejected the 2 minutes of this spec on 2026-12-26. The interest score of a game sets the time between its reads, by `waitMs()` in `build_site.py`. Do not propose a fixed number of minutes.
+
 Repository: tonight-d3wbb
 Level: Full
 Level because: the phone app reads the file that this program writes. The code already exists

@@ -962,12 +962,15 @@ function interest(g,st){
   const reach=lead==null?C:Math.exp(-Math.pow(lead/(SD*Math.sqrt(left)),2)/4);
   return base+(100-base)*P*P*reach*Math.min(1,2*Q)*S;
 }
-// Minutes to wait before the next check: 60^((1 - I/100)^WAIT_CURVE). That is 1 at interest 100 and 60 at
+// Minutes to wait before the next check: LOW_WAIT^((1 - I/100)^WAIT_CURVE). That is 1 at interest 100 and 5 at
 // interest 0. The leader's margin stretches the wait by (0.5/p)^MARGIN_STRETCH, where p is the trailing team's chance.
-const WAIT_CURVE=2,MARGIN_STRETCH=0.35;
+// Below SURE_WP the stretch grows no more, so the longest wait is 11 minutes, at interest 0. The interest score sets
+// the wait of every game. Scott rejected a fixed wait of 2 minutes on 2026-12-26, and asked for more checks of
+// games with a low score on 2026-12-28.
+const LOW_WAIT=5,WAIT_CURVE=2,MARGIN_STRETCH=0.2,SURE_WP=0.01;
 function waitMs(g,st){
-  const base=Math.pow(60,Math.pow(1-st.interest/100,WAIT_CURVE));
-  const p=Math.max(1e-9,Math.min(st.wp,1-st.wp));
+  const base=Math.pow(LOW_WAIT,Math.pow(1-st.interest/100,WAIT_CURVE));
+  const p=Math.max(SURE_WP,Math.min(st.wp,1-st.wp));
   return base*Math.pow(0.5/p,MARGIN_STRETCH)*60000;
 }
 function tipMs(g){return g.tip?new Date(g.tip).getTime():null;}
@@ -1037,7 +1040,8 @@ function nextCheck(g,st,now){
   const tip=tipMs(g);
   if(tip&&now<tip+5*60000&&!st.live)return tip+5*60000;
   const end=(tip||now)+GAME_MS;
-  if(now>=end)return now+15*60000;                 // past the expected end: look for the final every 15 minutes
+  // Past the expected end, a game that is still on keeps the wait of its interest score. Any other game gets a look every 15 minutes.
+  if(now>=end)return now+(st.live?waitMs(g,st):15*60000);
   // A feed that does not show the game yet gets a look every EARLY_RETRY_MS until GIVE_UP_MS, whatever the interest. Crews
   // start the feed late (La Verne, UMass Dartmouth, Hollins, Smith: nothing 9 minutes after tipoff, 2026-11-08).
   if(tip&&!st.seen&&now<tip+GIVE_UP_MS)return Math.min(now+EARLY_RETRY_MS,tip+GIVE_UP_MS);

@@ -51,10 +51,10 @@ The pregame expected margin is the preseason efficiency margin difference, conve
 
 No fixed cutoffs. Two continuous functions set the wait before a game's next light-feed check:
 
-- **Base wait** from interest I: `60 ^ ((1 - I/100) ^ 2)` minutes. I = 100 gives 1 minute, 70 gives 1.4, 50 gives 2.8, 30 gives 7.4, 10 gives 27.6, 0 gives 60.
-- **Margin stretch** from the trailing team's live chance p = min(WP, 1 - WP): multiply the wait by `(0.5 / p) ^ 0.35`. A tied game keeps the base wait. p = 0.1 multiplies it by 1.8, p = 0.01 by 3.9. Up 30 at the half (p about 0.00005) multiplies it by 25, which runs past the expected end.
-- Both exponents are constants at the top of the scheduler (`WAIT_CURVE`, `MARGIN_STRETCH`) for tuning once real games run.
-- The wait never runs past the expected end (tipoff plus 2 hours). When it would, the next check is the final check at the expected end, then every 15 minutes until the feed reports the game complete.
+- **Base wait** from interest I: `5 ^ ((1 - I/100) ^ 2)` minutes. I = 100 gives 1 minute, 70 gives 1.2, 50 gives 1.5, 30 gives 2.2, 10 gives 3.7, 0 gives 5. Until 2026-12-28 the number was 60 in place of 5.
+- **Margin stretch** from the trailing team's live chance p = min(WP, 1 - WP): multiply the wait by `(0.5 / p) ^ 0.2`. A tied game keeps the base wait. p = 0.1 multiplies it by 1.4, and p = 0.01 or less by 2.2.
+- The numbers are the constants `LOW_WAIT`, `WAIT_CURVE`, `MARGIN_STRETCH`, and `SURE_WP` in `build_site.py`. The phone app has the same rule. The interest score sets the wait of every game. Scott rejected a fixed wait of 2 minutes on 2026-12-26.
+- The wait never runs past the expected end (tipoff plus 2 hours). When it would, the next check is the final check at the expected end, then the same rule until the feed reports the game complete.
 
 So a lopsided game moves toward one last check for the final score. A game between two 0% teams (I near 0, 60-minute wait) gets about two checks.
 

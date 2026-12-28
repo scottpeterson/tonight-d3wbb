@@ -96,20 +96,23 @@ def test_interest_rewards_an_upset_in_progress():
     assert run(f"interest({g},{{progress:0.6,wp:0.3}})") > run(f"interest({g},{{progress:0.6,wp:0.9}})")
 
 
-def test_wait_runs_from_one_minute_to_an_hour_and_stretches_with_the_margin():
+def test_wait_follows_the_interest_score_and_stretches_with_the_margin():
     g = json.dumps(GAME)
     assert run(f"waitMs({g},{{interest:100,wp:0.5}})/60000") == pytest.approx(1)
-    assert run(f"waitMs({g},{{interest:0,wp:0.5}})/60000") == pytest.approx(60)
-    assert run(f"waitMs({g},{{interest:50,wp:0.5}})/60000") == pytest.approx(60 ** 0.25)
-    assert run(f"waitMs({g},{{interest:50,wp:0.1}})/waitMs({g},{{interest:50,wp:0.5}})") == pytest.approx(5 ** 0.35)
+    assert run(f"waitMs({g},{{interest:0,wp:0.5}})/60000") == pytest.approx(5)
+    assert run(f"waitMs({g},{{interest:50,wp:0.5}})/60000") == pytest.approx(5 ** 0.25)
+    assert run(f"waitMs({g},{{interest:50,wp:0.1}})/waitMs({g},{{interest:50,wp:0.5}})") == pytest.approx(5 ** 0.2)
+    # A certain result keeps the difference between a low and a high score.
+    assert [round(run(f"waitMs({g},{{interest:{i},wp:1}})/60000"), 1) for i in (0, 20, 50, 90)] == [10.9, 6.1, 3.3, 2.2]
 
 
 def test_next_check_waits_for_tipoff_then_caps_at_the_expected_end():
     g = json.dumps(GAME)
     tip = "Date.parse('2026-11-14T19:00:00Z')"
     assert run(f"(nextCheck({g},{{interest:50,wp:0.5}},{tip}-3600000)-{tip})/60000") == 5
-    assert run(f"(nextCheck({g},{{live:true,interest:0,wp:0.0001}},{tip}+6600000)-{tip})/60000") == 120
-    assert run(f"(nextCheck({g},{{live:true,interest:0,wp:0.5}},{tip}+7800000)-{tip})/60000") == 145
+    assert run(f"(nextCheck({g},{{live:true,interest:0,wp:0.0001}},{tip}+6900000)-{tip})/60000") == 120
+    assert run(f"(nextCheck({g},{{live:true,interest:0,wp:0.5}},{tip}+7800000)-{tip})/60000") == 135
+    assert run(f"(nextCheck({g},{{interest:0,wp:0.5}},{tip}+7800000)-{tip})/60000") == 145
     assert run(f"nextCheck({g},{{final:true}},{tip})") is None
 
 
@@ -222,7 +225,7 @@ def test_checks_stop_when_a_feed_never_shows_the_game():
     # Unseen after tipoff: every 5 minutes until 45 minutes, whatever the interest (crews start feeds late).
     assert run(f"(nextCheck({g},{{interest:0,wp:0.5}},{tip}+600000)-{tip})/60000") == 15
     assert run(f"(nextCheck({g},{{interest:0,wp:0.5}},{tip}+2520000)-{tip})/60000") == 45
-    assert run(f"(nextCheck({g},{{seen:true,live:true,interest:0,wp:0.5}},{tip}+600000)-{tip})/60000") > 45
+    assert run(f"(nextCheck({g},{{seen:true,live:true,interest:100,wp:0.5}},{tip}+600000)-{tip})/60000") == 11
     # After that, a look every 10 minutes until 4 hours past tipoff: a tournament feed shows the earlier game first.
     assert run(f"(nextCheck({g},{{noStats:true,interest:0,wp:0.5}},{tip}+3600000)-{tip})/60000") == 70
     assert run(f"nextCheck({g},{{noStats:true,interest:0,wp:0.5}},{tip}+4*3600000)") is None
