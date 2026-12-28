@@ -32,9 +32,8 @@ def test_the_periods_of_a_page_are_halves_and_overtimes(period, status):
 
 
 @pytest.mark.parametrize("title, final", [
-    ("CRN 41, DRX 110 - FINAL", [110, 41]), ("CRN 41, DRX 110 - 00:00 (PRD 2)", [110, 41]), ("CRN 80, DRX 82 - 0:00 (PRD 3)", [82, 80]),
-    ("CRN 70, DRX 70 - 00:00 (PRD 2)", None), ("CRN 21, DRX 61 - 00:00 (PRD 1)", None), ("CRN 41, DRX 110 - 00:04 (PRD 2)", None)])
-def test_a_mens_game_ends_at_the_horn_of_the_second_half_or_an_overtime(title, final):
+    ("CRN 41, DRX 110 - FINAL", [110, 41]), ("CRN 41, DRX 110 - 00:00 (PRD 2)", None)])
+def test_only_the_word_final_ends_a_mens_game(title, final):
     assert score(title, minute=110).get("final") == final
 
 
@@ -51,6 +50,13 @@ def test_the_sides_at_a_neutral_site_come_from_the_names():
     assert score("XQZ 30, QXJ 20 - 15:46 (PRD 2)", **neutral) is None
 
 
+def test_a_page_of_two_other_teams_gives_nothing():
+    at = TIP + timedelta(minutes=60)
+    for names, counts in (("Juniata vs. Hunter", False), ("Cairn vs. Drexel", True)):
+        box = f.statbroadcast_box("AAA 50, BBB 61 - 15:46 (PRD 2)", names)
+        assert (r.score_of(GAME, {"at": at.isoformat(), "box": box}, at) is not None) == counts
+
+
 def test_the_script_opens_the_page_and_prints_the_score(tmp_path, monkeypatch, capsys):
     now = datetime.now(timezone.utc)
     other = dict(GAME, id="x", link="https://www.statbroadcast.com/events/central.php?tid=886")
@@ -64,6 +70,17 @@ def test_the_script_opens_the_page_and_prints_the_score(tmp_path, monkeypatch, c
     reads.write_text(json.dumps({"boxes": {KEY: {"at": now.isoformat(), "box": f.statbroadcast_box("CRN 24, DRX 78 - 15:46 (PRD 2)", "")}}}))
     r.main()
     assert json.loads(capsys.readouterr().out)[GAME["id"]]["snapshot"]["home"] == 78 and len(opened) == 1
+    # A finished page stays closed, although its last read is old.
+    old = (now - timedelta(minutes=8)).isoformat()
+    for title, tabs in (("CRN 41, DRX 110 - FINAL", 1), ("CRN 24, DRX 78 - 15:46 (PRD 2)", 2)):
+        reads.write_text(json.dumps({"boxes": {KEY: {"at": old, "box": f.statbroadcast_box(title, "")}}}))
+        (tmp_path / "opened_tabs_mbb.json").unlink()
+        r.main()
+        assert len(opened) == tabs
+    monkeypatch.setattr(sys, "argv", [*sys.argv, "--games", "another"])
+    capsys.readouterr()
+    r.main()
+    assert json.loads(capsys.readouterr().out) == {}
 
 
 def test_a_womens_game_never_takes_the_read_of_another_sport(tmp_path, monkeypatch):

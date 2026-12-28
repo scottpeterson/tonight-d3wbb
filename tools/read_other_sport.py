@@ -7,7 +7,7 @@ the sport, so chrome_receiver.py records it with the read. The women's games ign
 Output, for each game with a read that counts: {"GAME ID": {"final": [home, away]}} or {"GAME ID": {"snapshot": {...}}}.
 A page gives the period as a number. This script reads each game as two halves, so it is not for a sport with quarters.
 
-Usage: read_other_sport.py --sport mbb --slate live-card/mbb/slates/2026-12-28.json [--no-tabs]
+Usage: read_other_sport.py --sport mbb --slate live-card/mbb/slates/2026-12-28.json [--games ID ID] [--no-tabs]
 """
 
 import argparse
@@ -41,11 +41,17 @@ def in_halves(status):
 
 
 def is_final(box):
-    """True for a page that says so, or with 0:00 on the clock in the 2nd half or an overtime and no tie."""
-    if box["status"].lower().startswith("final"):
+    """True for a page that says so. A clock at 0:00 with a leader is no final: a corrected shot can still tie the game."""
+    return box["status"].lower().startswith("final")
+
+
+def shows_game(game, box):
+    """False when the page has the full names of its teams and none of them is a team of the game. A page with codes only,
+    such as CRN and DRX for Cairn at Drexel, says nothing."""
+    sides = box["sides"].values()
+    if any(s["name"] == s["id"] for s in sides):
         return True
-    at = period_of(box["status"])
-    return bool(at) and at[1] >= 2 and not at[0].strip("0:") and box["score"]["H"] != box["score"]["V"]
+    return any(f.names_team(s, game, t) for s in sides for t in ("home", "away"))
 
 
 def home_away(game, box):
@@ -66,7 +72,7 @@ def score_of(game, entry, now):
     tip, at = (datetime.datetime.fromisoformat(x) for x in (game["tip"], entry["at"]))
     box = entry["box"]
     score = home_away(game, box)
-    if at < tip or not score:
+    if at < tip or not score or not shows_game(game, box):
         return None
     if is_final(box):
         return {"final": score} if at - tip >= f.FINAL_EARLIEST else None
@@ -80,16 +86,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--sport", required=True)
     parser.add_argument("--slate", type=Path, required=True)
+    parser.add_argument("--games", nargs="*", metavar="ID", help="only these games of the slate")
     parser.add_argument("--no-tabs", action="store_true", help="open no page")
     parser.add_argument("--reads", type=Path, default=tabs.READS)
     args = parser.parse_args()
     now = datetime.datetime.now(datetime.UTC)
-    games = [g for g in json.loads(args.slate.read_text())["games"] if g.get("tip") and GAME_PAGE.match(g.get("link") or "")]
+    games = [g for g in json.loads(args.slate.read_text())["games"] if g.get("tip") and GAME_PAGE.match(g.get("link") or "")
+             and (args.games is None or g["id"] in args.games)]
     data = tabs.load(args.reads, {})
     reads = data.get("boxes", {})
     if not args.no_tabs:
         # Each sport has its own file, because two programs would write one file at the same time.
-        tabs.open_tabs(games, data, now, tabs.LOGS / f"opened_tabs_{args.sport}.json", f"&sport={args.sport}")
+        over = {k for k, e in reads.items() if is_final(e["box"])}
+        playing = [g for g in games if f.page_key(g["link"]) not in over]
+        tabs.open_tabs(playing, data, now, tabs.LOGS / f"opened_tabs_{args.sport}.json", f"&sport={args.sport}")
     found = {}
     for g in games:
         entry = reads.get(f.page_key(g["link"]))
