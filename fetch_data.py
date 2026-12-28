@@ -1034,7 +1034,8 @@ def statbroadcast_read(game):
     tip = datetime.fromisoformat(game["tip"].replace("Z", "+00:00")) if game.get("tip") else None
     best = None
     for key, e in chrome_reads().get("boxes", {}).items():
-        if e.get("source") != "statbroadcast":
+        # A men's game can have the same two teams on the same day (tools/read_other_sport.py).
+        if e.get("source") != "statbroadcast" or e.get("sport"):
             continue
         at, box = datetime.fromisoformat(e["at"]), e["box"]
         if tip and at < tip - timedelta(minutes=30):

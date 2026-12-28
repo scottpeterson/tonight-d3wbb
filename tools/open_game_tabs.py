@@ -128,6 +128,20 @@ def load(path, default):
         return default
 
 
+def open_tabs(games, data, now, opened_file, tag=""):
+    """Open the pages that to_open() gives and record them in `opened_file`. `tag` is added to TAG in each URL."""
+    reads, seen, follows = data.get("boxes", {}), data.get("seen", {}), data.get("follow", {})
+    opened = {k: v for k, v in load(opened_file, {}).items()
+              if now - datetime.datetime.fromisoformat(v) < datetime.timedelta(days=2)}
+    for url in to_open(games, reads, opened, now, seen, follows):
+        base, _, extra = url.partition("#")
+        subprocess.run(["/usr/bin/open", "-g", "-a", "Google Chrome", base + TAG + tag + ("&" + extra if extra else "")], check=False)
+        opened[tab_key(url)] = now.isoformat(timespec="seconds")
+        # The caller of read_other_sport.py reads its output as JSON.
+        print(f"{now:%F %T} opened {url}", file=sys.stderr)
+    opened_file.write_text(json.dumps(opened, indent=1, sort_keys=True))
+
+
 def main():
     runner = Path(sys.argv[1])
     now = datetime.datetime.now(datetime.UTC)
@@ -135,16 +149,7 @@ def main():
     games = []
     for day in (today - datetime.timedelta(days=1), today):
         games += load(runner / "data" / "slates" / f"{day}.json", {}).get("games", [])
-    data = load(READS, {})
-    reads, seen, follows = data.get("boxes", {}), data.get("seen", {}), data.get("follow", {})
-    opened = {k: v for k, v in load(OPENED, {}).items()
-              if now - datetime.datetime.fromisoformat(v) < datetime.timedelta(days=2)}
-    for url in to_open(games, reads, opened, now, seen, follows):
-        base, _, extra = url.partition("#")
-        subprocess.run(["/usr/bin/open", "-g", "-a", "Google Chrome", base + TAG + ("&" + extra if extra else "")], check=False)
-        opened[tab_key(url)] = now.isoformat(timespec="seconds")
-        print(f"{now:%F %T} opened {url}")
-    OPENED.write_text(json.dumps(opened, indent=1, sort_keys=True))
+    open_tabs(games, load(READS, {}), now, OPENED)
 
 
 if __name__ == "__main__":

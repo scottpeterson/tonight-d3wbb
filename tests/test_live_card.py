@@ -457,3 +457,28 @@ def test_an_overtime_final_keeps_its_interest_when_the_feed_moves_on(tmp_path):
 def test_a_final_from_the_clock_stays_when_the_feed_ends_or_shows_the_next_game(tmp_path, after):
     r = play(tmp_path, {FEED: [[0, late(60, 58, 4, 30)], [90, late(60, 61, 4, 0)], [98, after]]})
     assert statuses(r) == [("scheduled", ()), ("live", (60, 58)), ("live", (60, 61)), ("final", (60, 61))]
+
+
+def test_a_local_slate_gives_its_saved_scores_each_minute(tmp_path):
+    # Cairn at Drexel, 2026-12-28: the feed in the slate showed another game, and the score came from Chrome.
+    path, stats = tmp_path / "site" / "slates" / f"{DAY}.json", "https://stats.statbroadcast.com/broadcast/?id=680455"
+    other = men_feed(5)
+    for side, name in (("HomeTeam", "Juniata"), ("VisitingTeam", "Hunter")):
+        other["Game"][side].update(Name=name, Id=name[:3].upper())
+        for player in other["Game"][side].get("Players") or []:
+            player.update(FirstName="Someone", LastName="Else")
+
+    def saved(status, minute, **final):
+        snap = {"home": 40, "away": 30, "status": status, "at": (TIP + timedelta(minutes=minute)).isoformat()}
+        game = dict(MEN_GAME, feed=None, link=stats, snapshot=snap, **final)
+        return [minute, [[str(path), json.dumps({"date": DAY, "games": [game]})]]]
+
+    events = [saved("15:46 1st half", 10), saved("00:00 1st half", 45), saved("05:00 2nd half", 90), saved("00:10 2nd half", 110, final=[80, 71])]
+    r = play(tmp_path, {MEN_FEED: [[0, other]]}, [MEN_GAME], sport=MEN_NUMBERS, events=events, until=130)
+    early, half, late, last = (at(r, m) for m in (12, 47, 92, 112))
+    assert (early["live"]["score"], early["live"]["period"], early["live"]["clock"]) == ([40, 30], "1st half", "15:46")
+    assert (half["live"]["period"], half["live"]["clock"]) == ("Halftime", None)
+    assert (late["live"]["period"], late["live"]["over"]) == ("2nd half", False)
+    # The same lead decides more later in the game.
+    assert late["live"]["interest"]["rating"] < early["live"]["interest"]["rating"]
+    assert (last["status"], last["final"]) == ("final", [80, 71])

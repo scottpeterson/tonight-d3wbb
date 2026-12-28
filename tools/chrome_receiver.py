@@ -40,6 +40,7 @@ NO_BOX = OUT.parent / "last_no_box.html"  # the last page with no box, to read w
 MAX_BODY = 8 * 1024 * 1024
 RATE_LIMITED = "temporarily rate limited"  # the text of the Presto page that refuses a request
 GAME_PAGE = re.compile(r"^https://stats\.statbroadcast\.com/broadcast/\?id=\d+$")
+SPORT = re.compile(r"#(?:.*&)?sport=(\w+)")  # tools/read_other_sport.py puts it in the URL of its tabs
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _lock = Lock()
 
@@ -104,6 +105,10 @@ def store(key, entry, path=OUT, follow=None):
             follows[f"{key}#{follow['teams']}"] = {**follow, "at": now.isoformat(timespec="seconds")}
         if entry:
             half_start(entry, boxes.get(key))
+            # StatBroadcast can drop the end of the URL later, so a page keeps the sport of its earlier read.
+            sport = SPORT.search(entry.get("url") or "") or boxes.get(key, {}).get("sport")
+            if sport:
+                entry["sport"] = sport if isinstance(sport, str) else sport[1]
             boxes[key] = entry
         seen[key] = now.isoformat(timespec="seconds")
         cutoff = now - KEEP

@@ -122,10 +122,22 @@ readFeed=async function(g,full){
   }
 };
 // The page adds no game to an open board. A game that the slate gets during the night comes in here.
+// A slate on this Mac costs nothing to read, and another program can write new scores into it each minute.
+const LOCAL=!/^https?:/.test(OPT.source),LOCAL_SLATE_MS=60000;
+// Such a slate takes the feed away from a game that has a saved score, when the feed never showed the game. Without this,
+// a feed of the host's other game turns the saved score into "Final pending" (feedMovedOn()).
+function dropFeeds(){
+  const now=new Map(slate.games.map(g=>[g.id,g]));
+  games.forEach(g=>{
+    const x=now.get(g.id);if(!x||x.feed||!g.feed||g.st.seen||g.st.final)return;
+    Object.assign(g,{feed:null,alt_feeds:[]});Object.assign(g.st,{other:false,ended:false,nextAt:null});
+  });
+}
 const pageRefresh=refreshSlate;
 refreshSlate=async function(){
   const tips=new Map(games.map(g=>[g.id,g.tip]));
   await pageRefresh();
+  if(LOCAL&&slate.date===night)dropFeeds();
   // The slate can correct a time. The game's next read was set from the old time.
   games.forEach(g=>{if(g.tip!==tips.get(g.id)&&!g.st.live&&!g.st.final){g.st.noStats=false;g.st.nextAt=firstCheck(g,Date.now());}});
   const known=new Set(games.map(g=>g.id)),added=slate.date===night?slate.games.filter(g=>!known.has(g.id)):[];
@@ -174,6 +186,7 @@ function finish(){
 }
 async function step(){
   if(!games.some(g=>canBeLive(g,Date.now()))){finish();return;}
+  if(LOCAL&&Date.now()-slateAt>=LOCAL_SLATE_MS)await refreshSlate();
   await tick();render();
 }
 (async function(){
