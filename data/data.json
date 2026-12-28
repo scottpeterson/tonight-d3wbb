@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-28T22:33:38+00:00",
- "errors": [
-  "Haverford at Claremont-Mudd-Scripps feed: HTTP Error 500: Internal Server Error"
- ],
+ "fetched_at": "2026-12-28T22:38:40+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
