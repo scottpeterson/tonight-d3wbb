@@ -1,7 +1,7 @@
 {
  "boxes": {
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": {
-   "at": "2026-12-28T22:01:18+00:00",
+   "at": "2026-12-28T22:03:19+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -10,7 +10,7 @@
     },
     "score": {
      "H": 30,
-     "V": 53
+     "V": 55
     },
     "sides": {
      "H": {
@@ -20,7 +20,7 @@
       "name": "Alfred"
      }
     },
-    "status": "06:29 Q3"
+    "status": "05:24 Q3"
    },
    "source": "presto",
    "url": "https://larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml#tonight-auto"
@@ -78,6 +78,33 @@
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691450"
+  },
+  "stats.statbroadcast.com/broadcast?id=691451": {
+   "at": "2026-12-28T22:04:13+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 0,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "id": "WSP",
+      "name": "UW-STEVENS POINT"
+     },
+     "V": {
+      "id": "CHA",
+      "name": "CHAPMAN"
+     }
+    },
+    "status": "10:00 Q1"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=691451#tonight-auto"
   }
  },
  "follow": {
@@ -86,12 +113,19 @@
    "date": "2026-12-28",
    "teams": "St. Mary's (IN)|Redlands",
    "to": "https://stats.statbroadcast.com/broadcast/?id=691450"
+  },
+  "statbroadcast.com/events/central.php#UW-Stevens Point|Chapman": {
+   "at": "2026-12-28T22:02:06+00:00",
+   "date": "2026-12-28",
+   "teams": "UW-Stevens Point|Chapman",
+   "to": "https://stats.statbroadcast.com/broadcast/?id=691451"
   }
  },
  "seen": {
-  "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:01:18+00:00",
-  "statbroadcast.com/events/central.php": "2026-12-28T20:01:25+00:00",
+  "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:03:19+00:00",
+  "statbroadcast.com/events/central.php": "2026-12-28T22:02:06+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
-  "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00"
+  "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T22:04:13+00:00"
  }
 }
