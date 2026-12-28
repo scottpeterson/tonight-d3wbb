@@ -2,8 +2,7 @@
 
 # 008: Read each live game every 2 minutes
 
-Status: Ready
-Final check: 2026-12-28 1:33 PM ET: Live scores of the first women's games, compared with their statistics pages
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: the phone app reads the file that this program writes. The code already exists
@@ -113,7 +112,7 @@ Finish them before 2026-12-28 at 1:00 PM ET, when the next women's games start. 
 - [x] 1. Push the code
   - Action: run `git worktree add WORK trial/008-live-card-reads`, with `WORK` as a new folder in the scratchpad. In `WORK`, run `git fetch origin` and `git rebase origin/main`. Run the first check of **Validation**, then `git push origin HEAD:main`. In the main checkout, run `git merge --ff-only origin/main`. `tools/dispatch_finals.sh` starts the program from there.
   - Check: `grep -c MAX_WAIT_MS live_card.js` in the main checkout prints 2 or more
-- [ ] 2. Look at the first night
+- [x] 2. Look at the first night
   - Action: 30 minutes after the first tipoff of 2026-12-28, read `live-card/card/2026-12-28.json` and `logs/live_card.log`.
   - Check: each game with a feed that shows it has the score of its statistics page. The log has no fault
 
@@ -125,4 +124,4 @@ Finish them before 2026-12-28 at 1:00 PM ET, when the next women's games start. 
 
 - `HASH`: `c8606eb1db508f2f1f0a0b9d51dda05d4f1b27dc`. The patch is equal to the trial
 - 145 tests passed. The old rule is not in `README.md`
-- Step 2 waits for the games of 2026-12-28
+- Step 2, 2026-12-28: three games had the score of their feeds. At 18:41:47 UTC, Amherst 27, LaGrange 12 on `www.tonightind3wbb.com` was the score of the school's feed. At 19:03:13 UTC, Ripon 36, UW-Platteville 33 (7:00, 3rd quarter) in the live card file was the score of the feed at 19:03:15. At 19:05:03 UTC, DePauw 7, Mount St. Joseph 2 was the score of the feed at 19:05:04, with a clock of 6:08. `logs/live_card.log` has 0 lines with `fault` and 0 with `TypeError`

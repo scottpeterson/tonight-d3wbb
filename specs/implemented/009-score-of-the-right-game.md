@@ -2,8 +2,7 @@
 
 # 009: Live scores only from the right game
 
-Status: Ready
-Final check: 2026-12-28 1:37 PM ET: Live scores of the first women's games, compared with the pages of their schools
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: real data is necessary to choose the rule that accepts a feed, and the web page and the phone app use it
@@ -105,7 +104,7 @@ Do not start them while `lsof -t logs/live_card_state.lock` prints a process. Th
 - [x] 1. Push the code
   - Action: `WORK` is the worktree of `spec/009-score-of-the-right-game`, which step 2 of the implementation made. In `WORK`, run `git fetch origin` and `git rebase --onto origin/main 5d3985b278ad9e07f8a63fef2451a34ae7213bf5`. Run the first two checks of **Validation**, then `git push origin HEAD:main`. In the main checkout, run `git merge --ff-only origin/main`. `tools/dispatch_finals.sh` starts the program from there. Then build the page again: `gh workflow run update.yml -R scottpeterson/tonight-d3wbb -f mode=finals`, and wait for the run
   - Check: `grep -c afterFinal live_card.js` in the main checkout prints 2 or more. After `git fetch`, `git show origin/main:docs/index.html | grep -c OUR_SHARE` prints 1 or more (now 0)
-- [ ] 2. Look at the first night with games
+- [x] 2. Look at the first night with games
   - Action: 30 minutes after the first tipoff of 2026-12-28, read `live-card/card/2026-12-28.json` and `logs/live_card.log`
   - Check: each game that its school's page shows in progress has the score of that page. The log has no fault
 
@@ -121,3 +120,4 @@ In a worktree of `main`, run `git revert --no-edit HASH` and the first two check
 - The run 52036290474 of `update.yml` passed. `docs/index.html` has `OUR_SHARE` in 2 lines, and `live_card.js` of the main checkout has `afterFinal` in 2 lines
 - No live program ran during the push
 - Scott, 2026-12-27: "Can we keep most of the current logic but reduce some of the longest potential time durations between updates just a little?" Claude chose 30 minutes. Commit `4d22cfbcb008d67700240657d8a8635f4f288cc0` added the limit: `test_live_card.py` gave 49 passed, and the changed test failed on the old code. Before it, the longest wait was 60 minutes or more
+- Step 2, 2026-12-28: three games had the score of their feeds. At 18:41:47 UTC, Amherst 27, LaGrange 12 on `www.tonightind3wbb.com` was the score of the school's feed. At 19:03:13 UTC, Ripon 36, UW-Platteville 33 (7:00, 3rd quarter) in the live card file was the score of the feed at 19:03:15. At 19:05:03 UTC, DePauw 7, Mount St. Joseph 2 was the score of the feed at 19:05:04, with a clock of 6:08. `logs/live_card.log` has 0 lines with `fault` and 0 with `TypeError`

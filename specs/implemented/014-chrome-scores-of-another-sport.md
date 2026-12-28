@@ -2,7 +2,7 @@
 
 # 014: Chrome scores for a men's game
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: it opens pages in the user's Chrome, and another repository reads its output
@@ -101,11 +101,11 @@ The first trial commit had one full run: 407 tests passed and 2 failed. The fixe
 
 `WORK` is a new worktree in the scratchpad. `MAIN` is `~/projects/tonight-d3wbb`.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action: run `git branch -m trial/014-chrome-scores-of-another-sport spec/014-chrome-scores-of-another-sport` and `git worktree add WORK spec/014-chrome-scores-of-another-sport`. In `WORK`, run `git rebase --onto origin/main 3a9acbaec000025e769c773c866642a82f0555c7`. Run the two checks of **Validation**.
   - Action: in `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`. In `WORK`, run `git push origin HEAD:main`. The update job pushes often. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main` in `WORK` and push again, 5 times at most. Then set the status to `Blocked`. Write the full hash under **Results**. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`.
   - Check: `gh run list --workflow update.yml --limit 3` shows a run that started after the push. It ends with `success`
-- [ ] 2. Restart the receiver
+- [x] 2. Restart the receiver
   - Action: run `launchctl kickstart -k gui/$(id -u)/com.scottpeterson.tonight-d3wbb-reader`
   - Check: `launchctl print gui/$(id -u)/com.scottpeterson.tonight-d3wbb-reader | grep pid` prints another number than before the action. After 1 minute at most, `curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8787/read` prints `403`, because the receiver refuses a post that is not from the extension
 
@@ -128,3 +128,10 @@ In `MAIN`, run `git fetch origin`, `git merge --ff-only origin/main`, `git rever
 - **Questions for the reviewer:** can a women's score change, can a men's score be on the wrong side or final too early, and can the script open a page again and again?
 - **What the reviewer gets:** this spec and the trial branch
 - **A second review is necessary if:** a fix changes a rule of a score or of the tabs
+
+## Results
+
+- `HASH`: `2a5f174d2edaa70c1966ad883d65b115c674cf00`. The commit before it is `e3108ab1`. A revert needs both commits
+- `git range-diff` showed no change to the trial. 29 and 328 tests passed on the rebased branch
+- Step 1: the first run of `update.yml` after the push, 52364282505, ended with `success`
+- Step 2: the process of the receiver changed from 53668 to 49251, and a post that is not from the extension got `403`

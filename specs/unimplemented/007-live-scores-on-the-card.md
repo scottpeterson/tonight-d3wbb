@@ -3,7 +3,7 @@
 # 007: Write live scores to the card files
 
 Status: Ready
-Final check: 2026-12-28 1:33 PM ET: Live scores of the first 3 women's games, compared with tonightind3wbb.com
+Final check: 2026-12-28 9:00 PM ET: The fault files and the finals of the first night, after the last game
 Repository: tonight-d3wbb
 Level: Full
 Level because: it changes a contract that another repository reads, and it starts a program that runs during games
@@ -244,4 +244,5 @@ print(len(both), 'finals of', len(live), 'from feeds,', sum(live[i] != site[i] f
 - `HASH`: `e96b44881e0d78a68bf86aa4f2e55f3399fe67bd`
 - `git range-diff` showed no change to the trial. 29, 7, and 25 tests passed
 - Step 2: the update run 52015995767 passed. The live card file of 2026-12-22 has only `final`, and the 5-minute job wrote `logs/live_card.log`
-- Step 3 waits for the games of 2026-12-28
+- Step 3, check 1, 2026-12-28: three games had the score of their feeds. At 18:41:47 UTC, Amherst 27, LaGrange 12 on `www.tonightind3wbb.com` was the score of the school's feed. At 19:03:13 UTC, Ripon 36, UW-Platteville 33 (7:00, 3rd quarter) in the live card file was the score of the feed at 19:03:15. At 19:05:03 UTC, DePauw 7, Mount St. Joseph 2 was the score of the feed at 19:05:04, with a clock of 6:08
+- Checks 2 and 3 of step 3 wait for the end of the last game of 2026-12-28
