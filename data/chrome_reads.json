@@ -405,7 +405,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691450"
   },
   "stats.statbroadcast.com/broadcast?id=691451": {
-   "at": "2026-12-28T23:35:13+00:00",
+   "at": "2026-12-28T23:40:13+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -413,8 +413,8 @@
      "V": []
     },
     "score": {
-     "H": 60,
-     "V": 44
+     "H": 64,
+     "V": 50
     },
     "sides": {
      "H": {
@@ -426,7 +426,7 @@
       "name": "CHAPMAN"
      }
     },
-    "status": "04:10 Q4"
+    "status": "01:56 Q4"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691451#tonight-auto"
@@ -451,6 +451,6 @@
   "statbroadcast.com/events/central.php": "2026-12-28T22:02:06+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
-  "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:35:13+00:00"
+  "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:40:13+00:00"
  }
 }
