@@ -2,8 +2,7 @@
 
 # 016: Live win probability in the card file
 
-Status: Ready
-Final check: 2026-12-29 11:30 AM ET: the first live women's and men's games with the new code
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: the phone app reads the file that this program writes
@@ -89,7 +88,7 @@ The field `homeChance` of the game, outside `live`, keeps the chance from before
 - [x] 2. Start the new code
   - Action: a running program keeps its old code, also between two games. In `MAIN`, run `lsof -t logs/live_card_state.lock ../d3-bball-npi/live-card/mbb/state.lock`. It prints the process IDs of both programs, two for each. If it prints nothing, no program runs, and this step is done. Otherwise, ask Scott for approval. Tell them that a notification "The live scores for the app stopped 2 times" can come for each program, because the start script counts the stop as a fault. Also tell them that a final of the men's card can be missing for about one minute, as in the restart for spec 015. After the approval, run the `lsof` command again, and then run `kill` with exactly the IDs that it prints. If you stop only the Python process, the old Node process goes on and blocks the new program.
   - Check: the same `lsof` command prints new IDs. If a game is on, or tips off in 20 minutes or less, that takes 10 minutes at most. Otherwise, a program starts in the 20 minutes before the next tipoff of its sport. Write the time of the stop under **Results**
-- [ ] 3. Read the first live game after the programs start with the new code
+- [x] 3. Read the first live game after the programs start with the new code
   - Action: run `python3 -c "import json,glob;[print(f[-15:],g['id'],g['live']['score'],g['live']['period'],g['live'].get('homeChance','MISSING')) for f in (sorted(glob.glob('live-card/card/*.json'))[-1],sorted(glob.glob('../d3-bball-npi/live-card/mbb/live/*.json'))[-1]) for g in json.load(open(f))['games'] if g['status']=='live']"` in `MAIN`.
   - Check: no line has `MISSING`, and a team with a large lead late in a game has a chance near 0 or 1. If no game is on, add the line `Final check:` with the time of the next game
 
@@ -98,6 +97,8 @@ The field `homeChance` of the game, outside `live`, keeps the chance from before
 `git revert --no-edit HASH`, the check of **Validation**, and the push of step 1. The app then shows no chance on a live card, as now.
 
 ## Results
+
+- Step 3, 2026-12-28 7:43 PM ET: 9 games were live, and each one had `homeChance`. UW-Eau Claire trailed 53-65 with 3:13 left, and its chance was 0.0002. The two games against Division I teams had `null`.
 
 - Scott approved one stop of the two live programs. They stopped on 2026-12-28 at 7:02 PM ET, and started again with the new code at 7:07 PM (men) and 7:09 PM ET (women), with new process IDs.
 - Read on 2026-12-28 at 7:09 PM ET: no line has `MISSING`. Pfeiffer at High Point has `None`. Dallas trailed Luther by 7 at halftime with a chance of 0.07.
