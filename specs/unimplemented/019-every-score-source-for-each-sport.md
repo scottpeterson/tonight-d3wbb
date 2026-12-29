@@ -2,7 +2,7 @@
 
 # 019: Every score source for each sport
 
-Status: Blocked
+Status: Ready
 Repository: tonight-d3wbb
 Level: Full
 Level because: it changes a contract that another repository reads, and it opens pages in Chrome
@@ -10,14 +10,9 @@ Fixes a fault: yes
 Depends on: nothing
 Checked against commit: a4dc5d56d093624a86039e29ee4a9134ee9041eb
 Trial: `trial/019-every-score-source-for-each-sport` at 66fd6f87e1d57f17b455f63d421422a74f7fe57d
+Open doubts: none
 Reviewed at: c4d245c4f71bcc67c27b123b374d9656b3e612da
 Not reviewed again: the new tests of `tests/test_read_other_sport.py` fail on the reviewed commit and pass on the trial (10 of 27)
-
-## Blocked on
-
-Scott:
-
-1. The open Presto tabs of both sports together can need more than 6 requests a minute. May each reload time then get longer by the same factor? The code does this now. If the answer is yes, the spec is `Ready` with no other work.
 
 ## Outcome
 
@@ -73,7 +68,7 @@ Scott, 2026-12-29: "we need to make sure the exact same men's live score fetchin
 - **Same as the women's games:** an event page with no row for the game closes after about 1 minute and opens again after 4 minutes. At a neutral site, a Presto page with no player lines decides which team is home
 - **Until Scott loads version 1.4:** version 1.3 looks for a women's row, so the script opens no event page for a men's game. Version 1.4 names its version in each message. The script reads that name. All other sources work
 - **Judgment calls:**
-  1. Open for Scott: the shared limit, as in **Blocked on**. Without it, Presto blocks all tabs for about 10 minutes. Claude recommends it for that reason. The largest known day is 2027-01-16, with 46 Presto games. If all of them are open and warm, each tab reloads after 7 minutes 40 seconds. With today's times it is 3 minutes. A game with more interest still reloads more often than one with less
+  1. The shared limit. If the open Presto tabs of both sports together need more than 6 requests a minute, each reload time gets longer by the same factor. Scott, 2026-12-29: "yes definitely". Without it, Presto blocks all tabs for about 10 minutes. The largest known day is 2027-01-16, with 46 Presto games. If all of them are open and warm, each tab reloads after 7 minutes 40 seconds. With today's times it is 3 minutes. A game with more interest still reloads more often than one with less
 
 ## Implementation notes
 
