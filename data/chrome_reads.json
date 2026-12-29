@@ -378,7 +378,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=680455#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=681407": {
-   "at": "2026-12-29T00:42:43+00:00",
+   "at": "2026-12-29T00:48:06+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -386,7 +386,7 @@
      "V": []
     },
     "score": {
-     "H": 61,
+     "H": 63,
      "V": 16
     },
     "sides": {
@@ -399,11 +399,38 @@
       "name": "NDM"
      }
     },
-    "status": "00:26 Q1"
+    "status": "00:00 Q1"
    },
    "source": "statbroadcast",
    "sport": "mbb",
    "url": "https://stats.statbroadcast.com/broadcast/?id=681407#tonight-auto&sport=mbb"
+  },
+  "stats.statbroadcast.com/broadcast?id=683772": {
+   "at": "2026-12-29T00:46:52+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 71,
+     "V": 65
+    },
+    "sides": {
+     "H": {
+      "id": "TOW",
+      "name": "TOW"
+     },
+     "V": {
+      "id": "JHU",
+      "name": "JHU"
+     }
+    },
+    "status": "00:18 Q2"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=683772"
   },
   "stats.statbroadcast.com/broadcast?id=691450": {
    "at": "2026-12-28T21:42:08+00:00",
@@ -460,7 +487,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691451#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691452": {
-   "at": "2026-12-29T00:42:08+00:00",
+   "at": "2026-12-29T00:47:54+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -469,19 +496,19 @@
     },
     "score": {
      "H": 25,
-     "V": 26
+     "V": 31
     },
     "sides": {
      "H": {
       "id": "EMM",
-      "name": "EMMANUEL"
+      "name": "Emmanuel"
      },
      "V": {
       "id": "RAM",
-      "name": "RAMAPO"
+      "name": "Ramapo"
      }
     },
-    "status": "03:28 Q1"
+    "status": "01:23 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691452#tonight-auto"
@@ -505,9 +532,11 @@
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "statbroadcast.com/events/central.php": "2026-12-28T22:02:06+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
-  "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T00:42:43+00:00",
+  "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T00:48:06+00:00",
+  "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:46:52+00:00",
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
-  "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T00:42:08+00:00"
+  "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T00:47:54+00:00",
+  "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T00:46:50+00:00"
  }
 }
