@@ -1,6 +1,11 @@
 {
- "fetched_at": "2026-12-29T22:40:11+00:00",
- "errors": [],
+ "fetched_at": "2026-12-29T22:45:21+00:00",
+ "errors": [
+  "Mt. Aloysius at Baldwin Wallace feed: IncompleteRead(16033 bytes read, 162721 more expected)",
+  "Spalding at Centre feed: IncompleteRead(16034 bytes read, 142664 more expected)",
+  "Maryville at Roanoke feed: IncompleteRead(16034 bytes read, 136373 more expected)",
+  "Wentworth at UMass Boston feed: Remote end closed connection without response"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
