@@ -351,7 +351,7 @@
    "url": "https://larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml?view=boxscore"
   },
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": {
-   "at": "2026-12-29T18:08:06+00:00",
+   "at": "2026-12-29T18:09:38+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -370,7 +370,7 @@
       "name": "William Paterson University"
      }
     },
-    "status": "03:54 Q3"
+    "status": "03:43 Q3"
    },
    "source": "presto",
    "url": "https://www.moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml#tonight-auto"
@@ -974,7 +974,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691453#google_vignette"
   },
   "stats.statbroadcast.com/broadcast?id=691454": {
-   "at": "2026-12-29T18:08:28+00:00",
+   "at": "2026-12-29T18:10:28+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -982,8 +982,8 @@
      "V": []
     },
     "score": {
-     "H": 8,
-     "V": 9
+     "H": 11,
+     "V": 13
     },
     "sides": {
      "H": {
@@ -995,7 +995,7 @@
       "name": "REDLANDS"
      }
     },
-    "status": "04:54 Q1"
+    "status": "03:51 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691454#tonight-auto"
@@ -1023,7 +1023,7 @@
  },
  "seen": {
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
-  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:08:06+00:00",
+  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:09:38+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
   "statbroadcast.com/events/central.php": "2026-12-29T18:00:22+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
@@ -1033,7 +1033,7 @@
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:23:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
-  "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T18:08:28+00:00",
-  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T18:08:08+00:00"
+  "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T18:10:28+00:00",
+  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T18:10:08+00:00"
  }
 }
