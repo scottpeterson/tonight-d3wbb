@@ -2,8 +2,7 @@
 
 # 007: Write live scores to the card files
 
-Status: Ready
-Final check: 2026-12-28 9:00 PM ET: The fault files and the finals of the first night, after the last game
+Status: Blocked
 Repository: tonight-d3wbb
 Level: Full
 Level because: it changes a contract that another repository reads, and it starts a program that runs during games
@@ -186,6 +185,10 @@ The search `git grep -l -e build_site -e dispatch_finals -- tests` prints 6 file
 | The site's files | A missing or wrong `status` | `P -m pytest tests/test_card_files.py -q`, 25 tests, 10 s | `25 passed` | `build_site.py` |
 | Real games | A real feed that the fixtures do not show | Step 3 | As in step 3 | All of the above, with the real feeds |
 
+## Blocked on
+
+1. Scott: does check 2 of step 3 pass? The log has three `fault` lines, and the spec allows none. Each line is a stop by a signal shortly after new code, and the program wrote again within 5 seconds, 2 seconds, and 8 minutes. Recommendation: yes, because the log has no crash of the program.
+
 ## Steps
 
 | Action and target | Scott's approval | Precondition | Check after the action | Stop or rollback condition |
@@ -245,4 +248,5 @@ print(len(both), 'finals of', len(live), 'from feeds,', sum(live[i] != site[i] f
 - `git range-diff` showed no change to the trial. 29, 7, and 25 tests passed
 - Step 2: the update run 52015995767 passed. The live card file of 2026-12-22 has only `final`, and the 5-minute job wrote `logs/live_card.log`
 - Step 3, check 1, 2026-12-28: three games had the score of their feeds. At 18:41:47 UTC, Amherst 27, LaGrange 12 on `www.tonightind3wbb.com` was the score of the school's feed. At 19:03:13 UTC, Ripon 36, UW-Platteville 33 (7:00, 3rd quarter) in the live card file was the score of the feed at 19:03:15. At 19:05:03 UTC, DePauw 7, Mount St. Joseph 2 was the score of the feed at 19:05:04, with a clock of 6:08
-- Checks 2 and 3 of step 3 wait for the end of the last game of 2026-12-28
+- Step 3, check 3, 2026-12-28 9:07 PM ET, after the line `done:`: `5 finals of 5 from feeds, 0 different`
+- Step 3, check 2: no `live_card.faults` and 0 lines with `TypeError`. `grep -c fault logs/live_card.log` prints 3, and the spec expects 0. The three lines are stops by a signal, at 2:45, 3:11, and 7:02 PM ET, each after a commit to this repository at 2:42, 3:10, and 6:11 PM. The records of 015 and 017 name the stops at 3:11 and 7:02. No record names the stop at 2:45
