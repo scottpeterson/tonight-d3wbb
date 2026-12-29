@@ -919,6 +919,33 @@
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691452#tonight-auto"
+  },
+  "stats.statbroadcast.com/broadcast?id=691453": {
+   "at": "2026-12-29T02:09:08+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 0,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "id": "UNI",
+      "name": "Union"
+     },
+     "V": {
+      "id": "WOR",
+      "name": "Worcester State"
+     }
+    },
+    "status": "20:00 Q1"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=691453#google_vignette"
   }
  },
  "follow": {
@@ -945,6 +972,6 @@
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:02:51+00:00",
-  "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T02:04:37+00:00"
+  "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T02:09:08+00:00"
  }
 }
