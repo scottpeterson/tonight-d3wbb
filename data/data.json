@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-29T23:44:49+00:00",
- "errors": [
-  "Salve Regina at Rensselaer feed: Remote end closed connection without response"
- ],
+ "fetched_at": "2026-12-29T23:46:57+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
