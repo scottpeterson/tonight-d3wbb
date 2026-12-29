@@ -1,9 +1,6 @@
 {
- "fetched_at": "2026-12-29T23:56:34+00:00",
- "errors": [
-  "Southern Virginia at Johns Hopkins feed: Remote end closed connection without response",
-  "Ripon at UW-Oshkosh feed: IncompleteRead(16034 bytes read, 165056 more expected)"
- ],
+ "fetched_at": "2026-12-29T23:57:34+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
