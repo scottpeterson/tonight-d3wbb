@@ -1,6 +1,12 @@
 {
- "fetched_at": "2026-12-29T22:26:28+00:00",
- "errors": [],
+ "fetched_at": "2026-12-29T22:35:01+00:00",
+ "errors": [
+  "Schreiner at Concordia (TX) feed: Remote end closed connection without response",
+  "Vassar at Montclair St. feed: IncompleteRead(32417 bytes read, 246213 more expected)",
+  "SUNY Potsdam at Nazareth feed: IncompleteRead(48801 bytes read, 243509 more expected)",
+  "Agnes Scott at Sewanee feed: IncompleteRead(32417 bytes read, 209894 more expected)",
+  "St. Mary's (MN) at Simpson feed: IncompleteRead(48801 bytes read, 80507 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
