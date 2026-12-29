@@ -378,7 +378,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=680455#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=681407": {
-   "at": "2026-12-29T00:38:29+00:00",
+   "at": "2026-12-29T00:42:43+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -386,8 +386,8 @@
      "V": []
     },
     "score": {
-     "H": 55,
-     "V": 14
+     "H": 61,
+     "V": 16
     },
     "sides": {
      "H": {
@@ -399,7 +399,7 @@
       "name": "NDM"
      }
     },
-    "status": "02:47 Q1"
+    "status": "00:26 Q1"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -460,7 +460,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691451#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691452": {
-   "at": "2026-12-29T00:38:40+00:00",
+   "at": "2026-12-29T00:42:08+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -469,7 +469,7 @@
     },
     "score": {
      "H": 25,
-     "V": 25
+     "V": 26
     },
     "sides": {
      "H": {
@@ -481,7 +481,7 @@
       "name": "RAMAPO"
      }
     },
-    "status": "04:08 Q1"
+    "status": "03:28 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691452#tonight-auto"
@@ -505,9 +505,9 @@
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "statbroadcast.com/events/central.php": "2026-12-28T22:02:06+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
-  "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T00:38:29+00:00",
+  "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T00:42:43+00:00",
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
-  "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T00:38:40+00:00"
+  "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T00:42:08+00:00"
  }
 }
