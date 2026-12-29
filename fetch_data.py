@@ -2662,14 +2662,16 @@ def refresh_feed(game, pages, links=None):
             find_row(pages.get(game["away"], []), day, game["home"], exhibition))
     old = game.get("link")
     own = {own_site(game["home"]), own_site(game["away"])} - {""}
-    for url in (r["links"].get("live_stats") for r in rows if r):
+    for team, url in ((t, r["links"].get("live_stats")) for t, r in zip((game["home"], game["away"]), rows) if r):
         if not url or url == old:
             continue
         # A host's stats page replaces a team's own page. SUNY Canton's page linked the host's page for its game
         # against Pomona-Pitzer at Claremont-Mudd-Scripps after the last full run. The card still used
         # Pomona-Pitzer's idle feed (2026-11-27).
         host_over_own = site_of(old) in own and site_of(url) not in own
-        if not old or not game.get("feed") or site_of(url) == site_of(old) or host_over_own:
+        # The card links StatBroadcast, so the away team's own page shows another game (build_slate(), WashU vs Redlands).
+        idle = STATBROADCAST.search(old or "") and team == game["away"] and site_of(url) == own_site(team)
+        if not idle and (not old or not game.get("feed") or site_of(url) == site_of(old) or host_over_own):
             feed = live_feed(url)
             if feed and feed != game.get("feed") and feed["url"] not in game.get("passed_over", []):
                 game["feed"], game["link"] = feed, url
@@ -2999,24 +3001,33 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
                     break
         if not feed:
             feed, link = live_feed(home_link), home_link
-        if not feed and hub_link and hub_home:
-            feed, link = live_feed(hub_link), link or hub_link
         # A home page that links StatBroadcast says the crew is not on Sidearm tonight. The house feed then shows an
         # older game. For Texas Lutheran at Millsaps (2026-11-20), Millsaps's feed showed its 2026-02-21 game against
         # Oglethorpe. So the house feed is kept only as an alternative.
         # A page drops its live stats link when it posts the result. The StatBroadcast link an earlier run stored
         # still says the same: Maryville's page dropped statb.us/b/686646 after Trinity (TX) at Maryville
         # (2026-12-20), and the card took Maryville's Sidearm feed, which answers 404, and its stats page.
+        # The own feed of either team is idle then. For WashU vs Redlands in Las Vegas (2026-12-29), Redlands's page linked
+        # StatBroadcast, and the card took the feed of WashU's page, which had not started. A game with a feed ignores the
+        # read from Chrome, so the card had no score.
         on_sb = STATBROADCAST.search(home_link or "") or (not home_link and STATBROADCAST.search(prev.get(gid, {}).get("link") or ""))
+        idle = [house_feed(schools.get(t)) for t in (g["home"], g["away"])] if on_sb else []
+
+        def feed_of(url):
+            found = live_feed(url)
+            return None if found in idle else found
+
+        if not feed and hub_link and hub_home:
+            feed, link = feed_of(hub_link), link or hub_link
         if not feed and not g["neutral"] and not on_sb:
             feed = house_feed(schools.get(g["home"]))
             if feed and not link:
                 # Link the host's stat page, the one the feed reads, rather than the away school's.
                 link = f'{re.match(r"(https?://[^/]+)", schools[g["home"]]["schedule"]).group(1)}/sidearmstats/wbball/summary'
         if not feed and hub_link and not hub_home:
-            feed, away_link = live_feed(hub_link), away_link or hub_link
+            feed, away_link = feed_of(hub_link), away_link or hub_link
         if not feed:
-            feed = live_feed(away_link)
+            feed = feed_of(away_link)
         if not feed and espn_game:
             feed = espn_feed(espn_game["id"])
             link = link or f'https://www.espn.com/womens-college-basketball/game/_/gameId/{espn_game["id"]}'

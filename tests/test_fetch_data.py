@@ -1939,6 +1939,37 @@ def test_a_home_page_linking_statbroadcast_keeps_the_house_feed_as_an_alternativ
     assert built["feed"] is None and built["link"] == short
 
 
+def test_an_away_teams_own_idle_feed_does_not_replace_statbroadcast(monkeypatch):
+    # WashU vs Redlands in Las Vegas, 2026-12-29: Redlands's page linked StatBroadcast, and WashU's page linked its own
+    # Sidearm page, whose feed had not started. The card took that feed, so it ignored the read from Chrome.
+    f._feed_cache.clear()
+    f._client_cache.clear()
+    client = {"washubears.com": "washingtonustlouis", "goredlands.com": "redlands", "host.edu": "hostcollege"}
+    monkeypatch.setattr(f, "get", lambda url, *a, **k: f'var client_shortname = "{client[f.site_of(url)]}";')
+    schools = {"WashU": {"team": "WashU", "type": "Sidearm", "tz": "America/Chicago",
+                         "schedule": "https://washubears.com/sports/womens-basketball/schedule"},
+               "Redlands": {"team": "Redlands", "type": "Sidearm", "tz": "America/Los_Angeles",
+                            "schedule": "https://goredlands.com/sports/womens-basketball/schedule"}}
+    monkeypatch.setattr(f, "_SCHOOLS", schools)
+    day, sb = date(2026, 12, 29), "https://www.statbroadcast.com/events/central.php?tid=886"
+    game = {"date": "2026-12-29", "home": "Redlands", "away": "WashU", "neutral": True}
+
+    def pages(washu_link):
+        return {"Redlands": [f.row(day, (10, 0, "America/Los_Angeles"), False, True, "WashU", {"live_stats": sb}, "", "")],
+                "WashU": [f.row(day, (12, 0, "America/Chicago"), False, True, "Redlands", {"live_stats": washu_link}, "", "")]}
+
+    own = "https://washubears.com/sidearmstats/wbball/summary"
+    built = f.build_slate(day, [game], schools, pages(own), {}, {}, {})["games"][0]
+    assert built["feed"] is None and built["link"] == sb
+    assert {"type": "sidearm", "url": "https://sidearmstats.com/washingtonustlouis/wbball/game.json"} in [a["feed"] for a in built["alt_feeds"]]
+    # The finals pass reads the same pages and does not take the feed back.
+    assert not f.refresh_feed(built, pages(own))
+    assert built["feed"] is None and built["link"] == sb
+    # The stats page of a third school, the host, still counts.
+    host = f.build_slate(day, [game], schools, pages("https://host.edu/sidearmstats/wbball/summary"), {}, {}, {})["games"][0]
+    assert host["feed"]["url"] == "https://sidearmstats.com/hostcollege/wbball/game.json"
+
+
 def regular(name, mpg):
     return {"name": name, "class": "SR", "mpg": mpg, "ppg": 10.0, "rpg": 4.0, "apg": 2.0}
 
