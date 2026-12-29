@@ -377,6 +377,34 @@
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=680455#tonight-auto"
   },
+  "stats.statbroadcast.com/broadcast?id=681407": {
+   "at": "2026-12-29T00:14:29+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 21,
+     "V": 6
+    },
+    "sides": {
+     "H": {
+      "id": "UWG",
+      "name": "UWG"
+     },
+     "V": {
+      "id": "NDM",
+      "name": "NDM"
+     }
+    },
+    "status": "13:30 Q1"
+   },
+   "source": "statbroadcast",
+   "sport": "mbb",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=681407#tonight-auto&sport=mbb"
+  },
   "stats.statbroadcast.com/broadcast?id=691450": {
    "at": "2026-12-28T21:42:08+00:00",
    "box": {
@@ -432,7 +460,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691451#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691452": {
-   "at": "2026-12-29T00:09:30+00:00",
+   "at": "2026-12-29T00:14:08+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -440,8 +468,8 @@
      "V": []
     },
     "score": {
-     "H": 2,
-     "V": 0
+     "H": 5,
+     "V": 2
     },
     "sides": {
      "H": {
@@ -453,7 +481,7 @@
       "name": "RAMAPO"
      }
     },
-    "status": "19:11 Q1"
+    "status": "16:24 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691452#tonight-auto"
@@ -477,8 +505,9 @@
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "statbroadcast.com/events/central.php": "2026-12-28T22:02:06+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
+  "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T00:14:29+00:00",
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
-  "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T00:09:30+00:00"
+  "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T00:14:08+00:00"
  }
 }
