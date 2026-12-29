@@ -921,7 +921,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691452#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691453": {
-   "at": "2026-12-29T02:34:36+00:00",
+   "at": "2026-12-29T02:38:36+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -930,7 +930,7 @@
     },
     "score": {
      "H": 17,
-     "V": 16
+     "V": 18
     },
     "sides": {
      "H": {
@@ -942,7 +942,7 @@
       "name": "WORCESTER STATE"
      }
     },
-    "status": "12:25 Q1"
+    "status": "11:27 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691453#google_vignette"
@@ -972,6 +972,6 @@
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:23:08+00:00",
-  "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T02:34:36+00:00"
+  "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T02:38:36+00:00"
  }
 }
