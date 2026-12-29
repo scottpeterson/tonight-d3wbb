@@ -2605,7 +2605,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691455#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691456": {
-   "at": "2026-12-29T23:18:56+00:00",
+   "at": "2026-12-29T23:20:58+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2626,13 +2626,13 @@
       "name": "CHAPMAN"
      }
     },
-    "status": "00:24 Q3"
+    "status": "10:00 Q4"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691456#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691469": {
-   "at": "2026-12-29T23:18:08+00:00",
+   "at": "2026-12-29T23:21:08+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2641,7 +2641,7 @@
     },
     "score": {
      "H": 18,
-     "V": 18
+     "V": 20
     },
     "sides": {
      "H": {
@@ -2653,13 +2653,13 @@
       "name": "UW-LA CROSSE"
      }
     },
-    "status": "07:38 Q2"
+    "status": "06:07 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691469#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695618": {
-   "at": "2026-12-29T23:18:54+00:00",
+   "at": "2026-12-29T23:21:08+00:00",
    "box": {
     "complete": false,
     "half_at": "2026-12-29T23:16:52+00:00",
@@ -3172,11 +3172,11 @@
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
   "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:37:28+00:00",
   "stats.statbroadcast.com/broadcast?id=691455": "2026-12-29T21:37:24+00:00",
-  "stats.statbroadcast.com/broadcast?id=691456": "2026-12-29T23:18:56+00:00",
-  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-29T23:18:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=691456": "2026-12-29T23:20:58+00:00",
+  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-29T23:21:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
-  "stats.statbroadcast.com/broadcast?id=691469": "2026-12-29T23:18:08+00:00",
-  "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:18:54+00:00",
+  "stats.statbroadcast.com/broadcast?id=691469": "2026-12-29T23:21:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:21:08+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
  }
