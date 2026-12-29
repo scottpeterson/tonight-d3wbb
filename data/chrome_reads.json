@@ -1344,7 +1344,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691453#google_vignette"
   },
   "stats.statbroadcast.com/broadcast?id=691454": {
-   "at": "2026-12-29T19:22:59+00:00",
+   "at": "2026-12-29T19:25:01+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1352,7 +1352,7 @@
      "V": []
     },
     "score": {
-     "H": 69,
+     "H": 71,
      "V": 71
     },
     "sides": {
@@ -1365,7 +1365,7 @@
       "name": "REDLANDS"
      }
     },
-    "status": "04:04 Q4"
+    "status": "02:57 Q4"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691454#tonight-auto"
@@ -1830,7 +1830,7 @@
   "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T19:10:52+00:00",
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
-  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-29T19:23:00+00:00",
+  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-29T19:25:06+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
   "statbroadcast.com/events/central.php": "2026-12-29T18:00:22+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
@@ -1840,8 +1840,8 @@
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:23:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
-  "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:22:59+00:00",
-  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:22:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:25:01+00:00",
+  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:24:08+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
  }
