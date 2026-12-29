@@ -1,7 +1,7 @@
 {
  "boxes": {
   "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": {
-   "at": "2026-12-29T19:47:08+00:00",
+   "at": "2026-12-29T19:52:16+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1827,10 +1827,10 @@
   }
  },
  "seen": {
-  "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T19:47:08+00:00",
+  "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T19:52:16+00:00",
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
-  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-29T19:46:59+00:00",
+  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-29T19:52:05+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
   "statbroadcast.com/events/central.php": "2026-12-29T18:00:22+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
@@ -1842,7 +1842,7 @@
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
   "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:37:28+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
-  "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T19:47:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T19:52:08+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
  }
