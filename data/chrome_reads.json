@@ -2605,7 +2605,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691455#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=695618": {
-   "at": "2026-12-29T21:46:51+00:00",
+   "at": "2026-12-29T21:50:55+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2613,8 +2613,8 @@
      "V": []
     },
     "score": {
-     "H": 8,
-     "V": 10
+     "H": 15,
+     "V": 12
     },
     "sides": {
      "H": {
@@ -2626,7 +2626,7 @@
       "name": "Schreiner"
      }
     },
-    "status": "14:39 Q1"
+    "status": "12:11 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695618"
@@ -3110,9 +3110,9 @@
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
   "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:37:28+00:00",
   "stats.statbroadcast.com/broadcast?id=691455": "2026-12-29T21:37:24+00:00",
-  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-29T21:47:18+00:00",
+  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-29T21:51:18+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
-  "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T21:46:51+00:00",
+  "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T21:50:55+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
  }
