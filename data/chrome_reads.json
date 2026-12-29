@@ -2604,8 +2604,8 @@
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691455#tonight-auto"
   },
-  "stats.statbroadcast.com/broadcast?id=695618": {
-   "at": "2026-12-29T21:56:00+00:00",
+  "stats.statbroadcast.com/broadcast?id=691456": {
+   "at": "2026-12-29T22:01:09+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2613,8 +2613,35 @@
      "V": []
     },
     "score": {
-     "H": 21,
-     "V": 26
+     "H": 0,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "id": "WHI",
+      "name": "WHITWORTH"
+     },
+     "V": {
+      "id": "CHA",
+      "name": "CHAPMAN"
+     }
+    },
+    "status": "10:00 Q1"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=691456#tonight-auto"
+  },
+  "stats.statbroadcast.com/broadcast?id=695618": {
+   "at": "2026-12-29T22:01:05+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 24,
+     "V": 37
     },
     "sides": {
      "H": {
@@ -2626,7 +2653,7 @@
       "name": "Schreiner"
      }
     },
-    "status": "09:18 Q1"
+    "status": "06:25 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695618"
@@ -3091,6 +3118,12 @@
    "date": "2026-12-29",
    "teams": "WashU|Redlands",
    "to": "https://stats.statbroadcast.com/broadcast/?id=691454"
+  },
+  "statbroadcast.com/events/central.php#Whitworth|Chapman": {
+   "at": "2026-12-29T22:00:04+00:00",
+   "date": "2026-12-29",
+   "teams": "Whitworth|Chapman",
+   "to": "https://stats.statbroadcast.com/broadcast/?id=691456"
   }
  },
  "seen": {
@@ -3100,7 +3133,7 @@
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-29T20:37:06+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
-  "statbroadcast.com/events/central.php": "2026-12-29T20:00:44+00:00",
+  "statbroadcast.com/events/central.php": "2026-12-29T22:00:04+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
   "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T01:51:49+00:00",
   "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
@@ -3110,9 +3143,10 @@
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
   "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:37:28+00:00",
   "stats.statbroadcast.com/broadcast?id=691455": "2026-12-29T21:37:24+00:00",
-  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-29T21:56:18+00:00",
+  "stats.statbroadcast.com/broadcast?id=691456": "2026-12-29T22:01:09+00:00",
+  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-29T22:01:37+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
-  "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T21:56:00+00:00",
+  "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T22:01:05+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
  }
