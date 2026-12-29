@@ -1318,7 +1318,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691453#google_vignette"
   },
   "stats.statbroadcast.com/broadcast?id=691454": {
-   "at": "2026-12-29T18:54:28+00:00",
+   "at": "2026-12-29T18:57:28+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1326,7 +1326,7 @@
      "V": []
     },
     "score": {
-     "H": 39,
+     "H": 43,
      "V": 48
     },
     "sides": {
@@ -1339,7 +1339,7 @@
       "name": "REDLANDS"
      }
     },
-    "status": "07:34 Q3"
+    "status": "06:36 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691454#tonight-auto"
@@ -1377,7 +1377,7 @@
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:23:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
-  "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T18:54:28+00:00",
-  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T18:54:08+00:00"
+  "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T18:57:28+00:00",
+  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T18:58:08+00:00"
  }
 }
