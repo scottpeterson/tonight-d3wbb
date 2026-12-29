@@ -1370,6 +1370,33 @@
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691454#tonight-auto"
   },
+  "stats.statbroadcast.com/broadcast?id=696450": {
+   "at": "2026-12-29T19:23:13+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 25,
+     "V": 10
+    },
+    "sides": {
+     "H": {
+      "id": "BU",
+      "name": "Belhaven"
+     },
+     "V": {
+      "id": "MUW",
+      "name": "MUW"
+     }
+    },
+    "status": "10:45 Q1"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=696450"
+  },
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": {
    "at": "2026-12-29T19:10:24+00:00",
    "box": {
@@ -1815,6 +1842,7 @@
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
   "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:22:59+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:22:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
  }
 }
