@@ -3123,7 +3123,8 @@ def record_finals(out, today, pages, links=None):
     live stats link its schedule pages added or changed since the last full run. The live feed comes first. A crew
     can reuse it for its next game, so once the game is over, the box score page a schedule links is read instead.
     A score a schedule page posts outranks a feed's. A game the browser cannot follow (no feed, but a Presto box
-    score page) gets a snapshot of its score while it is on."""
+    score page) gets a snapshot of its score while it is on. So does a game with a StatBroadcast link, also when it has
+    a feed, because a crew can start the feed late."""
     def final(g):
         try:
             return read_game(g)
@@ -3161,7 +3162,7 @@ def record_finals(out, today, pages, links=None):
         except FETCH_ERRORS as exc:
             errors.append(f'{g["away"]} at {g["home"]} box score: {exc}')
         # Scott's Chrome can read a StatBroadcast game. Its final stays until a box score page gives the lines.
-        if not result and not posted and not g.get("feed") and STATBROADCAST.search(g.get("link") or ""):
+        if not result and not posted and STATBROADCAST.search(g.get("link") or ""):
             box = statbroadcast_read(g)
             if box and box["complete"]:
                 posted = oriented(g, box)
@@ -3185,7 +3186,7 @@ def record_finals(out, today, pages, links=None):
             if (links or {}).get(g["id"]) and g.get("link") != links[g["id"]]:
                 g["link"] = links[g["id"]]
         due = [g for g in slate["games"] if not g.get("box_read") and not g.get("off")
-               and not (g.get("tip") and datetime.fromisoformat(g["tip"].replace("Z", "+00:00")) > now() - timedelta(minutes=10))]
+               and not (g.get("tip") and datetime.fromisoformat(g["tip"].replace("Z", "+00:00")) > now())]
         with ThreadPoolExecutor(max_workers=12) as pool:
             for g, result, posted, link, snap, errors in pool.map(final, due):
                 out["errors"].extend(errors)

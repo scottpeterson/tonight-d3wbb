@@ -1485,7 +1485,9 @@ function liveTier(I){return I>=HOT?'hot':I<COLD?'cold':'warm';}
 function liveWait(now){
   let best=null;
   games.forEach(g=>{
-    if(g.feed||g.off||g.st.final||!(g.link||g.boxscore))return;
+    if(g.off||g.st.final||!(g.link||g.boxscore))return;
+    // The Chrome read shows until the feed of a StatBroadcast game has a score.
+    if(g.feed&&(g.st.live||!(g.link||'').includes('statbroadcast.com')))return;
     const t=tipMs(g);if(!t||now<t)return;
     const ms=LIVE_POLL[liveTier(g.st.interest||0)];best=best==null?ms:Math.min(best,ms);
   });
@@ -2236,10 +2238,11 @@ def interests(games):
 
 def write_live(slate, dest):
     """docs/live/<date>.json: the Chrome-read scores of a slate's games that are not final, with each game's
-    interest tier. The page polls it, the Mac's reader sets each tab's reload interval from it, and the Mac pushes
+    interest tier. A game with a feed is on it only if it has a StatBroadcast link: its crew can start the feed late, and
+    until then the card shows the Chrome read. The page polls it, the Mac's reader sets each tab's reload interval from it, and the Mac pushes
     reads every 2 minutes only while a hot game is on it. It is a few KB; the slate is 400 KB."""
-    games = [g for g in slate.get("games", []) if not g.get("final") and not g.get("off") and not g.get("feed")
-             and (g.get("link") or g.get("boxscore"))]
+    games = [g for g in slate.get("games", []) if not g.get("final") and not g.get("off")
+             and ("statbroadcast.com" in (g.get("link") or "") if g.get("feed") else g.get("link") or g.get("boxscore"))]
     scores = interests(games)
     out = {"date": slate["date"], "at": datetime.now(ZoneInfo("UTC")).isoformat(timespec="seconds"),
            "games": {g["id"]: {"snapshot": g.get("snapshot"), "interest": i, "tier": "warm" if i is None else tier(i),

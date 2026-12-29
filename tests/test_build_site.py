@@ -233,10 +233,13 @@ def test_the_live_file_gives_chrome_read_games_an_interest_tier(tmp_path):
                snapshot={"home": 70, "away": 30, "status": "05:00 Q4", "at": "2026-12-19T20:00:00+00:00"})
     sidearm = dict(top, id="feed", feed={"type": "sidearm", "url": "https://sidearmstats.com/a/wbball/game.json"})
     done = dict(top, id="done", final=[60, 50])
-    b.write_live({"date": "2026-12-19", "games": [top, low, sidearm, done]}, tmp_path)
+    # A feed can start late, so a game with a StatBroadcast page is in the file too.
+    late = dict(sidearm, id="late", link="https://www.statbroadcast.com/events/central.php?tid=886")
+    b.write_live({"date": "2026-12-19", "games": [top, low, sidearm, late, done]}, tmp_path)
     live = json.loads((tmp_path / "2026-12-19.json").read_text())
-    assert set(live["games"]) == {"top", "low"} and live["finals"] == ["done"]
+    assert set(live["games"]) == {"top", "low", "late"} and live["finals"] == ["done"]
+    assert live["games"]["late"]["snapshot"] == top["snapshot"]
     if shutil.which("node"):
-        assert live["games"]["top"]["tier"] == "hot" and live["games"]["low"]["tier"] == "cold"
+        assert live["games"]["top"]["tier"] == live["games"]["late"]["tier"] == "hot" and live["games"]["low"]["tier"] == "cold"
     assert b.tier(b.HOT_INTEREST) == "hot" and b.tier(b.COLD_INTEREST - 0.1) == "cold" and b.tier(b.COLD_INTEREST) == "warm"
     assert "const LIVE_POLL={" in b.LIVE_JS and "refreshLive()" in b.LIVE_JS

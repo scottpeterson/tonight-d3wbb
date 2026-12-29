@@ -260,7 +260,7 @@ def test_two_games_of_one_team_on_one_day(tmp_path):
 @pytest.mark.parametrize("status, period, clock, chance", [("04:55 Q3", "3rd quarter", "4:55", 0.8588), ("00:00 Q2", "Halftime", None, 0.8764), ("Halftime", "Halftime", None, None)])
 def test_a_presto_game_gets_the_saved_score_and_no_request(tmp_path, status, period, clock, chance):
     presto = dict(GAME, feed=None, link="https://nyu.example/sports/wbkb/2025-26/boxscores/20260228_x1y2.xml")
-    # docs/live/ has no game with a feed, so this game has no score until the slate has its final.
+    # docs/live/ has no game with a Presto feed, so this game has no score until the slate has its final.
     direct = dict(GAME, id="2026-02-28-hunter-at-juniata", feed={"type": "presto", "url": "https://data.prestolivestats.com/x.xml"})
     snap = {"home": 30, "away": 28, "status": status, "at": "2026-02-28T21:10:00+00:00"}
     r = play(tmp_path, {}, [presto, direct], {"date": DAY, "games": {GAME["id"]: {"snapshot": snap}}, "finals": []}, start=71, until=90)
@@ -269,6 +269,19 @@ def test_a_presto_game_gets_the_saved_score_and_no_request(tmp_path, status, per
     assert r["requests"] == [] and at(r, 90, 1)["status"] == "scheduled"
     # A status with no clock gives no chance. The one from before the game is wrong next to a score.
     assert live["homeChance"] == (chance and pytest.approx(chance, abs=0.001))
+
+
+def test_the_chrome_score_shows_until_the_feed_starts(tmp_path):
+    # WashU vs Redlands, 2026-12-29: the feed had not started 6 minutes after tipoff, and Chrome had the score.
+    game = dict(GAME, link="https://www.statbroadcast.com/events/central.php?tid=886")
+    waiting = feed(0, 0, 1, 600)
+    waiting["Game"]["HasStarted"] = False
+    snap = {"home": 9, "away": 8, "status": "05:39 Q1", "at": (TIP + timedelta(minutes=6)).isoformat()}
+    night = {"date": DAY, "games": {GAME["id"]: {"snapshot": snap}}, "finals": []}
+    r = play(tmp_path, {FEED: [[0, waiting], [25, feed(12, 10, 1, 200)]]}, [game], night, start=6, until=50)
+    early, late = at(r, 20), at(r, 50)
+    assert (early["status"], early.get("live", {}).get("score")) == ("live", [9, 8])
+    assert (late["status"], late["live"]["score"], late["live"]["clock"]) == ("live", [12, 10], "3:20")
 
 
 def test_forty_requests_a_minute_at_most(tmp_path):

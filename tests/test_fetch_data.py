@@ -2214,6 +2214,28 @@ def test_statbroadcast_read_takes_a_fresh_read_of_this_game_only(monkeypatch):
     assert f.statbroadcast_read(SB_GAME) is None
 
 
+def test_a_game_whose_feed_has_not_started_gets_the_chrome_score_from_its_tipoff(monkeypatch, tmp_path):
+    # WashU vs Redlands, 2026-12-29: Chrome had a score from 18:01 UTC, and the card had none until 18:16 UTC.
+    monkeypatch.setattr(f, "SLATES", tmp_path)
+    monkeypatch.setattr(f, "PLAYS", tmp_path / "plays")
+    monkeypatch.setattr(f, "_presto_cache", {})
+    monkeypatch.setattr(f, "now", lambda: datetime(2026, 12, 29, 18, 7, tzinfo=timezone.utc))
+    feed = "https://sidearmstats.com/washingtonustlouis/wbball/game.json"
+    asked = []
+    monkeypatch.setattr(f, "get", lambda url, **_: asked.append(url) or {"Game": {"HasStarted": False}})
+    chrome(monkeypatch, {"at": "2026-12-29T18:06:28+00:00", "url": "https://stats.statbroadcast.com/broadcast/?id=1", "source": "statbroadcast",
+                         "box": {"complete": False, "status": "05:39 Q1", "sides": {"V": {"name": "WashU", "id": "WASH"}, "H": {"name": "Redlands", "id": "RED"}},
+                                 "score": {"V": 8, "H": 9}, "lines": {"V": [], "H": []}}})
+    game = {"id": "g", "date": "2026-12-29", "tip": "2026-12-29T18:00:00Z", "home": "Redlands", "away": "WashU", "neutral": True, "division": None,
+            "feed": {"type": "sidearm", "url": feed}, "link": "https://www.statbroadcast.com/events/central.php?tid=886"}
+    (tmp_path / "2026-12-29.json").write_text(json.dumps({"date": "2026-12-29", "games": [game]}))
+    out = {"errors": []}
+    f.record_finals(out, date(2026, 12, 29), {})
+    written = json.loads((tmp_path / "2026-12-29.json").read_text())["games"][0]
+    assert written.get("snapshot") == {"home": 9, "away": 8, "status": "05:39 Q1", "at": "2026-12-29T18:06:28+00:00"}
+    assert not written.get("final") and out["errors"] == [] and any(url.startswith(feed) for url in asked)
+
+
 def test_statbroadcast_final_counts_only_after_final_earliest(monkeypatch):
     final = f.statbroadcast_box("OGLE 60, TRIN 64 - FINAL", "Oglethorpe vs. Trinity Univ.")
     chrome(monkeypatch, {"at": "2026-12-12T00:20:00+00:00", "url": SB_URL, "source": "statbroadcast", "box": final})
