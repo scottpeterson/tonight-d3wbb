@@ -350,6 +350,31 @@
    "source": "presto",
    "url": "https://larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml?view=boxscore"
   },
+  "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": {
+   "at": "2026-12-29T00:52:53+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 33,
+     "V": 36
+    },
+    "sides": {
+     "H": {
+      "name": "Simpson"
+     },
+     "V": {
+      "name": "East Tex. Baptist"
+     }
+    },
+    "status": "20:00 Q2"
+   },
+   "source": "presto",
+   "url": "https://simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml"
+  },
   "stats.statbroadcast.com/broadcast?id=680455": {
    "at": "2026-12-28T18:55:30+00:00",
    "box": {
@@ -378,7 +403,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=680455#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=681407": {
-   "at": "2026-12-29T00:48:06+00:00",
+   "at": "2026-12-29T00:53:07+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -399,23 +424,23 @@
       "name": "NDM"
      }
     },
-    "status": "00:00 Q1"
+    "status": "20:00 Q2"
    },
    "source": "statbroadcast",
    "sport": "mbb",
    "url": "https://stats.statbroadcast.com/broadcast/?id=681407#tonight-auto&sport=mbb"
   },
   "stats.statbroadcast.com/broadcast?id=683772": {
-   "at": "2026-12-29T00:46:52+00:00",
+   "at": "2026-12-29T00:50:49+00:00",
    "box": {
-    "complete": false,
+    "complete": true,
     "lines": {
      "H": [],
      "V": []
     },
     "score": {
-     "H": 71,
-     "V": 65
+     "H": 72,
+     "V": 68
     },
     "sides": {
      "H": {
@@ -427,7 +452,7 @@
       "name": "JHU"
      }
     },
-    "status": "00:18 Q2"
+    "status": "FINAL"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=683772"
@@ -487,7 +512,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691451#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691452": {
-   "at": "2026-12-29T00:47:54+00:00",
+   "at": "2026-12-29T00:52:55+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -495,20 +520,20 @@
      "V": []
     },
     "score": {
-     "H": 25,
-     "V": 31
+     "H": 27,
+     "V": 34
     },
     "sides": {
      "H": {
       "id": "EMM",
-      "name": "Emmanuel"
+      "name": "EMMANUEL"
      },
      "V": {
       "id": "RAM",
-      "name": "Ramapo"
+      "name": "RAMAPO"
      }
     },
-    "status": "01:23 Q1"
+    "status": "00:00 Q1"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691452#tonight-auto"
@@ -530,13 +555,14 @@
  },
  "seen": {
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
+  "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T00:52:53+00:00",
   "statbroadcast.com/events/central.php": "2026-12-28T22:02:06+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
-  "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T00:48:06+00:00",
-  "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:46:52+00:00",
+  "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T00:53:07+00:00",
+  "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
-  "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T00:47:54+00:00",
-  "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T00:46:50+00:00"
+  "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T00:52:55+00:00",
+  "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T00:53:22+00:00"
  }
 }
