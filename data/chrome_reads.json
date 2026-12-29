@@ -351,7 +351,7 @@
    "url": "https://larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml?view=boxscore"
   },
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": {
-   "at": "2026-12-29T17:59:09+00:00",
+   "at": "2026-12-29T18:04:24+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -359,8 +359,8 @@
      "V": []
     },
     "score": {
-     "H": 18,
-     "V": 23
+     "H": 27,
+     "V": 27
     },
     "sides": {
      "H": {
@@ -370,7 +370,7 @@
       "name": "William Paterson University"
      }
     },
-    "status": "10:00 Q3"
+    "status": "07:00 Q3"
    },
    "source": "presto",
    "url": "https://www.moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml#tonight-auto"
@@ -972,6 +972,33 @@
    "source": "statbroadcast",
    "sport": "mbb",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691453#google_vignette"
+  },
+  "stats.statbroadcast.com/broadcast?id=691454": {
+   "at": "2026-12-29T18:04:28+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 6,
+     "V": 4
+    },
+    "sides": {
+     "H": {
+      "id": "WAS",
+      "name": "WASHINGTON U"
+     },
+     "V": {
+      "id": "RED",
+      "name": "REDLANDS"
+     }
+    },
+    "status": "07:24 Q1"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=691454#tonight-auto"
   }
  },
  "follow": {
@@ -986,13 +1013,19 @@
    "date": "2026-12-28",
    "teams": "UW-Stevens Point|Chapman",
    "to": "https://stats.statbroadcast.com/broadcast/?id=691451"
+  },
+  "statbroadcast.com/events/central.php#WashU|Redlands": {
+   "at": "2026-12-29T18:00:22+00:00",
+   "date": "2026-12-29",
+   "teams": "WashU|Redlands",
+   "to": "https://stats.statbroadcast.com/broadcast/?id=691454"
   }
  },
  "seen": {
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
-  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T17:59:09+00:00",
+  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:04:24+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
-  "statbroadcast.com/events/central.php": "2026-12-28T22:02:06+00:00",
+  "statbroadcast.com/events/central.php": "2026-12-29T18:00:22+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
   "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T01:51:49+00:00",
   "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
@@ -1000,6 +1033,7 @@
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:23:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
-  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T17:59:08+00:00"
+  "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T18:04:28+00:00",
+  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T18:04:08+00:00"
  }
 }
