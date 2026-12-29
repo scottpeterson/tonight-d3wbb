@@ -1,0 +1,7 @@
+test_live_card.py in three parts, test_live_model.py in one:
+21 passed in 43.12s
+21 passed in 40.26s
+21 passed in 28.96s
+85 passed in 32.52s
+
+The four new tests of test_live_card.py on the reviewed commit 25dbaf5ac: all 4 fail.
