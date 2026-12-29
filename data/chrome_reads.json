@@ -2605,9 +2605,11 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691455#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691456": {
-   "at": "2026-12-29T22:44:22+00:00",
+   "at": "2026-12-29T22:47:08+00:00",
    "box": {
     "complete": false,
+    "half_at": "2026-12-29T22:45:23+00:00",
+    "half_rough": false,
     "lines": {
      "H": [],
      "V": []
@@ -2626,13 +2628,13 @@
       "name": "CHAPMAN"
      }
     },
-    "status": "00:14 Q2"
+    "status": "00:00 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691456#tonight-auto"
   },
-  "stats.statbroadcast.com/broadcast?id=695618": {
-   "at": "2026-12-29T22:44:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=691469": {
+   "at": "2026-12-29T22:48:07+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2640,8 +2642,35 @@
      "V": []
     },
     "score": {
-     "H": 45,
-     "V": 53
+     "H": 0,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "id": "HUS",
+      "name": "HUSSON"
+     },
+     "V": {
+      "id": "UWL",
+      "name": "UW-LA CROSSE"
+     }
+    },
+    "status": "10:00 Q1"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=691469#tonight-auto"
+  },
+  "stats.statbroadcast.com/broadcast?id=695618": {
+   "at": "2026-12-29T22:48:08+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 50,
+     "V": 55
     },
     "sides": {
      "H": {
@@ -2653,7 +2682,7 @@
       "name": "SCHREINER"
      }
     },
-    "status": "14:11 Q2"
+    "status": "11:54 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=695618"
@@ -3143,10 +3172,11 @@
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
   "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:37:28+00:00",
   "stats.statbroadcast.com/broadcast?id=691455": "2026-12-29T21:37:24+00:00",
-  "stats.statbroadcast.com/broadcast?id=691456": "2026-12-29T22:44:22+00:00",
-  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-29T22:44:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=691456": "2026-12-29T22:47:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-29T22:48:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
-  "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T22:44:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=691469": "2026-12-29T22:48:07+00:00",
+  "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T22:48:08+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
  }
