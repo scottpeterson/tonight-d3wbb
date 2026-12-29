@@ -1,5 +1,31 @@
 {
  "boxes": {
+  "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": {
+   "at": "2026-12-29T19:10:52+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 15,
+     "V": 21
+    },
+    "sides": {
+     "H": {
+      "name": "Bluffton"
+     },
+     "V": {
+      "name": "Adrian"
+     }
+    },
+    "status": "13:10 Q1"
+   },
+   "source": "presto",
+   "sport": "mbb",
+   "url": "https://blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml#sport=mbb"
+  },
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": {
    "at": "2026-12-28T22:43:36+00:00",
    "box": {
@@ -1318,7 +1344,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691453#google_vignette"
   },
   "stats.statbroadcast.com/broadcast?id=691454": {
-   "at": "2026-12-29T19:08:45+00:00",
+   "at": "2026-12-29T19:10:47+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1326,7 +1352,7 @@
      "V": []
     },
     "score": {
-     "H": 57,
+     "H": 60,
      "V": 58
     },
     "sides": {
@@ -1339,10 +1365,418 @@
       "name": "REDLANDS"
      }
     },
-    "status": "00:58 Q3"
+    "status": "10:00 Q4"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691454#tonight-auto"
+  },
+  "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": {
+   "at": "2026-12-29T19:10:24+00:00",
+   "box": {
+    "complete": true,
+    "lines": {
+     "H": [
+      {
+       "abbr": "Carson Gutmann",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 2,
+       "fga": 6,
+       "fgm": 5,
+       "first": "Carson",
+       "fta": 1,
+       "ftm": 1,
+       "last": "Gutmann",
+       "min": 26,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 11,
+       "reb": 2,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Tyler Galluch",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 4,
+       "fga": 13,
+       "fgm": 7,
+       "first": "Tyler",
+       "fta": 3,
+       "ftm": 3,
+       "last": "Galluch",
+       "min": 27,
+       "oreb": 2,
+       "pf": 1,
+       "pts": 17,
+       "reb": 6,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Noah Frayer",
+       "ast": 7,
+       "blk": 0,
+       "dreb": 4,
+       "fga": 16,
+       "fgm": 7,
+       "first": "Noah",
+       "fta": 7,
+       "ftm": 6,
+       "last": "Frayer",
+       "min": 37,
+       "oreb": 0,
+       "pf": 2,
+       "pts": 21,
+       "reb": 4,
+       "stl": 4,
+       "to": 1
+      },
+      {
+       "abbr": "Nick Kaiser",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 5,
+       "fga": 3,
+       "fgm": 2,
+       "first": "Nick",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Kaiser",
+       "min": 29,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 5,
+       "reb": 5,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Spence Davidson",
+       "ast": 4,
+       "blk": 0,
+       "dreb": 4,
+       "fga": 6,
+       "fgm": 4,
+       "first": "Spence",
+       "fta": 3,
+       "ftm": 1,
+       "last": "Davidson",
+       "min": 25,
+       "oreb": 1,
+       "pf": 4,
+       "pts": 9,
+       "reb": 5,
+       "stl": 2,
+       "to": 1
+      },
+      {
+       "abbr": "Justin Bandy",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 2,
+       "fga": 5,
+       "fgm": 3,
+       "first": "Justin",
+       "fta": 4,
+       "ftm": 4,
+       "last": "Bandy",
+       "min": 11,
+       "oreb": 1,
+       "pf": 2,
+       "pts": 10,
+       "reb": 3,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Kyle Kenney",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 5,
+       "fgm": 0,
+       "first": "Kyle",
+       "fta": 2,
+       "ftm": 2,
+       "last": "Kenney",
+       "min": 11,
+       "oreb": 1,
+       "pf": 1,
+       "pts": 2,
+       "reb": 1,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Isiah Golsby",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 2,
+       "fga": 3,
+       "fgm": 2,
+       "first": "Isiah",
+       "fta": 1,
+       "ftm": 0,
+       "last": "Golsby",
+       "min": 20,
+       "oreb": 1,
+       "pf": 3,
+       "pts": 5,
+       "reb": 3,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Sam Miller",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 2,
+       "fgm": 2,
+       "first": "Sam",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Miller",
+       "min": 14,
+       "oreb": 1,
+       "pf": 3,
+       "pts": 4,
+       "reb": 1,
+       "stl": 0,
+       "to": 1
+      }
+     ],
+     "V": [
+      {
+       "abbr": "Blackburn, Ethan",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 2,
+       "fga": 9,
+       "fgm": 4,
+       "first": "Ethan",
+       "fta": 2,
+       "ftm": 1,
+       "last": "Blackburn",
+       "min": 25,
+       "oreb": 2,
+       "pf": 0,
+       "pts": 9,
+       "reb": 4,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Carpenter, Ethan",
+       "ast": 2,
+       "blk": 0,
+       "dreb": 3,
+       "fga": 3,
+       "fgm": 2,
+       "first": "Ethan",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Carpenter",
+       "min": 27,
+       "oreb": 0,
+       "pf": 1,
+       "pts": 5,
+       "reb": 3,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Rivers, Demetrius",
+       "ast": 0,
+       "blk": 1,
+       "dreb": 3,
+       "fga": 5,
+       "fgm": 2,
+       "first": "Demetrius",
+       "fta": 2,
+       "ftm": 2,
+       "last": "Rivers",
+       "min": 34,
+       "oreb": 0,
+       "pf": 2,
+       "pts": 7,
+       "reb": 3,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Finucan, Teegan",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 2,
+       "fga": 9,
+       "fgm": 5,
+       "first": "Teegan",
+       "fta": 2,
+       "ftm": 2,
+       "last": "Finucan",
+       "min": 24,
+       "oreb": 0,
+       "pf": 4,
+       "pts": 14,
+       "reb": 2,
+       "stl": 1,
+       "to": 3
+      },
+      {
+       "abbr": "Stalter, Justin",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 1,
+       "fga": 2,
+       "fgm": 1,
+       "first": "Justin",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Stalter",
+       "min": 16,
+       "oreb": 0,
+       "pf": 3,
+       "pts": 2,
+       "reb": 1,
+       "stl": 0,
+       "to": 2
+      },
+      {
+       "abbr": "Mason, Dominic",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 1,
+       "fgm": 0,
+       "first": "Dominic",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Mason",
+       "min": 8,
+       "oreb": 1,
+       "pf": 2,
+       "pts": 0,
+       "reb": 1,
+       "stl": 0,
+       "to": 2
+      },
+      {
+       "abbr": "Suggs, Cameron",
+       "ast": 2,
+       "blk": 0,
+       "dreb": 4,
+       "fga": 15,
+       "fgm": 8,
+       "first": "Cameron",
+       "fta": 7,
+       "ftm": 5,
+       "last": "Suggs",
+       "min": 33,
+       "oreb": 1,
+       "pf": 1,
+       "pts": 24,
+       "reb": 5,
+       "stl": 0,
+       "to": 4
+      },
+      {
+       "abbr": "Blake, Aiden",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 0,
+       "fgm": 0,
+       "first": "Aiden",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Blake",
+       "min": 10,
+       "oreb": 0,
+       "pf": 2,
+       "pts": 0,
+       "reb": 0,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Carter, Mark",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 0,
+       "fgm": 0,
+       "first": "Mark",
+       "fta": 2,
+       "ftm": 1,
+       "last": "Carter",
+       "min": 6,
+       "oreb": 0,
+       "pf": 1,
+       "pts": 1,
+       "reb": 0,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Ogle, Jackson",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 1,
+       "fga": 3,
+       "fgm": 1,
+       "first": "Jackson",
+       "fta": 2,
+       "ftm": 1,
+       "last": "Ogle",
+       "min": 16,
+       "oreb": 0,
+       "pf": 2,
+       "pts": 4,
+       "reb": 1,
+       "stl": 1,
+       "to": 0
+      },
+      {
+       "abbr": "DeFelice, Vinnie",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 0,
+       "fgm": 0,
+       "first": "Vinnie",
+       "fta": 0,
+       "ftm": 0,
+       "last": "DeFelice",
+       "min": 1,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 0,
+       "reb": 0,
+       "stl": 0,
+       "to": 0
+      }
+     ]
+    },
+    "score": {
+     "H": 84,
+     "V": 66
+    },
+    "sides": {
+     "H": {
+      "name": "Wittenberg"
+     },
+     "V": {
+      "name": "Waynesburg"
+     }
+    },
+    "status": "Final"
+   },
+   "source": "presto",
+   "sport": "mbb",
+   "url": "https://www.wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml#sport=mbb"
   }
  },
  "follow": {
@@ -1366,9 +1800,10 @@
   }
  },
  "seen": {
+  "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T19:10:52+00:00",
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
-  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-29T19:08:30+00:00",
+  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-29T19:10:36+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
   "statbroadcast.com/events/central.php": "2026-12-29T18:00:22+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
@@ -1378,7 +1813,8 @@
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:23:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
-  "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:08:45+00:00",
-  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:08:08+00:00"
+  "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:10:47+00:00",
+  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:10:08+00:00",
+  "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
  }
 }
