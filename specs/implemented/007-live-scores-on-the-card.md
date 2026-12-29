@@ -2,7 +2,7 @@
 
 # 007: Write live scores to the card files
 
-Status: Blocked
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: it changes a contract that another repository reads, and it starts a program that runs during games
@@ -185,10 +185,6 @@ The search `git grep -l -e build_site -e dispatch_finals -- tests` prints 6 file
 | The site's files | A missing or wrong `status` | `P -m pytest tests/test_card_files.py -q`, 25 tests, 10 s | `25 passed` | `build_site.py` |
 | Real games | A real feed that the fixtures do not show | Step 3 | As in step 3 | All of the above, with the real feeds |
 
-## Blocked on
-
-1. Scott: does check 2 of step 3 pass? The log has three `fault` lines, and the spec allows none. Each line is a stop by a signal shortly after new code, and the program wrote again within 5 seconds, 2 seconds, and 8 minutes. Recommendation: yes, because the log has no crash of the program.
-
 ## Steps
 
 | Action and target | Scott's approval | Precondition | Check after the action | Stop or rollback condition |
@@ -212,7 +208,7 @@ The search `git grep -l -e build_site -e dispatch_finals -- tests` prints 6 file
   - Check:
     1. `curl -s "https://www.tonightind3wbb.com/card/2026-12-22.json?t=$(date +%s)" | python3 -c "import json,sys; print({g['status'] for g in json.load(sys.stdin)['games']})"` prints `{'final'}`. The server can send an old copy for 10 minutes, so repeat a failed check each 5 minutes
     2. In `MAIN`, `tail -3 logs/dispatch.err` has no line about `start_live_card.sh`, and `find logs -name live_card.log` prints the file after the next run of the job
-- [ ] 3. Check the first real games, on 2026-12-28. The first tipoff is 18:00 UTC, 1:00 PM Eastern. The night has 14 games
+- [x] 3. Check the first real games, on 2026-12-28. The first tipoff is 18:00 UTC, 1:00 PM Eastern. The night has 14 games
   - Action: 30 minutes after the first tipoff, read `MAIN/live-card/card/2026-12-28.json` and open `https://www.tonightind3wbb.com` in a browser. When `logs/live_card.log` has `done:` for 2026-12-28, run the command below in `MAIN`
   - Check:
     1. Take 3 games with a score on the page, or all of them if there are fewer. The score is the same. The period and the clock are the same, or differ by one read. The two read the feed at different times
@@ -250,3 +246,8 @@ print(len(both), 'finals of', len(live), 'from feeds,', sum(live[i] != site[i] f
 - Step 3, check 1, 2026-12-28: three games had the score of their feeds. At 18:41:47 UTC, Amherst 27, LaGrange 12 on `www.tonightind3wbb.com` was the score of the school's feed. At 19:03:13 UTC, Ripon 36, UW-Platteville 33 (7:00, 3rd quarter) in the live card file was the score of the feed at 19:03:15. At 19:05:03 UTC, DePauw 7, Mount St. Joseph 2 was the score of the feed at 19:05:04, with a clock of 6:08
 - Step 3, check 3, 2026-12-28 9:07 PM ET, after the line `done:`: `5 finals of 5 from feeds, 0 different`
 - Step 3, check 2: no `live_card.faults` and 0 lines with `TypeError`. `grep -c fault logs/live_card.log` prints 3, and the spec expects 0. The three lines are stops by a signal, at 2:45, 3:11, and 7:02 PM ET, each after a commit to this repository at 2:42, 3:10, and 6:11 PM. The records of 015 and 017 name the stops at 3:11 and 7:02. No record names the stop at 2:45
+- Step 3, check 2, 2026-12-28: Scott accepted the three lines as a pass. Each one is a stop by a signal, and none is a crash of the program
+
+## Lessons
+
+- [x] The check allowed no `fault` line for the whole night. The program also writes that line when somebody stops it to load new code, so the check failed with no fault of the program. Goes to: the `/spec` skill, gap 28 of `write.md`
