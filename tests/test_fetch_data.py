@@ -1962,6 +1962,9 @@ def test_an_away_teams_own_idle_feed_does_not_replace_statbroadcast(monkeypatch)
     built = f.build_slate(day, [game], schools, pages(own), {}, {}, {})["games"][0]
     assert built["feed"] is None and built["link"] == sb
     assert {"type": "sidearm", "url": "https://sidearmstats.com/washingtonustlouis/wbball/game.json"} in [a["feed"] for a in built["alt_feeds"]]
+    # A slate that an earlier run built with the idle feed loses it.
+    stored = {"games": [{**built, "feed": f.live_feed(own)}]}
+    assert f.build_slate(day, [game], schools, pages(own), {}, {}, stored)["games"][0]["feed"] is None
     # The finals pass reads the same pages and does not take the feed back.
     assert not f.refresh_feed(built, pages(own))
     assert built["feed"] is None and built["link"] == sb
