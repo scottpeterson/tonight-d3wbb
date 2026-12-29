@@ -351,7 +351,7 @@
    "url": "https://larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml?view=boxscore"
   },
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": {
-   "at": "2026-12-29T17:32:56+00:00",
+   "at": "2026-12-29T17:36:29+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -359,7 +359,7 @@
      "V": []
     },
     "score": {
-     "H": 13,
+     "H": 16,
      "V": 18
     },
     "sides": {
@@ -370,7 +370,7 @@
       "name": "William Paterson University"
      }
     },
-    "status": "04:21 Q2"
+    "status": "03:22 Q2"
    },
    "source": "presto",
    "url": "https://www.moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml#tonight-auto"
@@ -990,7 +990,7 @@
  },
  "seen": {
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
-  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T17:32:56+00:00",
+  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T17:36:29+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
   "statbroadcast.com/events/central.php": "2026-12-28T22:02:06+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
@@ -1000,6 +1000,6 @@
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:23:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
-  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T17:33:08+00:00"
+  "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T17:37:08+00:00"
  }
 }
