@@ -351,7 +351,7 @@
    "url": "https://larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml?view=boxscore"
   },
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": {
-   "at": "2026-12-29T00:52:53+00:00",
+   "at": "2026-12-29T00:58:09+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -403,7 +403,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=680455#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=681407": {
-   "at": "2026-12-29T00:53:07+00:00",
+   "at": "2026-12-29T00:58:08+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -512,7 +512,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691451#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691452": {
-   "at": "2026-12-29T00:52:55+00:00",
+   "at": "2026-12-29T00:58:08+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -555,14 +555,14 @@
  },
  "seen": {
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
-  "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T00:52:53+00:00",
+  "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T00:58:09+00:00",
   "statbroadcast.com/events/central.php": "2026-12-28T22:02:06+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
-  "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T00:53:07+00:00",
+  "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T00:58:08+00:00",
   "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
-  "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T00:52:55+00:00",
-  "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T00:53:22+00:00"
+  "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T00:58:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T00:58:22+00:00"
  }
 }
