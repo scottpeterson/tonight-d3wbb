@@ -1,6 +1,9 @@
 {
- "fetched_at": "2026-12-29T19:47:30+00:00",
- "errors": [],
+ "fetched_at": "2026-12-29T19:52:42+00:00",
+ "errors": [
+  "Meredith at Averett feed: IncompleteRead(16034 bytes read, 164212 more expected)",
+  "Illinois Wesleyan at Covenant feed: IncompleteRead(32417 bytes read, 148782 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
