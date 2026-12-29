@@ -86,7 +86,7 @@ The field `homeChance` of the game, outside `live`, keeps the chance from before
 - [x] 1. Push the code
   - Action: in `WORK`, run `git fetch origin`, `git rebase origin/main`, and `git push origin HEAD:main`. GitHub Actions pushes to this repository every few minutes, so repeat the three commands after a rejected push. After 3 rejected pushes, set the status to `Blocked`. Write the output of `git rev-parse HEAD` under **Results**. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`.
   - Check: `grep -c homeChance live_card.js` in `MAIN` prints 1 or more
-- [ ] 2. Start the new code
+- [x] 2. Start the new code
   - Action: a running program keeps its old code, also between two games. In `MAIN`, run `lsof -t logs/live_card_state.lock ../d3-bball-npi/live-card/mbb/state.lock`. It prints the process IDs of both programs, two for each. If it prints nothing, no program runs, and this step is done. Otherwise, ask Scott for approval. Tell them that a notification "The live scores for the app stopped 2 times" can come for each program, because the start script counts the stop as a fault. Also tell them that a final of the men's card can be missing for about one minute, as in the restart for spec 015. After the approval, run the `lsof` command again, and then run `kill` with exactly the IDs that it prints. If you stop only the Python process, the old Node process goes on and blocks the new program.
   - Check: the same `lsof` command prints new IDs. If a game is on, or tips off in 20 minutes or less, that takes 10 minutes at most. Otherwise, a program starts in the 20 minutes before the next tipoff of its sport. Write the time of the stop under **Results**
 - [ ] 3. Read the first live game after the programs start with the new code
@@ -98,6 +98,9 @@ The field `homeChance` of the game, outside `live`, keeps the chance from before
 `git revert --no-edit HASH`, the check of **Validation**, and the push of step 1. The app then shows no chance on a live card, as now.
 
 ## Results
+
+- Scott approved one stop of the two live programs. They stopped on 2026-12-28 at 7:02 PM ET, and started again with the new code at 7:07 PM (men) and 7:09 PM ET (women), with new process IDs.
+- Read on 2026-12-28 at 7:09 PM ET: no line has `MISSING`. Pfeiffer at High Point has `None`. Dallas trailed Luther by 7 at halftime with a chance of 0.07.
 
 - Published: `52fac963`, 2026-12-28.
 - 57 tests passed. `grep -c homeChance live_card.js` in `MAIN` prints 1 or more.

@@ -2,8 +2,7 @@
 
 # 017: Win probability line during a game
 
-Status: Ready
-Final check: 2026-12-29 11:30 AM ET: the first live women's and men's games with the new code
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: the phone app reads the file that this program writes
@@ -101,10 +100,10 @@ The test game is Brandeis at NYU of `tests/test_live_card.py`, with the night `N
 - [x] 1. Push the code
   - Action: in `WORK`, run `git fetch origin`, `git rebase origin/main`, and `git push origin HEAD:main`. GitHub Actions pushes to this repository every few minutes, so repeat the three commands after a rejected push. After 3 rejected pushes, set the status to `Blocked`. Write the output of `git rev-parse HEAD` under **Results**. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`.
   - Check: `grep -c wpPoints live_card.py` in `MAIN` prints 1 or more
-- [ ] 2. Start the new code
+- [x] 2. Start the new code
   - Action: do step 2 of spec 016. If 016 and this spec are published on the same day, stop the programs one time for both.
   - Check: the check of that step
-- [ ] 3. Read the first live game after the programs start with the new code
+- [x] 3. Read the first live game after the programs start with the new code
   - Action: open the newest file in `live-card/card/lines/` and in `../d3-bball-npi/live-card/mbb/live/lines/`.
   - Check: each live game with a Sidearm feed has an entry, and its `score` is the one of the card file. If no game is on, add the line `Final check:` with the time of the next game
 
@@ -113,6 +112,9 @@ The test game is Brandeis at NYU of `tests/test_live_card.py`, with the night `N
 `git revert --no-edit HASH`, the check of **Validation**, and the push of step 1. Delete the two `lines` folders, because the upload of spec 103 in d3-bball-npi reads them.
 
 ## Results
+
+- Scott approved one stop of the two live programs. They stopped on 2026-12-28 at 7:02 PM ET, and started again with the new code at 7:07 PM (men) and 7:09 PM ET (women).
+- Read on 2026-12-28 at 7:10 PM ET: Luther at Dallas (women), UW-La Crosse at Cal Lutheran, and Gustavus Adolphus at UW-Eau Claire (men) had an entry in the lines file, with the score of the card file. Emmanuel at Ramapo had none, because its live stats are on StatBroadcast. Pfeiffer at High Point had none, and the card has no chance for it.
 
 - Published: `194678f8`, 2026-12-28.
 - 57 tests passed, and one new test. The reviewer found one small fault: a line stayed after a new score with no plays. `addLine()` and `saveLines()` now delete a line whose score differs, and the new test covers it.
