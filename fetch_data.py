@@ -3066,7 +3066,7 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
             "ripple_swing": g.get("ripple_swing") or 0,
             "height_gap": height_gap(g["home"], g["away"], heights, g.get("division")),
             "home_tourn": round(tourn.get(g["home"], 0.0), 4), "away_tourn": round(tourn.get(g["away"], 0.0), 4),
-            "feed": feed or (None if old.get("feed") in idle else old.get("feed")), "link": link or old.get("link"), "alt_feeds": alternatives,
+            "feed": feed or old.get("feed"), "link": link or old.get("link"), "alt_feeds": alternatives,
             "video": video or old.get("video"),
             "final": final, "newcomer_games": old.get("newcomer_games", []),
             "boxscore": next((r["links"]["boxscore"] for r in (home_row, away_row) if r and r["links"].get("boxscore")), None) or old.get("boxscore"),
