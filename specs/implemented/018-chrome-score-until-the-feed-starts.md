@@ -2,7 +2,7 @@
 
 # 018: Show the Chrome score until a feed starts
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Fixes a fault: yes
@@ -72,14 +72,14 @@ The command is `uv run -q --no-project --with pytest --with beautifulsoup4 --wit
 
 `WORK` is the worktree of the `spec/` branch, a new folder in the scratchpad. `MAIN` is the main checkout.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`.
     2. In `WORK`, run `git fetch origin`, `git rebase origin/main`, and `git push origin HEAD:main`. The jobs push every few minutes, so repeat a rejected push. After 3 rejected pushes, set the status to `Blocked`.
     3. Write the output of `git rev-parse HEAD` under **Results**.
     4. In `MAIN`, run `git merge --ff-only origin/main`.
   - Check: in `WORK`, `git fetch origin` and `git merge-base --is-ancestor HEAD origin/main` exit 0
-- [ ] 2. Build the site
+- [x] 2. Build the site
   - Action: `gh workflow run update.yml -R scottpeterson/tonight-d3wbb -f mode=full`
   - Check: the run ends with `success`. It took 1 minute 52 seconds to 2 minutes 13 seconds on 2026-12-29
 
@@ -89,4 +89,11 @@ In `WORK`, run `git revert --no-edit HASH` and the command of **Validation** on 
 
 ## Results
 
+- Commit `86da2e6dd7b393137f81b6946ebe4a8522db477c`. Build 52586938270 ended with `success` in 1 minute 49 seconds.
+- Tests: 194 in `tests/test_fetch_data.py`, 13 in `tests/test_build_site.py`, 59 in `tests/test_live_card.py`, all passed. On the old code, one test of each file failed. The test of the build also failed with each of the two edits alone.
+- Live on 2026-12-29 at 18:37 UTC: the page has the new code. `live/2026-12-29.json` has WashU vs Redlands with 44 to 35 at `00:00 Q2`, read at 18:35:28 UTC. No game with a feed and no StatBroadcast link is in the file.
+- `git merge --ff-only` refused at first, because an untracked copy of this spec was in the main checkout. The copy was identical to the file on GitHub.
+
 ## Lessons
+
+None.
