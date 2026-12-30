@@ -1,6 +1,9 @@
 {
- "fetched_at": "2026-12-30T01:04:10+00:00",
- "errors": [],
+ "fetched_at": "2026-12-30T01:12:31+00:00",
+ "errors": [
+  "Mary Washington at Franklin & Marshall feed: IncompleteRead(32417 bytes read, 179701 more expected)",
+  "Southern Virginia at Johns Hopkins feed: IncompleteRead(16034 bytes read, 264473 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
