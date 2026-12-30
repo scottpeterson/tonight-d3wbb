@@ -2,8 +2,7 @@
 
 # 020: Read each game from its tipoff
 
-Status: Ready
-Final check: 2026-12-30 1:04 PM ET: a women's game with a 1:00 PM tipoff has a score that was read less than 5 minutes after tipoff
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: it changes how often the live program and the page ask the feeds, on every night
@@ -116,7 +115,7 @@ If spec 021 is live first, its 2 new tests add to the count.
     4. Write the output of `git rev-parse HEAD` in `WORK` under **Results**.
     5. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`.
   - Check: `gh run list --workflow update.yml --limit 3` shows a run that started after the push. It ends with `success`. `tools/dispatch_finals.sh` starts one each 5 minutes while games are on
-- [ ] 2. Use the new code
+- [x] 2. Use the new code
   - Action: none. The build of the site uses it in the next run. A live program that runs keeps its old code until its night ends. Do not stop it
   - Check: in `MAIN`, after the next start of the program, find a game whose feed shows a score at tipoff. Its `updated` time in the live file is less than 5 minutes after its tipoff. If no night starts in the session, add the line `Final check:` with the next tipoff
 
@@ -125,6 +124,8 @@ If spec 021 is live first, its 2 new tests add to the count.
 In `WORK`, run `git fetch origin`, `git reset --keep origin/main`, `git revert --no-edit HASH`, the first check of **Validation**, and `git push origin HEAD:main`. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`. `HASH` is the commit of step 1.
 
 ## Results
+
+- 2026-12-30, 1:04 PM ET, final check: passed. Three games with a 1:00 PM tipoff were live in `live-card/card/2026-12-30.json`: Hartford at Brooklyn (6-4, updated 1:01:42 PM), DeSales at Rowan (0-0, 1:02:17 PM), and UW-Eau Claire at Southern Virginia (0-0, 1:00:02 PM).
 
 - Commit `3fb373db41cc4adec10bf10b4bc811855ad8688b`, on top of 021. Build 52662935954 ended with `success`, and the page has the new text.
 - Tests: 150 of 151 passed on the first run. The other one was the new test of 021, which read a scheduled game at minute 3. It now reads minute -1, as the tests of this spec do, and it passed.
