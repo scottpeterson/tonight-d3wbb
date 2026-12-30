@@ -1,6 +1,9 @@
 {
- "fetched_at": "2026-12-30T18:06:23+00:00",
- "errors": [],
+ "fetched_at": "2026-12-30T18:11:33+00:00",
+ "errors": [
+  "Westfield St. at Colby feed: IncompleteRead(16033 bytes read, 217434 more expected)",
+  "Juniata at Grove City feed: IncompleteRead(16035 bytes read, 38088 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
