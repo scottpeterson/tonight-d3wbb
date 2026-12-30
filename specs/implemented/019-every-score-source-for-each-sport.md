@@ -2,7 +2,7 @@
 
 # 019: Every score source for each sport
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: it changes a contract that another repository reads, and it opens pages in Chrome
@@ -121,14 +121,14 @@ The search `git grep -l -e follow_key -e open_tabs -e to_open -e reload_ms -e ta
 
 `WORK` is a new worktree in the scratchpad. `MAIN` is `~/projects/tonight-d3wbb`.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action: run `git branch -m trial/019-every-score-source-for-each-sport spec/019-every-score-source-for-each-sport` and `git worktree add WORK spec/019-every-score-source-for-each-sport`. In `WORK`, run `git fetch`, `git reset --soft a4dc5d56d093624a86039e29ee4a9134ee9041eb`, make one commit, and run `git rebase origin/main`. Run the two commands of **Validation**.
   - Action: in `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`. In `WORK`, run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main` in `WORK` and push again, 5 times at most. Then set the status to `Blocked`. Write the full hash under **Results**. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`.
   - Check: `gh run list --workflow update.yml --limit 3` shows a run that started after the push. It ends with `success`. The runs start on a schedule: each 20 minutes from 6 PM ET, on weekends from noon, and at 6 AM, noon, and 4 PM
-- [ ] 2. Restart the receiver
+- [x] 2. Restart the receiver
   - Action: run `launchctl kickstart -k gui/$(id -u)/com.scottpeterson.tonight-d3wbb-reader`
   - Check: after 1 minute at most, `curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8787/read` prints `403`
-- [ ] 3. Tell Scott to load version 1.4 of the extension
+- [x] 3. Tell Scott to load version 1.4 of the extension
   - Action: write to Scott: "Open `chrome://extensions` and click the reload button of Tonight in D3 WBB reader." The spec is `Done` without this click
   - Check: the message is sent
 
@@ -149,3 +149,15 @@ In `MAIN`, run `git fetch origin`, `git merge --ff-only origin/main`, `git rever
 - **Questions for the reviewer:** can a women's score or tab change, can a men's score be on the wrong side or from another game, can a tab open again and again, and can the shared limit stop a tab from reloading?
 - **What the reviewer gets:** this spec, `019-data/tests.txt`, and the trial branch
 - **A second review is necessary if:** a fix changes a rule of a score, a tab, or the limit
+
+## Results
+
+- Commit `f27e16b6aa8b6790409563c38191c74260ba9a87`. The files are identical to the trial. No file of **Scope** changed on `origin/main` after the base commit.
+- Tests: 43 and 194 passed.
+- Build 52662935954 has the commit and ended with `success`. I started it with `gh workflow run`, because the schedule had no run between 9:20 and 9:27 PM ET.
+- The receiver restarted and answered `403` in 4 seconds.
+- Version 1.4 of the extension waits for Scott's click, as the spec says. Until then, Rhodes at Union (men's) had no score, because its page is an event page.
+
+## Lessons
+
+None.

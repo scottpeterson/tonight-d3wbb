@@ -3,6 +3,7 @@
 # 020: Read each game from its tipoff
 
 Status: Ready
+Final check: 2026-12-30 1:04 PM ET: a women's game with a 1:00 PM tipoff has a score that was read less than 5 minutes after tipoff
 Repository: tonight-d3wbb
 Level: Full
 Level because: it changes how often the live program and the page ask the feeds, on every night
@@ -107,7 +108,7 @@ If spec 021 is live first, its 2 new tests add to the count.
 
 `WORK` is the worktree of the `spec/` branch, a new folder in the scratchpad. `MAIN` is `~/projects/tonight-d3wbb`.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`.
     2. In `MAIN`, run `git branch -m trial/020-first-read-at-tipoff spec/020-first-read-at-tipoff` and `git worktree add WORK spec/020-first-read-at-tipoff`. In `WORK`, run `git rebase --onto origin/main 70926dc80e581b76f20d2f33ed5bbd599458c723`, then `git reset --soft origin/main`, and commit. Run the first check of **Validation**.
@@ -124,3 +125,11 @@ If spec 021 is live first, its 2 new tests add to the count.
 In `WORK`, run `git fetch origin`, `git reset --keep origin/main`, `git revert --no-edit HASH`, the first check of **Validation**, and `git push origin HEAD:main`. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`. `HASH` is the commit of step 1.
 
 ## Results
+
+- Commit `3fb373db41cc4adec10bf10b4bc811855ad8688b`, on top of 021. Build 52662935954 ended with `success`, and the page has the new text.
+- Tests: 150 of 151 passed on the first run. The other one was the new test of 021, which read a scheduled game at minute 3. It now reads minute -1, as the tests of this spec do, and it passed.
+- The check of step 2 waits for the first games of 2026-12-30, because a live program that runs keeps its old code.
+
+## Lessons
+
+None.

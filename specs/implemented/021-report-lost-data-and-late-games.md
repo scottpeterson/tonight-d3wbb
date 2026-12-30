@@ -2,7 +2,7 @@
 
 # 021: Report lost data and late games
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Fixes a fault: yes
@@ -98,14 +98,14 @@ In `tests/test_live_card.py`, `play()` writes each card with `"stats": g["link"]
 
 `WORK` is the worktree of the `spec/` branch, a new folder in the scratchpad. `MAIN` is `~/projects/tonight-d3wbb`.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`.
     2. In `WORK`, run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main`, and push again. After 5 rejected pushes, set the status to `Blocked`.
     3. Write the output of `git rev-parse HEAD` in `WORK` under **Results**.
     4. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`.
   - Check: `gh run list --workflow update.yml --limit 3` shows a run that started after the push. It ends with `success`. `tools/dispatch_finals.sh` starts one each 5 minutes while games are on
-- [ ] 2. Use the new code
+- [x] 2. Use the new code
   - Action: `dispatch_finals.sh` uses the new script directly. A live program that runs keeps its old code until its night ends, and the next start has the new code. Do not stop it
   - Check: 5 minutes after step 1, run `tail logs/check_live.log` in `MAIN`. If a game is late, its line is there. If no game is late, `logs/check_live.json` has the date of the night
 
@@ -114,3 +114,12 @@ In `tests/test_live_card.py`, `play()` writes each card with `"stats": g["link"]
 In `WORK`, run `git fetch origin`, `git reset --keep origin/main`, `git revert --no-edit HASH`, the first check of **Validation**, and `git push origin HEAD:main`. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`. `HASH` is the commit of step 1.
 
 ## Results
+
+- Commit `e010301167e2cee9ddbd02527049d8725ff60600`. Build 52662935954 ended with `success`.
+- Tests: 97 passed in `tests/test_live_card.py` (62), `tests/test_check_live.py` (27), and `tests/test_start_live_card.py` (8). The two tests of **Acceptance** failed on the old code.
+- Correction: the label rule for a scheduled game does not apply to a game with a Presto feed. The live program removes that feed, so `statsLabel()` gives `no live stats` for a game that the page can read. The card's label stays, as before. A third test, `test_a_game_with_a_presto_feed_keeps_the_label_of_its_card`, fails without this exception.
+- Live: at 02:29:05 UTC, `logs/check_live.log` got the line `late: Rhodes at Union (men's): no score`. That game had an event page and needs 019 with version 1.4 of the extension. On the files of both sports, no value was lost.
+
+## Lessons
+
+None.
