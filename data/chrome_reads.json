@@ -1584,7 +1584,7 @@
    "url": "https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml#tonight-auto"
   },
   "fightingmuskies.com/sports/mbkb/2026-27/boxscores/20261230_cq6g.xml": {
-   "at": "2026-12-30T22:51:45+00:00",
+   "at": "2026-12-30T22:54:18+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4529,7 +4529,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691459#tonight-auto&sport=mbb"
   },
   "stats.statbroadcast.com/broadcast?id=691460": {
-   "at": "2026-12-30T22:52:07+00:00",
+   "at": "2026-12-30T22:56:07+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4538,7 +4538,7 @@
     },
     "score": {
      "H": 34,
-     "V": 40
+     "V": 44
     },
     "sides": {
      "H": {
@@ -4550,7 +4550,7 @@
       "name": "WHITWORTH"
      }
     },
-    "status": "09:35 Q3"
+    "status": "07:28 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691460#tonight-auto"
@@ -5130,7 +5130,7 @@
   "acroos.com/sports/wbkb/2026-27/boxscores/20261229_giib.xml": "2026-12-29T21:43:43+00:00",
   "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T20:39:26+00:00",
   "curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml": "2026-12-30T21:44:19+00:00",
-  "fightingmuskies.com/sports/mbkb/2026-27/boxscores/20261230_cq6g.xml": "2026-12-30T22:51:45+00:00",
+  "fightingmuskies.com/sports/mbkb/2026-27/boxscores/20261230_cq6g.xml": "2026-12-30T22:56:06+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": "2026-12-30T20:54:15+00:00",
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
@@ -5152,7 +5152,7 @@
   "stats.statbroadcast.com/broadcast?id=691457": "2026-12-30T02:46:10+00:00",
   "stats.statbroadcast.com/broadcast?id=691458": "2026-12-30T04:12:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691459": "2026-12-30T06:22:17+00:00",
-  "stats.statbroadcast.com/broadcast?id=691460": "2026-12-30T22:52:07+00:00",
+  "stats.statbroadcast.com/broadcast?id=691460": "2026-12-30T22:56:07+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
