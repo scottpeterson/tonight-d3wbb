@@ -2632,16 +2632,16 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691456#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691457": {
-   "at": "2026-12-30T01:12:08+00:00",
+   "at": "2026-12-30T02:46:10+00:00",
    "box": {
-    "complete": false,
+    "complete": true,
     "lines": {
      "H": [],
      "V": []
     },
     "score": {
-     "H": 36,
-     "V": 39
+     "H": 71,
+     "V": 70
     },
     "sides": {
      "H": {
@@ -2653,11 +2653,39 @@
       "name": "Worcester State"
      }
     },
-    "status": "20:00 Q2"
+    "status": "FINAL"
    },
    "source": "statbroadcast",
    "sport": "mbb",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691457#tonight-auto&sport=mbb"
+  },
+  "stats.statbroadcast.com/broadcast?id=691458": {
+   "at": "2026-12-30T02:48:01+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 25,
+     "V": 17
+    },
+    "sides": {
+     "H": {
+      "id": "UNI",
+      "name": "UNION"
+     },
+     "V": {
+      "id": "RHO",
+      "name": "RHODES"
+     }
+    },
+    "status": "07:12 Q1"
+   },
+   "source": "statbroadcast",
+   "sport": "mbb",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=691458#tonight-auto&sport=mbb"
   },
   "stats.statbroadcast.com/broadcast?id=691469": {
    "at": "2026-12-30T00:44:26+00:00",
@@ -3150,6 +3178,13 @@
   }
  },
  "follow": {
+  "statbroadcast.com/events/central.php#Rhodes|Union|mbb": {
+   "at": "2026-12-30T02:46:55+00:00",
+   "date": "2026-12-29",
+   "sport": "mbb",
+   "teams": "Rhodes|Union|mbb",
+   "to": "https://stats.statbroadcast.com/broadcast/?id=691458"
+  },
   "statbroadcast.com/events/central.php#St. Mary's (IN)|Redlands": {
    "at": "2026-12-28T20:01:25+00:00",
    "date": "2026-12-28",
@@ -3181,6 +3216,7 @@
    "to": "https://stats.statbroadcast.com/broadcast/?id=691456"
   }
  },
+ "reader": "1.4",
  "seen": {
   "acroos.com/sports/wbkb/2026-27/boxscores/20261229_giib.xml": "2026-12-29T21:43:43+00:00",
   "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T20:39:26+00:00",
@@ -3188,7 +3224,7 @@
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-29T20:37:06+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
-  "statbroadcast.com/events/central.php": "2026-12-29T22:00:04+00:00",
+  "statbroadcast.com/events/central.php": "2026-12-30T02:46:55+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
   "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T01:51:49+00:00",
   "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
@@ -3199,7 +3235,8 @@
   "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:37:28+00:00",
   "stats.statbroadcast.com/broadcast?id=691455": "2026-12-29T21:37:24+00:00",
   "stats.statbroadcast.com/broadcast?id=691456": "2026-12-29T23:53:08+00:00",
-  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-30T01:12:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-30T02:46:10+00:00",
+  "stats.statbroadcast.com/broadcast?id=691458": "2026-12-30T02:48:01+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
