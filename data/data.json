@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-30T01:42:00+00:00",
- "errors": [],
+ "fetched_at": "2026-12-30T01:50:35+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Bridgewater St.": "AQ",
-   "Randolph-Macon": "AQ",
-   "Penn St. Abington": "AQ",
-   "Otterbein": "AQ",
-   "Wartburg": "AQ",
-   "Keene St.": "AQ",
-   "Nazareth": "AQ",
-   "Illinois Wesleyan": "AQ",
-   "Rowan": "AQ",
-   "MSOE": "AQ",
-   "Babson": "AQ",
-   "East Texas Baptist": "AQ",
-   "Scranton": "AQ",
-   "Emmanuel": "AQ",
-   "SUNY Cobleskill": "AQ",
-   "St. Lawrence": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Hope": "AQ",
-   "Transylvania": "AQ",
-   "UW-Oshkosh": "AQ",
-   "Hendrix": "AQ",
-   "Piedmont": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Redlands": "AQ",
-   "Messiah": "AQ",
-   "Ripon": "AQ",
    "Amherst": "AQ",
-   "Berry": "AQ",
-   "Pfeiffer": "AQ",
-   "Denison": "AQ",
-   "Brooklyn": "AQ",
-   "Webster": "AQ",
-   "Bethany Lutheran": "AQ",
+   "East Texas Baptist": "AQ",
+   "St. Joseph's Long Island": "AQ",
    "Immaculata": "AQ",
-   "Christopher Newport": "AQ",
-   "Maine Maritime": "AQ",
-   "Gettysburg": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Whitman": "AQ",
-   "DeSales": "AQ",
-   "Johnson & Wales Providence": "AQ",
+   "Illinois Wesleyan": "AQ",
    "NYU": "AQ",
+   "Randolph-Macon": "AQ",
+   "Emmanuel": "AQ",
+   "Redlands": "AQ",
+   "SUNY Cobleskill": "AQ",
+   "Denison": "AQ",
+   "Christopher Newport": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Scranton": "AQ",
+   "MSOE": "AQ",
+   "Wartburg": "AQ",
+   "Ripon": "AQ",
+   "Whitman": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Nazareth": "AQ",
+   "Piedmont": "AQ",
+   "Messiah": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Otterbein": "AQ",
+   "Pfeiffer": "AQ",
+   "Bethany Lutheran": "AQ",
+   "Keene St.": "AQ",
+   "Mt. Aloysius": "AQ",
+   "DeSales": "AQ",
+   "Webster": "AQ",
+   "Penn St. Abington": "AQ",
+   "Gettysburg": "AQ",
+   "Bridgewater St.": "AQ",
+   "Berry": "AQ",
+   "Rowan": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Transylvania": "AQ",
+   "Maine Maritime": "AQ",
+   "Babson": "AQ",
+   "Hendrix": "AQ",
+   "St. Lawrence": "AQ",
+   "Brooklyn": "AQ",
+   "Hope": "AQ",
    "Bowdoin": "AL-01",
    "Johns Hopkins": "AL-02",
    "UW-Whitewater": "AL-03",
@@ -1336,360 +1338,360 @@
   },
   "npi": {
    "Bowdoin": 1,
-   "Chicago": 2,
-   "Randolph-Macon": 3,
+   "Randolph-Macon": 2,
+   "Chicago": 3,
    "Wartburg": 4,
    "Hope": 5,
-   "Christopher Newport": 6,
-   "UW-Oshkosh": 7,
-   "Smith": 8,
-   "Williams": 9,
-   "Ripon": 10,
-   "Scranton": 11,
-   "Johns Hopkins": 12,
-   "Hardin-Simmons": 13,
-   "UW-Whitewater": 14,
-   "Concordia (MN)": 15,
-   "Gettysburg": 16,
-   "Clark": 17,
-   "Amherst": 18,
-   "Bates": 19,
-   "Denison": 20,
-   "Redlands": 21,
-   "Otterbein": 22,
-   "Washington & Lee": 23,
-   "Trine": 24,
-   "Johnson & Wales Providence": 25,
-   "Babson": 26,
-   "NYU": 27,
-   "Colby": 28,
-   "Bethel": 29,
-   "Berry": 30,
-   "Connecticut College": 31,
-   "St. Mary's (MN)": 32,
-   "Emmanuel": 33,
-   "UW-Stevens Point": 34,
-   "Carnegie Mellon": 35,
-   "Messiah": 36,
-   "Rochester": 37,
-   "UW-Eau Claire": 38,
-   "Chapman": 39,
-   "UW-Stout": 40,
-   "Western New England": 41,
-   "Hamline": 42,
-   "Gustavus Adolphus": 43,
-   "Batten": 44,
-   "Illinois Wesleyan": 45,
-   "Endicott": 46,
-   "Transylvania": 47,
-   "St. Benedict": 48,
-   "DePauw": 49,
-   "Ozarks": 50,
-   "Ohio Wesleyan": 51,
+   "UW-Oshkosh": 6,
+   "Hardin-Simmons": 7,
+   "Christopher Newport": 8,
+   "Smith": 9,
+   "Williams": 10,
+   "Denison": 11,
+   "Ripon": 12,
+   "Scranton": 13,
+   "Johns Hopkins": 14,
+   "UW-Whitewater": 15,
+   "Clark": 16,
+   "Gettysburg": 17,
+   "Bates": 18,
+   "Colby": 19,
+   "NYU": 20,
+   "Otterbein": 21,
+   "Amherst": 22,
+   "Babson": 23,
+   "Johnson & Wales Providence": 24,
+   "Bethel": 25,
+   "Trine": 26,
+   "Washington & Lee": 27,
+   "St. Mary's (MN)": 28,
+   "Emmanuel": 29,
+   "Redlands": 30,
+   "Carnegie Mellon": 31,
+   "Messiah": 32,
+   "UW-Eau Claire": 33,
+   "Concordia (MN)": 34,
+   "WashU": 35,
+   "Berry": 36,
+   "Chapman": 37,
+   "Rochester": 38,
+   "UW-Stevens Point": 39,
+   "Western New England": 40,
+   "Transylvania": 41,
+   "Endicott": 42,
+   "UW-Stout": 43,
+   "Gustavus Adolphus": 44,
+   "Batten": 45,
+   "Ozarks": 46,
+   "Hamline": 47,
+   "Connecticut College": 48,
+   "Illinois Wesleyan": 49,
+   "Ohio Wesleyan": 50,
+   "DePauw": 51,
    "Shenandoah": 52,
-   "Hamilton": 53,
+   "St. Benedict": 53,
    "Emory": 54,
-   "University of New England": 55,
-   "WashU": 56,
-   "SUNY Cobleskill": 57,
-   "Carleton": 58,
-   "Eastern Mennonite": 59,
-   "TCNJ": 60,
-   "Washington & Jefferson": 61,
-   "Muskingum": 62,
-   "Hendrix": 63,
-   "Keene St.": 64,
-   "St. Lawrence": 65,
-   "Immaculata": 66,
-   "Muhlenberg": 67,
-   "Augustana": 68,
-   "Carthage": 69,
-   "St. Joseph's Long Island": 70,
-   "Stevens": 71,
-   "Mt. St. Mary": 72,
-   "McDaniel": 73,
-   "Carroll": 74,
+   "Hamilton": 55,
+   "University of New England": 56,
+   "Hendrix": 57,
+   "Eastern Mennonite": 58,
+   "Washington & Jefferson": 59,
+   "SUNY Cobleskill": 60,
+   "Immaculata": 61,
+   "Carleton": 62,
+   "St. Lawrence": 63,
+   "Muskingum": 64,
+   "Keene St.": 65,
+   "Muhlenberg": 66,
+   "St. Joseph's Long Island": 67,
+   "Wisconsin Lutheran": 68,
+   "Augustana": 69,
+   "Carthage": 70,
+   "TCNJ": 71,
+   "WPI": 72,
+   "William Paterson": 73,
+   "McDaniel": 74,
    "Trinity (TX)": 75,
-   "Tufts": 76,
+   "Stevens": 76,
    "Calvin": 77,
-   "Wisconsin Lutheran": 78,
-   "Drew": 79,
-   "Ohio Northern": 80,
-   "Millsaps": 81,
-   "Whitman": 82,
-   "Montclair St.": 83,
-   "Webster": 84,
-   "Susquehanna": 85,
-   "William Paterson": 86,
-   "Husson": 87,
-   "Nazareth": 88,
-   "Trinity (CT)": 89,
-   "UW-La Crosse": 90,
-   "Maine Maritime": 91,
-   "Coe": 92,
-   "Union": 93,
-   "Middlebury": 94,
-   "WPI": 95,
+   "Carroll": 78,
+   "Mt. St. Mary": 79,
+   "Montclair St.": 80,
+   "Drew": 81,
+   "Tufts": 82,
+   "Middlebury": 83,
+   "Ohio Northern": 84,
+   "Millsaps": 85,
+   "Whitman": 86,
+   "Webster": 87,
+   "Catholic": 88,
+   "Husson": 89,
+   "Maine Maritime": 90,
+   "Coe": 91,
+   "Union": 92,
+   "Susquehanna": 93,
+   "Trinity (CT)": 94,
+   "UW-La Crosse": 95,
    "Puget Sound": 96,
-   "Marietta": 97,
-   "Catholic": 98,
+   "East Texas Baptist": 97,
+   "Ursinus": 98,
    "Mt. Union": 99,
-   "DeSales": 100,
-   "Ursinus": 101,
-   "Wesleyan (CT)": 102,
-   "Cal Lutheran": 103,
-   "Alma": 104,
+   "Marietta": 100,
+   "DeSales": 101,
+   "Cal Lutheran": 102,
+   "Nazareth": 103,
+   "Wesleyan (CT)": 104,
    "Bridgewater (VA)": 105,
    "Case Western": 106,
-   "Mt. Aloysius": 107,
-   "UMass Boston": 108,
-   "Eastern Connecticut St.": 109,
+   "Alma": 107,
+   "Mt. Aloysius": 108,
+   "UMass Boston": 109,
    "Mary Washington": 110,
-   "East Texas Baptist": 111,
-   "Hartford": 112,
-   "Simpson": 113,
-   "St. Catherine": 114,
-   "Piedmont": 115,
+   "St. Catherine": 111,
+   "Piedmont": 112,
+   "Elizabethtown": 113,
+   "Bethany Lutheran": 114,
+   "Eastern Connecticut St.": 115,
    "St. Mary's (IN)": 116,
-   "Elizabethtown": 117,
-   "Bethany Lutheran": 118,
-   "Southwestern": 119,
+   "Southwestern": 117,
+   "Simpson": 118,
+   "Hartford": 119,
    "Illinois College": 120,
-   "St. Olaf": 121,
-   "MSOE": 122,
-   "Lawrence": 123,
-   "Dickinson": 124,
-   "Manhattanville": 125,
-   "Merchant Marine": 126,
+   "Dickinson": 121,
+   "St. Olaf": 122,
+   "Maryville": 123,
+   "Manhattanville": 124,
+   "Lawrence": 125,
+   "MSOE": 126,
    "SUNY Cortland": 127,
    "North Central (IL)": 128,
-   "Marymount": 129,
-   "Maryville": 130,
+   "Merchant Marine": 129,
+   "Marymount": 130,
    "Central": 131,
-   "Wellesley": 132,
-   "MIT": 133,
-   "Moravian": 134,
-   "Swarthmore": 135,
-   "St. Joseph's (ME)": 136,
-   "Hollins": 137,
-   "Rhode Island College": 138,
-   "Framingham St.": 139,
-   "Wittenberg": 140,
+   "Swarthmore": 132,
+   "St. Joseph's (ME)": 133,
+   "Wellesley": 134,
+   "MIT": 135,
+   "Hollins": 136,
+   "Austin": 137,
+   "Wittenberg": 138,
+   "Centre": 139,
+   "Rowan": 140,
    "Lebanon Valley": 141,
-   "Vassar": 142,
-   "Centre": 143,
-   "Wheaton (IL)": 144,
-   "Benedictine": 145,
-   "Rowan": 146,
-   "McMurry": 147,
-   "Elmhurst": 148,
-   "Pfeiffer": 149,
-   "Fitchburg St.": 150,
-   "SUNY Poly": 151,
+   "Framingham St.": 142,
+   "Elmhurst": 143,
+   "McMurry": 144,
+   "Wheaton (IL)": 145,
+   "Benedictine": 146,
+   "Pfeiffer": 147,
+   "Howard Payne": 148,
+   "Kenyon": 149,
+   "SUNY Poly": 150,
+   "Fitchburg St.": 151,
    "Lynchburg": 152,
-   "William Peace": 153,
-   "Albright": 154,
-   "Farmingdale St.": 155,
-   "John Carroll": 156,
-   "Howard Payne": 157,
+   "Albright": 153,
+   "William Peace": 154,
+   "John Carroll": 155,
+   "Farmingdale St.": 156,
+   "Moravian": 157,
    "Alfred": 158,
    "Delaware Valley": 159,
    "Wooster": 160,
    "Roger Williams": 161,
-   "Austin": 162,
-   "Widener": 163,
-   "Allegheny": 164,
+   "Widener": 162,
+   "Claremont-Mudd-Scripps": 163,
+   "Curry": 164,
    "Nichols": 165,
-   "Mt. St. Joseph": 166,
-   "Kenyon": 167,
-   "Grove City": 168,
-   "Curry": 169,
-   "Claremont-Mudd-Scripps": 170,
-   "Franklin & Marshall": 171,
-   "St. Vincent": 172,
+   "Grove City": 166,
+   "Vassar": 167,
+   "Franklin & Marshall": 168,
+   "Albion": 169,
+   "Allegheny": 170,
+   "George Fox": 171,
+   "Berea": 172,
    "St. Joseph (CT)": 173,
-   "George Fox": 174,
-   "Berea": 175,
-   "Albion": 176,
-   "Salisbury": 177,
-   "Baldwin Wallace": 178,
-   "Fredonia St.": 179,
-   "Texas Lutheran": 180,
-   "Springfield": 181,
-   "New England College": 182,
-   "Westminster (PA)": 183,
-   "St. John Fisher": 184,
+   "Salisbury": 174,
+   "Rhode Island College": 175,
+   "Mt. St. Joseph": 176,
+   "Texas Lutheran": 177,
+   "Fredonia St.": 178,
+   "Westminster (PA)": 179,
+   "New England College": 180,
+   "Baldwin Wallace": 181,
+   "St. John Fisher": 182,
+   "Springfield": 183,
+   "St. Thomas (TX)": 184,
    "Elms": 185,
-   "Sage": 186,
-   "Washington College": 187,
-   "Bridgewater St.": 188,
-   "Brevard": 189,
-   "Rensselaer": 190,
-   "RIT": 191,
-   "Sewanee": 192,
+   "Washington College": 186,
+   "St. Vincent": 187,
+   "UW-Platteville": 188,
+   "Sage": 189,
+   "Sewanee": 190,
+   "Brevard": 191,
+   "Rensselaer": 192,
    "MUW": 193,
-   "Emerson": 194,
-   "Asbury": 195,
-   "Misericordia": 196,
+   "Bridgewater St.": 194,
+   "Emerson": 195,
+   "RIT": 196,
    "Penn St. Altoona": 197,
-   "Westfield St.": 198,
+   "Misericordia": 198,
    "Franklin": 199,
-   "Houghton": 200,
-   "Aurora": 201,
-   "Plymouth St.": 202,
-   "St. Scholastica": 203,
-   "UW-River Falls": 204,
-   "Penn College": 205,
-   "Worcester St.": 206,
-   "Hanover": 207,
-   "Loras": 208,
-   "St. Thomas (TX)": 209,
-   "La Verne": 210,
+   "Aurora": 200,
+   "Asbury": 201,
+   "Houghton": 202,
+   "Loras": 203,
+   "Plymouth St.": 204,
+   "UW-River Falls": 205,
+   "Averett": 206,
+   "Penn College": 207,
+   "St. Scholastica": 208,
+   "Westfield St.": 209,
+   "Hanover": 210,
    "SUNY Oneonta": 211,
-   "Averett": 212,
-   "Nebraska Wesleyan": 213,
-   "Southern Maine": 214,
-   "Chatham": 215,
-   "Lycoming": 216,
-   "Colorado College": 217,
-   "Bethany": 218,
-   "Keuka": 219,
-   "Brooklyn": 220,
+   "La Verne": 212,
+   "Southern Maine": 213,
+   "Chatham": 214,
+   "Ramapo": 215,
+   "Nebraska Wesleyan": 216,
+   "Lycoming": 217,
+   "Brooklyn": 218,
+   "Worcester St.": 219,
+   "Keuka": 220,
    "Penn St. Harrisburg": 221,
-   "Huntingdon": 222,
-   "Western Connecticut St.": 223,
-   "William Smith": 224,
-   "Stevenson": 225,
-   "Bluffton": 226,
-   "Wilmington": 227,
-   "Randolph": 228,
-   "Luther": 229,
-   "Ithaca": 230,
-   "North Park": 231,
-   "Coast Guard": 232,
-   "Buena Vista": 233,
-   "Alfred St.": 234,
-   "Rose-Hulman": 235,
-   "Cornell": 236,
-   "Norwich": 237,
-   "Brandeis": 238,
-   "Skidmore": 239,
-   "Ramapo": 240,
-   "York (PA)": 241,
-   "UW-Platteville": 242,
+   "Buena Vista": 222,
+   "Rutgers-Camden": 223,
+   "Bethany": 224,
+   "Huntingdon": 225,
+   "Concordia (TX)": 226,
+   "Randolph": 227,
+   "Bluffton": 228,
+   "Western Connecticut St.": 229,
+   "North Park": 230,
+   "Stevenson": 231,
+   "Rose-Hulman": 232,
+   "Alfred St.": 233,
+   "Wilmington": 234,
+   "Cornell": 235,
+   "William Smith": 236,
+   "Coast Guard": 237,
+   "Norwich": 238,
+   "York (PA)": 239,
+   "Skidmore": 240,
+   "Purchase": 241,
+   "Brandeis": 242,
    "Pomona-Pitzer": 243,
-   "Guilford": 244,
-   "Purchase": 245,
-   "Dubuque": 246,
-   "Heidelberg": 247,
-   "NC Wesleyan": 248,
+   "Ithaca": 244,
+   "Colorado College": 245,
+   "Whitworth": 246,
+   "Arcadia": 247,
+   "Dubuque": 248,
    "Whittier": 249,
-   "Arcadia": 250,
-   "Mt. St. Vincent": 251,
-   "Whitworth": 252,
-   "Northwestern (MN)": 253,
-   "SUNY Brockport": 254,
-   "Penn St. Abington": 255,
-   "Notre Dame (MD)": 256,
-   "Waynesburg": 257,
-   "Clarkson": 258,
-   "St. Joseph's Brooklyn": 259,
-   "Spalding": 260,
-   "Minnesota Morris": 261,
-   "Greenville": 262,
-   "UMass Dartmouth": 263,
-   "Oglethorpe": 264,
-   "St. Norbert": 265,
-   "SUNY Canton": 266,
-   "Kean": 267,
-   "Gordon": 268,
-   "Concordia (TX)": 269,
-   "Concordia (WI)": 270,
-   "Rutgers-Camden": 271,
-   "Lyon": 272,
-   "Adrian": 273,
-   "Plattsburgh St.": 274,
+   "Luther": 250,
+   "Guilford": 251,
+   "NC Wesleyan": 252,
+   "Penn St. Abington": 253,
+   "Notre Dame (MD)": 254,
+   "SUNY Brockport": 255,
+   "Northwestern (MN)": 256,
+   "Clarkson": 257,
+   "Waynesburg": 258,
+   "Kean": 259,
+   "St. Joseph's Brooklyn": 260,
+   "Greenville": 261,
+   "Spalding": 262,
+   "Oglethorpe": 263,
+   "Minnesota Morris": 264,
+   "SUNY Canton": 265,
+   "Mt. St. Vincent": 266,
+   "Gordon": 267,
+   "St. Norbert": 268,
+   "Heidelberg": 269,
+   "Lyon": 270,
+   "Concordia (WI)": 271,
+   "UMass Dartmouth": 272,
+   "Plattsburgh St.": 273,
+   "Adrian": 274,
    "Grinnell": 275,
    "Bryn Mawr": 276,
-   "Wilkes": 277,
-   "Concordia (IL)": 278,
-   "Millikin": 279,
+   "Concordia (IL)": 277,
+   "Millikin": 278,
+   "Wilkes": 279,
    "Lake Forest": 280,
    "Alvernia": 281,
-   "Neumann": 282,
-   "Crown": 283,
-   "Haverford": 284,
-   "Eastern": 285,
-   "Dominican": 286,
-   "SUNY New Paltz": 287,
-   "Schreiner": 288,
-   "Buffalo St.": 289,
-   "Lehman": 290,
-   "Illinois Tech": 291,
-   "UW-Superior": 292,
-   "Macalester": 293,
-   "Earlham": 294,
-   "Southern Virginia": 295,
-   "Utica": 296,
-   "Pacific": 297,
-   "Thiel": 298,
-   "Cedar Crest": 299,
-   "Rhodes": 300,
-   "Occidental": 301,
+   "Haverford": 282,
+   "Neumann": 283,
+   "SUNY New Paltz": 284,
+   "Crown": 285,
+   "Eastern": 286,
+   "Dominican": 287,
+   "Buffalo St.": 288,
+   "Illinois Tech": 289,
+   "UW-Superior": 290,
+   "Macalester": 291,
+   "Southern Virginia": 292,
+   "Earlham": 293,
+   "Thiel": 294,
+   "Pacific": 295,
+   "Rhodes": 296,
+   "Utica": 297,
+   "Cedar Crest": 298,
+   "Schreiner": 299,
+   "Occidental": 300,
+   "Lehman": 301,
    "North Central (MN)": 302,
    "FDU-Florham": 303,
-   "Lasell": 304,
-   "Capital": 305,
-   "Roanoke": 306,
-   "VTSU Lyndon": 307,
-   "UC Santa Cruz": 308,
-   "Bard": 309,
-   "VTSU Castleton": 310,
-   "Maine Farmington": 311,
-   "Regis": 312,
+   "UC Santa Cruz": 304,
+   "Lasell": 305,
+   "VTSU Lyndon": 306,
+   "Bard": 307,
+   "Regis": 308,
+   "St. Elizabeth": 309,
+   "Roanoke": 310,
+   "Suffolk": 311,
+   "VTSU Castleton": 312,
    "Wheaton (MA)": 313,
-   "St. Elizabeth": 314,
-   "Suffolk": 315,
-   "Penn St. Behrend": 316,
+   "Capital": 314,
+   "Penn St. Behrend": 315,
+   "St. Mary's (MD)": 316,
    "Albertus Magnus": 317,
-   "St. Mary's (MD)": 318,
+   "Maine Farmington": 318,
    "John Jay": 319,
-   "Hunter": 320,
+   "Gallaudet": 320,
    "Elmira": 321,
-   "Gallaudet": 322,
+   "Hunter": 322,
    "SUNY Delhi": 323,
    "Penn St. Berks": 324,
-   "Geneva": 325,
-   "Kalamazoo": 326,
-   "Stockton": 327,
-   "Belhaven": 328,
-   "LeTourneau": 329,
-   "Oberlin": 330,
+   "Stockton": 325,
+   "Geneva": 326,
+   "Kalamazoo": 327,
+   "LeTourneau": 328,
+   "Belhaven": 329,
+   "Lewis & Clark": 330,
    "Caltech": 331,
-   "Lewis & Clark": 332,
+   "Oberlin": 332,
    "Greensboro": 333,
    "Sarah Lawrence": 334,
    "Rivier": 335,
    "Methodist": 336,
    "Gwynedd Mercy": 337,
-   "Willamette": 338,
-   "Mitchell": 339,
-   "Anderson": 340,
-   "Salve Regina": 341,
-   "Colby-Sawyer": 342,
-   "Martin Luther": 343,
-   "Edgewood": 344,
+   "Mitchell": 338,
+   "Anderson": 339,
+   "Willamette": 340,
+   "Edgewood": 341,
+   "Salve Regina": 342,
+   "Colby-Sawyer": 343,
+   "Martin Luther": 344,
    "SUNY Morrisville": 345,
    "Augsburg": 346,
    "Lakeland": 347,
-   "Thomas": 348,
-   "Beloit": 349,
-   "Dean": 350,
-   "Marywood": 351,
+   "Beloit": 348,
+   "Marywood": 349,
+   "Thomas": 350,
+   "Dean": 351,
    "Hood": 352,
-   "Pitt-Bradford": 353,
-   "Monmouth": 354,
-   "Covenant": 355,
+   "Monmouth": 353,
+   "Covenant": 354,
+   "Pitt-Bradford": 355,
    "Goucher": 356,
    "Mary Baldwin": 357,
    "Oswego St.": 358,
@@ -1699,9 +1701,9 @@
    "Marian": 362,
    "Wentworth": 363,
    "Cairn": 364,
-   "Hiram": 365,
+   "CCNY": 365,
    "Westminster (MO)": 366,
-   "CCNY": 367,
+   "Hiram": 367,
    "Principia": 368,
    "VTSU Johnson": 369,
    "Blackburn": 370,
@@ -1709,28 +1711,28 @@
    "Alverno": 372,
    "Agnes Scott": 373,
    "Manchester": 374,
-   "Lancaster Bible": 375,
-   "Dallas": 376,
+   "Dallas": 375,
+   "Lancaster Bible": 376,
    "La Roche": 377,
-   "SUNY Geneseo": 378,
-   "Mt. Holyoke": 379,
-   "Meredith": 380,
-   "Yeshiva": 381,
+   "Mt. Holyoke": 378,
+   "Meredith": 379,
+   "Yeshiva": 380,
+   "SUNY Geneseo": 381,
    "Linfield": 382,
-   "MCLA": 383,
-   "Juniata": 384,
+   "Juniata": 383,
+   "MCLA": 384,
    "LaGrange": 385,
    "Franciscan": 386,
    "Olivet": 387,
    "Salem (NC)": 388,
-   "SUNY Old Westbury": 389,
-   "Pratt": 390,
+   "Pratt": 389,
+   "SUNY Old Westbury": 390,
    "Carlow": 391,
    "Centenary (NJ)": 392,
    "Mary Hardin-Baylor": 393,
    "Keystone": 394,
-   "SUNY Potsdam": 395,
-   "Salem St.": 396,
+   "Salem St.": 395,
+   "SUNY Potsdam": 396,
    "Centenary (LA)": 397,
    "York (NY)": 398,
    "Hartwick": 399,
@@ -21786,7 +21788,7 @@
   "2026-12-22": 4,
   "2026-12-28": 13,
   "2026-12-29": 57,
-  "2026-12-30": 86,
+  "2026-12-30": 89,
   "2026-12-31": 14,
   "2027-01-01": 4,
   "2027-01-02": 92,
@@ -21860,9 +21862,9 @@
    "site": "away"
   },
   "Albion": {
-   "date": "2026-12-29",
-   "opponent": "Capital",
-   "site": "away"
+   "date": "2027-01-02",
+   "opponent": "Adrian",
+   "site": "home"
   },
   "Albright": {
    "date": "2026-12-30",
@@ -21880,9 +21882,9 @@
    "site": "home"
   },
   "Allegheny": {
-   "date": "2026-12-29",
-   "opponent": "Mercyhurst",
-   "site": "away"
+   "date": "2027-01-02",
+   "opponent": "Bethany",
+   "site": "home"
   },
   "Alma": {
    "date": "2027-01-02",
@@ -21890,8 +21892,8 @@
    "site": "home"
   },
   "Alvernia": {
-   "date": "2026-12-29",
-   "opponent": "Muhlenberg",
+   "date": "2027-01-06",
+   "opponent": "Stevenson",
    "site": "away"
   },
   "Alverno": {
@@ -21900,9 +21902,9 @@
    "site": "home"
   },
   "Amherst": {
-   "date": "2026-12-29",
-   "opponent": "Randolph-Macon",
-   "site": "neutral"
+   "date": "2027-01-03",
+   "opponent": "RIT",
+   "site": "home"
   },
   "Anderson": {
    "date": "2027-01-06",
@@ -21915,9 +21917,9 @@
    "site": "home"
   },
   "Asbury": {
-   "date": "2026-12-29",
-   "opponent": "Transylvania",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Spalding",
+   "site": "neutral"
   },
   "Augsburg": {
    "date": "2027-01-02",
@@ -21935,9 +21937,9 @@
    "site": "away"
   },
   "Austin": {
-   "date": "2026-12-29",
-   "opponent": "Luther",
-   "site": "home"
+   "date": "2027-01-02",
+   "opponent": "Ozarks",
+   "site": "away"
   },
   "Averett": {
    "date": "2027-01-02",
@@ -21950,8 +21952,8 @@
    "site": "home"
   },
   "Baldwin Wallace": {
-   "date": "2026-12-29",
-   "opponent": "Mt. Aloysius",
+   "date": "2026-12-30",
+   "opponent": "Hope",
    "site": "home"
   },
   "Bard": {
@@ -21995,8 +21997,8 @@
    "site": "away"
   },
   "Berry": {
-   "date": "2026-12-29",
-   "opponent": "Colby",
+   "date": "2026-12-30",
+   "opponent": "Middlebury",
    "site": "neutral"
   },
   "Bethany": {
@@ -22025,8 +22027,8 @@
    "site": "away"
   },
   "Bowdoin": {
-   "date": "2026-12-29",
-   "opponent": "Pomona-Pitzer",
+   "date": "2026-12-30",
+   "opponent": "Claremont-Mudd-Scripps",
    "site": "away"
   },
   "Brandeis": {
@@ -22050,8 +22052,8 @@
    "site": "away"
   },
   "Brooklyn": {
-   "date": "2026-12-29",
-   "opponent": "Clark",
+   "date": "2026-12-30",
+   "opponent": "Hartford",
    "site": "neutral"
   },
   "Bryn Mawr": {
@@ -22095,9 +22097,9 @@
    "site": "away"
   },
   "Capital": {
-   "date": "2026-12-29",
-   "opponent": "Albion",
-   "site": "home"
+   "date": "2027-01-02",
+   "opponent": "Franklin",
+   "site": "away"
   },
   "Carleton": {
    "date": "2027-01-02",
@@ -22130,8 +22132,8 @@
    "site": "home"
   },
   "Catholic": {
-   "date": "2026-12-29",
-   "opponent": "St. Vincent",
+   "date": "2026-12-30",
+   "opponent": "Marian",
    "site": "neutral"
   },
   "Cedar Crest": {
@@ -22160,9 +22162,9 @@
    "site": "neutral"
   },
   "Chapman": {
-   "date": "2026-12-29",
-   "opponent": "Whitworth",
-   "site": "neutral"
+   "date": "2027-01-02",
+   "opponent": "Claremont-Mudd-Scripps",
+   "site": "home"
   },
   "Chatham": {
    "date": "2027-01-02",
@@ -22205,8 +22207,8 @@
    "site": "home"
   },
   "Colby": {
-   "date": "2026-12-29",
-   "opponent": "Berry",
+   "date": "2026-12-30",
+   "opponent": "Westfield St.",
    "site": "neutral"
   },
   "Colby-Sawyer": {
@@ -22215,8 +22217,8 @@
    "site": "away"
   },
   "Colorado College": {
-   "date": "2026-12-29",
-   "opponent": "St. Thomas (TX)",
+   "date": "2027-01-02",
+   "opponent": "Oglethorpe",
    "site": "home"
   },
   "Concordia (IL)": {
@@ -22230,9 +22232,9 @@
    "site": "neutral"
   },
   "Concordia (TX)": {
-   "date": "2026-12-29",
-   "opponent": "Schreiner",
-   "site": "home"
+   "date": "2027-01-01",
+   "opponent": "LeTourneau",
+   "site": "away"
   },
   "Concordia (WI)": {
    "date": "2027-01-02",
@@ -22240,9 +22242,9 @@
    "site": "home"
   },
   "Connecticut College": {
-   "date": "2026-12-29",
-   "opponent": "WPI",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Salve Regina",
+   "site": "neutral"
   },
   "Cornell": {
    "date": "2027-01-06",
@@ -22270,8 +22272,8 @@
    "site": "away"
   },
   "DePauw": {
-   "date": "2026-12-29",
-   "opponent": "Millikin",
+   "date": "2027-01-02",
+   "opponent": "Oberlin",
    "site": "home"
   },
   "DeSales": {
@@ -22480,8 +22482,8 @@
    "site": "home"
   },
   "Guilford": {
-   "date": "2026-12-29",
-   "opponent": "UW-Eau Claire",
+   "date": "2026-12-30",
+   "opponent": "Johns Hopkins",
    "site": "home"
   },
   "Gustavus Adolphus": {
@@ -22510,14 +22512,14 @@
    "site": "home"
   },
   "Hardin-Simmons": {
-   "date": "2026-12-29",
-   "opponent": "Trine",
+   "date": "2026-12-30",
+   "opponent": "Olivet",
    "site": "home"
   },
   "Hartford": {
-   "date": "2026-12-29",
-   "opponent": "NYU",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Brooklyn",
+   "site": "neutral"
   },
   "Hartwick": {
    "date": "2027-01-02",
@@ -22560,9 +22562,9 @@
    "site": "home"
   },
   "Hope": {
-   "date": "2026-12-29",
-   "opponent": "Manchester",
-   "site": "neutral"
+   "date": "2026-12-30",
+   "opponent": "Baldwin Wallace",
+   "site": "away"
   },
   "Houghton": {
    "date": "2027-01-05",
@@ -22580,8 +22582,8 @@
    "site": "away"
   },
   "Husson": {
-   "date": "2026-12-29",
-   "opponent": "UW-La Crosse",
+   "date": "2026-12-30",
+   "opponent": "Rutgers-Camden",
    "site": "neutral"
   },
   "Illinois College": {
@@ -22595,8 +22597,8 @@
    "site": "away"
   },
   "Illinois Wesleyan": {
-   "date": "2026-12-29",
-   "opponent": "Covenant",
+   "date": "2026-12-30",
+   "opponent": "Agnes Scott",
    "site": "neutral"
   },
   "Immaculata": {
@@ -22605,9 +22607,9 @@
    "site": "neutral"
   },
   "Ithaca": {
-   "date": "2026-12-29",
-   "opponent": "Immaculata",
-   "site": "neutral"
+   "date": "2026-12-30",
+   "opponent": "Moravian",
+   "site": "away"
   },
   "John Carroll": {
    "date": "2026-12-30",
@@ -22620,9 +22622,9 @@
    "site": "away"
   },
   "Johns Hopkins": {
-   "date": "2026-12-29",
-   "opponent": "Southern Virginia",
-   "site": "neutral"
+   "date": "2026-12-30",
+   "opponent": "Guilford",
+   "site": "away"
   },
   "Johnson & Wales Providence": {
    "date": "2026-12-30",
@@ -22740,8 +22742,8 @@
    "site": "away"
   },
   "Linfield": {
-   "date": "2026-12-29",
-   "opponent": "UW-Stevens Point",
+   "date": "2026-12-30",
+   "opponent": "WashU",
    "site": "neutral"
   },
   "Loras": {
@@ -22750,9 +22752,9 @@
    "site": "neutral"
   },
   "Luther": {
-   "date": "2026-12-29",
-   "opponent": "Austin",
-   "site": "away"
+   "date": "2027-01-06",
+   "opponent": "Illinois College",
+   "site": "home"
   },
   "Lycoming": {
    "date": "2027-01-02",
@@ -22780,9 +22782,9 @@
    "site": "home"
   },
   "MSOE": {
-   "date": "2026-12-29",
-   "opponent": "Wartburg",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Simpson",
+   "site": "neutral"
   },
   "MUW": {
    "date": "2027-01-02",
@@ -22810,8 +22812,8 @@
    "site": "away"
   },
   "Manchester": {
-   "date": "2026-12-29",
-   "opponent": "Hope",
+   "date": "2026-12-30",
+   "opponent": "Mt. Aloysius",
    "site": "neutral"
   },
   "Manhattanville": {
@@ -22825,8 +22827,8 @@
    "site": "away"
   },
   "Marian": {
-   "date": "2026-12-29",
-   "opponent": "William Smith",
+   "date": "2026-12-30",
+   "opponent": "Catholic",
    "site": "neutral"
   },
   "Marietta": {
@@ -22845,13 +22847,13 @@
    "site": "home"
   },
   "Mary Hardin-Baylor": {
-   "date": "2026-12-29",
-   "opponent": "Washington & Lee",
+   "date": "2026-12-30",
+   "opponent": "Worcester St.",
    "site": "neutral"
   },
   "Mary Washington": {
-   "date": "2026-12-29",
-   "opponent": "Franklin & Marshall",
+   "date": "2026-12-30",
+   "opponent": "TBA",
    "site": "neutral"
   },
   "Marymount": {
@@ -22875,8 +22877,8 @@
    "site": "home"
   },
   "McMurry": {
-   "date": "2026-12-29",
-   "opponent": "Olivet",
+   "date": "2026-12-30",
+   "opponent": "Trine",
    "site": "home"
   },
   "Medgar Evers": {
@@ -22925,8 +22927,8 @@
    "site": "away"
   },
   "Misericordia": {
-   "date": "2026-12-29",
-   "opponent": "SUNY Canton",
+   "date": "2026-12-30",
+   "opponent": "SUNY Potsdam",
    "site": "neutral"
   },
   "Mitchell": {
@@ -22940,9 +22942,9 @@
    "site": "away"
   },
   "Montclair St.": {
-   "date": "2026-12-29",
-   "opponent": "Vassar",
-   "site": "neutral"
+   "date": "2027-01-06",
+   "opponent": "Ramapo",
+   "site": "home"
   },
   "Moravian": {
    "date": "2026-12-29",
@@ -22950,9 +22952,9 @@
    "site": "home"
   },
   "Mt. Aloysius": {
-   "date": "2026-12-29",
-   "opponent": "Baldwin Wallace",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Baldwin Wallace Holiday Classic",
+   "site": "neutral"
   },
   "Mt. Holyoke": {
    "date": "2026-12-29",
@@ -22960,9 +22962,9 @@
    "site": "neutral"
   },
   "Mt. St. Joseph": {
-   "date": "2026-12-29",
-   "opponent": "Wisconsin Lutheran",
-   "site": "neutral"
+   "date": "2027-01-06",
+   "opponent": "Transylvania",
+   "site": "home"
   },
   "Mt. St. Mary": {
    "date": "2027-01-03",
@@ -22980,9 +22982,9 @@
    "site": "away"
   },
   "Muhlenberg": {
-   "date": "2026-12-29",
-   "opponent": "Alvernia",
-   "site": "home"
+   "date": "2027-01-02",
+   "opponent": "Moravian",
+   "site": "away"
   },
   "Muskingum": {
    "date": "2026-12-30",
@@ -22990,18 +22992,18 @@
    "site": "home"
   },
   "NC Wesleyan": {
-   "date": "2026-12-29",
-   "opponent": "Elon University",
+   "date": "2027-01-03",
+   "opponent": "Pfeiffer",
    "site": "away"
   },
   "NYU": {
-   "date": "2026-12-29",
-   "opponent": "Hartford",
-   "site": "home"
+   "date": "2026-12-30",
+   "opponent": "Brooklyn College vs. University of Hartford",
+   "site": "neutral"
   },
   "Nazareth": {
    "date": "2026-12-29",
-   "opponent": "SUNY Potsdam",
+   "opponent": "Canton vs. Misericordia",
    "site": "home"
   },
   "Nebraska Wesleyan": {
@@ -23050,14 +23052,14 @@
    "site": "home"
   },
   "Notre Dame (MD)": {
-   "date": "2026-12-29",
-   "opponent": "Delaware State",
-   "site": "away"
+   "date": "2026-12-31",
+   "opponent": "Goucher",
+   "site": "home"
   },
   "Oberlin": {
-   "date": "2026-12-29",
-   "opponent": "Otterbein",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Heidelberg",
+   "site": "neutral"
   },
   "Occidental": {
    "date": "2027-01-02",
@@ -23090,8 +23092,8 @@
    "site": "away"
   },
   "Otterbein": {
-   "date": "2026-12-29",
-   "opponent": "Oberlin",
+   "date": "2026-12-30",
+   "opponent": "Kenyon",
    "site": "home"
   },
   "Ozarks": {
@@ -23175,8 +23177,8 @@
    "site": "away"
   },
   "Pomona-Pitzer": {
-   "date": "2026-12-29",
-   "opponent": "Bowdoin",
+   "date": "2026-12-30",
+   "opponent": "Haverford",
    "site": "home"
   },
   "Pratt": {
@@ -23230,13 +23232,13 @@
    "site": "away"
   },
   "Rensselaer": {
-   "date": "2026-12-29",
-   "opponent": "Salve Regina",
-   "site": "neutral"
+   "date": "2026-12-30",
+   "opponent": "WPI",
+   "site": "away"
   },
   "Rhode Island College": {
-   "date": "2026-12-29",
-   "opponent": "Rutgers-Camden",
+   "date": "2026-12-30",
+   "opponent": "Randolph-Macon",
    "site": "neutral"
   },
   "Rhodes": {
@@ -23245,9 +23247,9 @@
    "site": "home"
   },
   "Ripon": {
-   "date": "2026-12-29",
-   "opponent": "UW-Oshkosh",
-   "site": "away"
+   "date": "2027-01-06",
+   "opponent": "Lawrence",
+   "site": "home"
   },
   "Rivier": {
    "date": "2027-01-05",
@@ -23256,8 +23258,8 @@
   },
   "Roanoke": {
    "date": "2026-12-29",
-   "opponent": "Maryville",
-   "site": "home"
+   "opponent": "University of Mary Washington vs. Franklin & Marshall",
+   "site": "neutral"
   },
   "Rochester": {
    "date": "2027-01-05",
@@ -23285,8 +23287,8 @@
    "site": "home"
   },
   "Rutgers-Camden": {
-   "date": "2026-12-29",
-   "opponent": "Rhode Island College",
+   "date": "2026-12-30",
+   "opponent": "Husson",
    "site": "neutral"
   },
   "Rutgers-Newark": {
@@ -23300,9 +23302,9 @@
    "site": "home"
   },
   "SUNY Canton": {
-   "date": "2026-12-29",
-   "opponent": "Misericordia",
-   "site": "neutral"
+   "date": "2026-12-30",
+   "opponent": "Nazareth",
+   "site": "away"
   },
   "SUNY Cobleskill": {
    "date": "2027-01-02",
@@ -23350,9 +23352,9 @@
    "site": "home"
   },
   "SUNY Potsdam": {
-   "date": "2026-12-29",
-   "opponent": "Nazareth",
-   "site": "away"
+   "date": "2026-12-30",
+   "opponent": "Misericordia",
+   "site": "neutral"
   },
   "Sage": {
    "date": "2027-01-02",
@@ -23375,8 +23377,8 @@
    "site": "away"
   },
   "Salve Regina": {
-   "date": "2026-12-29",
-   "opponent": "Rensselaer",
+   "date": "2026-12-30",
+   "opponent": "Connecticut College",
    "site": "neutral"
   },
   "Sarah Lawrence": {
@@ -23440,8 +23442,8 @@
    "site": "home"
   },
   "Spalding": {
-   "date": "2026-12-29",
-   "opponent": "Centre",
+   "date": "2026-12-30",
+   "opponent": "Asbury",
    "site": "neutral"
   },
   "Springfield": {
@@ -23505,9 +23507,9 @@
    "site": "neutral"
   },
   "St. Mary's (MN)": {
-   "date": "2026-12-29",
-   "opponent": "Simpson",
-   "site": "neutral"
+   "date": "2026-12-30",
+   "opponent": "Wartburg",
+   "site": "away"
   },
   "St. Norbert": {
    "date": "2027-01-02",
@@ -23525,13 +23527,13 @@
    "site": "home"
   },
   "St. Thomas (TX)": {
-   "date": "2026-12-29",
-   "opponent": "Colorado College",
-   "site": "away"
+   "date": "2027-01-02",
+   "opponent": "Schreiner",
+   "site": "home"
   },
   "St. Vincent": {
-   "date": "2026-12-29",
-   "opponent": "Catholic University of America",
+   "date": "2026-12-30",
+   "opponent": "Tufts",
    "site": "neutral"
   },
   "Stevens": {
@@ -23586,12 +23588,12 @@
   },
   "Transylvania": {
    "date": "2026-12-29",
-   "opponent": "Asbury",
+   "opponent": "Centre vs. Spalding",
    "site": "home"
   },
   "Trine": {
-   "date": "2026-12-29",
-   "opponent": "Hardin-Simmons",
+   "date": "2026-12-30",
+   "opponent": "McMurry",
    "site": "away"
   },
   "Trinity (CT)": {
@@ -23605,8 +23607,8 @@
    "site": "home"
   },
   "Tufts": {
-   "date": "2026-12-29",
-   "opponent": "St. Mary's (MD)",
+   "date": "2026-12-30",
+   "opponent": "St. Vincent",
    "site": "neutral"
   },
   "UC Santa Cruz": {
@@ -23615,8 +23617,8 @@
    "site": "home"
   },
   "UMass Boston": {
-   "date": "2026-12-29",
-   "opponent": "Wentworth",
+   "date": "2027-01-02",
+   "opponent": "Eastern Connecticut St.",
    "site": "home"
   },
   "UMass Dartmouth": {
@@ -23625,8 +23627,8 @@
    "site": "neutral"
   },
   "UW-Eau Claire": {
-   "date": "2026-12-29",
-   "opponent": "Guilford",
+   "date": "2026-12-30",
+   "opponent": "Southern Virginia",
    "site": "neutral"
   },
   "UW-La Crosse": {
@@ -23635,8 +23637,8 @@
    "site": "neutral"
   },
   "UW-Oshkosh": {
-   "date": "2026-12-29",
-   "opponent": "Ripon",
+   "date": "2027-01-02",
+   "opponent": "UW-Platteville",
    "site": "home"
   },
   "UW-Platteville": {
@@ -23650,9 +23652,9 @@
    "site": "away"
   },
   "UW-Stevens Point": {
-   "date": "2026-12-29",
-   "opponent": "Linfield",
-   "site": "neutral"
+   "date": "2027-01-02",
+   "opponent": "UW-Stout",
+   "site": "away"
   },
   "UW-Stout": {
    "date": "2027-01-02",
@@ -23705,13 +23707,13 @@
    "site": "away"
   },
   "Vassar": {
-   "date": "2026-12-29",
-   "opponent": "Montclair St.",
+   "date": "2026-12-30",
+   "opponent": "Denison",
    "site": "neutral"
   },
   "WPI": {
-   "date": "2026-12-29",
-   "opponent": "Connecticut College",
+   "date": "2026-12-30",
+   "opponent": "Rensselaer",
    "site": "home"
   },
   "Warren Wilson": {
@@ -23720,8 +23722,8 @@
    "site": "home"
   },
   "Wartburg": {
-   "date": "2026-12-29",
-   "opponent": "MSOE",
+   "date": "2026-12-30",
+   "opponent": "Simpson vs MSOE",
    "site": "home"
   },
   "WashU": {
@@ -23735,9 +23737,9 @@
    "site": "away"
   },
   "Washington & Lee": {
-   "date": "2026-12-29",
-   "opponent": "Mary Hardin-Baylor",
-   "site": "neutral"
+   "date": "2026-12-30",
+   "opponent": "East Texas Baptist",
+   "site": "away"
   },
   "Washington College": {
    "date": "2027-01-04",
@@ -23815,8 +23817,8 @@
    "site": "home"
   },
   "Whitworth": {
-   "date": "2026-12-29",
-   "opponent": "Chapman",
+   "date": "2026-12-30",
+   "opponent": "St. Mary's (IN)",
    "site": "neutral"
   },
   "Widener": {
@@ -23836,7 +23838,7 @@
   },
   "William Paterson": {
    "date": "2026-12-30",
-   "opponent": "Consolation/Final",
+   "opponent": "Immaculata",
    "site": "neutral"
   },
   "William Peace": {
@@ -23845,8 +23847,8 @@
    "site": "away"
   },
   "William Smith": {
-   "date": "2026-12-29",
-   "opponent": "Marian",
+   "date": "2026-12-30",
+   "opponent": "St. Mary's (MD)",
    "site": "neutral"
   },
   "Williams": {

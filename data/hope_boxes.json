@@ -1238,5 +1238,36 @@
    "stl": 7,
    "pts": 41
   }
+ },
+ "https://athletics.hope.edu/sports/womens-basketball/stats/2026-27/manchester-university/boxscore/18675": {
+  "date": "12/29/2026",
+  "V": {
+   "name": "Manchester",
+   "fgm": 17,
+   "fga": 61,
+   "fg3m": 3,
+   "fg3a": 16,
+   "ftm": 0,
+   "fta": 1,
+   "orb": 17,
+   "drb": 21,
+   "to": 27,
+   "stl": 7,
+   "pts": 37
+  },
+  "H": {
+   "name": "Hope",
+   "fgm": 35,
+   "fga": 69,
+   "fg3m": 15,
+   "fg3a": 26,
+   "ftm": 8,
+   "fta": 11,
+   "orb": 15,
+   "drb": 28,
+   "to": 14,
+   "stl": 23,
+   "pts": 93
+  }
  }
 }
