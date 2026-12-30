@@ -11,11 +11,12 @@ Depends on: nothing
 Checked against commit: 529fd7508ef901406dabf602ef821264f49630d5
 Open doubts: none
 Reviewed at: 529fd7508ef901406dabf602ef821264f49630d5
+Not reviewed again: the change of `liveOf()` and `finish()` came after the review. `test_a_saved_score_stays_until_the_night_ends` proves it
 Trial: none, a scratch copy of the code answered the one question, and **Verified facts** has the results
 
 ## Outcome
 
-A game that has a score gets new scores until its final, however late it started. This applies to the women's and the men's games. A game that never shows a score still stops 4 hours after its listed tipoff. If the score of a live game does not change for 45 minutes, Scott gets a notification on this Mac.
+A game that has a score gets new scores until its final, however late it started. This applies to the women's and the men's games. A score never goes away before the final. A game that never shows a score still stops 4 hours after its listed tipoff. If the score of a live game does not change for 45 minutes, Scott gets a notification on this Mac.
 
 ## Request
 
@@ -24,6 +25,7 @@ Scott, 2026-12-29: "a game that is in progress keeps getting scores until its fi
 ## Scope
 
 - **Included:** the end of the reads of a game in the page, in the live program, in the Chrome tabs, and in the finals pass
+- **Included:** the card file keeps the last score of a game when no newer one comes
 - **Included:** `tools/check_live.py` reports a live score that stopped
 - **Excluded:** a game that shows its first score more than 4 hours after its listed tipoff. Without a score, no program can tell it from a game that never starts. Its final comes from the box score page or the schedule page, as now
 - **Excluded:** the men's fill program, which 115 in d3-bball-npi changes
@@ -38,6 +40,7 @@ Scott, 2026-12-29: "a game that is in progress keeps getting scores until its fi
 | A feed shows a game from minute 200 until its end at minute 310 | New test `test_a_game_that_starts_late_gets_its_final` in `tests/test_live_card.py` | The program ends at minute 240. The game is `Final pending`, 18-15 | The game is `final` with `[66, 71]`. The program ends before minute 312 |
 | A feed never shows the game | New test `test_a_game_that_never_starts_stops_after_4_hours` | The program ends at minute 240 | The same, and no request after minute 240 |
 | A feed stops at minute 30, after a first score | `test_the_script_ends_when_no_game_can_be_live`, changed | The program ends at minute 240 | The program ends at minute 780, which is `NIGHT`, with `Final pending` |
+| A men's game with no feed and one saved score, `39-36` at halftime, from minute 179. No newer score comes | New test `test_a_saved_score_stays_until_the_night_ends` in `tests/test_live_card.py` | At minute 300, the card has the status `scheduled` and no score | At minutes 181, 300, and 600, the status is `live` with `[39, 36]`, `Halftime`, and `updated` of minute 179. At minute 780, the period is `Final pending` and `over` is true |
 | A StatBroadcast game with a saved score, 241 minutes after tipoff | `to_open()` with a new test | No tab opens | One tab opens. At minute 719 also one, and at minute 721 none |
 | The same game with no saved score, at minute 241 | The same test | No tab opens | No tab opens |
 | A men's game with no saved score in the slate, at minute 241 and at minute 721 | The same test, with `sport="mbb"` | No tab opens | One tab opens at minute 241, and none at minute 721 |
@@ -63,6 +66,7 @@ Scott, 2026-12-29: "a game that is in progress keeps getting scores until its fi
 **`live_card.js` and `live_card.py`**
 
 - `canBeLive()` gives `now<lastLook(g,g.st)` for a game that is neither final nor off. Change the comment above it.
+- `liveOf()` tests `st.snap` in place of `snapLive(st,now)`. `finish()` tests `st.snap` in place of `snapLive(st)`. A saved score then stays in the card file after 2 hours, as on the page, which shows it with its age. `snapLive()` and `SNAP_LIVE_MS` do not change, because the page uses them for its groups and its live icon.
 - `live_card.py` copies functions of the page by name. Add `"lastLook"` to its list, next to `"nextCheck"`. Add it to `FUNCS` in `tests/test_live_model.py` too. Without it, the program stops with `ReferenceError: lastLook is not defined`.
 
 **`tools/open_game_tabs.py`**
@@ -97,7 +101,7 @@ The prefix of each command is `uv run --quiet --with beautifulsoup4 --with pytes
 
 | Check | Fault that it finds | Command or observation, with the number of tests | Expected result | What it reads |
 |---|---|---|---|---|
-| The live program | A late game that loses its final, a game with no score that is read all night, a function that is missing in the list | `tests/test_live_card.py` (66 tests, and 2 new ones), 2 min 21 s. No faster check runs the whole program | `68 passed` | `live_card.js`, `live_card.py`, `build_site.py` |
+| The live program | A late game that loses its final, a score that goes away after 2 hours, a game with no score that is read all night, a function that is missing in the list | `tests/test_live_card.py` (66 tests, and 3 new ones), 2 min 40 s. No faster check runs the whole program | `69 passed` | `live_card.js`, `live_card.py`, `build_site.py` |
 | The page | An ended game that is never read again, or a game with no score that is read all night | `tests/test_live_model.py -k "checks_stop or next_game"` (3 tests). In `test_a_hosts_feed_on_its_next_game_ends_ours`, the game with `seen:true` at minute 240 gives minute 250. At `NIGHT`, it gives `null` | `3 passed` | `build_site.py` |
 | The tabs and the finals pass | A tab that does not open for a late game, or opens after `NIGHT` | `tests/test_open_game_tabs.py tests/test_read_other_sport.py` and `tests/test_fetch_data.py -k a_pass_starts`, with one new row for a tipoff 5 hours ago with a `snapshot` and one without. In both rows, `date` is today's date in UTC, so the result does not depend on the hour. `game()` in `tests/test_open_game_tabs.py` needs a `date` | All pass | `tools/open_game_tabs.py`, `tools/dispatch_finals.sh` |
 | Shift left: `check_live.py` reports the next score that stops, from any cause. Before the change, it reports nothing for the game of 2026-12-29 | A stopped score with no report, or a report for halftime, for a final, or for `Final pending` | `tests/test_check_live.py`, with new rows at 44 and 45 minutes, for a women's and a men's game, and for `over: true`. `test_the_script_runs_with_the_python_of_the_mac` gets a live game with `updated` of 1 hour ago that ends in `Z`, and it expects the text of `stopped` | All pass | `tools/check_live.py` |
@@ -107,6 +111,8 @@ The prefix of each command is `uv run --quiet --with beautifulsoup4 --with pytes
 | Fact | Source | How much was checked |
 |---|---|---|
 | The new rule gives the results of the first four rows of **Acceptance** | A scratch copy of `origin/main` with the rule in `build_site.py`, `live_card.js`, `live_card.py`, and `open_game_tabs.py` | 3 replays and 12 calls of `to_open()` |
+| At 9:59 PM ET on 2026-12-29, the score of Ramapo at Worcester St. was 2 hours old. The live file then lost it, and the app showed the game as not started. `check_live.py` reported it as `statsLabel is missing` | `logs/live_mbb/live_card.log` of d3-bball-npi (3 live games, then 2), and `logs/check_live.log` | The one game |
+| The change of `liveOf()` and `finish()` gives the result of the row on the saved score | A scratch copy, with and without the change | 2 replays each |
 | Only one test of `tests/test_live_card.py` fails with the rule: `test_the_script_ends_when_no_game_can_be_live` | The same copy | 66 of 66 tests |
 | The feed of Ramapo gave no score because it showed an older game, Stockton on 2026-12-12. The score came only from the StatBroadcast page in Chrome | `https://sidearmstats.com/ramapo/mbball/game.json`, 2026-12-29 9:45 PM ET | The one feed |
 | After its first score, no game had the same score, period, and clock for more than 21 minutes and then a change | All 1,462 versions of `docs/live/` of 2026-12-19, 2026-12-20, 2026-12-28, and 2026-12-29 | 387 changes. The 15 that took longer were first scores |
