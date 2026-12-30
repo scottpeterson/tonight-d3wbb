@@ -1952,6 +1952,31 @@
    "source": "presto",
    "url": "https://www.moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml#tonight-auto"
   },
+  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": {
+   "at": "2026-12-30T16:02:13+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 0,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "name": "Moravian University"
+     },
+     "V": {
+      "name": "Ithaca (N.Y.) College"
+     }
+    },
+    "status": "00:00 Q1"
+   },
+   "source": "presto",
+   "url": "https://www.moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml#tonight-auto"
+  },
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": {
    "at": "2026-12-29T02:01:28+00:00",
    "box": {
@@ -3257,7 +3282,7 @@
   "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T20:39:26+00:00",
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
-  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-29T20:37:06+00:00",
+  "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-30T16:02:13+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
   "statbroadcast.com/events/central.php": "2026-12-30T04:00:11+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
