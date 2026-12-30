@@ -2,7 +2,7 @@
 
 # 022: Read a game that starts late until its final
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: the work changes two repositories. 115 in d3-bball-npi has the men's part
@@ -29,7 +29,7 @@ Scott, 2026-12-29: "a game that is in progress keeps getting scores until its fi
 - **Included:** `tools/check_live.py` reports a live score that stopped
 - **Excluded:** a game that shows its first score more than 4 hours after its listed tipoff. Without a score, no program can tell it from a game that never starts. Its final comes from the box score page or the schedule page, as now
 - **Excluded:** the men's fill program, which 115 in d3-bball-npi changes
-- **Files and components:** `build_site.py`, `live_card.js`, `live_card.py`, `tools/open_game_tabs.py`, `tools/dispatch_finals.sh`, `tools/check_live.py`, `README.md`, `tests/test_live_model.py`, `tests/test_live_card.py`, `tests/test_open_game_tabs.py`, `tests/test_fetch_data.py`, `tests/test_check_live.py`
+- **Files and components:** `build_site.py`, `live_card.js`, `live_card.py`, `tools/open_game_tabs.py`, `tools/dispatch_finals.sh`, `tools/check_live.py`, `README.md`, `tests/test_live_model.py`, `tests/test_live_card.py`, `tests/test_open_game_tabs.py`, `tests/test_fetch_data.py`, `tests/test_check_live.py`, `tests/test_read_other_sport.py`
 
 ## Acceptance
 
@@ -59,7 +59,7 @@ Scott, 2026-12-29: "a game that is in progress keeps getting scores until its fi
 
 **`build_site.py`**
 
-- New function next to `nextCheck()`: `lastLook(g,st)`. It gives the time in milliseconds after which no read of a game counts. For a game with a tipoff and with neither `st.seen` nor `st.snap`, that is `tipMs(g)+LAST_LOOK_MS`. For each other game it is `NIGHT`: `Date.parse(g.date+'T09:00:00Z')+86400000`.
+- New function next to `nextCheck()`: `lastLook(g,st)`. It gives the time in milliseconds after which no read of a game counts. For a game with a tipoff and with neither `st.seen` nor `st.snap`, that is `tipMs(g)+LAST_LOOK_MS`. `nextCheck()` and `refreshSlate()` look again only if the next look is before this time. For each other game it is `NIGHT`: `Date.parse(g.date+'T09:00:00Z')+86400000`.
 - In `nextCheck()`, the line for `st.noStats||st.ended` uses `lastLook(g,st)`. A game with no tipoff still gives `null` there. Change the comment above it to the new rule.
 - In the help text for **Final pending**, replace `every 10 minutes for four hours after tipoff in case` with `every 10 minutes until the next morning in case`. The other help text, on a feed that never shows its game, stays.
 
@@ -130,17 +130,31 @@ One reviewer reads this spec and 115 in d3-bball-npi. Its questions: does anothe
 
 `WORK` is the worktree of the `spec/` branch, a new folder in the scratchpad. `MAIN` is `~/projects/tonight-d3wbb`.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`.
     2. In `WORK`, run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main`, and push again. After 5 rejected pushes, set the status to `Blocked`.
     3. Write the output of `git rev-parse HEAD` in `WORK` under **Results**.
     4. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`.
   - Check: `gh run list --workflow update.yml --limit 3` shows a run that started after the push. It ends with `success`
-- [ ] 2. Use the new code
+- [x] 2. Use the new code
   - Action: the scripts in `tools/` use the new code directly. A live program that runs keeps its old code until its night ends. The next start has the new code. Do not stop it
   - Check: in `MAIN`, run `python3 tools/open_game_tabs.py ~/projects/tonight-d3wbb-runner` with the prefix `uv run --quiet --with beautifulsoup4`. It ends with exit code 0. After the next start of `tools/dispatch_finals.sh`, `logs/check_live.json` has the date of the night
 
 ## Rollback
 
 In `WORK`, run `git fetch origin`, `git reset --keep origin/main`, `git revert --no-edit HASH`, the first check of **Validation**, and `git push origin HEAD:main`. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`. `HASH` is the commit of step 1.
+
+## Results
+
+- 2026-12-29, 11:23 PM ET: pushed to `main`, `d8c1c080324595c7909dc8c209ffd61363001e57`
+- `tests/test_live_card.py`: 70 passed. That is 66 old tests, the 3 new ones of **Acceptance**, and 1 for the finding of the reviewer. `tests/test_live_model.py`: 85 passed. The other rows of **Validation** passed before that finding, and the fix changed no line that they read
+- `check_live.py` with the men's files of 11:09 PM ET gave no `stopped`, because the game at Worcester St. was then past its live state. The new rows of `tests/test_check_live.py` prove the report
+- The reviewer found that `refreshSlate()` started a game that never shows a score again each time, if another game kept the program on. The new test `test_a_game_that_never_starts_stops_while_another_game_goes_on` failed on the first version, with reads until minute 779. The last read is now before minute 240
+- **Scope** now has `tests/test_read_other_sport.py`. Its game had an old date, and `last_look()` needs the date of today
+- The run 52678625607 of `update.yml` passed. `open_game_tabs.py` ended with exit code 0. `dispatch_finals.sh` wrote `logs/check_live.json` at 11:25 PM ET with the date 2026-12-29
+- Not changed, from the review: a score of 0-0 counts as a score, so a game that is called off at 0-0 with no notice is read until `NIGHT`. `send_live_activities.py` ends a Live Activity 6 hours after the listed start. The help text for **Final pending** also applies to a game that never showed a score, and it is not exact there
+
+## Lessons
+
+None.
