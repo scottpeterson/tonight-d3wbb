@@ -2632,7 +2632,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691456#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691457": {
-   "at": "2026-12-30T00:43:19+00:00",
+   "at": "2026-12-30T00:47:22+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2640,8 +2640,8 @@
      "V": []
     },
     "score": {
-     "H": 19,
-     "V": 25
+     "H": 27,
+     "V": 29
     },
     "sides": {
      "H": {
@@ -2653,14 +2653,14 @@
       "name": "Worcester State"
      }
     },
-    "status": "07:11 Q1"
+    "status": "04:49 Q1"
    },
    "source": "statbroadcast",
    "sport": "mbb",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691457#tonight-auto&sport=mbb"
   },
   "stats.statbroadcast.com/broadcast?id=691469": {
-   "at": "2026-12-30T00:41:08+00:00",
+   "at": "2026-12-30T00:44:26+00:00",
    "box": {
     "complete": true,
     "lines": {
@@ -2674,11 +2674,11 @@
     "sides": {
      "H": {
       "id": "HUS",
-      "name": "HUSSON"
+      "name": "Husson"
      },
      "V": {
       "id": "UWL",
-      "name": "UW-LA CROSSE"
+      "name": "UW-La Crosse"
      }
     },
     "status": "00:00 OT"
@@ -3199,9 +3199,9 @@
   "stats.statbroadcast.com/broadcast?id=691454": "2026-12-29T19:37:28+00:00",
   "stats.statbroadcast.com/broadcast?id=691455": "2026-12-29T21:37:24+00:00",
   "stats.statbroadcast.com/broadcast?id=691456": "2026-12-29T23:53:08+00:00",
-  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-30T00:43:19+00:00",
+  "stats.statbroadcast.com/broadcast?id=691457": "2026-12-30T00:47:22+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
-  "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:41:08+00:00",
+  "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
