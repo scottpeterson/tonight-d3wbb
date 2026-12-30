@@ -1234,11 +1234,9 @@
    "url": "https://blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml?view=boxscore"
   },
   "curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml": {
-   "at": "2026-12-30T20:40:20+00:00",
+   "at": "2026-12-30T20:46:26+00:00",
    "box": {
     "complete": false,
-    "half_at": "2026-12-30T20:40:20+00:00",
-    "half_rough": false,
     "lines": {
      "H": [],
      "V": []
@@ -1255,13 +1253,13 @@
       "name": "Colby-Sawyer"
      }
     },
-    "status": "00:00 Q2"
+    "status": "10:00 Q3"
    },
    "source": "presto",
    "url": "https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml#tonight-auto"
   },
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": {
-   "at": "2026-12-30T20:40:31+00:00",
+   "at": "2026-12-30T20:45:48+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1269,8 +1267,8 @@
      "V": []
     },
     "score": {
-     "H": 63,
-     "V": 38
+     "H": 71,
+     "V": 42
     },
     "sides": {
      "H": {
@@ -1280,7 +1278,7 @@
       "name": "Earlham"
      }
     },
-    "status": "01:45 Q4"
+    "status": "00:00 Q4"
    },
    "source": "presto",
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml#tonight-auto"
@@ -2030,7 +2028,7 @@
    "url": "https://www.moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml#tonight-auto"
   },
   "psaltoonalions.com/sports/wbkb/2026-27/boxscores/20261230_2lze.xml": {
-   "at": "2026-12-30T20:40:43+00:00",
+   "at": "2026-12-30T20:45:45+00:00",
    "box": {
     "complete": false,
     "half_at": "2026-12-30T20:39:43+00:00",
@@ -2057,12 +2055,394 @@
    "url": "https://www.psaltoonalions.com/sports/wbkb/2026-27/boxscores/20261230_2lze.xml#tonight-auto"
   },
   "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": {
-   "at": "2026-12-30T20:40:35+00:00",
+   "at": "2026-12-30T20:42:38+00:00",
    "box": {
-    "complete": false,
+    "complete": true,
     "lines": {
-     "H": [],
-     "V": []
+     "H": [
+      {
+       "abbr": "Tyrese Rho",
+       "ast": 4,
+       "blk": 0,
+       "dreb": 3,
+       "fga": 9,
+       "fgm": 3,
+       "first": "Tyrese",
+       "fta": 6,
+       "ftm": 6,
+       "last": "Rho",
+       "min": 30,
+       "oreb": 0,
+       "pf": 4,
+       "pts": 12,
+       "reb": 3,
+       "stl": 2,
+       "to": 2
+      },
+      {
+       "abbr": "Kaelin Dossantos Leal",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 1,
+       "fga": 8,
+       "fgm": 3,
+       "first": "Kaelin",
+       "fta": 2,
+       "ftm": 1,
+       "last": "Dossantos Leal",
+       "min": 16,
+       "oreb": 1,
+       "pf": 2,
+       "pts": 9,
+       "reb": 2,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Tyrese Melo-Garcia",
+       "ast": 3,
+       "blk": 1,
+       "dreb": 5,
+       "fga": 10,
+       "fgm": 7,
+       "first": "Tyrese",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Melo-Garcia",
+       "min": 33,
+       "oreb": 1,
+       "pf": 2,
+       "pts": 17,
+       "reb": 6,
+       "stl": 1,
+       "to": 1
+      },
+      {
+       "abbr": "Yuki Efosa",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 1,
+       "fgm": 0,
+       "first": "Yuki",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Efosa",
+       "min": 14,
+       "oreb": 0,
+       "pf": 1,
+       "pts": 0,
+       "reb": 0,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Camdyn Shoesmith",
+       "ast": 2,
+       "blk": 0,
+       "dreb": 3,
+       "fga": 6,
+       "fgm": 3,
+       "first": "Camdyn",
+       "fta": 1,
+       "ftm": 1,
+       "last": "Shoesmith",
+       "min": 18,
+       "oreb": 1,
+       "pf": 0,
+       "pts": 7,
+       "reb": 4,
+       "stl": 1,
+       "to": 0
+      },
+      {
+       "abbr": "Jacob Klass",
+       "ast": 2,
+       "blk": 0,
+       "dreb": 1,
+       "fga": 13,
+       "fgm": 6,
+       "first": "Jacob",
+       "fta": 6,
+       "ftm": 6,
+       "last": "Klass",
+       "min": 30,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 23,
+       "reb": 1,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Juan Beltres Diaz",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 0,
+       "fgm": 0,
+       "first": "Juan",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Beltres Diaz",
+       "min": 5,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 0,
+       "reb": 0,
+       "stl": 0,
+       "to": 2
+      },
+      {
+       "abbr": "Ahmadou Ndiaye",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 1,
+       "fgm": 0,
+       "first": "Ahmadou",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Ndiaye",
+       "min": 12,
+       "oreb": 0,
+       "pf": 3,
+       "pts": 0,
+       "reb": 0,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Raheim Orleans",
+       "ast": 0,
+       "blk": 1,
+       "dreb": 5,
+       "fga": 8,
+       "fgm": 3,
+       "first": "Raheim",
+       "fta": 6,
+       "ftm": 2,
+       "last": "Orleans",
+       "min": 22,
+       "oreb": 4,
+       "pf": 2,
+       "pts": 8,
+       "reb": 9,
+       "stl": 0,
+       "to": 2
+      },
+      {
+       "abbr": "Nathaniel Lane",
+       "ast": 2,
+       "blk": 1,
+       "dreb": 0,
+       "fga": 3,
+       "fgm": 1,
+       "first": "Nathaniel",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Lane",
+       "min": 20,
+       "oreb": 2,
+       "pf": 1,
+       "pts": 3,
+       "reb": 2,
+       "stl": 0,
+       "to": 0
+      }
+     ],
+     "V": [
+      {
+       "abbr": "Hatcher Nordquist",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 2,
+       "fgm": 0,
+       "first": "Hatcher",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Nordquist",
+       "min": 14,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 0,
+       "reb": 0,
+       "stl": 1,
+       "to": 3
+      },
+      {
+       "abbr": "Nick Verdile",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 4,
+       "fga": 15,
+       "fgm": 5,
+       "first": "Nick",
+       "fta": 2,
+       "ftm": 2,
+       "last": "Verdile",
+       "min": 33,
+       "oreb": 1,
+       "pf": 3,
+       "pts": 14,
+       "reb": 5,
+       "stl": 0,
+       "to": 2
+      },
+      {
+       "abbr": "Declan Davis",
+       "ast": 2,
+       "blk": 1,
+       "dreb": 5,
+       "fga": 2,
+       "fgm": 0,
+       "first": "Declan",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Davis",
+       "min": 27,
+       "oreb": 1,
+       "pf": 3,
+       "pts": 0,
+       "reb": 6,
+       "stl": 1,
+       "to": 0
+      },
+      {
+       "abbr": "James Jones",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 3,
+       "fga": 13,
+       "fgm": 6,
+       "first": "James",
+       "fta": 1,
+       "ftm": 0,
+       "last": "Jones",
+       "min": 31,
+       "oreb": 2,
+       "pf": 3,
+       "pts": 12,
+       "reb": 5,
+       "stl": 2,
+       "to": 0
+      },
+      {
+       "abbr": "Greg Keane",
+       "ast": 0,
+       "blk": 2,
+       "dreb": 3,
+       "fga": 3,
+       "fgm": 3,
+       "first": "Greg",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Keane",
+       "min": 25,
+       "oreb": 1,
+       "pf": 4,
+       "pts": 6,
+       "reb": 4,
+       "stl": 1,
+       "to": 0
+      },
+      {
+       "abbr": "Aston Whittingham",
+       "ast": 4,
+       "blk": 0,
+       "dreb": 1,
+       "fga": 6,
+       "fgm": 2,
+       "first": "Aston",
+       "fta": 1,
+       "ftm": 1,
+       "last": "Whittingham",
+       "min": 16,
+       "oreb": 1,
+       "pf": 1,
+       "pts": 5,
+       "reb": 2,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Marquis White",
+       "ast": 4,
+       "blk": 0,
+       "dreb": 3,
+       "fga": 9,
+       "fgm": 6,
+       "first": "Marquis",
+       "fta": 8,
+       "ftm": 6,
+       "last": "White",
+       "min": 25,
+       "oreb": 1,
+       "pf": 3,
+       "pts": 18,
+       "reb": 4,
+       "stl": 2,
+       "to": 0
+      },
+      {
+       "abbr": "Harrison Neil",
+       "ast": 1,
+       "blk": 2,
+       "dreb": 4,
+       "fga": 11,
+       "fgm": 7,
+       "first": "Harrison",
+       "fta": 2,
+       "ftm": 0,
+       "last": "Neil",
+       "min": 20,
+       "oreb": 4,
+       "pf": 1,
+       "pts": 15,
+       "reb": 8,
+       "stl": 0,
+       "to": 0
+      },
+      {
+       "abbr": "Jordan Morganstein",
+       "ast": 0,
+       "blk": 0,
+       "dreb": 0,
+       "fga": 3,
+       "fgm": 2,
+       "first": "Jordan",
+       "fta": 0,
+       "ftm": 0,
+       "last": "Morganstein",
+       "min": 6,
+       "oreb": 0,
+       "pf": 1,
+       "pts": 6,
+       "reb": 0,
+       "stl": 0,
+       "to": 1
+      },
+      {
+       "abbr": "Jozef Zlocha",
+       "ast": 1,
+       "blk": 0,
+       "dreb": 1,
+       "fga": 1,
+       "fgm": 1,
+       "first": "Jozef",
+       "fta": 2,
+       "ftm": 2,
+       "last": "Zlocha",
+       "min": 2,
+       "oreb": 0,
+       "pf": 0,
+       "pts": 4,
+       "reb": 1,
+       "stl": 0,
+       "to": 0
+      }
+     ]
     },
     "score": {
      "H": 79,
@@ -2076,11 +2456,11 @@
       "name": "Suffolk"
      }
     },
-    "status": "00:04 Q2"
+    "status": "Final"
    },
    "source": "presto",
    "sport": "mbb",
-   "url": "https://salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml#tonight-auto&sport=mbb"
+   "url": "https://salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml?view=boxscore"
   },
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": {
    "at": "2026-12-29T02:01:28+00:00",
@@ -2927,7 +3307,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=696450"
   },
   "stats.statbroadcast.com/broadcast?id=696451": {
-   "at": "2026-12-30T20:40:15+00:00",
+   "at": "2026-12-30T20:45:33+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2935,8 +3315,8 @@
      "V": []
     },
     "score": {
-     "H": 94,
-     "V": 86
+     "H": 102,
+     "V": 95
     },
     "sides": {
      "H": {
@@ -2948,7 +3328,7 @@
       "name": "SCHREINER"
      }
     },
-    "status": "06:40 Q2"
+    "status": "04:05 Q2"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -3413,13 +3793,13 @@
  "seen": {
   "acroos.com/sports/wbkb/2026-27/boxscores/20261229_giib.xml": "2026-12-29T21:43:43+00:00",
   "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T20:39:26+00:00",
-  "curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml": "2026-12-30T20:40:20+00:00",
-  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": "2026-12-30T20:40:31+00:00",
+  "curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml": "2026-12-30T20:46:26+00:00",
+  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": "2026-12-30T20:45:48+00:00",
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-30T16:02:13+00:00",
-  "psaltoonalions.com/sports/wbkb/2026-27/boxscores/20261230_2lze.xml": "2026-12-30T20:40:43+00:00",
-  "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": "2026-12-30T20:40:35+00:00",
+  "psaltoonalions.com/sports/wbkb/2026-27/boxscores/20261230_2lze.xml": "2026-12-30T20:45:45+00:00",
+  "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": "2026-12-30T20:42:38+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
   "statbroadcast.com/events/central.php": "2026-12-30T04:00:11+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
@@ -3439,7 +3819,7 @@
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
-  "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T20:40:15+00:00",
+  "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T20:45:33+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
  }
 }
