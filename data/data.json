@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-30T20:01:42+00:00",
- "errors": [
-  "Wilkes at Penn St. Altoona box score: HTTP Error 405: Not Allowed"
- ],
+ "fetched_at": "2026-12-30T20:07:33+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
