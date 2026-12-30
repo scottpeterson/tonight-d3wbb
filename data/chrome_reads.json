@@ -4502,6 +4502,33 @@
    "sport": "mbb",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691459#tonight-auto&sport=mbb"
   },
+  "stats.statbroadcast.com/broadcast?id=691460": {
+   "at": "2026-12-30T22:11:12+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 16,
+     "V": 12
+    },
+    "sides": {
+     "H": {
+      "id": "SMC",
+      "name": "SAINT MARY'S (IN)"
+     },
+     "V": {
+      "id": "WHI",
+      "name": "WHITWORTH"
+     }
+    },
+    "status": "03:31 Q1"
+   },
+   "source": "statbroadcast",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=691460#tonight-auto"
+  },
   "stats.statbroadcast.com/broadcast?id=691469": {
    "at": "2026-12-30T00:44:26+00:00",
    "box": {
@@ -5064,6 +5091,12 @@
    "date": "2026-12-29",
    "teams": "Whitworth|Chapman",
    "to": "https://stats.statbroadcast.com/broadcast/?id=691456"
+  },
+  "statbroadcast.com/events/central.php#Whitworth|St. Mary's (IN)": {
+   "at": "2026-12-30T22:00:40+00:00",
+   "date": "2026-12-30",
+   "teams": "Whitworth|St. Mary's (IN)",
+   "to": "https://stats.statbroadcast.com/broadcast/?id=691460"
   }
  },
  "reader": "1.4",
@@ -5079,7 +5112,7 @@
   "psaltoonalions.com/sports/wbkb/2026-27/boxscores/20261230_2lze.xml": "2026-12-30T21:46:12+00:00",
   "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": "2026-12-30T20:42:38+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
-  "statbroadcast.com/events/central.php": "2026-12-30T04:00:11+00:00",
+  "statbroadcast.com/events/central.php": "2026-12-30T22:00:40+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
   "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T01:51:49+00:00",
   "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
@@ -5093,6 +5126,7 @@
   "stats.statbroadcast.com/broadcast?id=691457": "2026-12-30T02:46:10+00:00",
   "stats.statbroadcast.com/broadcast?id=691458": "2026-12-30T04:12:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691459": "2026-12-30T06:22:17+00:00",
+  "stats.statbroadcast.com/broadcast?id=691460": "2026-12-30T22:11:12+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
