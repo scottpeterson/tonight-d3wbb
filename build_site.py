@@ -758,7 +758,7 @@ HOW = f"""<dl class="terms">
 <p>Finding the feed:</p>
 <ul>
 <li>A tournament host runs one Sidearm feed per court. If a feed shows another game after tipoff, the page also tries the host's other feeds and every other feed the schedule pages gave.</li>
-<li>If a feed does not show its game yet, the page checks it every 5 minutes for 45 minutes after tipoff, whatever the game's interest. If it still does not show the game, the page stops checking and the game shows "no live stats".</li>
+<li>If a feed does not show its game yet, the page checks it by its interest score, at least every 5 minutes, for 45 minutes after tipoff. If it still does not show the game, the page checks it every 10 minutes until 4 hours after tipoff, and the game shows "no live stats".</li>
 <li>The page cannot read StatBroadcast pages or Presto box score pages. A game whose stats link goes to StatBroadcast shows "stats on StatBroadcast". A game whose only stats link is a Presto box score shows "stats on Presto" until the next rebuild records its score. In both cases the team names link to the stats page.</li>
 </ul>
 </dd>
@@ -978,7 +978,7 @@ function waitMs(g,st){
 function tipMs(g){return g.tip?new Date(g.tip).getTime():null;}
 // A feed that does not show tonight's game this long after tipoff is not covering it. The crew posts elsewhere
 // or not at all. Checks stop there.
-const GIVE_UP_MS=45*60000,RETRY_MS=10*60000,EARLY_RETRY_MS=5*60000,LAST_LOOK_MS=4*3600000,FINAL_EARLIEST_MS=45*60000;
+const GIVE_UP_MS=45*60000,RETRY_MS=10*60000,EARLY_RETRY_MS=5*60000,EARLY_TIP_MS=10*60000,LAST_LOOK_MS=4*3600000,FINAL_EARLIEST_MS=45*60000;
 const SIBLING_FEEDS=2;
 // A win by a team given more than this before tipoff is no upset. Scott set 42% on 2026-11-20, so Colby's win over
 // Keene St. at 40.2% counts and Bates over Babson at 46.6% does not.
@@ -1040,13 +1040,13 @@ function nextCheck(g,st,now){
   const over=clockEnds[g.id];
   if(st.live&&over&&now<over.at+2*CLOCK_FINAL_MS)return Math.max(now+60000,over.at+CLOCK_FINAL_MS);
   const tip=tipMs(g);
-  if(tip&&now<tip+5*60000&&!st.live)return tip+5*60000;
+  if(tip&&now<tip&&!st.live)return tip;
   const end=(tip||now)+GAME_MS;
   // Past the expected end, a game that is still on keeps the wait of its interest score. Any other game gets a look every 15 minutes.
   if(now>=end)return now+(st.live?waitMs(g,st):15*60000);
-  // A feed that does not show the game yet gets a look every EARLY_RETRY_MS until GIVE_UP_MS, whatever the interest. Crews
-  // start the feed late (La Verne, UMass Dartmouth, Hollins, Smith: nothing 9 minutes after tipoff, 2026-11-08).
-  if(tip&&!st.seen&&now<tip+GIVE_UP_MS)return Math.min(now+EARLY_RETRY_MS,tip+GIVE_UP_MS);
+  // A feed that does not show the game yet gets a look by its interest score, after EARLY_RETRY_MS at the latest, until
+  // GIVE_UP_MS. Crews start the feed late (La Verne, UMass Dartmouth, Hollins, Smith: nothing 9 minutes after tipoff, 2026-11-08).
+  if(tip&&!st.seen&&now<tip+GIVE_UP_MS)return Math.min(now+Math.min(waitMs(g,st),EARLY_RETRY_MS),tip+GIVE_UP_MS);
   let next=now+waitMs(g,st);
   // At halftime, the next check comes a minute before the 15 minutes end. Late in the period before it, checks come
   // every HALF_POLL_MS, so the first read at halftime is close to when it began.
@@ -1240,6 +1240,9 @@ async function readFeed(g,full){
     if(!G.HasStarted)return null;
     if(!dated&&!(ours&&(!G.IsComplete||g.st.live)))return null;
     const regulation=num((G.Rules||{}).PeriodMinutes)>=20?2:4,period=num(G.Period),clock=num(G.ClockSeconds);
+    // A feed with another date can still have the host's last game, which nobody closed. The game clock never runs faster
+    // than time. So 40 minutes of play are not possible at tipoff. A game can start EARLY_TIP_MS early.
+    if(!dated&&tipMs(g)&&progressOf(period,clock,regulation)*40*60000>Date.now()-tipMs(g)+EARLY_TIP_MS)return null;
     // Some crews never set IsComplete (Butler, 2026-10-28). The clock at 0:00 in the last period with a leader can then be the
     // end. clockFinal() decides it. LastPlays lists the newest play first. A play of an earlier period: this one did not start.
     const newest=(G.LastPlays||[])[0]||{},byClock=!G.IsComplete&&period>=regulation&&G.ClockSeconds===0&&(newest.Period==null||num(newest.Period)===period)&&num(G.HomeTeam.Score)!==num(G.VisitingTeam.Score);
@@ -1423,16 +1426,19 @@ function readBox(g,s,when){
 }
 // The host's feed moved on to another game today. Our game is over when this browser saw it live (before or since
 // a reload), or once its expected end passed. The box score comes later through the slate.
-function feedMovedOn(g,st,now){const tip=tipMs(g);return !!st.other&&((st.seen&&st.live)||snapLive(st,now)||(!!tip&&now>=tip+GAME_MS));}
+function feedMovedOn(g,st,now){const tip=tipMs(g);return !!st.other&&canBeFinal(g)&&((st.seen&&st.live)||snapLive(st,now)||(!!tip&&now>=tip+GAME_MS));}
 async function check(g){
   const st=g.st;let s=null;st.other=false;
   // A check of an unfinished game reads the full box. Both top 15 lists then change with the score.
   try{s=await readFeed(g,!st.final);}catch(e){s=null;}
   const other=st.other;
-  // After tipoff, when a feed never showed this game, try the host's other courts once every RETRY_MS.
-  if(!s&&!st.seen&&tipMs(g)&&Date.now()>=tipMs(g)&&!(st.probed&&Date.now()-st.probed<RETRY_MS)){
+  // After tipoff, when a feed never showed this game, try the host's other courts at each check until
+  // GIVE_UP_MS, and then every RETRY_MS. A crew often starts its feed some minutes after tipoff. These reads use only the
+  // rest of the budget of the minute.
+  if(!s&&!st.seen&&tipMs(g)&&Date.now()>=tipMs(g)&&!(st.probed&&Date.now()>=tipMs(g)+GIVE_UP_MS&&Date.now()-st.probed<RETRY_MS)){
     st.probed=Date.now();
     for(const p of probeFeeds(g)){
+      if(tokens.length>=BUDGET_PER_MIN)break;
       let t=null;try{t=await readFeed(Object.assign({},g,{feed:p.feed}),!st.final);}catch(e){}
       if(t){g.link=p.link;g.feed=p.feed;s=t;break;}
     }
@@ -1875,7 +1881,7 @@ function firstCheck(g,now){
   if(g.st.final||!g.feed||g.off)return null;
   const tip=tipMs(g);
   if(!tip)return now;                               // time TBA: look now, then by interest
-  if(now<tip+5*60000)return tip+5*60000;
+  if(now<tip)return tip;
   return now;                                       // in progress or past: read it on the first tick
 }
 async function go(d){

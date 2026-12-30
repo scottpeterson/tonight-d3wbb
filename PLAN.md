@@ -60,7 +60,7 @@ No fixed cutoffs. Two continuous functions set the wait before a game's next lig
 
 So a lopsided game moves toward one last check for the final score. A game between two 0% teams (I near 0, 60-minute wait) gets about two checks.
 
-- Before tipoff: the first check is at tipoff plus 5 minutes.
+- Before tipoff: the first check is at tipoff.
 - The feed's `IsComplete` ends all checks for that game.
 - Budget: at most 40 feed requests a minute for the whole page. When more are due, the page delays the lowest-interest games first.
 - Feeds are checked only while the page is visible (`visibilitychange`).

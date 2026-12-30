@@ -115,7 +115,7 @@ def test_wait_follows_the_interest_score_and_stretches_with_the_margin():
 def test_next_check_waits_for_tipoff_then_caps_at_the_expected_end():
     g = json.dumps(GAME)
     tip = "Date.parse('2026-11-14T19:00:00Z')"
-    assert run(f"(nextCheck({g},{{interest:50,wp:0.5}},{tip}-3600000)-{tip})/60000") == 5
+    assert run(f"(nextCheck({g},{{interest:50,wp:0.5}},{tip}-3600000)-{tip})/60000") == 0
     assert run(f"(nextCheck({g},{{live:true,interest:0,wp:0.0001}},{tip}+6900000)-{tip})/60000") == 120
     assert run(f"(nextCheck({g},{{live:true,interest:0,wp:0.5}},{tip}+7800000)-{tip})/60000") == 135
     assert run(f"(nextCheck({g},{{interest:0,wp:0.5}},{tip}+7800000)-{tip})/60000") == 145
@@ -228,10 +228,14 @@ def test_checks_stop_when_a_feed_never_shows_the_game():
     g = json.dumps(dict(GAME, home_rank=350, away_rank=360, home_lev=0, away_lev=0))
     tip = "Date.parse('2026-11-14T19:00:00Z')"
     # Before the feed shows the game, the wait ends by 45 minutes after tipoff.
-    # Unseen after tipoff: every 5 minutes until 45 minutes, whatever the interest (crews start feeds late).
+    # Unseen after tipoff: by the interest score, 5 minutes at most, until 45 minutes (crews start feeds late).
     assert run(f"(nextCheck({g},{{interest:0,wp:0.5}},{tip}+600000)-{tip})/60000") == 15
     assert run(f"(nextCheck({g},{{interest:0,wp:0.5}},{tip}+2520000)-{tip})/60000") == 45
     assert run(f"(nextCheck({g},{{seen:true,live:true,interest:100,wp:0.5}},{tip}+600000)-{tip})/60000") == 11
+    assert run(f"(nextCheck({g},{{interest:100,wp:0.5}},{tip}+600000)-{tip})/60000") == 11
+    # A lopsided game waits 11 minutes by its interest score. A feed that has not started gets a look after 5.
+    assert run(f"waitMs({g},{{interest:0,wp:0.001}})/60000") > 10
+    assert run(f"(nextCheck({g},{{interest:0,wp:0.001}},{tip}+600000)-{tip})/60000") == 15
     # After that, a look every 10 minutes until 4 hours past tipoff: a tournament feed shows the earlier game first.
     assert run(f"(nextCheck({g},{{noStats:true,interest:0,wp:0.5}},{tip}+3600000)-{tip})/60000") == 70
     assert run(f"nextCheck({g},{{noStats:true,interest:0,wp:0.5}},{tip}+4*3600000)") is None

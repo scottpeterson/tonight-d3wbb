@@ -100,8 +100,9 @@ NIGHT = [[0, feed(0, 0, 1, 600)], [6, feed(9, 8, 1, 300)], [31, feed(38, 30, 2, 
 
 def test_a_game_from_before_tipoff_to_an_overtime_final(tmp_path):
     r = play(tmp_path, {FEED: NIGHT})
-    before, first, half, extra, last = (at(r, m) for m in (3, 12, 45, 114, 400))
-    assert before["status"] == "scheduled"
+    before, start, first, half, extra, last = (at(r, m) for m in (-1, 1, 12, 45, 114, 400))
+    # Six men's games of 2:00 PM became live at 2:05 (2026-12-29). The first read is at tipoff.
+    assert before["status"] == "scheduled" and (start["status"], start["live"]["score"]) == ("live", [0, 0])
     assert {k: first["live"][k] for k in ("score", "period", "clock")} == {"score": [9, 8], "period": "1st quarter", "clock": "5:00"}
     assert TIP + timedelta(minutes=5) < datetime.fromisoformat(first["live"]["updated"]) <= TIP + timedelta(minutes=12)
     assert (half["live"]["score"], half["live"]["period"], half["live"]["clock"]) == ([40, 30], "Halftime", None)
@@ -120,7 +121,7 @@ def test_a_live_game_keeps_each_value_of_its_card(tmp_path):
     # The slate has no link for the game, and the card of the site has one.
     card = {"stats": "https://gonyuathletics.com/sidearmstats/wbball/summary", "statsLabel": "stats on Presto"}
     r = play(tmp_path, {FEED: NIGHT}, [dict(GAME, link=None)], cards=card)
-    before, live, last = (at(r, m) for m in (3, 12, 400))
+    before, live, last = (at(r, m) for m in (-1, 12, 400))
     assert [g["status"] for g in (before, live, last)] == ["scheduled", "live", "final"]
     assert [g["stats"] for g in (before, live, last)] == ["https://gonyuathletics.com/sidearmstats/wbball/summary"] * 3
     assert before["statsLabel"] == "stats on Presto"
@@ -317,6 +318,43 @@ def test_forty_requests_a_minute_at_most(tmp_path):
     assert all("live" in g for g in r["files"][-1][1]["games"])
 
 
+OTHER_COURT = "https://sidearmstats.com/nyu/wbball2/game.json"
+
+
+def test_a_feed_of_the_other_court_that_starts_after_tipoff_shows_at_the_next_check(tmp_path):
+    other = feed(60, 50, 4, 100, HomeTeam="Hope", VisitingTeam="Alma")
+    r = play(tmp_path, {FEED: [[-20, other]], OTHER_COURT: [[1, feed(9, 8, 1, 300)]]}, until=20)
+    assert at(r, 1.2)["status"] == "scheduled" and at(r, 3)["live"]["score"] == [9, 8]
+
+
+def test_the_search_of_other_feeds_stays_in_the_limit_of_forty_requests(tmp_path):
+    # Every feed is late, so each check also looks at the second court.
+    games = [dict(GAME, id=f"{DAY}-game{i}", feed={"type": "sidearm", "url": f"https://sidearmstats.com/s{i}/wbball/game.json"}) for i in range(60)]
+    r = play(tmp_path, {g["feed"]["url"]: [[12, feed(9, 8, 1, 300)]] for g in games}, games, until=30)
+    minutes = [m for m, _ in r["requests"]]
+    assert any("wbball2" in url for _, url in r["requests"])
+    assert max(sum(1 for m in minutes if start <= m < start + 1) for start in minutes) <= 40
+    assert all("live" in g for g in r["files"][-1][1]["games"])
+
+
+def test_a_feed_left_open_after_an_earlier_day_gives_no_score_at_tipoff(tmp_path):
+    old = feed(70, 48, 4, 3, HomeTeam="NYU", VisitingTeam="Vassar")
+    old["Game"]["Date"] = "2/26/2026"
+    r = play(tmp_path, {FEED: [[-20, old], [6, feed(9, 8, 1, 300)]]}, until=30)
+    assert {str((g.get("live") or {}).get("score")) for _, f in r["files"] for g in f["games"]} == {"None", "[9, 8]"}
+
+
+def test_an_earlier_game_on_the_feed_does_not_end_a_game_that_chrome_shows(tmp_path):
+    link = "https://stats.statbroadcast.com/broadcast/?id=1"
+    snap = {"home": 2, "away": 0, "status": "09:20 Q1", "at": (TIP + timedelta(minutes=1)).isoformat()}
+    live = json.dumps({"date": DAY, "games": {GAME["id"]: {"snapshot": snap}}, "finals": []})
+    earlier = feed(70, 48, 4, 100, HomeTeam="Calvin", VisitingTeam="Olivet")
+    r = play(tmp_path, {FEED: [[-20, earlier], [4.5, feed(9, 8, 1, 300)]]}, [dict(GAME, link=link)], until=20,
+             events=[[1.5, [[str(tmp_path / "site" / "live" / f"{DAY}.json"), live]]]])
+    assert not any((g.get("live") or {}).get("over") for _, f in r["files"] for g in f["games"])
+    assert at(r, 4)["live"]["score"] == [2, 0] and at(r, 10)["live"]["score"] == [9, 8]
+
+
 def test_a_game_that_joins_the_slate_during_the_night_is_live(tmp_path):
     site, url = tmp_path / "site", "https://sidearmstats.com/hope/wbball/game.json"
     late = dict(GAME, id="2026-02-28-alma-at-hope", home="Hope", away="Alma", feed={"type": "sidearm", "url": url})
@@ -431,7 +469,6 @@ LOW = dict(GAME, home_rank=390, away_rank=400, home_lev=0, away_lev=0, home_tour
 
 @pytest.mark.parametrize("game, least, most", [(LOW, 5, 8), (dict(GAME, away_rank=9), 1, 3.5)], ids=["low", "high"])
 def test_the_interest_of_a_game_sets_the_time_between_its_reads(tmp_path, game, least, most):
-    # The first read is 5 minutes after tipoff. A game of low interest waits longer.
     r = play(tmp_path, {FEED: [[0, feed(9, 8, 1, 300)], [131, feed(66, 58, 4, 0, True)]]}, [game])
     reads = [m for m, _ in r["requests"] if 4 < m < 121]
     assert least <= max(b - a for a, b in zip(reads, reads[1:])) <= most and at(r, 160)["status"] == "final"
