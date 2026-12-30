@@ -1,6 +1,12 @@
 {
- "fetched_at": "2026-12-30T21:40:57+00:00",
- "errors": [],
+ "fetched_at": "2026-12-30T21:46:24+00:00",
+ "errors": [
+  "Neumann at Arcadia feed: IncompleteRead(16033 bytes read, 236408 more expected)",
+  "Covenant at Sewanee feed: IncompleteRead(16033 bytes read, 290877 more expected)",
+  "Centre at Transylvania feed: IncompleteRead(16033 bytes read, 268906 more expected)",
+  "Rensselaer at WPI feed: IncompleteRead(16034 bytes read, 132710 more expected)",
+  "Beloit at Webster feed: IncompleteRead(16033 bytes read, 168659 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
