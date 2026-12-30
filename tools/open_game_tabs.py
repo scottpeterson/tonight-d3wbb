@@ -6,7 +6,8 @@ tools/chrome_reader then reads each page, and tools/chrome_receiver.py stores th
 
 A game gets a tab when all of these are true:
 
-- It tipped off less than 4 hours ago.
+- It tipped off less than 4 hours ago. A game with a saved score, and each game of another sport, gets a tab until the
+  night ends at 09:00 UTC. For another sport, the caller already left out a game that never showed a score.
 - The slate shows neither a final nor a postponement for it.
 - Its card links a Presto box score, a StatBroadcast game page, or a StatBroadcast events page. An events page
   (?gid=ccmm) lists every sport a school broadcasts. The URL then carries the game's date and teams after the tag.
@@ -76,6 +77,14 @@ def tab_key(url):
     return f.page_key(base) + ("#" + teams if teams and f.SB_EVENTS.search(base) else "")
 
 
+def last_look(g, tip, sport):
+    """The time after which a game gets no tab. A game that started late keeps its score until its final, so a game with a
+    score has the whole night (Ramapo at Worcester St., 2026-12-29). With a `sport`, the caller chose the games."""
+    if g.get("snapshot") or sport:
+        return datetime.datetime.fromisoformat(g["date"] + "T09:00:00+00:00") + datetime.timedelta(days=1)
+    return tip + WINDOW
+
+
 def to_open(games, reads, opened, now, seen=None, follows=None, sport=None):
     """The URLs to open for these slate games. The `seen` argument has the time each page's tab last posted to the
     receiver. The `follows` argument has the game page the extension found on each events page, with the game's
@@ -88,7 +97,7 @@ def to_open(games, reads, opened, now, seen=None, follows=None, sport=None):
         if g.get("final") or g.get("off") or not g.get("tip"):
             continue
         tip = datetime.datetime.fromisoformat(g["tip"].replace("Z", "+00:00"))
-        if not tip <= now <= tip + WINDOW:
+        if not tip <= now <= last_look(g, tip, sport):
             continue
         url = next((u for u in (g.get("link"), g.get("boxscore")) if readable(u)), None)
         if not url:

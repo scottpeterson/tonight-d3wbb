@@ -6,7 +6,8 @@
 # - A full run (slates for today and tomorrow) once in each of the workflow's daily hours. The hours are 11, 17,
 #   and 21 UTC, plus 7 UTC from November to March. A marker file keeps it to one per hour.
 # - A finals pass every 5 minutes from 23:00 to 05:59 UTC, November to March. That is the game-night window.
-# - A finals pass at other times while a game in the live slates is 0 to 4 hours past tipoff without a final.
+# - A finals pass at other times while a game in the live slates is 0 to 4 hours past tipoff without a final. A game
+#   with a saved score counts until the night ends, at 09:00 UTC.
 #   Saturday afternoon tournaments need it (2026-11-07). The window started 30 minutes after tipoff until
 #   2026-12-19. Chrome reads a StatBroadcast game from tipoff, but Plattsburgh St. at Allegheny (noon ET) showed
 #   "Not started" for 30 minutes because no run pushed the reads.
@@ -39,6 +40,7 @@ season=0
 case $month in 11|12|1|2|3) season=1 ;; esac
 
 # Exit 0 when a game in today's or yesterday's live slate (Eastern dates) tipped off 0 to 4 hours ago.
+# With a saved score, the game counts until the night ends, at 09:00 UTC.
 # The game must also lack a final and a postponement. A final from the clock (clock_end) is read again for 15 minutes.
 games_pending() {
   /usr/bin/python3 - <<'PY'
@@ -55,8 +57,9 @@ for day in (today, today - datetime.timedelta(days=1)):
     for g in games:
         if (g.get("final") and not g.get("clock_end")) or g.get("off") or not g.get("tip"):
             continue
-        age = now - datetime.datetime.fromisoformat(g["tip"].replace("Z", "+00:00"))
-        if datetime.timedelta(0) <= age <= datetime.timedelta(hours=4):
+        tip = datetime.datetime.fromisoformat(g["tip"].replace("Z", "+00:00"))
+        night = datetime.datetime.fromisoformat(g["date"] + "T09:00:00+00:00") + datetime.timedelta(days=1) if g.get("snapshot") else None
+        if tip <= now <= (night or tip + datetime.timedelta(hours=4)):
             sys.exit(0)
 sys.exit(1)
 PY

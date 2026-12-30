@@ -2,6 +2,8 @@ import datetime
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import open_game_tabs as o
 
@@ -11,7 +13,7 @@ SB = "https://stats.statbroadcast.com/broadcast/?id=686014"
 
 
 def game(link, tip="2026-12-12T00:00:00Z", **kw):
-    return {"link": link, "tip": tip, **kw}
+    return {"link": link, "tip": tip, "date": "2026-12-11", **kw}
 
 
 def ago(minutes):
@@ -69,6 +71,18 @@ def test_skips_games_with_a_fresh_snapshot_or_chrome_read_and_opens_stale_ones()
     assert o.to_open([game(PRESTO, snapshot={"at": ago(3)})], {}, {}, NOW) == []
     assert o.to_open([game(PRESTO)], {key: {"at": ago(3)}}, {}, NOW) == []
     assert o.to_open([game(PRESTO, snapshot={"at": ago(12)})], {key: {"at": ago(15)}}, {}, NOW) == [PRESTO]
+
+
+@pytest.mark.parametrize("minutes, saved, sport, opens", [
+    (241, True, None, True), (719, True, None, True), (721, True, None, False),
+    (241, False, None, False), (241, False, "mbb", True), (721, False, "mbb", False)])
+def test_a_game_with_a_score_gets_a_tab_until_the_night_ends(minutes, saved, sport, opens):
+    # The tip is at 21:00 UTC, so the night ends 720 minutes later. d3-bball-npi chooses the men's games.
+    tip = datetime.datetime(2026, 12, 11, 21, 0, tzinfo=datetime.UTC)
+    now = tip + datetime.timedelta(minutes=minutes)
+    snapshot = {"at": (now - datetime.timedelta(hours=1)).isoformat()} if saved else None
+    g = game(SB, tip="2026-12-11T21:00:00Z", snapshot=snapshot)
+    assert o.to_open([g], {}, {}, now, sport=sport) == ([SB] if opens else [])
 
 
 def test_two_games_on_one_events_page_each_open_their_own_tab():

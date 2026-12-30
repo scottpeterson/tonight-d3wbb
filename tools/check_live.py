@@ -1,11 +1,12 @@
 #!/usr/bin/python3
-"""Report a live file that lost a value of its scheduled card, and a game with no score after tipoff.
+"""Report a live file that lost a value of its scheduled card, a game with no score after tipoff, and a score that stopped.
 
 tools/dispatch_finals.sh runs this at each start, for the women's and the men's games of the night. A game is late when
-it has no score 20 minutes to 4 hours after tipoff. logs/check_live.json keeps the texts of the night, so a text is
-reported one time each night. Each new text is a line in logs/check_live.log. New lost values and new late games with a
-stats link also give one notification. A late game with no link gives only the line. For a test, LIVE_CHECK_NOTIFY is a
-program that gets the text of the notification.
+it has no score 20 minutes to 4 hours after tipoff. A score stopped when a live game has no new one for 45 minutes.
+logs/check_live.json keeps the texts of the night, so a text is reported one time each night. Each new text is a line in
+logs/check_live.log. New lost values, new stopped scores, and new late games with a stats link also give one
+notification. A late game with no link gives only the line. For a test, LIVE_CHECK_NOTIFY is a program that gets the
+text of the notification.
 
 /usr/bin/python3 runs it (3.9), with the standard library only."""
 import json
@@ -20,7 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 NIGHT_ENDS = 4
 # The reads of a feed are 5 minutes apart at most, so three or more reads then found no score.
 LATE_FROM, LATE_TO = timedelta(minutes=20), timedelta(hours=4)
-NOTIFIED = ("lost", "late")
+# After a first score, no game had the same score, period, and clock for more than 21 minutes and then a change (the
+# files of 4 days in December 2026).
+STOPPED = timedelta(minutes=45)
+NOTIFIED = ("lost", "late", "stopped")
 SHOWN = 3
 
 
@@ -28,8 +32,13 @@ def empty(value):
     return value is None or value in ("", [], {})
 
 
+def moment(text):
+    """The time of a text that ends in Z. fromisoformat() of Python 3.9 refuses the Z."""
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
 def problems(sport, live, card, now):
-    """(kind, text) for each lost value and each late game. `live` and `card` are the two files of one night."""
+    """(kind, text) for each lost value, each late game, and each score that stopped. `live` and `card` are the two files of one night."""
     cards = {g["id"]: g for g in card["games"]}
     for g in live["games"]:
         scheduled = cards.get(g["id"], {})
@@ -42,9 +51,12 @@ def problems(sport, live, card, now):
                 continue
             if not empty(value) and empty(g.get(field)):
                 yield "lost", f"{name}: {field} is missing"
+        score = g.get("live") or {}
+        if g.get("status") == "live" and score and not score["over"] and now - moment(score["updated"]) >= STOPPED:
+            yield "stopped", f"{name}: no new score for 45 minutes"
         if g.get("status") != "scheduled" or not empty(g.get("off")) or empty(g.get("tip")):
             continue
-        if LATE_FROM <= now - datetime.fromisoformat(g["tip"].replace("Z", "+00:00")) <= LATE_TO:
+        if LATE_FROM <= now - moment(g["tip"]) <= LATE_TO:
             yield "late, no link" if empty(g.get("stats")) else "late", f"{name}: no score"
 
 

@@ -389,10 +389,38 @@ def test_a_file_is_written_only_when_a_value_changed(tmp_path):
 
 
 def test_the_script_ends_when_no_game_can_be_live(tmp_path):
-    # A feed that stops during the game: the last look is 4 hours after tipoff, and an old score is not live.
-    r = play(tmp_path, {FEED: [[0, feed(9, 8, 1, 300)], [30, "fail"]]})
+    # A feed that stops during the game: the game has a score, so the last look is at the end of the night, 09:00 UTC.
+    r = play(tmp_path, {FEED: [[0, feed(9, 8, 1, 300)], [30, "fail"]]}, until=800)
+    assert r["exit"] == 0 and 780 <= r["end"] <= 781
+    assert at(r, 800)["live"]["period"] == "Final pending"
+
+
+def test_a_game_that_never_starts_stops_after_4_hours(tmp_path):
+    r = play(tmp_path, {FEED: [[0, "fail"]]})
     assert r["exit"] == 0 and 240 <= r["end"] <= 241
-    assert at(r, 400)["live"]["period"] == "Final pending"
+    assert r["requests"] and max(minute for minute, _ in r["requests"]) <= 240
+
+
+def test_a_game_that_starts_late_gets_its_final(tmp_path):
+    # Ramapo at Worcester St. (men's), 2026-12-29, started more than 2 hours after its listed time.
+    late = [[200, feed(0, 0, 1, 600)], [215, feed(18, 15, 1, 60)], [300, feed(60, 60, 4, 60)], [310, feed(66, 71, 4, 0, True)]]
+    r = play(tmp_path, {FEED: late})
+    assert (at(r, 230)["status"], at(r, 230)["live"]["score"]) == ("live", [18, 15])
+    assert (at(r, 400)["status"], at(r, 400)["final"]) == ("final", [66, 71])
+    assert r["exit"] == 0 and r["end"] < 312
+
+
+def test_a_saved_score_stays_until_the_night_ends(tmp_path):
+    # The men's game of 2026-12-29 had only the score of Chrome. Its card lost that score after 2 hours.
+    snap = {"home": 39, "away": 36, "status": "00:00 1st half", "at": (TIP + timedelta(minutes=179)).isoformat()}
+    game = dict(MEN_GAME, feed=None, link="https://stats.statbroadcast.com/broadcast/?id=680455", snapshot=snap)
+    r = play(tmp_path, {}, [game], sport=MEN_NUMBERS, start=180, until=800)
+    for minute in (181, 300, 600):
+        card = at(r, minute)
+        assert (card["status"], card["live"]["score"], card["live"]["period"], card["live"]["over"]) == ("live", [39, 36], "Halftime", False)
+        assert card["live"]["updated"] == "2026-02-28T22:59:00.000Z"
+    assert (at(r, 800)["live"]["period"], at(r, 800)["live"]["over"]) == ("Final pending", True)
+    assert r["exit"] == 0 and 780 <= r["end"] <= 781
 
 
 def test_a_restart_keeps_a_final_that_the_feed_no_longer_shows(tmp_path):

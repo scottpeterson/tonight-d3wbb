@@ -29,7 +29,7 @@ NIGHT_ENDS = 4
 TRY_LATER = 75
 # The functions and constants of LIVE_JS that read feeds and decide when to read, on top of the ones for a card.
 READ_PARTS = [
-    "BUDGET_PER_MIN", "GAME_MS", "HALF_MS", "tokens", "WAIT_CURVE", "waitMs", "SIBLING_FEEDS", "siblingFeeds", "siblingLink", "probeFeeds", "nextCheck",
+    "BUDGET_PER_MIN", "GAME_MS", "HALF_MS", "tokens", "WAIT_CURVE", "waitMs", "SIBLING_FEEDS", "siblingFeeds", "siblingLink", "probeFeeds", "nextCheck", "lastLook",
     "teamTokens", "overlap", "initials", "codeHit", "GENERIC_WORDS", "CP1252", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf",
     "rosterHits", "namesTeam", "OUR_SHARE", "feedIsGame", "otherGame", "sideFit", "orientFit", "mdy", "feedDateOk", "periodName", "statusText", "num", "ma",
     "sidearmLines", "sidearmTotals", "espnState", "espnLines", "CLOCK_FINAL_MS", "clockFinal", "readFeed", "norm", "words", "lineWords", "matchNewcomer",

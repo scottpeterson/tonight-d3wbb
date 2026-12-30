@@ -10,7 +10,7 @@ import pytest
 
 from build_site import LIVE_JS, team_colors
 
-FUNCS = ["logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
+FUNCS = ["lastLook", "logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "clockFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpSmooth", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpFit", "wpBoxed", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
@@ -502,15 +502,18 @@ def test_a_close_upset_between_mid_table_teams_scores_below_a_close_game_between
 def test_a_hosts_feed_on_its_next_game_ends_ours():
     # St. John Fisher at Susquehanna, 2026-11-07: the host's one feed showed the 8 PM game, and the card sat under
     # Not started with "no live stats". Seen live, the switch ends the game at once. Unseen, at the expected end.
-    g, tip = json.dumps(GAME), "Date.parse('2026-11-14T19:00:00Z')"
+    g, tip = json.dumps(dict(GAME, date="2026-11-14")), "Date.parse('2026-11-14T19:00:00Z')"
     assert run(f"feedMovedOn({g},{{other:true,seen:true,live:true}},{tip}+600000)") is True
     assert run(f"feedMovedOn({g},{{other:true}},{tip}+3600000)") is False
     assert run(f"feedMovedOn({g},{{other:true}},{tip}+2*3600000)") is True
     assert run(f"feedMovedOn({g},{{other:false,seen:true,live:true}},{tip}+3*3600000)") is False
     assert run("groupOf({ended:true})") == 2 and run("groupOf({})") == 1 and run("groupOf({live:true})") == 0
-    # An ended game keeps checking every 10 minutes until 4 hours after tipoff, so one bad read cannot freeze it.
+    # An ended game keeps checking every 10 minutes, so one bad read cannot freeze it. If it never showed a score, the
+    # checks stop 4 hours after tipoff. With a score they stop when the night ends, at 09:00 UTC.
     assert run(f"(nextCheck({g},{{ended:true,interest:20,wp:0.6}},{tip}+2*3600000)-{tip})/60000") == 130
     assert run(f"nextCheck({g},{{ended:true,interest:20,wp:0.6}},{tip}+4*3600000)") is None
+    assert run(f"(nextCheck({g},{{ended:true,seen:true,interest:20,wp:0.6}},{tip}+4*3600000)-{tip})/60000") == 250
+    assert run(f"nextCheck({g},{{ended:true,seen:true,interest:20,wp:0.6}},Date.parse('2026-11-15T09:00:00Z'))") is None
 
 
 def test_a_feed_naming_our_teams_with_strangers_in_the_box_is_a_bad_read_not_the_hosts_next_game():

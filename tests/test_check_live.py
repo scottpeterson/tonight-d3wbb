@@ -3,7 +3,7 @@ import importlib.util
 import json
 import os
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -99,6 +99,20 @@ def test_a_game_that_is_not_late(fields):
     assert found(game(**fields)) == []
 
 
+@pytest.mark.parametrize("sport", ["men's", "women's"])
+@pytest.mark.parametrize("minutes, over, final, stopped", [
+    (44, False, None, False), (45, False, None, True), (113, False, None, True), (113, True, None, False), (113, False, [71, 70], False)],
+    ids=["44 minutes", "45 minutes", "113 minutes", "final pending", "final in the card"])
+def test_a_live_score_that_stopped(tmp_path, notes, sport, minutes, over, final, stopped):
+    # Ramapo at Worcester St. (men's), 2026-12-29: the last score came at 7:57 PM ET.
+    now = datetime(2026, 12, 30, 2, 50, tzinfo=timezone.utc)
+    updated = (now - timedelta(minutes=minutes)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    live = game("Ramapo", "Worcester St.", tip="2026-12-29T21:00:00Z", status="live", live={"score": [39, 36], "period": "Halftime", "over": over, "updated": updated})
+    write(tmp_path, [live], [game("Ramapo", "Worcester St.", final=final)], sport=sport)
+    run(tmp_path, now)
+    assert notes() == ([f"Ramapo at Worcester St. ({sport}): no new score for 45 minutes"] if stopped else [])
+
+
 def test_a_late_game_gives_one_notification_and_one_report_a_night(tmp_path, notes):
     write(tmp_path, [game()])
     run(tmp_path)
@@ -172,7 +186,9 @@ def test_the_script_runs_with_the_python_of_the_mac(tmp_path, notes):
     # The script reads the night of the real clock, which has the UTC date of today or of yesterday.
     today = datetime.now(timezone.utc).date().toordinal()
     for day in (today - 1, today):
-        write(tmp_path, [game(stats=None, tip=None)], [game(tip=None)], day=str(datetime.fromordinal(day).date()))
+        updated = (datetime.now(timezone.utc) - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S.905Z")
+        write(tmp_path, [game(stats=None, tip=None, status="live", live={"over": False, "updated": updated})], [game(tip=None)],
+              day=str(datetime.fromordinal(day).date()))
     subprocess.run(["/usr/bin/python3", tmp_path / "tools" / "check_live.py"], env=dict(os.environ, HOME=str(tmp_path), PYTHONDONTWRITEBYTECODE="1"),
                    check=True, timeout=20)
-    assert notes() == ["Adrian at Bluffton (men's): stats is missing"]
+    assert notes() == ["Adrian at Bluffton (men's): stats is missing\nAdrian at Bluffton (men's): no new score for 45 minutes"]

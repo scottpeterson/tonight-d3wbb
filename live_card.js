@@ -98,9 +98,9 @@ function periodText(status){
   const name=m[3]?ordinal(+m[3])+' quarter':m[5]||(m[4]?ordinal(+m[4])+' overtime':'Overtime');
   return m[2]?{period:'End of '+name,clock:null}:{period:name,clock:m[1].replace(/^0(?=\d:)/,'')};
 }
-// The live values of a game in progress, or null. A game that ended with no confirmed final has `over` and the period "Final pending".
+// The live values of a game in progress, or null. A saved score stays until the final, however old it is. A game that ended with no confirmed final has `over` and the period "Final pending".
 function liveOf(g,st,c,now){
-  if(st.final||g.off||!st.score||!(st.live||st.ended||snapLive(st,now)))return null;
+  if(st.final||g.off||!st.score||!(st.live||st.ended||st.snap))return null;
   const text=periodText(st.ended?'Final pending':atHalf(st)?'Halftime':st.live?st.status:st.snap.status);
   // The chance of the page. A saved score with no readable clock would get the chance of an older score, so it gets null.
   const homeChance=modeled(g)&&(!st.snap||periodText(st.snap.status).clock!==null)?st.wp:null;
@@ -205,17 +205,17 @@ nextCheck=function(g,st,now){
 // With more games on than BUDGET_PER_MIN reads can serve, the game that is due the longest comes first. By interest, the
 // games at the end of the list got no read for up to 57 minutes (the 144 games of 2026-12-05, simulated).
 dueOrder=function(a,b){return (a.st.seen?1:0)-(b.st.seen?1:0)||a.st.nextAt-b.st.nextAt;};
-// No read of a game can count after LAST_LOOK_MS. A game with no time can start until the night ends, at 09:00 UTC.
+// No read of a game can count after lastLook() of the page.
 function canBeLive(g,now){
   if(g.st.final)return watched(g,now);
   if(g.off)return false;
-  const tip=tipMs(g);return now<(tip?tip+LAST_LOOK_MS:Date.parse(prevDay(g.date)+'T09:00:00Z')+2*86400000);
+  return now<lastLook(g,g.st);
 }
 // A game with no time is not due. When a program runs for another game, it reads that game too.
 function isDue(g,now){const tip=tipMs(g);return !!tip&&now>=tip-DUE_MS&&canBeLive(g,now);}
 function finish(){
   // A score that no read can change any more is not live.
-  games.forEach(g=>{const st=g.st;if(!st.final&&(st.live||snapLive(st))){st.live=false;st.ended=true;}});
+  games.forEach(g=>{const st=g.st;if(!st.final&&(st.live||st.snap)){st.live=false;st.ended=true;}});
   // With no file, the next start tries again.
   try{render();}catch(e){stop(e);}
   log('done: no game of '+night+' can be live, '+reads+' feed reads');process.exit(0);

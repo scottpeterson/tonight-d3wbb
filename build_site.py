@@ -778,7 +778,7 @@ HOW = f"""<dl class="terms">
 <ul>
 <li><b>Postponed</b> or <b>Canceled</b> replaces the tipoff time when a schedule page says so.</li>
 <li><b>Halftime</b> shows the minutes since halftime began and the minutes left in the 15-minute halftime, the NCAA rule. The live feeds give no time of day for each play. The page starts the count at its first read that shows halftime. It checks every 30 seconds in the last two minutes of the second quarter, so the count runs at most about half a minute long. A page loaded during halftime counts from the site update that read the game at halftime. Site updates run every 5 minutes, so the card says &quot;about&quot;.</li>
-<li><b>Final pending</b> means the host's feed moved on to its next game before the host posted a box score. The last score the page read stays on the card. The page looks at the feed every 10 minutes for four hours after tipoff in case it shows the game again. The score follows once a schedule page links the box score.</li>
+<li><b>Final pending</b> means the host's feed moved on to its next game before the host posted a box score. The last score the page read stays on the card. The page looks at the feed every 10 minutes until the next morning in case it shows the game again. The score follows once a schedule page links the box score.</li>
 </ul>
 <p>The page remembers the last live score it read for each game, so a reload keeps it.</p>
 </dd>
@@ -1030,12 +1030,16 @@ function statsLabel(g,st){
   if(g.no_stats&&!st.live)return g.no_stats;
   return !g.feed||st.noStats?'no live stats':null;
 }
+// The time after which no read of a game counts. A game that never showed a score stops LAST_LOOK_MS after its tipoff. A game
+// with a score can go on for hours after a late start, so it stops when the night ends, at 09:00 UTC (Ramapo at
+// Worcester St., men, 2026-12-29).
+function lastLook(g,st){const tip=tipMs(g);return tip&&!st.seen&&!st.snap?tip+LAST_LOOK_MS:Date.parse(g.date+'T09:00:00Z')+86400000;}
 function nextCheck(g,st,now){
   if(st.final||!g.feed||g.off)return null;
-  // A feed that does not show this game by GIVE_UP_MS gets a look every RETRY_MS until LAST_LOOK_MS. A tournament
+  // A feed that does not show this game by GIVE_UP_MS gets a look every RETRY_MS until lastLook(). A tournament
   // host's feed shows the earlier game first. Some crews also start late. A feed that moved on gets the same looks,
   // so a game ended by one bad read comes back when the feed shows it again.
-  if(st.noStats||st.ended){const tip=tipMs(g);return tip&&now<tip+LAST_LOOK_MS?now+RETRY_MS:null;}
+  if(st.noStats||st.ended)return tipMs(g)&&now<lastLook(g,st)?now+RETRY_MS:null;
   // clockFinal() needs one more read after CLOCK_FINAL_MS. If that read fails, there is one each minute, for 4 minutes.
   const over=clockEnds[g.id];
   if(st.live&&over&&now<over.at+2*CLOCK_FINAL_MS)return Math.max(now+60000,over.at+CLOCK_FINAL_MS);

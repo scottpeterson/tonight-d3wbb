@@ -840,12 +840,14 @@ def test_a_final_from_the_clock_is_read_again_and_goes_when_play_goes_on(monkeyp
     assert finals_after(monkeypatch, tmp_path, (0, {}), (5, {}), (20, {})) == [(None, False), ([80, 58], False), ([80, 58], True)]
 
 
-@pytest.mark.parametrize("game, pending", [({}, True), ({"final": [80, 58]}, False), ({"final": [80, 58], "clock_end": {"final": True}}, True),
-                                           ({"clock_end": {}, "off": "Postponed"}, False)])
-def test_a_pass_starts_for_a_game_whose_final_came_from_the_clock(tmp_path, game, pending):
+@pytest.mark.parametrize("game, pending, hours", [
+    ({}, True, 2), ({"final": [80, 58]}, False, 2), ({"final": [80, 58], "clock_end": {"final": True}}, True, 2),
+    ({"clock_end": {}, "off": "Postponed"}, False, 2), ({}, False, 5), ({"snapshot": {"home": 39, "away": 36}}, True, 5)])
+def test_a_pass_starts_for_a_game_whose_final_came_from_the_clock(tmp_path, game, pending, hours):
     script = (Path(f.__file__).parent / "tools" / "dispatch_finals.sh").read_text().split("<<'PY'\n")[1].split("\nPY\n")[0]
-    tip = (datetime.now(timezone.utc) - timedelta(hours=2)).isoformat()
-    (tmp_path / "slate.json").write_text(json.dumps({"games": [{"tip": tip, **game}]}))
+    now = datetime.now(timezone.utc)
+    tip = (now - timedelta(hours=hours)).isoformat()
+    (tmp_path / "slate.json").write_text(json.dumps({"games": [{"tip": tip, "date": now.date().isoformat(), **game}]}))
     script = re.sub(r'urlopen\(f".*?", timeout=20\)', f'urlopen("{(tmp_path / "slate.json").as_uri()}")', script)
     assert "file://" in script
     assert (subprocess.run([sys.executable, "-c", script]).returncode == 0) is pending

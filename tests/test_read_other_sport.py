@@ -63,7 +63,7 @@ def test_the_script_opens_the_page_and_prints_the_score(tmp_path, monkeypatch, c
     now = datetime.now(timezone.utc)
     other = dict(GAME, id="x", link="https://www.statbroadcast.com/events/central.php?tid=886")
     slate, reads, opened = tmp_path / "slate.json", tmp_path / "reads.json", []
-    slate.write_text(json.dumps({"games": [dict(GAME, tip=(now - timedelta(hours=1)).isoformat()), other]}))
+    slate.write_text(json.dumps({"games": [dict(GAME, date=now.date().isoformat(), tip=(now - timedelta(hours=1)).isoformat()), other]}))
     monkeypatch.setattr(r.tabs, "LOGS", tmp_path)
     monkeypatch.setattr(r.tabs.subprocess, "run", lambda command, check: opened.append(command[-1]))
     monkeypatch.setattr(sys, "argv", ["x", "--sport", "mbb", "--slate", str(slate), "--reads", str(reads)])
