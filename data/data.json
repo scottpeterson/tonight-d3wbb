@@ -1,11 +1,6 @@
 {
- "fetched_at": "2026-12-30T00:12:02+00:00",
- "errors": [
-  "Mary Washington at Franklin & Marshall feed: Remote end closed connection without response",
-  "Southern Virginia at Johns Hopkins feed: Remote end closed connection without response",
-  "SUNY Canton at Misericordia feed: IncompleteRead(32417 bytes read, 177875 more expected)",
-  "Ripon at UW-Oshkosh feed: IncompleteRead(16033 bytes read, 204940 more expected)"
- ],
+ "fetched_at": "2026-12-30T00:14:28+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Amherst": "NESCAC",
