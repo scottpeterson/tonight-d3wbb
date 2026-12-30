@@ -1039,7 +1039,7 @@ function nextCheck(g,st,now){
   // A feed that does not show this game by GIVE_UP_MS gets a look every RETRY_MS until lastLook(). A tournament
   // host's feed shows the earlier game first. Some crews also start late. A feed that moved on gets the same looks,
   // so a game ended by one bad read comes back when the feed shows it again.
-  if(st.noStats||st.ended)return tipMs(g)&&now<lastLook(g,st)?now+RETRY_MS:null;
+  if(st.noStats||st.ended)return tipMs(g)&&now+RETRY_MS<lastLook(g,st)?now+RETRY_MS:null;
   // clockFinal() needs one more read after CLOCK_FINAL_MS. If that read fails, there is one each minute, for 4 minutes.
   const over=clockEnds[g.id];
   if(st.live&&over&&now<over.at+2*CLOCK_FINAL_MS)return Math.max(now+60000,over.at+CLOCK_FINAL_MS);
@@ -1537,7 +1537,7 @@ async function refreshSlate(){
       Object.assign(g,{final:x.final,box_read:x.box_read,top_lines:x.top_lines||[],newcomer_games:x.newcomer_games||[],sat:x.sat||[]});
       const st=initState(g);st.nextAt=null;g.st=st;
     }else if(x.snapshot&&!g.st.live){snapState(g,g.st,x.snapshot);g.st.interest=interest(g,g.st);}
-    if(x.feed&&!g.st.nextAt&&!g.st.final&&!g.off)g.st.nextAt=Date.now();
+    if(x.feed&&!g.st.nextAt&&!g.st.final&&!g.off&&Date.now()+RETRY_MS<lastLook(g,g.st))g.st.nextAt=Date.now();
   });
   renderNewcomers();render();
 }

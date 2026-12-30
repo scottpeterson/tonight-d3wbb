@@ -401,6 +401,15 @@ def test_a_game_that_never_starts_stops_after_4_hours(tmp_path):
     assert r["requests"] and max(minute for minute, _ in r["requests"]) <= 240
 
 
+def test_a_game_that_never_starts_stops_while_another_game_goes_on(tmp_path):
+    # NYU has a score and no final, so the program runs until the morning. It reads its list again each minute.
+    hope = "https://sidearmstats.com/hope/wbball/game.json"
+    never = dict(GAME, id="2026-02-28-calvin-at-hope", home="Hope", away="Calvin", feed={"type": "sidearm", "url": hope}, link=None)
+    r = play(tmp_path, {FEED: [[0, feed(9, 8, 1, 300)], [30, "fail"]]}, [GAME, never], until=800)
+    assert r["exit"] == 0 and 780 <= r["end"] <= 781
+    assert 230 <= max(minute for minute, url in r["requests"] if "/hope/" in url) <= 240
+
+
 def test_a_game_that_starts_late_gets_its_final(tmp_path):
     # Ramapo at Worcester St. (men's), 2026-12-29, started more than 2 hours after its listed time.
     late = [[200, feed(0, 0, 1, 600)], [215, feed(18, 15, 1, 60)], [300, feed(60, 60, 4, 60)], [310, feed(66, 71, 4, 0, True)]]
