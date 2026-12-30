@@ -1234,16 +1234,18 @@
    "url": "https://blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml?view=boxscore"
   },
   "curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml": {
-   "at": "2026-12-30T20:35:15+00:00",
+   "at": "2026-12-30T20:40:20+00:00",
    "box": {
     "complete": false,
+    "half_at": "2026-12-30T20:40:20+00:00",
+    "half_rough": false,
     "lines": {
      "H": [],
      "V": []
     },
     "score": {
-     "H": 42,
-     "V": 25
+     "H": 51,
+     "V": 35
     },
     "sides": {
      "H": {
@@ -1253,13 +1255,13 @@
       "name": "Colby-Sawyer"
      }
     },
-    "status": "02:37 Q2"
+    "status": "00:00 Q2"
    },
    "source": "presto",
    "url": "https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml#tonight-auto"
   },
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": {
-   "at": "2026-12-30T20:35:22+00:00",
+   "at": "2026-12-30T20:40:31+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -1278,7 +1280,7 @@
       "name": "Earlham"
      }
     },
-    "status": "03:22 Q4"
+    "status": "01:45 Q4"
    },
    "source": "presto",
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml#tonight-auto"
@@ -2028,16 +2030,18 @@
    "url": "https://www.moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml#tonight-auto"
   },
   "psaltoonalions.com/sports/wbkb/2026-27/boxscores/20261230_2lze.xml": {
-   "at": "2026-12-30T20:34:41+00:00",
+   "at": "2026-12-30T20:40:43+00:00",
    "box": {
     "complete": false,
+    "half_at": "2026-12-30T20:39:43+00:00",
+    "half_rough": false,
     "lines": {
      "H": [],
      "V": []
     },
     "score": {
-     "H": 27,
-     "V": 18
+     "H": 32,
+     "V": 22
     },
     "sides": {
      "H": {
@@ -2047,13 +2051,13 @@
       "name": "Wilkes"
      }
     },
-    "status": "03:05 Q2"
+    "status": "00:00 Q2"
    },
    "source": "presto",
    "url": "https://www.psaltoonalions.com/sports/wbkb/2026-27/boxscores/20261230_2lze.xml#tonight-auto"
   },
   "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": {
-   "at": "2026-12-30T20:34:55+00:00",
+   "at": "2026-12-30T20:40:35+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2061,8 +2065,8 @@
      "V": []
     },
     "score": {
-     "H": 73,
-     "V": 76
+     "H": 79,
+     "V": 80
     },
     "sides": {
      "H": {
@@ -2072,7 +2076,7 @@
       "name": "Suffolk"
      }
     },
-    "status": "00:26 Q2"
+    "status": "00:04 Q2"
    },
    "source": "presto",
    "sport": "mbb",
@@ -2923,7 +2927,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=696450"
   },
   "stats.statbroadcast.com/broadcast?id=696451": {
-   "at": "2026-12-30T20:35:14+00:00",
+   "at": "2026-12-30T20:40:15+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -2931,8 +2935,8 @@
      "V": []
     },
     "score": {
-     "H": 83,
-     "V": 83
+     "H": 94,
+     "V": 86
     },
     "sides": {
      "H": {
@@ -2944,7 +2948,7 @@
       "name": "SCHREINER"
      }
     },
-    "status": "08:49 Q2"
+    "status": "06:40 Q2"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -3409,13 +3413,13 @@
  "seen": {
   "acroos.com/sports/wbkb/2026-27/boxscores/20261229_giib.xml": "2026-12-29T21:43:43+00:00",
   "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T20:39:26+00:00",
-  "curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml": "2026-12-30T20:35:15+00:00",
-  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": "2026-12-30T20:35:22+00:00",
+  "curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml": "2026-12-30T20:40:20+00:00",
+  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": "2026-12-30T20:40:31+00:00",
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-30T16:02:13+00:00",
-  "psaltoonalions.com/sports/wbkb/2026-27/boxscores/20261230_2lze.xml": "2026-12-30T20:34:41+00:00",
-  "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": "2026-12-30T20:34:55+00:00",
+  "psaltoonalions.com/sports/wbkb/2026-27/boxscores/20261230_2lze.xml": "2026-12-30T20:40:43+00:00",
+  "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": "2026-12-30T20:40:35+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
   "statbroadcast.com/events/central.php": "2026-12-30T04:00:11+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
@@ -3435,7 +3439,7 @@
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
-  "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T20:35:14+00:00",
+  "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T20:40:15+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
  }
 }
