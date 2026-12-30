@@ -1,8 +1,9 @@
 {
- "fetched_at": "2026-12-30T18:11:33+00:00",
+ "fetched_at": "2026-12-30T18:20:21+00:00",
  "errors": [
-  "Westfield St. at Colby feed: IncompleteRead(16033 bytes read, 217434 more expected)",
-  "Juniata at Grove City feed: IncompleteRead(16035 bytes read, 38088 more expected)"
+  "Illinois Wesleyan at Agnes Scott feed: IncompleteRead(97953 bytes read, 11596 more expected)",
+  "Hartford at Brooklyn feed: IncompleteRead(97953 bytes read, 29989 more expected)",
+  "Penn St. Behrend at Westminster (PA) feed: IncompleteRead(16035 bytes read, 69228 more expected)"
  ],
  "stale": {},
  "conferences": {
