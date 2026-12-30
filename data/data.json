@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-30T21:55:42+00:00",
- "errors": [],
+ "fetched_at": "2026-12-30T22:01:09+00:00",
+ "errors": [
+  "Johnson & Wales Providence at Salem St. feed: not well-formed (invalid token): line 1, column 0"
+ ],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
