@@ -63,6 +63,8 @@ PY
 }
 
 [ $READS_ONLY = 0 ] && [ $season = 1 ] && "$(dirname "$0")/start_live_card.sh"
+# It reports a live file that lost a value of its card, and a game with no score 20 minutes after tipoff.
+[ $READS_ONLY = 0 ] && [ $season = 1 ] && { /usr/bin/python3 "$(dirname "$0")/check_live.py" || true; }
 
 mode=""
 slot="$(date -u +%F-%H)"

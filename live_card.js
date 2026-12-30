@@ -112,7 +112,9 @@ function liveOf(g,st,c,now){
 // Each game has a status: scheduled, live, or final. A postponed or canceled game is scheduled, and `off` has the word.
 function cardOf(c,g,now){
   if(!g||c.final)return Object.assign({},c,{status:cardStatus(c.final,null)});
-  const st=g.st,live=liveOf(g,st,c,now),out=Object.assign({},c,{status:cardStatus(st.final,live),off:g.off||null,stats:g.link||null,statsLabel:g.presto?c.statsLabel:statsLabel(g,st)});
+  const st=g.st,live=liveOf(g,st,c,now),out=Object.assign({},c,{status:cardStatus(st.final,live),off:g.off||null,stats:g.link||c.stats||null,statsLabel:g.presto?c.statsLabel:statsLabel(g,st)});
+  // A scheduled game keeps the label of its card. statsLabel() knows only the women's Presto addresses.
+  if(out.status==='scheduled'&&!g.presto)out.statsLabel=statsLabel(g,st)||c.statsLabel;
   if(st.final)return Object.assign(out,{final:st.score,winnerChance:winnerChance(g,st),interest:interests(g,st,c),upset:isUpset(g,st)});
   return live?Object.assign(out,{live}):out;
 }

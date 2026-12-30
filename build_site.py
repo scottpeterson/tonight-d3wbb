@@ -1516,7 +1516,8 @@ async function refreshSlate(){
   games.forEach(g=>{
     const x=byId.get(g.id);if(!x||g.st.final)return;
     // Keep a feed that showed this game in this browser, even when the slate still names the host's other court.
-    ['feed','link','alt_feeds'].forEach(k=>{if(x[k]&&!g.st.seen)g[k]=x[k];});
+    // A link can come after the first score, so a game with no link takes it then too.
+    ['feed','link','alt_feeds'].forEach(k=>{if(x[k]&&(!g.st.seen||(k==='link'&&!g.link)))g[k]=x[k];});
     ['boxscore','snapshot'].forEach(k=>{if(x[k])g[k]=x[k];});
     // A tipoff the fetcher learned after this page loaded (Capital at Wooster went from TBA to 6 PM on 2026-11-24)
     // replaces "Time TBA" without a reload. The fetcher never clears a known tip, so only a set tip is copied.

@@ -60,17 +60,18 @@ def feed(home, away, period, clock, done=False, **teams):
     return j
 
 
-def play(tmp_path, feeds, games=(GAME,), live=None, start=-10, until=400, events=(), change=None, **more):
+def play(tmp_path, feeds, games=(GAME,), live=None, start=-10, until=400, events=(), change=None, cards=None, **more):
     """One run of the script. `start` and `until` are in minutes after tipoff. An event is a minute and the files that
-    change then, or `lock`: nobody can write to the output folder. `change` replaces text of the script."""
+    change then, or `lock`: nobody can write to the output folder. `change` replaces text of the script, and `cards`
+    replaces fields of each card."""
     site, out = tmp_path / "site", tmp_path / "out"
     for folder in ("slates", "card", "live"):
         (site / folder).mkdir(parents=True, exist_ok=True)
     out.mkdir(exist_ok=True)
     (site / "slates" / f"{DAY}.json").write_text(json.dumps({"date": DAY, "games": list(games)}))
-    cards = [{"id": g["id"], "home": {"ranks": {"rating": g["home_rank"], "poll": 1, "npi": 3}}, "away": {"ranks": {"rating": g["away_rank"], "poll": None, "npi": 80}},
-              "final": g["final"], "off": g.get("off"), "upset": False, "winnerChance": None, "stats": g["link"], "statsLabel": None} for g in games]
-    (site / "card" / f"{DAY}.json").write_text(json.dumps({"date": DAY, "built": "x", "games": cards}))
+    made = [{"id": g["id"], "home": {"ranks": {"rating": g["home_rank"], "poll": 1, "npi": 3}}, "away": {"ranks": {"rating": g["away_rank"], "poll": None, "npi": 80}},
+              "final": g["final"], "off": g.get("off"), "upset": False, "winnerChance": None, "stats": g["link"], "statsLabel": None, **(cards or {})} for g in games]
+    (site / "card" / f"{DAY}.json").write_text(json.dumps({"date": DAY, "built": "x", "games": made}))
     if live:
         (site / "live" / f"{DAY}.json").write_text(json.dumps(live))
     stage = STAGE % json.dumps({"start": (TIP + timedelta(minutes=start)).isoformat(), "tip": TIP.isoformat(), "day": DAY, "feeds": feeds, "until": until, "result": str(tmp_path / "result.json"),
@@ -113,6 +114,29 @@ def test_a_game_from_before_tipoff_to_an_overtime_final(tmp_path):
         assert "live" not in game or set(game["live"]) == {"score", "period", "clock", "over", "updated", "interest", "homeChance"}
     # The script ends at the final, long before the night does.
     assert r["exit"] == 0 and r["end"] < 130
+
+
+def test_a_live_game_keeps_each_value_of_its_card(tmp_path):
+    # The slate has no link for the game, and the card of the site has one.
+    card = {"stats": "https://gonyuathletics.com/sidearmstats/wbball/summary", "statsLabel": "stats on Presto"}
+    r = play(tmp_path, {FEED: NIGHT}, [dict(GAME, link=None)], cards=card)
+    before, live, last = (at(r, m) for m in (3, 12, 400))
+    assert [g["status"] for g in (before, live, last)] == ["scheduled", "live", "final"]
+    assert [g["stats"] for g in (before, live, last)] == ["https://gonyuathletics.com/sidearmstats/wbball/summary"] * 3
+    assert before["statsLabel"] == "stats on Presto"
+
+
+def test_a_game_with_a_presto_feed_keeps_the_label_of_its_card(tmp_path):
+    # The program cannot read a Presto feed and the page can, so "no live stats" would be wrong.
+    r = play(tmp_path, {}, [dict(GAME, feed={"type": "presto", "url": "https://x.prestolivestats.com/1"}, alt_feeds=[])], until=30)
+    assert (at(r, 20)["status"], at(r, 20)["statsLabel"]) == ("scheduled", None)
+
+
+def test_a_link_that_comes_during_a_game_is_on_the_card(tmp_path):
+    later = [str(tmp_path / "site" / "slates" / f"{DAY}.json"), json.dumps({"date": DAY, "games": [GAME]})]
+    r = play(tmp_path, {FEED: NIGHT}, [dict(GAME, link=None)], until=30, events=[[20, [later]]])
+    assert (at(r, 19)["status"], at(r, 19)["stats"]) == ("live", None)
+    assert at(r, 21)["stats"] == "https://gonyuathletics.com/sidearmstats/wbball/summary"
 
 
 @pytest.mark.parametrize("status, period, clock", [
