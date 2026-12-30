@@ -1,6 +1,9 @@
 {
- "fetched_at": "2026-12-30T19:28:26+00:00",
- "errors": [],
+ "fetched_at": "2026-12-30T19:36:56+00:00",
+ "errors": [
+  "Penn St. Abington at Rutgers-Newark feed: Remote end closed connection without response",
+  "Chicago at St. Olaf feed: IncompleteRead(16033 bytes read, 150842 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "NYU": "UAA",
