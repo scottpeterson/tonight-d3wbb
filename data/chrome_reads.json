@@ -1233,6 +1233,31 @@
    "sport": "mbb",
    "url": "https://blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml?view=boxscore"
   },
+  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": {
+   "at": "2026-12-30T19:02:51+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 0,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "name": "Muskingum"
+     },
+     "V": {
+      "name": "Earlham"
+     }
+    },
+    "status": "00:00 Q1"
+   },
+   "source": "presto",
+   "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml#tonight-auto"
+  },
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": {
    "at": "2026-12-28T22:43:36+00:00",
    "box": {
@@ -1976,6 +2001,32 @@
    },
    "source": "presto",
    "url": "https://www.moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml#tonight-auto"
+  },
+  "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": {
+   "at": "2026-12-30T19:03:31+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 3,
+     "V": 0
+    },
+    "sides": {
+     "H": {
+      "name": "Salem St."
+     },
+     "V": {
+      "name": "Suffolk"
+     }
+    },
+    "status": "18:19 Q1"
+   },
+   "source": "presto",
+   "sport": "mbb",
+   "url": "https://salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml#tonight-auto&sport=mbb"
   },
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": {
    "at": "2026-12-29T02:01:28+00:00",
@@ -3280,9 +3331,11 @@
  "seen": {
   "acroos.com/sports/wbkb/2026-27/boxscores/20261229_giib.xml": "2026-12-29T21:43:43+00:00",
   "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T20:39:26+00:00",
+  "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": "2026-12-30T19:02:51+00:00",
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-30T16:02:13+00:00",
+  "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": "2026-12-30T19:03:31+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
   "statbroadcast.com/events/central.php": "2026-12-30T04:00:11+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
