@@ -120,7 +120,7 @@ A game in progress has the values from before tipoff, and no live score. `docs/l
 
 Some stat crews never close a feed. A feed at 0:00 of the last period with a leader then also gives a final, on the page and in `live_card.py`. Two reads at least 4 minutes apart must have the same score and the same newest play. Until then the game is `live`. `live_card.py` then reads the game for 15 more minutes. If the game goes on, for example in overtime after a corrected shot, its `status` changes from `final` back to `live`. A feed that says the game is complete gives a final at once. The finals pass of `fetch_data.py` has the same rule for its saved finals. Its second read is the next pass. For 15 minutes after such a final, each pass reads the feed again. If the game goes on, the final goes away.
 
-`tools/read_other_sport.py` gives another sport the scores of the StatBroadcast pages in Scott's Chrome. The program that writes the sport's slate runs it each minute, and puts each score into the slate as `final` or `snapshot`. The slate then has no `feed` for that game. It reads a game as two halves. It opens only game pages, and no events page.
+`tools/read_other_sport.py` gives another sport the scores of the Presto and StatBroadcast pages in Scott's Chrome. The program that writes the sport's slate runs it each minute, and puts each score into the slate as `final` or `snapshot`. The slate then has no `feed` for that game. It reads a game as two halves. For an events page, the extension goes to the game page of the sport. For a short link, the output has the address behind it as `link`.
 
 A tool that publishes the card files chooses game by game. If the site's card file has a final, that game wins. If not, the game of `live-card/card/` counts.
 
@@ -355,6 +355,8 @@ Setup, once:
 
 1. In Chrome, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and pick `tools/chrome_reader`.
 2. Install the receiver: `cp tools/com.scottpeterson.tonight-d3wbb-reader.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.scottpeterson.tonight-d3wbb-reader.plist`.
+
+The Presto tabs of all sports share six requests a minute (`PER_MINUTE` in `tools/chrome_receiver.py`). If the open tabs need more, each reload time gets longer by the same factor, so a game with more interest still reloads more often.
 
 On a game night, keep Chrome running. When a tab that `open_game_tabs.py` opened shows a challenge, pass it. After a change to `tools/chrome_reader`, click the reload button on the extension's card in `chrome://extensions`.
 

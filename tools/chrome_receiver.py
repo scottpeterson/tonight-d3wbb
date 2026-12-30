@@ -35,6 +35,9 @@ LIVE = Path.home() / "projects" / "tonight-d3wbb-runner" / "docs" / "live"
 # How often a Presto tab reloads, by the game's tier. More than about six Presto requests a minute from one address
 # get a bot challenge (tools/chrome_reader/content.js), so a hot game reloads every 90 seconds, not every 30.
 RELOAD_MS = {"hot": 90_000, "warm": 180_000, "cold": 360_000}
+PER_MINUTE = 6  # the Presto requests a minute of all tabs together
+TAB_OPEN = timedelta(minutes=3)  # an open tab posts each minute
+_tabs = {}  # by page key: the time of the last post of an open Presto tab, and the reload time of its tier
 KEEP = timedelta(days=4)  # FINALS_DAYS_BACK is 3, so older reads are never used
 NO_BOX = OUT.parent / "last_no_box.html"  # the last page with no box, to read when a parse fails
 MAX_BODY = 8 * 1024 * 1024
@@ -83,14 +86,15 @@ def half_start(entry, old):
     box["half_at"], box["half_rough"] = entry["at"], not fresh
 
 
-def store(key, entry, path=OUT, follow=None):
+def store(key, entry, path=OUT, follow=None, version=None):
     """Write the read into the file, drop reads older than KEEP, and replace the file in one step.
 
     The "seen" map gets the time of every post from a tab, with or without a box. The script
     tools/open_game_tabs.py reads it to tell a closed tab from an open tab that shows no box. A Presto rate-limit
     page is one such open tab. The `entry` argument is None for a post with no box. The `follow` argument is {'to', 'date'}, the
     game page that the extension found on a StatBroadcast events page. The file keeps it under "follow" by the
-    events page's key, "#", and the game's teams from the tab's URL (fetch_data.follow_key()).
+    events page's key, "#", and the game's teams from the tab's URL (fetch_data.follow_key()). `version` is the version of the extension that
+    sent the post, which the file keeps under "reader".
     """
     with _lock:
         try:
@@ -105,10 +109,12 @@ def store(key, entry, path=OUT, follow=None):
             follows[f"{key}#{follow['teams']}"] = {**follow, "at": now.isoformat(timespec="seconds")}
         if entry:
             half_start(entry, boxes.get(key))
-            # StatBroadcast can drop the end of the URL later, so a page keeps the sport of its earlier read.
-            sport = SPORT.search(entry.get("url") or "") or boxes.get(key, {}).get("sport")
-            if sport:
-                entry["sport"] = sport if isinstance(sport, str) else sport[1]
+            # StatBroadcast can drop the end of the URL, also on the way from an events page. So a page keeps the sport of
+            # its earlier read, and it gets the sport of the events page tab that led to it.
+            tag = SPORT.search(entry.get("url") or "")
+            led = (v["sport"] for v in follows.values() if v.get("sport") and f.page_key(v["to"]) == key)
+            if sport := tag[1] if tag else boxes.get(key, {}).get("sport") or next(led, None):
+                entry["sport"] = sport
             boxes[key] = entry
         seen[key] = now.isoformat(timespec="seconds")
         cutoff = now - KEEP
@@ -118,7 +124,7 @@ def store(key, entry, path=OUT, follow=None):
         path.parent.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".chrome_reads.")
         with os.fdopen(fd, "w") as out:
-            json.dump({"boxes": boxes, "seen": seen, "follow": follows}, out, indent=1, sort_keys=True)
+            json.dump({"boxes": boxes, "seen": seen, "follow": follows, "reader": version}, out, indent=1, sort_keys=True)
         os.replace(tmp, path)
 
 
@@ -138,7 +144,23 @@ def tab_tier(url):
                 tos = [v.get("to") or "" for k, v in follows.items() if k.split("#")[0] == f.page_key(link)]
                 if key in (f.page_key(link), *(f.page_key(to) for to in tos)):
                     return g.get("tier") or "warm"
-    return "warm"
+    # tools/read_other_sport.py writes one file for each other sport.
+    others = (f.read_json(path, {}) or {} for path in sorted(OUT.parent.glob("tiers_*.json")))
+    return next((tiers[key] for tiers in others if key in tiers), "warm")
+
+
+def reload_ms(url, complete=False, now=None, box=True):
+    """The wait before the next reload of a Presto tab. A page with no box is warm. If the open tabs of all sports together need more than PER_MINUTE
+    requests, each wait gets longer by the same factor, so a game with more interest still reloads more often."""
+    now, key, wait = now or datetime.now(timezone.utc), f.page_key(url or ""), RELOAD_MS[tab_tier(url) if box else "warm"]
+    if not f.presto_box_date(url or ""):
+        return wait
+    with _lock:
+        _tabs[key] = (now, wait)
+        for old in [k for k, (at, _) in _tabs.items() if now - at > TAB_OPEN or (complete and k == key)]:
+            del _tabs[old]
+        requests = sum(60_000 / tab for _, tab in _tabs.values())
+    return round(wait * max(1, requests / PER_MINUTE))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -170,15 +192,16 @@ class Handler(BaseHTTPRequestHandler):
             page = read.get("html") or read.get("text") or ""
             NO_BOX.write_text(page)
             if f.presto_box_date(read.get("url") or "") or f.STATBROADCAST.search(read.get("url") or ""):
-                store(f.page_key(read["url"]), None)
-            return self.answer(200, {"ok": True, "complete": False, "box": False, "blocked": RATE_LIMITED in page})
+                store(f.page_key(read["url"]), None, version=read.get("version"))
+            return self.answer(200, {"ok": True, "complete": False, "box": False, "blocked": RATE_LIMITED in page,
+                                     "reload_ms": reload_ms(read.get("url"), box=False)})
         key, entry = parsed
-        store(key, entry)
+        store(key, entry, version=read.get("version"))
         box = entry["box"]
         print(f'{entry["at"]} {entry["source"]} {box["sides"]["V"].get("name")} {box["score"]["V"]}, '
               f'{box["sides"]["H"].get("name")} {box["score"]["H"]} ({box["status"]})', flush=True)
         return self.answer(200, {"ok": True, "complete": box["complete"], "box": True,
-                                 "reload_ms": RELOAD_MS[tab_tier(read.get("url"))]})
+                                 "reload_ms": reload_ms(read.get("url"), box["complete"])})
 
     def followed(self, read):
         """An events page tab found its game's page: record the link. The tab then goes to that page."""
@@ -187,7 +210,10 @@ class Handler(BaseHTTPRequestHandler):
         teams = urllib.parse.parse_qs(url.partition("#")[2]).get("teams", [""])[0]
         if not f.SB_EVENTS.search(url) or not GAME_PAGE.match(to) or not DAY.match(day) or "|" not in teams:
             return self.answer(400, {"ok": False, "error": "not a StatBroadcast events page with teams and a game page"})
-        store(f.page_key(url), None, follow={"to": to, "date": day, "teams": teams})
+        follow = {"to": to, "date": day, "teams": teams}
+        if sport := read.get("sport"):
+            follow |= {"teams": f"{teams}|{sport}", "sport": sport}
+        store(f.page_key(url), None, follow=follow, version=read.get("version"))
         print(f"followed {url} to {to} for {day}", flush=True)
         return self.answer(200, {"ok": True})
 

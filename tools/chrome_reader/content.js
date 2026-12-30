@@ -5,7 +5,7 @@
 //   "Visitor vs. Home".
 // - A StatBroadcast events page (statbroadcast.php?gid=ccmm) lists every sport a school broadcasts. When
 //   tools/open_game_tabs.py opens one, its URL has the game's date and teams. The script finds that game's
-//   women's basketball row, sends the receiver the link to its game page, and goes to that page.
+//   row of the tab's sport, sends the receiver the link to its game page, and goes to that page.
 // - On newer Presto templates, the box score page updates during the game. Older templates stay as served. So the
 //   script reloads a Presto tab every RELOAD_MS until the game is complete. More than about six Presto requests a
 //   minute from one address get a bot challenge, so keep RELOAD_MS at 3 minutes or more.
@@ -20,6 +20,18 @@ const EVENTS = /(^|\.)statbroadcast\.com$/.test(location.hostname) && location.p
 // tab by its id and closes it. The tag can drop off the URL later, so only the first message needs it.
 const params = new URLSearchParams(location.hash.slice(1));
 const AUTO = params.has('tonight-auto');
+// tools/read_other_sport.py opens an events page only if the receiver knows a version. Version 1.3 sent none, and it looks
+// only for a women's row.
+const VERSION = chrome.runtime.getManifest().version;
+// tools/read_other_sport.py names its sport in the tag. A tab with no sport is for women's basketball.
+const SPORT = params.get('sport');
+// A school's calendar page writes a row as "12-29-26 Belhaven 25, MUW 10 MBB" (Millsaps, 2026-12-29). A tournament page
+// writes "Dec 29 Emmanuel (MA) vs. Skidmore Men's Basketball".
+const ROWS = {mbb: /\bMen.?s Basketball|\bMBB\b/i};
+const ROW = SPORT ? ROWS[SPORT] : /Women.?s Basketball|\bWBB\b/i;
+// The date of a row in either form. The climb from a link stops at the first element with a sport and any date, so that it
+// never takes the date or the sport of another row.
+const DATED = /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d|\b\d\d-\d\d-\d\d\b/;
 let timer = null;
 let reload = null;
 // The receiver answers each read with the reload interval for the game's interest tier: 90 seconds for a hot game,
@@ -29,7 +41,7 @@ const loadedAt = Date.now();
 let blocked = false;
 
 function read() {
-  const msg = {url: location.href, title: document.title, at: new Date().toISOString(), auto: AUTO};
+  const msg = {url: location.href, title: document.title, at: new Date().toISOString(), auto: AUTO, version: VERSION};
   if (STATBROADCAST) msg.text = (document.body ? document.body.innerText : '').slice(0, 4000);
   else msg.html = document.documentElement.outerHTML;
   chrome.runtime.sendMessage(msg, answer => {
@@ -56,22 +68,22 @@ function words(name) {
     .filter(w => w.length > 2 && !['college', 'university', 'the', 'and', 'saint'].includes(w));
 }
 
-// The game page of the women's basketball row on the game's date that names the most words of its two teams.
+// The game page of the row of the tab's sport on the game's date that names the most words of its two teams.
 function findGame() {
   const day = params.get('date');
-  if (!day) return null;
+  if (!day || !ROW) return null;
   const [y, m, d] = day.split('-').map(Number);
   const mon = new Date(y, m - 1, d).toLocaleString('en-US', {month: 'short'});
-  const onDay = new RegExp('\\b' + mon + '\\s+0?' + d + '\\b');
+  const onDay = new RegExp('\\b' + mon + '\\s+0?' + d + '\\b|\\b' + [m, d].map(n => String(n).padStart(2, '0')).join('-') + '-' + y % 100 + '\\b');
   const teams = (params.get('teams') || '').split('|').flatMap(words);
   let best = null;
   for (const a of document.querySelectorAll('a[href*="stats.statbroadcast.com/broadcast/"]')) {
     let el = a, text = '';
     for (let i = 0; i < 6 && el; i++, el = el.parentElement) {
       text = el.innerText || '';
-      if (/Basketball/i.test(text)) break;
+      if (/Basketball|\b[MW]BB\b/i.test(text) && DATED.test(text)) break;
     }
-    if (text.length > 400 || !/Women.?s Basketball/i.test(text) || !onDay.test(text)) continue;
+    if (text.length > 400 || !ROW.test(text) || !onDay.test(text)) continue;
     const hits = teams.filter(w => text.toLowerCase().includes(w)).length;
     const id = new URL(a.href).searchParams.get('id');
     if (id && hits > 0 && (!best || hits > best.hits)) best = {hits, href: 'https://stats.statbroadcast.com/broadcast/?id=' + id};
@@ -82,8 +94,8 @@ function findGame() {
 function follow(tries) {
   const href = findGame();
   if (href) {
-    chrome.runtime.sendMessage({url: location.href, follow: href, date: params.get('date'), auto: AUTO}, () => {
-      location.href = href + (AUTO ? '#tonight-auto' : '');
+    chrome.runtime.sendMessage({url: location.href, follow: href, date: params.get('date'), sport: SPORT, auto: AUTO, version: VERSION}, () => {
+      location.href = href + (AUTO ? '#tonight-auto' + (SPORT ? '&sport=' + SPORT : '') : '');
     });
   } else if (tries > 0) {
     setTimeout(() => follow(tries - 1), 3000);

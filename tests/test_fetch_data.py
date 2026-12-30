@@ -2352,11 +2352,11 @@ def test_a_mail_filter_wrapped_link_resolves_past_its_own_hops(monkeypatch):
     wrapped = "https://url.us.m.mimecastprotect.com/s/nBDXCQWlQNSj3G2ySMi9quGsun2?domain=statbroadcast.com"
     hops = {wrapped: "https://url.us.m.mimecastprotect.com/r/abc",
             "https://url.us.m.mimecastprotect.com/r/abc": "https://www.statbroadcast.com/events/statbroadcast.php?t=1&gid=roll"}
-    monkeypatch.setattr(f, "_redirect", lambda u: hops.get(u))
+    monkeypatch.setattr(f, "_redirect", lambda u, timeout: hops.get(u))
     assert f.is_short(wrapped) and not f.is_short("https://www.statbroadcast.com/events/statbroadcast.php?gid=roll")
     assert f.short_target(wrapped) == "https://www.statbroadcast.com/events/statbroadcast.php?t=1&gid=roll"
     # A wrapper that never leaves Mimecast resolves to nothing.
-    monkeypatch.setattr(f, "_redirect", lambda u: "https://url.us.m.mimecastprotect.com/r/loop")
+    monkeypatch.setattr(f, "_redirect", lambda u, timeout: "https://url.us.m.mimecastprotect.com/r/loop")
     assert f.short_target(wrapped) is None
 
 

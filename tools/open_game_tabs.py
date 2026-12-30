@@ -76,7 +76,7 @@ def tab_key(url):
     return f.page_key(base) + ("#" + teams if teams and f.SB_EVENTS.search(base) else "")
 
 
-def to_open(games, reads, opened, now, seen=None, follows=None):
+def to_open(games, reads, opened, now, seen=None, follows=None, sport=None):
     """The URLs to open for these slate games. The `seen` argument has the time each page's tab last posted to the
     receiver. The `follows` argument has the game page the extension found on each events page, with the game's
     date. An events page URL
@@ -94,7 +94,7 @@ def to_open(games, reads, opened, now, seen=None, follows=None):
         if not url:
             continue
         if f.SB_EVENTS.search(url):
-            hit = follows.get(f.follow_key(url, g["away"], g["home"])) or {}
+            hit = follows.get(f.follow_key(url, g["away"], g["home"], sport)) or {}
             if hit.get("date") == g.get("date"):
                 url = hit["to"]
             else:
@@ -128,14 +128,16 @@ def load(path, default):
         return default
 
 
-def open_tabs(games, data, now, opened_file, tag=""):
-    """Open the pages that to_open() gives and record them in `opened_file`. `tag` is added to TAG in each URL."""
+def open_tabs(games, data, now, opened_file, sport=None):
+    """Open the pages that to_open() gives and record them in `opened_file`. Each URL names the `sport`, except for women's
+    basketball."""
+    tag = TAG + (f"&sport={sport}" if sport else "")
     reads, seen, follows = data.get("boxes", {}), data.get("seen", {}), data.get("follow", {})
     opened = {k: v for k, v in load(opened_file, {}).items()
               if now - datetime.datetime.fromisoformat(v) < datetime.timedelta(days=2)}
-    for url in to_open(games, reads, opened, now, seen, follows):
+    for url in to_open(games, reads, opened, now, seen, follows, sport):
         base, _, extra = url.partition("#")
-        subprocess.run(["/usr/bin/open", "-g", "-a", "Google Chrome", base + TAG + tag + ("&" + extra if extra else "")], check=False)
+        subprocess.run(["/usr/bin/open", "-g", "-a", "Google Chrome", base + tag + ("&" + extra if extra else "")], check=False)
         opened[tab_key(url)] = now.isoformat(timespec="seconds")
         # The caller of read_other_sport.py reads its output as JSON.
         print(f"{now:%F %T} opened {url}", file=sys.stderr)

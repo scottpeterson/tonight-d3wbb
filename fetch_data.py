@@ -590,22 +590,22 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def short_target(url):
+def short_target(url, timeout=30):
     """Where a short link redirects: its Location header, made absolute. None when the link answers a page itself.
     A wrapped link redirects inside the mail filter first, so its hops are followed until the address leaves it."""
-    target = _redirect(url)
+    target = _redirect(url, timeout)
     for _ in range(5):
         if not target or not WRAPPED_LINK.match(target):
             break
-        target = _redirect(target)
+        target = _redirect(target, timeout)
     return None if target and WRAPPED_LINK.match(target) else target
 
 
-def _redirect(url):
+def _redirect(url, timeout=30):
     """One hop: the Location header of `url`, made absolute, or None when the address answers a page itself."""
     opener = urllib.request.build_opener(_NoRedirect)
     try:
-        with opener.open(urllib.request.Request(url, headers=UA), timeout=30) as resp:
+        with opener.open(urllib.request.Request(url, headers=UA), timeout=timeout) as resp:
             if waf_challenged(resp, resp.read()):
                 raise http.client.HTTPException(f"WAF challenge from {site_of(url)}")
             return None
@@ -946,12 +946,13 @@ def page_key(url):
 SB_EVENTS = re.compile(r"statbroadcast\.com/events/[^?#]*\?(?:[^#]*&)?[gt]id=\w+", re.I)
 
 
-def follow_key(link, away, home):
+def follow_key(link, away, home, sport=None):
     """The key of a game's record under "follow" in the Chrome reads: the events page and the game's two teams.
     One events page can list two of a day's games. Rollins's page (?gid=roll) listed Emory vs DePauw and Scranton
     vs Bethel on 2026-12-20. With the page alone as the key, Scranton vs Bethel took the Emory game's page and
-    showed no live stats."""
-    return f"{page_key(link)}#{away}|{home}"
+    showed no live stats. The key of a game of another sport ends in that sport, because the same two schools can play
+    a women's and a men's game on one day."""
+    return f"{page_key(link)}#{away}|{home}" + (f"|{sport}" if sport else "")
 
 
 def sb_followed(link, day, away, home):
