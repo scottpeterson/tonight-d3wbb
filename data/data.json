@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-31T21:08:08+00:00",
- "errors": [
-  "SUNY Cortland at Babson feed: IncompleteRead(16035 bytes read, 35711 more expected)"
- ],
+ "fetched_at": "2026-12-31T21:16:46+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
