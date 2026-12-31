@@ -5122,7 +5122,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=681407#tonight-auto&sport=mbb"
   },
   "stats.statbroadcast.com/broadcast?id=682750": {
-   "at": "2026-12-31T05:06:14+00:00",
+   "at": "2026-12-31T05:10:14+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5177,7 +5177,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=683772"
   },
   "stats.statbroadcast.com/broadcast?id=687438": {
-   "at": "2026-12-31T05:06:05+00:00",
+   "at": "2026-12-31T05:10:05+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5185,8 +5185,8 @@
      "V": []
     },
     "score": {
-     "H": 40,
-     "V": 36
+     "H": 47,
+     "V": 44
     },
     "sides": {
      "H": {
@@ -5198,7 +5198,7 @@
       "name": "LCC"
      }
     },
-    "status": "04:08 Q3"
+    "status": "00:59 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=687438#tonight-auto"
@@ -6188,9 +6188,9 @@
   "stats.statbroadcast.com/broadcast?id=678556": "2026-12-31T03:51:14+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
   "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T01:51:49+00:00",
-  "stats.statbroadcast.com/broadcast?id=682750": "2026-12-31T05:06:14+00:00",
+  "stats.statbroadcast.com/broadcast?id=682750": "2026-12-31T05:10:14+00:00",
   "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
-  "stats.statbroadcast.com/broadcast?id=687438": "2026-12-31T05:06:05+00:00",
+  "stats.statbroadcast.com/broadcast?id=687438": "2026-12-31T05:10:05+00:00",
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:23:08+00:00",
