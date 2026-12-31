@@ -1,6 +1,8 @@
 {
- "fetched_at": "2026-12-31T17:56:44+00:00",
- "errors": [],
+ "fetched_at": "2026-12-31T18:05:30+00:00",
+ "errors": [
+  "Bluffton at Ohio Wesleyan feed: IncompleteRead(16034 bytes read, 39020 more expected)"
+ ],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
