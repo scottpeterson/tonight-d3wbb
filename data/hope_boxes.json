@@ -1269,5 +1269,36 @@
    "stl": 23,
    "pts": 93
   }
+ },
+ "https://athletics.hope.edu/sports/womens-basketball/stats/2026-27/baldwin-wallace-uiniversity/boxscore/18676": {
+  "date": "12/30/2026",
+  "V": {
+   "name": "Hope",
+   "fgm": 24,
+   "fga": 64,
+   "fg3m": 6,
+   "fg3a": 18,
+   "ftm": 14,
+   "fta": 17,
+   "orb": 12,
+   "drb": 26,
+   "to": 8,
+   "stl": 11,
+   "pts": 68
+  },
+  "H": {
+   "name": "Baldwin Wallace",
+   "fgm": 20,
+   "fga": 52,
+   "fg3m": 6,
+   "fg3a": 24,
+   "ftm": 11,
+   "fta": 15,
+   "orb": 8,
+   "drb": 31,
+   "to": 15,
+   "stl": 3,
+   "pts": 57
+  }
  }
 }
