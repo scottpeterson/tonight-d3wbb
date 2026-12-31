@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T20:57:50+00:00",
+ "fetched_at": "2026-12-31T21:03:18+00:00",
  "errors": [],
  "stale": {},
  "conferences": {
@@ -831,49 +831,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Nazareth": "AQ",
-   "Brooklyn": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Denison": "AQ",
+   "Husson": "AQ",
    "Wisconsin Lutheran": "AQ",
-   "Emmanuel": "AQ",
+   "Denison": "AQ",
+   "Nazareth": "AQ",
+   "Whitman": "AQ",
+   "SUNY Cortland": "AQ",
+   "Webster": "AQ",
+   "Transylvania": "AQ",
+   "Pfeiffer": "AQ",
+   "Hope": "AQ",
+   "Piedmont": "AQ",
+   "Otterbein": "AQ",
+   "St. Joseph's Long Island": "AQ",
+   "Gettysburg": "AQ",
+   "Hardin-Simmons": "AQ",
+   "Christopher Newport": "AQ",
+   "Rowan": "AQ",
+   "Hendrix": "AQ",
+   "Brooklyn": "AQ",
+   "Berry": "AQ",
+   "Redlands": "AQ",
+   "NYU": "AQ",
+   "Bethany Lutheran": "AQ",
+   "Stevens": "AQ",
+   "Scranton": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Messiah": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "Babson": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Wartburg": "AQ",
+   "Ripon": "AQ",
+   "Keene St.": "AQ",
+   "Rensselaer": "AQ",
+   "Cedar Crest": "AQ",
    "Fitchburg St.": "AQ",
    "Illinois Wesleyan": "AQ",
-   "Randolph-Macon": "AQ",
-   "Piedmont": "AQ",
-   "SUNY Cortland": "AQ",
-   "Bowdoin": "AQ",
-   "Webster": "AQ",
-   "Wartburg": "AQ",
-   "Scranton": "AQ",
-   "Cedar Crest": "AQ",
-   "Johnson & Wales Providence": "AQ",
-   "Ripon": "AQ",
-   "Otterbein": "AQ",
-   "Washington & Jefferson": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Transylvania": "AQ",
-   "Stevens": "AQ",
-   "Bethany Lutheran": "AQ",
-   "Christopher Newport": "AQ",
    "Immaculata": "AQ",
-   "Whitman": "AQ",
-   "Babson": "AQ",
-   "Hardin-Simmons": "AQ",
-   "Rensselaer": "AQ",
-   "Gettysburg": "AQ",
+   "Randolph-Macon": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Emmanuel": "AQ",
+   "Bowdoin": "AQ",
    "Mt. Aloysius": "AQ",
-   "Hope": "AQ",
-   "Redlands": "AQ",
-   "Husson": "AQ",
-   "NYU": "AQ",
-   "Rowan": "AQ",
-   "Messiah": "AQ",
-   "Hendrix": "AQ",
-   "Berry": "AQ",
-   "Keene St.": "AQ",
-   "Pfeiffer": "AQ",
-   "UW-Oshkosh": "AQ",
    "Amherst": "AL-01",
    "Johns Hopkins": "AL-02",
    "Chicago": "AL-03",
@@ -22048,9 +22048,9 @@
    "site": "neutral"
   },
   "Bridgewater St.": {
-   "date": "2026-12-31",
-   "opponent": "Roger Williams",
-   "site": "neutral"
+   "date": "2027-01-06",
+   "opponent": "Fitchburg St.",
+   "site": "home"
   },
   "Brooklyn": {
    "date": "2027-01-06",
@@ -22173,8 +22173,8 @@
    "site": "home"
   },
   "Chicago": {
-   "date": "2026-12-31",
-   "opponent": "Macalester",
+   "date": "2027-01-09",
+   "opponent": "WashU",
    "site": "away"
   },
   "Christopher Newport": {
@@ -22193,9 +22193,9 @@
    "site": "home"
   },
   "Clarkson": {
-   "date": "2026-12-31",
-   "opponent": "Oswego St.",
-   "site": "home"
+   "date": "2027-01-05",
+   "opponent": "St. Lawrence",
+   "site": "away"
   },
   "Coast Guard": {
    "date": "2027-01-02",
@@ -22378,8 +22378,8 @@
    "site": "away"
   },
   "Emory": {
-   "date": "2026-12-31",
-   "opponent": "Marymount",
+   "date": "2027-01-04",
+   "opponent": "Guilford",
    "site": "away"
   },
   "Endicott": {
@@ -22408,9 +22408,9 @@
    "site": "away"
   },
   "Framingham St.": {
-   "date": "2026-12-31",
-   "opponent": "Wesleyan (CT)",
-   "site": "neutral"
+   "date": "2027-01-06",
+   "opponent": "Westfield St.",
+   "site": "away"
   },
   "Franciscan": {
    "date": "2027-01-06",
@@ -22458,9 +22458,9 @@
    "site": "away"
   },
   "Goucher": {
-   "date": "2026-12-31",
-   "opponent": "Notre Dame",
-   "site": "away"
+   "date": "2027-01-06",
+   "opponent": "Drew",
+   "site": "home"
   },
   "Greensboro": {
    "date": "2027-01-06",
@@ -22473,9 +22473,9 @@
    "site": "home"
   },
   "Grinnell": {
-   "date": "2026-12-31",
-   "opponent": "Loras",
-   "site": "neutral"
+   "date": "2027-01-06",
+   "opponent": "Monmouth",
+   "site": "home"
   },
   "Grove City": {
    "date": "2027-01-04",
@@ -22663,9 +22663,9 @@
    "site": "away"
   },
   "Keystone": {
-   "date": "2026-12-31",
-   "opponent": "Elmira",
-   "site": "home"
+   "date": "2027-01-02",
+   "opponent": "Cairn",
+   "site": "away"
   },
   "King's": {
    "date": "2027-01-03",
@@ -22748,9 +22748,9 @@
    "site": "home"
   },
   "Loras": {
-   "date": "2026-12-31",
-   "opponent": "Grinnell",
-   "site": "neutral"
+   "date": "2027-01-06",
+   "opponent": "Coe",
+   "site": "away"
   },
   "Luther": {
    "date": "2027-01-06",
@@ -22858,8 +22858,8 @@
    "site": "neutral"
   },
   "Marymount": {
-   "date": "2026-12-31",
-   "opponent": "Emory",
+   "date": "2027-01-06",
+   "opponent": "Christopher Newport",
    "site": "home"
   },
   "Maryville": {
@@ -23008,8 +23008,8 @@
    "site": "home"
   },
   "Nebraska Wesleyan": {
-   "date": "2026-12-31",
-   "opponent": "Manhattan Christian College",
+   "date": "2027-01-06",
+   "opponent": "Buena Vista",
    "site": "home"
   },
   "Neumann": {
@@ -23053,9 +23053,9 @@
    "site": "home"
   },
   "Notre Dame (MD)": {
-   "date": "2026-12-31",
-   "opponent": "Goucher",
-   "site": "home"
+   "date": "2027-01-09",
+   "opponent": "Cairn",
+   "site": "away"
   },
   "Oberlin": {
    "date": "2027-01-02",
@@ -23078,8 +23078,8 @@
    "site": "home"
   },
   "Ohio Wesleyan": {
-   "date": "2026-12-31",
-   "opponent": "Bluffton",
+   "date": "2027-01-02",
+   "opponent": "Kenyon",
    "site": "home"
   },
   "Olivet": {
@@ -23088,9 +23088,9 @@
    "site": "away"
   },
   "Oswego St.": {
-   "date": "2026-12-31",
-   "opponent": "Clarkson",
-   "site": "away"
+   "date": "2027-01-02",
+   "opponent": "Sage",
+   "site": "home"
   },
   "Otterbein": {
    "date": "2027-01-06",
@@ -23273,9 +23273,9 @@
    "site": "away"
   },
   "Roger Williams": {
-   "date": "2026-12-31",
-   "opponent": "Bridgewater St.",
-   "site": "neutral"
+   "date": "2027-01-02",
+   "opponent": "University of New England",
+   "site": "away"
   },
   "Rose-Hulman": {
    "date": "2027-01-02",
@@ -23449,7 +23449,7 @@
   },
   "Springfield": {
    "date": "2026-12-31",
-   "opponent": "Stockton",
+   "opponent": "UMass Dartmouth vs Trinity",
    "site": "home"
   },
   "St. Benedict": {
@@ -23548,9 +23548,9 @@
    "site": "away"
   },
   "Stockton": {
-   "date": "2026-12-31",
-   "opponent": "Springfield",
-   "site": "away"
+   "date": "2027-01-01",
+   "opponent": "UMass Dartmouth",
+   "site": "neutral"
   },
   "Suffolk": {
    "date": "2027-01-02",
