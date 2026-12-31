@@ -1,8 +1,7 @@
 {
- "fetched_at": "2026-12-31T00:01:18+00:00",
+ "fetched_at": "2026-12-31T00:06:27+00:00",
  "errors": [
-  "Wheaton (MA) at Elms feed: not well-formed (invalid token): line 1, column 0",
-  "Johnson & Wales Providence at Salem St. feed: not well-formed (invalid token): line 1, column 0"
+  "Wheaton (MA) at Elms feed: not well-formed (invalid token): line 1, column 0"
  ],
  "stale": {},
  "conferences": {
