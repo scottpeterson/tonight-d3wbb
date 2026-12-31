@@ -1,7 +1,7 @@
 {
- "fetched_at": "2026-12-31T19:12:43+00:00",
+ "fetched_at": "2026-12-31T19:21:27+00:00",
  "errors": [
-  "Wesleyan (CT) at Framingham St. feed: IncompleteRead(16034 bytes read, 49191 more expected)",
+  "Roger Williams at Bridgewater St. feed: Remote end closed connection without response",
   "Emory at Marymount feed: Remote end closed connection without response"
  ],
  "stale": {},
