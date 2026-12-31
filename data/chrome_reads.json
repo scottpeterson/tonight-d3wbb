@@ -5039,7 +5039,7 @@
    "url": "https://simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml?view=boxscore"
   },
   "stats.statbroadcast.com/broadcast?id=678556": {
-   "at": "2026-12-31T03:44:14+00:00",
+   "at": "2026-12-31T03:50:14+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5047,8 +5047,8 @@
      "V": []
     },
     "score": {
-     "H": 122,
-     "V": 58
+     "H": 129,
+     "V": 68
     },
     "sides": {
      "H": {
@@ -5060,7 +5060,7 @@
       "name": "MOR"
      }
     },
-    "status": "03:28 Q2"
+    "status": "00:28 Q2"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -5122,7 +5122,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=681407#tonight-auto&sport=mbb"
   },
   "stats.statbroadcast.com/broadcast?id=682750": {
-   "at": "2026-12-31T03:44:14+00:00",
+   "at": "2026-12-31T03:50:14+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5505,16 +5505,16 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691461#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691462": {
-   "at": "2026-12-31T03:44:54+00:00",
+   "at": "2026-12-31T03:47:00+00:00",
    "box": {
-    "complete": false,
+    "complete": true,
     "lines": {
      "H": [],
      "V": []
     },
     "score": {
-     "H": 80,
-     "V": 62
+     "H": 83,
+     "V": 66
     },
     "sides": {
      "H": {
@@ -5526,7 +5526,7 @@
       "name": "SKIDMORE"
      }
     },
-    "status": "00:52 Q2"
+    "status": "FINAL"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -6158,12 +6158,12 @@
   "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": "2026-12-30T20:42:38+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
   "statbroadcast.com/events/central.php": "2026-12-31T02:00:46+00:00",
-  "stats.statbroadcast.com/broadcast?id=678556": "2026-12-31T03:44:14+00:00",
+  "stats.statbroadcast.com/broadcast?id=678556": "2026-12-31T03:50:14+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
   "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T01:51:49+00:00",
-  "stats.statbroadcast.com/broadcast?id=682750": "2026-12-31T03:44:14+00:00",
+  "stats.statbroadcast.com/broadcast?id=682750": "2026-12-31T03:50:14+00:00",
   "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
-  "stats.statbroadcast.com/broadcast?id=687438": "2026-12-31T03:45:05+00:00",
+  "stats.statbroadcast.com/broadcast?id=687438": "2026-12-31T03:50:05+00:00",
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:23:08+00:00",
@@ -6176,7 +6176,7 @@
   "stats.statbroadcast.com/broadcast?id=691459": "2026-12-30T06:22:17+00:00",
   "stats.statbroadcast.com/broadcast?id=691460": "2026-12-30T23:44:07+00:00",
   "stats.statbroadcast.com/broadcast?id=691461": "2026-12-31T01:42:55+00:00",
-  "stats.statbroadcast.com/broadcast?id=691462": "2026-12-31T03:44:54+00:00",
+  "stats.statbroadcast.com/broadcast?id=691462": "2026-12-31T03:47:00+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
   "stats.statbroadcast.com/broadcast?id=692080": "2026-12-31T02:35:25+00:00",
