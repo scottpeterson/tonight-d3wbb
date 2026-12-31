@@ -1,9 +1,6 @@
 {
- "fetched_at": "2026-12-31T19:21:27+00:00",
- "errors": [
-  "Roger Williams at Bridgewater St. feed: Remote end closed connection without response",
-  "Emory at Marymount feed: Remote end closed connection without response"
- ],
+ "fetched_at": "2026-12-31T19:26:38+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
