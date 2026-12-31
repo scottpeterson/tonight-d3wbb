@@ -5039,9 +5039,9 @@
    "url": "https://simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml?view=boxscore"
   },
   "stats.statbroadcast.com/broadcast?id=678556": {
-   "at": "2026-12-31T03:50:14+00:00",
+   "at": "2026-12-31T03:51:14+00:00",
    "box": {
-    "complete": false,
+    "complete": true,
     "lines": {
      "H": [],
      "V": []
@@ -5060,7 +5060,7 @@
       "name": "MOR"
      }
     },
-    "status": "00:28 Q2"
+    "status": "FINAL"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -5122,7 +5122,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=681407#tonight-auto&sport=mbb"
   },
   "stats.statbroadcast.com/broadcast?id=682750": {
-   "at": "2026-12-31T03:50:14+00:00",
+   "at": "2026-12-31T03:53:14+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -6158,12 +6158,12 @@
   "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": "2026-12-30T20:42:38+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
   "statbroadcast.com/events/central.php": "2026-12-31T02:00:46+00:00",
-  "stats.statbroadcast.com/broadcast?id=678556": "2026-12-31T03:50:14+00:00",
+  "stats.statbroadcast.com/broadcast?id=678556": "2026-12-31T03:51:14+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
   "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T01:51:49+00:00",
-  "stats.statbroadcast.com/broadcast?id=682750": "2026-12-31T03:50:14+00:00",
+  "stats.statbroadcast.com/broadcast?id=682750": "2026-12-31T03:53:14+00:00",
   "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
-  "stats.statbroadcast.com/broadcast?id=687438": "2026-12-31T03:50:05+00:00",
+  "stats.statbroadcast.com/broadcast?id=687438": "2026-12-31T03:53:05+00:00",
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:23:08+00:00",
