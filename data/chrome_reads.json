@@ -1584,9 +1584,11 @@
    "url": "https://www.curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml#tonight-auto"
   },
   "fightingmuskies.com/sports/mbkb/2026-27/boxscores/20261230_cq6g.xml": {
-   "at": "2026-12-30T23:55:29+00:00",
+   "at": "2026-12-31T00:00:36+00:00",
    "box": {
     "complete": false,
+    "half_at": "2026-12-30T23:56:28+00:00",
+    "half_rough": false,
     "lines": {
      "H": [],
      "V": []
@@ -1603,7 +1605,7 @@
       "name": "Denison"
      }
     },
-    "status": "00:28 Q2"
+    "status": "00:00 Q2"
    },
    "source": "presto",
    "sport": "mbb",
@@ -5106,6 +5108,12 @@
    "teams": "UW-Stevens Point|Linfield",
    "to": "https://stats.statbroadcast.com/broadcast/?id=691455"
   },
+  "statbroadcast.com/events/central.php#WashU|Linfield": {
+   "at": "2026-12-31T00:00:20+00:00",
+   "date": "2026-12-30",
+   "teams": "WashU|Linfield",
+   "to": "https://stats.statbroadcast.com/broadcast/?id=691461"
+  },
   "statbroadcast.com/events/central.php#WashU|Redlands": {
    "at": "2026-12-29T18:00:22+00:00",
    "date": "2026-12-29",
@@ -5130,7 +5138,7 @@
   "acroos.com/sports/wbkb/2026-27/boxscores/20261229_giib.xml": "2026-12-29T21:43:43+00:00",
   "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T20:39:26+00:00",
   "curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml": "2026-12-30T21:44:19+00:00",
-  "fightingmuskies.com/sports/mbkb/2026-27/boxscores/20261230_cq6g.xml": "2026-12-30T23:55:29+00:00",
+  "fightingmuskies.com/sports/mbkb/2026-27/boxscores/20261230_cq6g.xml": "2026-12-31T00:00:36+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": "2026-12-30T20:54:15+00:00",
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
@@ -5138,7 +5146,7 @@
   "psaltoonalions.com/sports/wbkb/2026-27/boxscores/20261230_2lze.xml": "2026-12-30T21:46:12+00:00",
   "salemstatevikings.com/sports/mbkb/2026-27/boxscores/20261230_0lj1.xml": "2026-12-30T20:42:38+00:00",
   "simpsonathletics.com/sports/mbkb/2026-27/boxscores/20261228_gmrk.xml": "2026-12-29T02:01:28+00:00",
-  "statbroadcast.com/events/central.php": "2026-12-30T22:00:40+00:00",
+  "statbroadcast.com/events/central.php": "2026-12-31T00:00:20+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
   "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T01:51:49+00:00",
   "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
@@ -5153,6 +5161,7 @@
   "stats.statbroadcast.com/broadcast?id=691458": "2026-12-30T04:12:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691459": "2026-12-30T06:22:17+00:00",
   "stats.statbroadcast.com/broadcast?id=691460": "2026-12-30T23:44:07+00:00",
+  "stats.statbroadcast.com/broadcast?id=691461": "2026-12-31T00:00:29+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
