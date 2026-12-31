@@ -4938,7 +4938,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691460#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691461": {
-   "at": "2026-12-31T00:55:03+00:00",
+   "at": "2026-12-31T01:00:15+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4946,8 +4946,8 @@
      "V": []
     },
     "score": {
-     "H": 25,
-     "V": 14
+     "H": 35,
+     "V": 19
     },
     "sides": {
      "H": {
@@ -4959,7 +4959,7 @@
       "name": "LINFIELD"
      }
     },
-    "status": "10:00 Q3"
+    "status": "07:06 Q3"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691461#tonight-auto"
@@ -4992,7 +4992,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691469#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=692080": {
-   "at": "2026-12-31T00:55:31+00:00",
+   "at": "2026-12-31T01:00:31+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5001,7 +5001,7 @@
     },
     "score": {
      "H": 33,
-     "V": 18
+     "V": 22
     },
     "sides": {
      "H": {
@@ -5013,7 +5013,7 @@
       "name": "COVENANT"
      }
     },
-    "status": "09:20 Q1"
+    "status": "07:27 Q1"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -5596,10 +5596,10 @@
   "stats.statbroadcast.com/broadcast?id=691458": "2026-12-30T04:12:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691459": "2026-12-30T06:22:17+00:00",
   "stats.statbroadcast.com/broadcast?id=691460": "2026-12-30T23:44:07+00:00",
-  "stats.statbroadcast.com/broadcast?id=691461": "2026-12-31T00:55:03+00:00",
+  "stats.statbroadcast.com/broadcast?id=691461": "2026-12-31T01:00:15+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
-  "stats.statbroadcast.com/broadcast?id=692080": "2026-12-31T00:55:31+00:00",
+  "stats.statbroadcast.com/broadcast?id=692080": "2026-12-31T01:00:31+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T21:09:56+00:00",
