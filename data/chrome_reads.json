@@ -4609,6 +4609,34 @@
    "sport": "mbb",
    "url": "https://stats.statbroadcast.com/broadcast/?id=681407#tonight-auto&sport=mbb"
   },
+  "stats.statbroadcast.com/broadcast?id=682750": {
+   "at": "2026-12-31T01:31:28+00:00",
+   "box": {
+    "complete": false,
+    "lines": {
+     "H": [],
+     "V": []
+    },
+    "score": {
+     "H": 0,
+     "V": 4
+    },
+    "sides": {
+     "H": {
+      "id": "PAC",
+      "name": "PAC"
+     },
+     "V": {
+      "id": "LCC",
+      "name": "LCC"
+     }
+    },
+    "status": "18:50 Q1"
+   },
+   "source": "statbroadcast",
+   "sport": "mbb",
+   "url": "https://stats.statbroadcast.com/broadcast/?id=682750#tonight-auto&sport=mbb"
+  },
   "stats.statbroadcast.com/broadcast?id=683772": {
    "at": "2026-12-29T00:50:49+00:00",
    "box": {
@@ -4938,7 +4966,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691460#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691461": {
-   "at": "2026-12-31T01:25:44+00:00",
+   "at": "2026-12-31T01:29:49+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4946,8 +4974,8 @@
      "V": []
     },
     "score": {
-     "H": 69,
-     "V": 33
+     "H": 74,
+     "V": 39
     },
     "sides": {
      "H": {
@@ -4959,7 +4987,7 @@
       "name": "LINFIELD"
      }
     },
-    "status": "04:39 Q4"
+    "status": "03:10 Q4"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691461#tonight-auto"
@@ -4992,7 +5020,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691469#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=692080": {
-   "at": "2026-12-31T01:25:31+00:00",
+   "at": "2026-12-31T01:30:33+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5573,6 +5601,7 @@
   "acroos.com/sports/wbkb/2026-27/boxscores/20261229_giib.xml": "2026-12-29T21:43:43+00:00",
   "blufftonbeavers.com/sports/mbkb/2026-27/boxscores/20261229_kvff.xml": "2026-12-29T20:39:26+00:00",
   "curryathletics.com/sports/wbkb/2026-27/boxscores/20261230_cwgw.xml": "2026-12-30T21:44:19+00:00",
+  "eurekareddevils.com/sports/mbkb/2026-27/boxscores/20261230_vuyw.xml": "2026-12-31T01:31:40+00:00",
   "fightingmuskies.com/sports/mbkb/2026-27/boxscores/20261230_cq6g.xml": "2026-12-31T00:06:35+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": "2026-12-30T20:54:15+00:00",
   "larochesports.com/sports/wbkb/2026-27/boxscores/20261228_ki18.xml": "2026-12-28T22:43:36+00:00",
@@ -5584,6 +5613,7 @@
   "statbroadcast.com/events/central.php": "2026-12-31T00:00:20+00:00",
   "stats.statbroadcast.com/broadcast?id=680455": "2026-12-28T18:55:30+00:00",
   "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T01:51:49+00:00",
+  "stats.statbroadcast.com/broadcast?id=682750": "2026-12-31T01:31:28+00:00",
   "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
   "stats.statbroadcast.com/broadcast?id=691450": "2026-12-28T21:42:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691451": "2026-12-28T23:48:23+00:00",
@@ -5596,10 +5626,10 @@
   "stats.statbroadcast.com/broadcast?id=691458": "2026-12-30T04:12:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691459": "2026-12-30T06:22:17+00:00",
   "stats.statbroadcast.com/broadcast?id=691460": "2026-12-30T23:44:07+00:00",
-  "stats.statbroadcast.com/broadcast?id=691461": "2026-12-31T01:25:44+00:00",
+  "stats.statbroadcast.com/broadcast?id=691461": "2026-12-31T01:29:49+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
-  "stats.statbroadcast.com/broadcast?id=692080": "2026-12-31T01:25:31+00:00",
+  "stats.statbroadcast.com/broadcast?id=692080": "2026-12-31T01:30:33+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T21:09:56+00:00",
