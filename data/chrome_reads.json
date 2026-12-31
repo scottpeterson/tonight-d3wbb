@@ -4938,7 +4938,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=691460#tonight-auto"
   },
   "stats.statbroadcast.com/broadcast?id=691461": {
-   "at": "2026-12-31T00:30:29+00:00",
+   "at": "2026-12-31T00:34:32+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -4946,8 +4946,8 @@
      "V": []
     },
     "score": {
-     "H": 16,
-     "V": 7
+     "H": 18,
+     "V": 9
     },
     "sides": {
      "H": {
@@ -4959,7 +4959,7 @@
       "name": "LINFIELD"
      }
     },
-    "status": "06:37 Q2"
+    "status": "04:26 Q2"
    },
    "source": "statbroadcast",
    "url": "https://stats.statbroadcast.com/broadcast/?id=691461#tonight-auto"
@@ -5568,10 +5568,10 @@
   "stats.statbroadcast.com/broadcast?id=691458": "2026-12-30T04:12:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691459": "2026-12-30T06:22:17+00:00",
   "stats.statbroadcast.com/broadcast?id=691460": "2026-12-30T23:44:07+00:00",
-  "stats.statbroadcast.com/broadcast?id=691461": "2026-12-31T00:30:29+00:00",
+  "stats.statbroadcast.com/broadcast?id=691461": "2026-12-31T00:34:32+00:00",
   "stats.statbroadcast.com/broadcast?id=691466": "2026-12-29T19:27:41+00:00",
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
-  "stats.statbroadcast.com/broadcast?id=692080": "2026-12-31T00:30:31+00:00",
+  "stats.statbroadcast.com/broadcast?id=692080": "2026-12-31T00:35:31+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T21:09:56+00:00",
