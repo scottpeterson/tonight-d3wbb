@@ -2,7 +2,7 @@
 
 # 029: Saved scores and players of past games
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: the work changes saved data of past nights
@@ -97,7 +97,7 @@ The code is on the trial branch. Each line of `029-data/games.txt` has the ID of
 
 `WORK` is the worktree of the `spec/` branch, a new folder in the scratchpad. `MAIN` is `~/projects/tonight-d3wbb`.
 
-- [ ] 1. Push the code and start a run
+- [x] 1. Push the code and start a run
   - Action:
     1. Rename the trial branch to `spec/029-saved-scores-and-players-of-past-games`, and run `git worktree add WORK` with that branch. In `WORK`, run `git fetch origin` and `git rebase --onto origin/main 19eb5ac6e3ab86f11ce8c4faeaa4d1eda0805e71`. Then make one commit with `git reset --soft origin/main` and `git commit`.
     2. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`.
@@ -105,7 +105,7 @@ The code is on the trial branch. Each line of `029-data/games.txt` has the ID of
     4. Write the output of `git rev-parse HEAD` in `WORK` under **Results**. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`. If git refuses, set the status to `Blocked`.
     5. Run `gh workflow run update.yml -R scottpeterson/tonight-d3wbb`. Its default mode is `full`. Find the run with `gh run list -R scottpeterson/tonight-d3wbb --workflow update.yml -L 3`, and wait for its end with `ci_watch.py`.
   - Check: the log of that run, or of an earlier complete run after the push, has the line `2026-11-07-elizabethtown-at-cedarcrest: final [68, 49] is now [49, 68]`
-- [ ] 2. Correct the 13 games
+- [x] 2. Correct the 13 games
   - Action: the workflow commits the same files, and its version wins a conflict. So never rebase this commit. Do this, at most 5 times, until the check passes:
     1. Wait until `gh run list -R scottpeterson/tonight-d3wbb --workflow update.yml -L 5` shows no run that is queued or in progress.
     2. In `WORK`, run `git fetch origin` and `git reset --keep origin/main`. This drops the data commit of an earlier try.
@@ -113,7 +113,7 @@ The code is on the trial branch. Each line of `029-data/games.txt` has the ID of
     4. Run `git status --short`. It must list only files of `data/slates` and `data/plays`. Commit them, and run `git push origin HEAD:main`. If GitHub rejects it, start again at part 1.
     5. Wait for the end of each run that started before the push. Then run `git fetch origin`.
   - Check: `git show origin/main:data/slates/2026-11-07.json` has Lianna Adames in the game of Smith. `git show origin/main:data/slates/2026-11-18.json` has the final `[75, 62]` for Beloit
-- [ ] 3. Publish and check the site
+- [x] 3. Publish and check the site
   - Action: start and watch a run as in part 5 of step 1
   - Check: the files `2026-11-06.json`, `2026-11-07.json`, `2026-11-18.json`, and `2026-12-05.json` under `https://www.tonightind3wbb.com/slates/` have the values of **Acceptance**. `https://www.tonightind3wbb.com/card/2026-11-07.json` has the final 49 to 68 for Cedar Crest, and `parts` whose points add up to it. `https://www.tonightind3wbb.com/card/2026-11-18.json` has the same for Beloit, with 75 to 62. The server can send an old copy for 10 minutes
 
@@ -137,4 +137,14 @@ In `WORK`, run `git fetch origin`, `git reset --keep origin/main`, and `git reve
 
 ## Results
 
+- Code pushed as `c8f5d4a365a9a3da22dc1f82e3fc27614c37b67e` and the 13 games as `548e7f052531fa85126ca62c7786a493742d5817` on 2027-01-01. The code of the trial did not change in the rebase
+- On that base, `tests/test_past_games.py` passed with 10 tests and `tests/test_fetch_data.py` with 204. The 8 new ones are from 028
+- Run 53203544758 printed `2026-11-07-elizabethtown-at-cedarcrest: final [68, 49] is now [49, 68]` and 9 more corrections
+- `tools/reread_box.py` corrected the 13 games of `029-data/games.txt` in the first try. All commands exited 0. The slates on `main` have each value of **Acceptance**
+- `ci_watch.py` restarted run 53203544758 after 3 minutes. It took 20 seconds as the usual time, from the runs with `mode=finals`. The first try had already saved its corrections
+- Run 53204753087 published the 13 games. At 4:53 PM ET the live slates and the two card files had each value of **Acceptance**. The parts of Cedar Crest add up to 49 and 68, and those of Beloit to 75 and 62
+- Two warnings remain in that run: the two games of 2026-12-05, which spec 133 of `d3-bball-npi` corrects in the Stat Lab
+
 ## Lessons
+
+- [x] `ci_watch.py` restarted a healthy run, because `update.yml` has two modes, and the median of its last 10 runs was the time of the short mode. Goes to: `ci_watch.py`, which now has `--usual MINUTES`, and `checks.md`. Failed on: ten runs of 20 seconds, where the limit was 140 seconds for a run of 3 minutes

@@ -2,7 +2,7 @@
 
 # 031: Player tables sort by the wrong column
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Fixes a fault: yes
@@ -114,7 +114,7 @@ Run each command in `WORK`. `PYTEST` is `uv run --with pytest --with beautifulso
 
 `MAIN` is `~/projects/tonight-d3wbb`. `WORK` is the worktree of the `spec/` branch. `HASH` is the pushed commit.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`.
     2. In `WORK`, run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main`, and push again. After 5 rejected pushes, set the status to `Blocked`.
@@ -128,4 +128,10 @@ In `WORK`, run `git fetch origin`, `git checkout --detach origin/main`, `git rev
 
 ## Results
 
+- Pushed as `2e96e074da461836f5f5f7f4ae0afb87c9baea30` on 2027-01-01. Run 53203665305 passed, and the live page has `function cellAt`
+- `tests/test_table_sort.py` failed on the old code for all three headers, and passed after the change. With `tests/test_build_site.py`, 15 tests passed
+- The page of commit `b511c34c8` had the wrong orders of **Acceptance** when Claude clicked the headers in Chromium. On the live page, **Game score** starts with 17.9 and 18.3, **Adjusted game score** with 36.4 and 36.9, and **Game** with `Baldwin Wallace at Marietta`. Each header of the 6 tables with a hidden cell reads its own column, also in **Key players with no minutes**
+
 ## Lessons
+
+None.
