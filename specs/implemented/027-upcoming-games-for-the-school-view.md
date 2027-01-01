@@ -2,7 +2,7 @@
 
 # 027: Upcoming games for the School view
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: the work adds a file that another repository reads
@@ -94,14 +94,14 @@ Run `fetch_data.py` only in the copy, because it changes the data files. Commit 
 
 `MAIN` is `~/projects/tonight-d3wbb`. `WORK` is the worktree of the `spec/` branch. `HASH` is the pushed commit.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`.
     2. In `WORK`, run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main`, and push again. After 5 rejected pushes, set the status to `Blocked`.
     3. Write the output of `git rev-parse HEAD` in `WORK` under **Results**. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`.
     4. Run `gh workflow run update.yml -f mode=full` in `MAIN`. A run with `mode=finals` does not fetch the schedule, so the new list would stay empty.
   - Check: `gh workflow run` prints the address of the run that it started, and the number at its end is `ID`. `gh run watch ID --exit-status` exits 0. Do not choose a run from `gh run list`, because game-night runs have the same name
-- [ ] 2. Check the live file
+- [x] 2. Check the live file
   - Action: `curl -s https://www.tonightind3wbb.com/card/upcoming.json | python3 -c "import json,sys; d=json.load(sys.stdin); g=[r for x in d['days'].values() for r in x]; print(d['season'], len(g), sum('card' not in r for r in g))"`
   - Check: it prints `2026-27`, the number of games, and the number of games with no card. The last number is above 0. Repeat each 5 minutes for 15 minutes before a rollback
 
@@ -117,4 +117,15 @@ In `WORK`, run `git fetch origin`, `git reset --keep origin/main`, `git revert -
 
 ## Results
 
+- Pushed as `1ff192a6169b7156a9038230bfe68ea9b4c18c72`, in one push with 028. The full update, run 53192968984, ended with `success` after 2 min 56 s. It served both specs
+- The live command printed `2026-27 2815 2513`
+- All tests: 500 passed, 1 skipped
+- The real data: 2815 games. On each of the 46 days after the last card file, the number of rows is equal to `gameLeverages.json`. 3 rows have no chance
+- `docs/index.html` from the old code and from the new code is byte-identical (331876 bytes)
+- The reviewer found no fault of the code. Two notes stay open:
+  - No test covers the line of `collect()` that adds `upcoming`. The run on real data and the live check read it
+  - A moved game can be on two dates until The D3 Stat Lab has its new date. **Risks and limits** names the related case of a dropped game
+
 ## Lessons
+
+None.

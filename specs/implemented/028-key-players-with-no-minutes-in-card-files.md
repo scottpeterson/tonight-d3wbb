@@ -2,7 +2,7 @@
 
 # 028: No-minutes players in the card files
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: the work adds a field that another repository reads, and it changes the text of a live page
@@ -109,14 +109,14 @@ If a slate up to 2026-12-31 changed after the commit of this spec, the three cou
 
 `MAIN` is `~/projects/tonight-d3wbb`. `WORK` is the worktree of the `spec/` branch. `HASH` is the pushed commit.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`.
     2. In `WORK`, run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main`, and push again. After 5 rejected pushes, set the status to `Blocked`.
     3. Write the output of `git rev-parse HEAD` in `WORK` under **Results**. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`.
     4. Run `gh workflow run update.yml -f mode=full` in `MAIN`.
   - Check: `gh workflow run` prints the address of the run that it started, and the number at its end is `ID`. `gh run watch ID --exit-status` exits 0. Do not choose a run from `gh run list`, because game-night runs have the same name
-- [ ] 2. Check the live file and the live page
+- [x] 2. Check the live file and the live page
   - Action: `curl -s https://www.tonightind3wbb.com/card/2026-12-31.json | python3 -c "import json,sys; print([p['name'] for g in json.load(sys.stdin)['games'] if g['id']=='2026-12-31-emory-at-marymount' for p in g['noMinutes']])"`, and then the second row of **Acceptance**
   - Check: both expected results of **Acceptance**. Repeat each 5 minutes for 15 minutes before a rollback
 
@@ -137,4 +137,13 @@ In `WORK`, run `git fetch origin`, `git reset --keep origin/main`, `git revert -
 
 ## Results
 
+- Pushed as `8672e890501f914a519334fd9b644c23673a49cc`. Run 53192968984 ended with `success`
+- The live card file has `['Tatum Olson', 'Riley Allen', 'Ella Morrison', 'Saleema Tinner']` for Emory at Marymount
+- The live page on December 29 has `No minutes in 2026-27` and empty number cells at 1200 px and at 390 px, with no script error
+- All tests: 502 passed, 1 skipped
+- The real data: 935 games with a list, 1418 players, and 73 with `averages` `null`, as expected
+- The reviewer found no fault
+
 ## Lessons
+
+None.
