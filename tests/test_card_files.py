@@ -90,7 +90,7 @@ def card_games(site):
 def page_cards(games):
     """card() of the page for each game, as the browser draws it before it reads a live score."""
     js = "\n".join(source(n) for n in dict.fromkeys(CONSTS + FUNCS + ["leverage", "card", "line", "logo", "fieldTag", "wlTag", "rootFor", "fmtTime", "ago"])) + """
-const BOOT={},LOGOS=new Set(),stars=new Set(),focusTeam='';
+const TEAMS=411,BOOT={},LOGOS=new Set(),stars=new Set(),focusTeam='';
 const games=JSON.parse(require('fs').readFileSync(0,'utf8'));
 console.log(JSON.stringify(games.map(g=>{g.st=initState(g);return card(g);})));"""
     out = subprocess.run(["node", "-e", js], input=json.dumps(games), capture_output=True, text=True)
