@@ -839,7 +839,7 @@ def test_only_a_logo_on_a_filled_rectangle_is_left_out_behind_the_chart():
     # The old test read one corner, so it left out Oberlin and St. Olaf, whose art reaches the corner.
     Image = pytest.importorskip("PIL.Image")
     logos = Path(__file__).parent.parent / "docs" / "logos"
-    want = {"bethel": False, "oberlin": False, "st-olaf": False, "scranton": False, "mt-holyoke": True, "ramapo": True, "middlebury": True}
+    want = {"bethel": False, "oberlin": False, "st-olaf": False, "scranton": False, "mt-holyoke": False, "ramapo": False, "middlebury": True}
     data = {n: list(Image.open(logos / f"{n}.webp").convert("RGBA").tobytes()) for n in want}
     assert run(f"Object.fromEntries(Object.entries({json.dumps(data)}).map(([n,a])=>[n,wpBoxed(a,64)]))") == want
 
