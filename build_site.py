@@ -648,13 +648,24 @@ def sections():
     return f'{toolbar}\n{hope}\n{board}\n{newcomers}\n{topgames}\n{sat}\n{season_sections()}\n{short}\n{how}\n<script id="boot" type="application/json">{data}</script><script>{LIVE_JS}</script>'
 
 
+def rank_limit(teams, percent):
+    """The last rank of a badge: a share of the teams, rounded to the nearest 5. rankLimit() in LIVE_JS is the same rule."""
+    return (teams * percent + 250) // 500 * 5
+
+
+def badge_text(teams):
+    """The sentences in Method and definitions about the filled and the outlined rank badges."""
+    filled, outlined = rank_limit(teams, 6), rank_limit(teams, 25)
+    return f"The top {filled} teams have a filled badge. Teams ranked {filled + 1} to {outlined} have an outlined badge."
+
+
 # At-large bids in the projected field: 64 minus the AQ teams (field_tags() in fetch_data.py).
 FIELD_BIDS = DATA.get("field", {}).get("bids") or 21
 
 HOW = f"""<dl class="terms">
 <dt>Reading a card</dt><dd>
 <p>The number in the left column is the game's interest score.</p>
-<p>A number before a team is its season efficiency rank among Division III teams. The top 25 teams have a filled badge. Teams ranked 26 to 100 have an outlined badge. The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
+<p>A number before a team is its season efficiency rank among Division III teams. {badge_text(len(DATA["conferences"]))} The rating starts at the preseason projection and moves in equal steps to the team's box-score rating over its first eight games.</p>
 <p>A badge after a team's name shows its place in the projected NCAA Tournament field, from the season simulations.</p>
 <ul>
 <li><span class="dv">AQ</span> (automatic qualifier): the team with the best chance at its conference's automatic bid.</li>
@@ -832,6 +843,7 @@ LIVE_POLL_MS = {"hot": 60_000, "warm": 120_000, "cold": 300_000}
 LIVE_JS = r"""
 (function(){
 const BOOT=JSON.parse(document.getElementById('boot').textContent);
+const TEAMS=Object.keys(BOOT.conf).length;
 const KEY='SITE_KEY';
 const BUDGET_PER_MIN=40;           // feed reads per minute for the whole page
 const GAME_MS=2*3600000;           // tipoff to expected final
@@ -1579,8 +1591,10 @@ async function tick(){
 }
 
 // ---------- render
-// Rank tiers: a top-25 rank is filled. Ranks 26 to 100 are outlined. Other ranks are plain. Shape and color both show the tier.
-function rank(r){return r?'<span class="rk'+(r<=25?' top':r<=100?' mid':'')+'">#'+r+'</span>':'';}
+// Rank tiers: the top 6% of the teams are filled. The rest of the top 25% are outlined. Other ranks are plain.
+// Shape and color both show the tier. rank_limit() is the same rule in Python.
+function rankLimit(percent){return Math.floor((TEAMS*percent+250)/500)*5;}
+function rank(r){return r?'<span class="rk'+(r<=rankLimit(6)?' top':r<=rankLimit(25)?' mid':'')+'">#'+r+'</span>':'';}
 // A Division I or II opponent gets its division badge where a D3 team shows its season rank.
 function sideTag(g,side){return g.division&&g[side]!==g.d3?'<span class="dv">D'+g.division+'</span>':rank(g[side+'_rank']);}
 // The projected field from the published simulations (field_tags() in fetch_data.py): AQ, the at-large place, or Bubble.

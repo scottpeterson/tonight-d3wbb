@@ -114,6 +114,14 @@ def test_ripple_teams_get_the_waves_and_a_definition():
     assert "between 10% and 90%" in b.HOW
 
 
+def test_the_definition_of_the_rank_badges_has_the_limits_of_the_badges():
+    # With 409 teams, the outlined badge ends at 100, and with 411 at 105.
+    assert b.badge_text(411) == ("The top 25 teams have a filled badge. "
+                                 "Teams ranked 26 to 105 have an outlined badge.")
+    assert "26 to 100 " in b.badge_text(409)
+    assert b.badge_text(len(b.DATA["conferences"])) in b.HOW
+
+
 def test_ripple_button_filters_to_ripple_games():
     page = b.LIVE_JS
     assert "if(onlyRipple&&!(g.ripple||[]).length)return false;" in page

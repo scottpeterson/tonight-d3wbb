@@ -11,7 +11,7 @@ import pytest
 from build_site import LIVE_JS, team_colors
 
 FUNCS = ["lastLook", "logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "partSeconds", "progressOf", "clockToSec", "periodName",
-         "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
+         "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rankLimit", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "clockFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpSmooth", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpFit", "wpBoxed", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
 CONSTS = ["KEY", "CP1252", "words", "GENERIC_WORDS", "TOP_N", "boxLine", "GAME_MS", "SD", "esc", "WAIT_CURVE", "norm", "GIVE_UP_MS", "SIBLING_FEEDS", "UPSET_MAX_DOG",
@@ -36,8 +36,8 @@ def source(name):
             return LIVE_JS[m.start():i]
 
 
-def run(expr):
-    js = "\n".join(source(n) for n in CONSTS + FUNCS) + f"\nconsole.log(JSON.stringify({expr}));"
+def run(expr, teams=411):
+    js = f"const TEAMS={teams};\n" + "\n".join(source(n) for n in CONSTS + FUNCS) + f"\nconsole.log(JSON.stringify({expr}));"
     out = subprocess.run(["node", "-e", js], capture_output=True, text=True)
     assert out.returncode == 0, out.stderr
     return json.loads(out.stdout)
@@ -185,15 +185,22 @@ D1 = dict(GAME, home="Old Dominion", away="Christopher Newport", d3="Christopher
           home_rank=None, away_rank=9, home_lev=0, away_lev=0, pregame_wp=0.5, pregame_margin=0)
 
 
+def test_the_number_of_teams_sets_the_rank_badges():
+    # Ice hockey has 82 women's teams: 6% and 25% of them, to the nearest 5, are 5 and 20.
+    assert run("[5,6,20,21].map(rank)", teams=82) == [
+        '<span class="rk top">#5</span>', '<span class="rk mid">#6</span>',
+        '<span class="rk mid">#20</span>', '<span class="rk">#21</span>']
+
+
 def test_division_one_game_shows_a_badge_and_no_model_cells():
     g = json.dumps(D1)
     tags = run(f"tags({g},{{live:true,wp:0.2}})")
     assert "exhibition" in tags and "upset" not in tags and "not an NPI game" not in tags
     assert run(f"sideTag({g},'home')") == '<span class="dv">D1</span>'
     assert run(f"sideTag({g},'away')") == '<span class="rk top">#9</span>'
-    assert run("rank(26)") == '<span class="rk mid">#26</span>'   # 26 to 100: outlined
-    assert run("rank(100)") == '<span class="rk mid">#100</span>'
-    assert run("rank(101)") == '<span class="rk">#101</span>'     # past 100: plain
+    assert run("rank(26)") == '<span class="rk mid">#26</span>'   # 26 to 105: outlined
+    assert run("rank(105)") == '<span class="rk mid">#105</span>'
+    assert run("rank(106)") == '<span class="rk">#106</span>'     # past 105: plain
     assert run(f"winCell({g},{{wp:0.3}})") == "-"
     # No upset term: a D3 team leading a D1 team does not raise interest past an even game.
     assert run(f"interest({g},{{progress:0.5,wp:0.2}})") < run(f"interest({g},{{progress:0.5,wp:0.5}})")
