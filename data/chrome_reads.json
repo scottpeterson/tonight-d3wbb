@@ -5615,7 +5615,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695618"
   },
   "stats.statbroadcast.com/broadcast?id=696255": {
-   "at": "2027-01-01T18:58:27+00:00",
+   "at": "2027-01-01T19:03:27+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5623,8 +5623,8 @@
      "V": []
     },
     "score": {
-     "H": 41,
-     "V": 23
+     "H": 43,
+     "V": 28
     },
     "sides": {
      "H": {
@@ -5636,7 +5636,7 @@
       "name": "WILLIAMS COLLEGE"
      }
     },
-    "status": "16:57 Q2"
+    "status": "14:51 Q2"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -6208,7 +6208,7 @@
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
   "stats.statbroadcast.com/broadcast?id=692080": "2026-12-31T02:35:25+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
-  "stats.statbroadcast.com/broadcast?id=696255": "2027-01-01T18:58:27+00:00",
+  "stats.statbroadcast.com/broadcast?id=696255": "2027-01-01T19:03:27+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T21:09:56+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
