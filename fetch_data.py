@@ -1013,9 +1013,22 @@ def statbroadcast_box(title, text):
         pairs[0] if pairs else (v_code, h_code))
     status = sb_status(m.group(5))
     score = {"V": int(m.group(2)), "H": int(m.group(4))}
+    if sb_countdown(m.group(5), score):
+        return None
     return {"status": status, "complete": status.lower().startswith("final") or sb_horn(m.group(5), score),
             "sides": {"V": {"name": visitor, "id": m.group(1)}, "H": {"name": home, "id": m.group(3)}},
             "score": score, "lines": {"V": [], "H": []}}
+
+
+def sb_countdown(status, score):
+    """True while the clock counts down to tipoff. StatBroadcast shows that clock as the first period: "24:10 (PRD 1)",
+    then "00:00 (PRD 1)", at 0-0. The app showed it as halftime (Hardin-Simmons vs Johns Hopkins men, 2027-01-01).
+    No period is longer than 20 minutes, and no game is 0-0 at the end of the first one."""
+    m = SB_PERIOD.match(status.strip())
+    if not m or int(m.group(2)) != 1 or score["V"] or score["H"]:
+        return False
+    minutes, seconds = map(int, m.group(1).split(":"))
+    return not 0 < minutes * 60 + seconds <= 20 * 60
 
 
 def sb_horn(status, score):

@@ -2168,6 +2168,18 @@ def test_statbroadcast_box_reads_the_title_and_the_full_names():
     assert f.statbroadcast_box("Oglethorpe vs. Trinity Univ.", "") is None
 
 
+@pytest.mark.parametrize("title, started", [
+    ("JHU 0, HSU 0 - 24:10 (PRD 1)", False),  # the countdown to tipoff, 2027-01-01
+    ("JHU 0, HSU 0 - 00:00 (PRD 1)", False),
+    ("JHU 0, HSU 0 - 20:00 (PRD 1)", True),
+    ("JHU 0, HSU 0 - 0:45 (PRD 1)", True),
+    ("JHU 31, HSU 28 - 00:00 (PRD 1)", True),  # halftime of a men's game
+    ("JHU 0, HSU 2 - 00:00 (PRD 1)", True),
+])
+def test_the_countdown_to_tipoff_is_no_score(title, started):
+    assert (f.statbroadcast_box(title, "") is not None) is started
+
+
 def test_statbroadcast_box_takes_the_sides_from_the_title_codes_not_a_tournament_header():
     # Waynesburg at Marietta, 2026-12-18: the header names the home team first. Marietta won 74-48.
     box = f.statbroadcast_box("WAY 48, MAR 74 - FINAL",
