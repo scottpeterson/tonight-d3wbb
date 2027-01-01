@@ -68,7 +68,8 @@ def site(tmp_path, monkeypatch):
     monkeypatch.setattr(b, "LATER", tmp_path / "later.json")
     monkeypatch.setattr(b, "team_colors", lambda: {"Hamilton": "#002F86", "Rochester": "#FFD100", "Union": "#880000", "LaGrange": "#111111"})
     monkeypatch.setattr(b, "OUT", tmp_path / "docs" / "index.html")
-    monkeypatch.setattr(b, "DATA", {"dates": {"2027-01-05": 9, "2026-12-04": 4, "2027-01-02": 1},
+    monkeypatch.setattr(b, "DATA", {"fetched_at": "2026-12-05T02:17:04+00:00",
+                                    "dates": {"2027-01-05": 9, "2026-12-04": 4, "2027-01-02": 1},
                                     "conferences": {"Hope": "MIAA", "Hamilton": "NESCAC"},
                                     "field": {"tags": {"Hope": "AQ"}}, "quality": {"Hope": 1.0},
                                     "rankings": {"poll": {"Rochester": 3, "Hamilton": 60, "LaGrange": 250, "Union": 5},
@@ -99,7 +100,7 @@ console.log(JSON.stringify(games.map(g=>{g.st=initState(g);return card(g);})));"
 
 def test_each_slate_has_a_card_file_with_its_games_in_order(site):
     b.write_card_files()
-    assert sorted(p.name for p in site.iterdir()) == ["2026-10-26.json", "2026-12-04.json", "index.json", "matchups.json", "results.json"]
+    assert sorted(p.name for p in site.iterdir()) == ["2026-10-26.json", "2026-12-04.json", "index.json", "matchups.json", "results.json", "upcoming.json"]
     day = read(site / "2026-12-04.json")
     assert (day["date"], day["built"]) == ("2026-12-04", "2026-12-05T02:17:04+00:00")
     assert [g["id"] for g in day["games"]] == [g["id"] for g in GAMES]
@@ -135,6 +136,25 @@ def test_the_matchups_come_from_the_card_file_and_then_from_the_schedule(site):
         "2026-12-04": [["Rochester", "Hamilton"], ["UW-Whitewater", "WashU"], ["Calvin", "Hope"], ["Trine", "Alma"],
                        ["LaGrange", None], [None, "LaGrange"], ["Olivet", "Adrian"], ["Husson", "St. Joseph's (ME)"]],
         "2027-01-02": [["Hope", None]]}
+
+
+def test_the_remaining_games_come_from_the_cards_and_then_from_the_schedule(site, monkeypatch):
+    # The time of the fetch is still 2026-12-04 in New York.
+    past = dict(FUTURE, id="2026-12-03-calvin-at-hope", date="2026-12-03")
+    at_union = dict(OTHER_HOME, id="2026-12-05-lagrange-at-union", final=None, tip="2026-12-05T20:00:00Z")
+    for day, g in (("2026-12-03", past), ("2026-12-05", at_union)):
+        (b.SLATES / f"{day}.json").write_text(json.dumps({"date": day, "built": "2026-12-05T02:17:04+00:00", "games": [g]}))
+    later = [{"away": "Trine", "home": "Hope", "homeChance": 0.9}, {"away": "Yale", "home": "Alma", "awayDivision": 1}]
+    monkeypatch.setitem(b.DATA, "upcoming", {"2027-01-02": later, "2026-12-03": later, "2026-12-04": later, "2027-01-05": []})
+    b.write_card_files()
+    assert read(site / "upcoming.json") == {"season": "2026-27", "days": {
+        "2026-12-04": [
+            {"away": "Olivet", "home": "Adrian", "homeChance": 0.8, "tip": "2099-01-02T00:00:00Z", "card": "2099-01-02-olivet-at-adrian"},
+            {"away": "Calvin", "home": "Hope", "homeChance": 0.8, "tip": "2099-01-02T00:00:00Z", "card": "2099-01-02-calvin-at-hope"},
+            {"away": "Husson", "home": "St. Joseph's (ME)", "card": "2099-01-02-husson-at-stjosephsme"}],
+        "2026-12-05": [{"away": "LaGrange", "home": "Union", "homeDivision": 2, "neutral": True, "tip": "2026-12-05T20:00:00Z",
+                        "card": "2026-12-05-lagrange-at-union"}],
+        "2027-01-02": [{"away": "Yale", "home": "Alma", "awayDivision": 1}, {"away": "Trine", "home": "Hope", "homeChance": 0.9}]}}
 
 
 @needs_node

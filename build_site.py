@@ -2373,10 +2373,25 @@ def card_parts(entry, final):
     return {"part": "half" if entry["regulation"] == 2 else "quarter", "regulation": entry["regulation"], "scores": scores}
 
 
+def upcoming_row(card, is_modeled):
+    """The row of an open card in upcoming.json. A key is absent when it has no value. A game without ratings
+    (`is_modeled` false) has a placeholder as its chance, so it gets none."""
+    row = {"away": card["away"]["name"], "home": card["home"]["name"]}
+    row |= {f"{side}Division": card[side]["division"] for side in ("away", "home") if card[side]["division"] != 3}
+    if is_modeled and card["homeChance"] is not None:
+        row["homeChance"] = round(card["homeChance"], 3)
+    if card["neutral"]:
+        row["neutral"] = True
+    if card["tip"]:
+        row["tip"] = card["tip"]
+    return row | {"card": card["id"]}
+
+
 def write_card_files():
     """docs/card/: the facts of each game card, without the player data of the slates. One file for each slate and for
     each day of data/later.json, plus
-    index.json (the nights and the teams), results.json (season_results()), and matchups.json (the teams of each night). README.md describes the fields."""
+    index.json (the nights and the teams), results.json (season_results()), matchups.json (the teams of each night), and
+    upcoming.json (the remaining games). README.md describes the fields."""
     dest = OUT.parent / "card"
     dest.mkdir(parents=True, exist_ok=True)
     slates = [json.loads(path.read_text()) for path in sorted(SLATES.glob("*.json"))]
@@ -2390,9 +2405,9 @@ def write_card_files():
     def write(name, content):
         (dest / f"{name}.json").write_text(json.dumps(content, separators=(",", ":")) + "\n")
 
-    counts, matchups = {}, {}
+    counts, matchups, upcoming = {}, {}, {}
     for slate in slates:
-        games = []
+        games, remaining = [], []
         # The games that plays/DATE.json has, as copy_slates() writes that file.
         saved = PLAYS / f'{slate["date"]}.json'
         plays = json.loads(saved.read_text()) if saved.exists() else {}
@@ -2408,6 +2423,9 @@ def write_card_files():
                 "watch": g.get("video"), "stats": g.get("link"), "statsLabel": v["statsLabel"],
                 "chart": card_chart(g, bool((plays.get(g["id"]) or {}).get("plays")), colors),
                 "parts": card_parts(plays.get(g["id"]), v["final"])})
+            if games[-1]["status"] == "scheduled" and not games[-1]["off"]:
+                remaining.append(upcoming_row(games[-1], g.get("modeled") is not False))
+        upcoming[slate["date"]] = remaining
         write(slate["date"], {"date": slate["date"], "built": slate["built"], "games": games})
         counts[slate["date"]] = len(games)
         matchups[slate["date"]] = [[t["name"] if t["division"] == 3 else None for t in (g["away"], g["home"])] for g in games]
@@ -2415,7 +2433,8 @@ def write_card_files():
         if path.stem not in counts:
             path.unlink()
     dates, tags, quality = DATA.get("dates", {}), DATA.get("field", {}).get("tags", {}), DATA.get("quality", {})
-    write("index", {"season": f"{SEASON_START_YEAR}-{(SEASON_START_YEAR + 1) % 100:02d}",
+    season = f"{SEASON_START_YEAR}-{(SEASON_START_YEAR + 1) % 100:02d}"
+    write("index", {"season": season,
                     "poll": (DATA.get("rankings") or {}).get("source"),
                     "days": [{"date": d, "games": counts.get(d, dates[d]), "file": d in counts} for d in sorted(dates)],
                     "teams": {t: {"conference": c, "field": tags.get(t), "above54": quality.get(t)}
@@ -2423,6 +2442,11 @@ def write_card_files():
     write("results", season_results())
     planned = DATA.get("matchups", {})
     write("matchups", {d: matchups.get(d, planned.get(d)) for d in sorted(dates) if d in matchups or d in planned})
+    today = datetime.fromisoformat(DATA["fetched_at"]).astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    upcoming = {**DATA.get("upcoming", {}), **upcoming}
+    write("upcoming", {"season": season, "days": {
+        d: sorted(upcoming[d], key=lambda row: ("tip" not in row, row.get("tip", ""), row["home"], row["away"]))
+        for d in sorted(upcoming) if d >= today and upcoming[d]}})
 
 
 def main():

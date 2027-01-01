@@ -2630,6 +2630,27 @@ def test_matchups_by_day_leaves_out_the_name_of_a_team_of_another_division():
     assert f.matchups_by_day(games) == {"2027-01-02": [["Calvin", "Hope"], [None, "LaGrange"]], "2027-01-05": [["Hope", "Alma"]]}
 
 
+def test_the_remaining_games_start_today():
+    games = [{"date": "2027-01-05", "away": "Trine", "home": "Hope", "pregame_wp": 0.91236, "neutral": True},
+             {"date": "2027-01-01", "away": "Alma", "home": "Hope", "pregame_wp": 0.9, "neutral": False},
+             {"date": "2027-01-02", "away": "Calvin", "home": "Hope", "pregame_wp": 0.81, "neutral": False},
+             {"date": "2027-01-02", "away": "Union", "home": "LaGrange", "division": 2, "d3": "LaGrange", "pregame_wp": 0.4}]
+    assert f.upcoming_by_day(games, "2027-01-02") == {
+        "2027-01-02": [{"away": "Calvin", "home": "Hope", "homeChance": 0.81}, {"away": "Union", "home": "LaGrange", "awayDivision": 2}],
+        "2027-01-05": [{"away": "Trine", "home": "Hope", "homeChance": 0.912, "neutral": True}]}
+
+
+def test_the_last_remaining_games_stay_when_the_stat_lab_does_not_answer(monkeypatch, tmp_path):
+    def fail(name):
+        raise TimeoutError("no answer")
+    monkeypatch.setattr(f, "SLATES", tmp_path)
+    monkeypatch.setattr(f, "load_schools", dict)
+    monkeypatch.setattr(f, "statlab", fail)
+    last = {"2027-01-05": [{"away": "Trine", "home": "Hope", "homeChance": 0.9}]}
+    out = f.collect({"upcoming": last})
+    assert (out["upcoming"], len(out["errors"])) == (last, 1)
+
+
 def test_the_poll_numbers_continue_with_the_team_rating():
     source = {"poll": {"source": "D3hoops.com", "edition": "Week 4", "url": "https://example.com/week4", "teams": [
                   {"team": "NYU", "order": 1, "rank": 1, "votes": 617}, {"team": "Trine", "order": 2, "rank": None, "votes": 3}]},

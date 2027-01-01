@@ -61,7 +61,7 @@ Edit the generator, never `docs/index.html`.
 
 ## Card files
 
-`write_card_files()` in `build_site.py` writes four kinds of files to `docs/card/`, with only the facts that a game card shows. An empty value is `null`.
+`write_card_files()` in `build_site.py` writes five kinds of files to `docs/card/`, with only the facts that a game card shows. An empty value is `null`.
 
 A card file exists for each slate, and for each later day in the next 7 days with games. A game of a later day can have no `tip`, because its schools add the time later.
 
@@ -85,6 +85,8 @@ A card file exists for each slate, and for each later day in the next 7 days wit
 `index.json` has the `season`, the `poll`, the `days`, and the `teams`. `poll` has the `name`, `edition`, and `url` of the poll. `ranked` is the number of teams with a rank in it, and `voted` is the number of teams with votes. A day has a `date` and a number of `games`. Its `file` is true for a day with a card file. `teams` has only Division III teams. `conference` is the team's conference, and `field` is its place in the projected field. `above54` is its chance to end with an NPI above 54.
 
 `matchups.json` has the away and the home team of each game, by date, for each day of `index.json`. It lets a program count the games of a team on a day with no card file. A Division I or II team is `null`, because it can have the name of a Division III team.
+
+`upcoming.json` has the remaining games of the season, by date, with the home team's chance to win. `card` is the ID of the game's card, and only a game of a day with a card file has it. The School view of the phone app reads the file. `d3-bball-npi` writes the same file for the other sports. No value is `null`: a key is absent when it has no value. `awayDivision` and `homeDivision` are 1 or 2, and absent for a Division III team. `homeChance` is absent for a game with a Division I or II team, and for a game that the ratings do not include. `neutral` is true or absent. `tip` is the time in UTC, and absent when nobody knows it.
 
 `results.json` lists the winner and the loser of each finished game between Division III teams. It uses the `final` of the slate. In the first 45 minutes after tipoff, the page ignores a final, and a card file omits it. Thus the two files can differ during that time.
 

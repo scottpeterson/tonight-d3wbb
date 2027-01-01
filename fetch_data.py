@@ -3348,6 +3348,23 @@ def matchups_by_day(games):
     return days
 
 
+def upcoming_by_day(games, today):
+    """The remaining games of the schedule, by date, in the format of docs/card/upcoming.json. build_site.py takes the days
+    with a card file from the slates. `today` is YYYY-MM-DD. A game with a Division I or II team has no chance."""
+    days = {}
+    for g in sorted((g for g in games if g["date"] >= today), key=lambda g: (g["date"], g["home"], g["away"])):
+        row = {"away": g["away"], "home": g["home"]}
+        for side in ("away", "home"):
+            if d3_team(g, side) is None:
+                row[f"{side}Division"] = g["division"]
+        if not g.get("division") and g.get("pregame_wp") is not None:
+            row["homeChance"] = round(g["pregame_wp"], 3)
+        if g.get("neutral"):
+            row["neutral"] = True
+        days.setdefault(g["date"], []).append(row)
+    return days
+
+
 def collect(previous):
     out = {"fetched_at": now().isoformat(timespec="seconds"), "errors": [], "stale": {}}
     SLATES.mkdir(parents=True, exist_ok=True)
@@ -3370,6 +3387,7 @@ def collect(previous):
         out["stale"]["statlab"] = previous.get("stale", {}).get("statlab") or previous.get("fetched_at")
         out["dates"] = previous.get("dates", {})
         out["matchups"] = previous.get("matchups", {})
+        out["upcoming"] = previous.get("upcoming", {})
         out["conferences"] = previous.get("conferences", {})
         out["quality"] = previous.get("quality", {})
         out["field"] = previous.get("field", {})
@@ -3389,10 +3407,11 @@ def collect(previous):
         if margin is not None:
             g["pregame_wp"] = round(0.5 * (1 + math.erf(margin / 11 / math.sqrt(2))), 3)
     games = games + extra.get("games", [])
+    today = date.fromisoformat(TODAY) if TODAY else datetime.now(EASTERN).date()
     out["matchups"] = matchups_by_day(games)
+    out["upcoming"] = upcoming_by_day(games, today.isoformat())
     out["dates"] = {day: len(teams) for day, teams in out["matchups"].items()}
 
-    today = date.fromisoformat(TODAY) if TODAY else datetime.now(EASTERN).date()
     by_day = {}
     for g in games:
         by_day.setdefault(g["date"], []).append(g)
