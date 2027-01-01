@@ -482,6 +482,10 @@ def with_streaks(regulars, history):
 # ---------------------------------------------------------------- schedule pages
 
 def parse_month_day(label):
+    """'Nov 14 (Sat)', 'Jan. 3', '01/23/2027' -> the date. Regis's Presto page prints the numeric form (2027-01-01)."""
+    m = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", label or "")
+    if m:
+        return date(int(m.group(3)), int(m.group(1)), int(m.group(2)))
     m = re.search(r"([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})", label or "")
     if not m or m.group(1).lower() not in MONTHS:
         return None

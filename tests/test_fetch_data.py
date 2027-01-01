@@ -140,6 +140,17 @@ def test_presto_page(monkeypatch):
     assert f.result_score(home, True) == (64, 48)
 
 
+def test_presto_row_with_a_numeric_date_and_no_links(monkeypatch):
+    # Regis's page, 2027-01-01: the month heading and the first number of the date made January 23 into January 1.
+    page = """<div class="month-title">January 2027</div>
+      <div class="event-row away"><span class="team-name">Colby-Sawyer</span>
+      <div class="date">01/23/2027</div> 1:00 PM EST
+      <a aria-label="Event details for Women's Basketball at Colby-Sawyer on 01/23/2027">Details</a></div>"""
+    monkeypatch.setattr(f, "get", lambda url: page)
+    (row,) = f.presto_rows("https://www.goregispride.com/sports/wbkb/2026-27/schedule", "America/New_York")
+    assert (row["day"], row["opponent"], row["time"][:2]) == (date(2027, 1, 23), "Colby-Sawyer", (13, 0))
+
+
 def test_find_row_prefers_the_named_opponent_on_a_two_game_day():
     day = date(2026, 11, 14)
     rows = [f.row(day, (13, 0, "America/New_York"), True, False, "Smith College", {}, "", ""),
