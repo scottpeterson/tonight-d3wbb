@@ -150,8 +150,10 @@ BROADCAST = "https://stats.statbroadcast.com/broadcast/?id=691457"
 
 
 def test_an_events_page_leads_a_mens_game_to_its_own_page(tmp_path, monkeypatch, capsys):
-    now, out, opened = datetime.now(timezone.utc), tmp_path / "chrome_reads.json", []
-    game = dict(GAME, id="m", date="2026-12-29", home="MUW", away="Belhaven", link=EVENTS, tip=(now - timedelta(hours=1)).isoformat())
+    tip, out, opened = datetime.now(timezone.utc) - timedelta(hours=1), tmp_path / "chrome_reads.json", []
+    # A game gets no tab after 09:00 UTC of the next day, so the date is the one of the tipoff.
+    day = tip.date().isoformat()
+    game = dict(GAME, id="m", date=day, home="MUW", away="Belhaven", link=EVENTS, tip=tip.isoformat())
     slate = tmp_path / "slate.json"
     slate.write_text(json.dumps({"games": [game]}))
     monkeypatch.setattr(r.tabs, "LOGS", tmp_path)
@@ -162,19 +164,19 @@ def test_an_events_page_leads_a_mens_game_to_its_own_page(tmp_path, monkeypatch,
     assert opened == []
     chrome_receiver.store("other page", None, out, version="1.4")
     r.main()
-    assert opened == [EVENTS + "#tonight-auto&sport=mbb&date=2026-12-29&teams=Belhaven%7CMUW"]
+    assert opened == [EVENTS + f"#tonight-auto&sport=mbb&date={day}&teams=Belhaven%7CMUW"]
     # The women's game of the same two schools has its own record.
-    chrome_receiver.store(f.page_key(EVENTS), None, out, follow={"to": LINK, "date": "2026-12-29", "teams": "Belhaven|MUW"})
+    chrome_receiver.store(f.page_key(EVENTS), None, out, follow={"to": LINK, "date": day, "teams": "Belhaven|MUW"})
     answers = []
     monkeypatch.setattr(chrome_receiver, "store", lambda key, entry, path=out, follow=None, version=None, store=chrome_receiver.store: store(key, entry, path, follow, version))
     receiver = SimpleNamespace(answer=lambda status, body: answers.append(status))
-    read = {"url": opened[0], "follow": BROADCAST, "date": "2026-12-29", "sport": "mbb", "version": "1.4"}
+    read = {"url": opened[0], "follow": BROADCAST, "date": day, "sport": "mbb", "version": "1.4"}
     chrome_receiver.Handler.followed(receiver, read)
     assert answers == [200]
     r.main()
     assert opened[1:] == [BROADCAST + "#tonight-auto&sport=mbb"]
     monkeypatch.setattr(f, "_chrome_reads", json.loads(out.read_text()))
-    assert f.sb_followed(EVENTS, "2026-12-29", "Belhaven", "MUW") == LINK
+    assert f.sb_followed(EVENTS, day, "Belhaven", "MUW") == LINK
     # StatBroadcast can drop the tag on the way to the game page. The read is then still of the men's game.
     chrome_receiver.store(*chrome_receiver.parse({"url": BROADCAST, "title": "BEL 25, MUW 10 - 04:12 (PRD 2)", "text": "Belhaven vs. MUW"}))
     chrome_receiver.store(*chrome_receiver.parse({"url": LINK, "title": "BEL 41, MUW 38 - 04:12 (PRD 2)", "text": "Belhaven vs. MUW"}))
