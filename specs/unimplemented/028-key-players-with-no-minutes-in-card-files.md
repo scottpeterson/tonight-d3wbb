@@ -39,7 +39,7 @@ On 2027-01-01, Scott asked for the site's section **Key players with no minutes*
 - **Existing behavior at risk:** the other fields of the card files, and the other rows of the section on the site
 - **Not covered, and why:**
   - The list has the values of the night of the game. So `No minutes in 2026-27` stays on an old night after the player returns. That is the case for 3 of the 75 rows with 0 minutes: Skyler Setzer of Meredith on December 16, and Kaylin O'Meara of Emerson on December 17 and 21
-  - `players.csv` of d3-bball-npi has 0 minutes for some players who played. Two of them are in saved lists: Blessings Joseph-Pascall of CCNY on December 30, and Virginia Johnson of Smith on December 30 and 31. The text is wrong for these 3 rows, as `0.0` is now. The correction belongs to d3-bball-npi
+  - `players.csv` of d3-bball-npi has 0 minutes for some players who played. One of them is in a saved list: Blessings Joseph-Pascall of CCNY on December 30. The text is wrong for that row, as `0.0` is now. Spec 132 of d3-bball-npi corrects the minutes
   - `mpg` has one decimal. A player with 1 minute in 21 or more games would also have 0.0
   - A game whose box score the site did not read has an empty list
 - **Judgment calls:** Scott chose the limit and the text. Claude chose the names and the order of the fields
