@@ -278,11 +278,13 @@ function tick(){const now=Date.now();document.querySelectorAll('[data-until]').f
 tick();setInterval(tick,60000);
 // Sortable tables: click a header to sort by that column. Click it again to reverse the order.
 function cellKey(td){const raw=td.dataset.sort!==undefined?td.dataset.sort:td.textContent.trim();const n=parseFloat(raw.replace(/[,%#$]/g,''));return isNaN(n)||!/^[-+#$]?[\d.,]+%?$/.test(raw.replace(/\s/g,''))?raw.toLowerCase():n;}
+// td.m is the stats line of the phone layout. It has no header, so a column number skips it.
+function cellAt(row,i){return [...row.cells].filter(c=>!c.classList.contains('m'))[i];}
 function bindSort(t){
   if(t.dataset.sortBound)return;t.dataset.sortBound='1';
   const ths=[...t.querySelectorAll('thead th')],body=t.tBodies[0];if(!body)return;
   ths.forEach((th,i)=>{const go=()=>{const dir=th.getAttribute('aria-sort')==='ascending'?'descending':'ascending';ths.forEach(h=>h.setAttribute('aria-sort','none'));th.setAttribute('aria-sort',dir);
-    const rows=[...body.rows];rows.sort((a,b)=>{const x=cellKey(a.cells[i]),y=cellKey(b.cells[i]);const r=typeof x==='number'&&typeof y==='number'?x-y:typeof x==='number'?-1:typeof y==='number'?1:String(x).localeCompare(String(y));return dir==='ascending'?r:-r;});
+    const rows=[...body.rows];rows.sort((a,b)=>{const x=cellKey(cellAt(a,i)),y=cellKey(cellAt(b,i));const r=typeof x==='number'&&typeof y==='number'?x-y:typeof x==='number'?-1:typeof y==='number'?1:String(x).localeCompare(String(y));return dir==='ascending'?r:-r;});
     rows.forEach(r=>body.appendChild(r));};
     th.addEventListener('click',go);th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
 }
