@@ -3051,6 +3051,10 @@ def build_slate(day, games, schools, pages, tourn, newcomers, previous, links=No
         if not final and not off:
             score = result_score(home_row, True) or result_score(away_row, False)
             final = list(score) if score else old.get("final")
+        # A box score that adds up to the saved final outranks the Stat Lab. Massey reversed five finals in the evening of
+        # 2026-11-07, and a run wrote them over the right ones. correct_finals() settles a difference on the next day.
+        if old.get("final") and lines_confirm({**old, "home": g["home"], "away": g["away"]}, old["final"]):
+            final = old["final"]
         entry = {
             "id": gid, "date": g["date"], "tip": tip or old.get("tip"), "tbd": tbd and not old.get("tip"),
             "home": g["home"], "away": g["away"], "neutral": g["neutral"],
@@ -3288,6 +3292,102 @@ def season_finals(games):
     return sorted((g["date"], g["home"], g["away"], g["final"]) for g in games if g.get("final"))
 
 
+def lines_score(game):
+    """[home, away] points of the saved player lines."""
+    return [sum((x.get("line") or {}).get("pts") or 0 for x in game.get("top_lines") or [] if x.get("team") == game[side])
+            for side in ("home", "away")]
+
+
+def box_fault(game, result):
+    """Why a box score page cannot be this game's, or None: its points do not add up, or half or more of a team's
+    players are not on that team's roster."""
+    for side in ("home", "away"):
+        team, mine = game[side], [x for x in result["top"] if x["team"] == game[side]]
+        points = sum(x["line"]["pts"] for x in mine)
+        if points != result[side]:
+            return f"the players of {team} have {points} points, and the page has {result[side]}"
+        roster = {norm(n) for n in game.get(f"{side}_roster") or []}
+        if sum(norm(x["name"]) in roster for x in mine) * 2 <= len(mine):
+            return f"half or more of the players are not on the roster of {team}: {', '.join(x['name'] for x in mine)}"
+    return None
+
+
+def lines_confirm(game, final):
+    """True when the saved player lines are of this game's teams and add up to `final`. The lines of Penn St. Berks at
+    Penn St. Abington (2026-12-05) were another game's, and so was the final that they added up to."""
+    box = {"home": final[0], "away": final[1], "top": game.get("top_lines") or []}
+    return bool(game.get("box_read") and lines_score(game) == list(final) and not box_fault(game, box))
+
+
+def take_box(game, result, url):
+    """Put the final and the player lines of a box score page into a stored game."""
+    game.update(final=[result["home"], result["away"]], top_lines=result["top"], newcomer_games=result["newcomers"],
+                sat=result["sat"], boxscore=url, box_read=True)
+
+
+def fit_plays(game, url=None):
+    """Make the stored plays of a past game end at its final. Plays with the two teams reversed are turned around.
+    Others are replaced from the box score page at `url`, or deleted, so the chart never shows another result."""
+    path = PLAYS / f'{game["date"]}.json'
+    stored = read_json(path, {}) or {}
+    old = stored.get(game["id"], {})
+    new = game_plays(game, old)
+    if not new and url:
+        try:
+            new = game_plays(game, page_plays(get(url), url))
+        except (*FETCH_ERRORS, AttributeError, TypeError, IndexError) as exc:
+            print(f'{game["id"]} play-by-play: {exc!r}')
+    if new == old or not (new or old.get("plays")):
+        return
+    stored[game["id"]] = new or {"tries": PLAY_TRIES}
+    path.write_text(json.dumps(stored, separators=(",", ":"), sort_keys=True) + "\n")
+
+
+REREADS = 10  # box score pages that correct_finals() reads in one run
+
+
+def correct_finals(games, today):
+    """Compare each saved final of a past day with the Stat Lab's. The box score decides which one is right.
+
+    Either source can be wrong. Massey reversed five games of 2026-11-07 and corrected them later. Other box scores
+    were read before the school finished them. So the Stat Lab's final is written only when the saved player lines add
+    up to it, or when the box score page, read again, has it. Otherwise nothing changes and the run shows a warning.
+    """
+    finals = {(day, frozenset((home, away))): {home: hs, away: aws}
+              for day, home, away, (hs, aws) in season_finals(games)}
+    reads = 0
+    for path in sorted(SLATES.glob("*.json")):
+        if date.fromisoformat(path.stem) >= today:
+            continue
+        slate, changed = read_json(path), False
+        for g in (slate or {}).get("games", []):
+            right = finals.get((path.stem, frozenset((g["home"], g["away"]))))
+            if not right or not g.get("final") or g.get("division"):
+                continue
+            score, old, url = [right[g["home"]], right[g["away"]]], g["final"], g.get("boxscore")
+            if old == score:
+                continue
+            if lines_confirm(g, score):
+                g["final"], url = score, None
+            else:
+                result = None
+                if url and reads < REREADS:
+                    reads += 1
+                    try:
+                        result = read_box_page(g, url)
+                    except (*FETCH_ERRORS, AttributeError, TypeError) as exc:
+                        print(f'{g["id"]} box score: {exc!r}')
+                if not result or [result["home"], result["away"]] != score or box_fault(g, result):
+                    print(f'::warning::{g["id"]}: the saved final is {old}, and the Stat Lab has {score}')
+                    continue
+                take_box(g, result, url)
+            print(f'{g["id"]}: final {old} is now {score}')
+            fit_plays(g, url)
+            changed = True
+        if changed:
+            path.write_text(json.dumps(slate, separators=(",", ":")))
+
+
 def write_later(days, placed, schools, pages, tourn, ranks, members, links, d3_games):
     """data/later.json: a slate for each day of `days`, for the card files only. A slate has no rosters, because no game
     of these days can have a live score. It makes no request, because `pages` already has each schedule page."""
@@ -3493,6 +3593,7 @@ def collect(previous):
         path.write_text(json.dumps(slate, separators=(",", ":")))
     restamp_defense(defense, {d.isoformat() for d in window})
     stamp_records(d3_games)
+    correct_finals(d3_games, today)
 
     later = [d for d in sorted({date.fromisoformat(day) for day in by_day if day >= today.isoformat()})[:CARD_DAYS] if d not in window]
     write_later(later, place_games(games, later, pages, resolve, out["notes"]), schools, pages, tourn, ranks, members, extra.get("links"), d3_games)
