@@ -26,18 +26,17 @@ Cron (UTC): `7 11,17,21 * * *` builds the slate (6 a.m., noon, 4 p.m. Eastern st
 
 Inputs for each game:
 
-- **Quality Q**: from preseason rank, `q = (1 - (rank - 1) / 409)^3` (a team with no rank counts 0.125, the midpoint). The cube makes the top steep and the middle flat. 13th against 39th is a gap of 0.17, and 213th against 239th is a gap of 0.04. On the linear scale (2026-11-07), Concordia (MN) at Wartburg, 22 at 13 with leverage 23, ranked below RIT at Rochester, 39 at 54. It was only a little less close. `Q = 0.6 * max(q1, q2) + 0.4 * min(q1, q2)`, so one elite team lifts a game more than two average teams do.
-- **Leverage L**: `1 - exp(-(|lev1| + |lev2|) / 12)`. Leverage is each team's change in tournament chance between winning and losing, in percentage points. Across the 5,016 games the total has a median of 3 (L 0.22). The 90th percentile is 19.5 (L 0.80), and the top is 99.5 (L 1.00).
+- **Quality Q**: from preseason rank, `q = (1 - (rank - 1) / 409)^3` (a team with no rank counts 0.125, the midpoint). The cube makes the top steep and the middle flat. 13th against 39th is a gap of 0.17, and 213th against 239th is a gap of 0.04. On the linear scale (2026-11-07), Concordia (MN) at Wartburg, 22 at 13, ranked below RIT at Rochester, 39 at 54. It was only a little less close. `Q = 0.6 * max(q1, q2) + 0.4 * min(q1, q2)`, so one elite team lifts a game more than two average teams do.
 - **Stakes S**: `T / (T + 0.01)`, where T is the larger of the two teams' tournament chances from `seasonSimulations.json`. T of 0 gives 0, 1% gives 0.5, 5% gives 0.83, 25% gives 0.96. 131 of 411 teams are at 0%.
 - **Closeness C**: `1 - |2 * WP - 1|`, where WP is the live win probability (WP) of the home team. Before tipoff, C uses the pregame WP.
 - **Upset U**: the pregame underdog's gain in win probability, `U = max(0, live WP - pregame WP)` for the team that was the underdog. A 10% underdog now at 60% gives 0.5. A 45% underdog now at 55% gives 0.1. No cutoff.
 - **Progress P**: share of regulation played, 0 to 1.
 
-`interest = 100 * S * ((0.60 Q + 0.10 L) * (1 - P (1 - sqrt(C))) + (0.30 + 0.10 P) C Q + 0.25 U q_favorite)`, capped at 100.
+`interest = 100 * S * (0.60 Q * (1 - P (1 - sqrt(C))) + (0.30 + 0.10 P) C Q + 0.25 U q_favorite) / 0.9`, capped at 100.
 
-Quality is most of the score. An even game between two top-ten teams scores about 90 before tipoff. #5 UW-Oshkosh vs #12 Wartburg at 59-41 scores 84. On 2026-11-13 it scored 49 under the earlier weights 0.30 Q, 0.25 L, 0.20 C. Leverage is small for every team in November.
+Quality is most of the score. An even game between two top-ten teams scores 93 or more before tipoff. #5 UW-Oshkosh vs #12 Wartburg at 59-41 scores 88. Until 2027, Game Leverage had 0.10 of the score. Its weight went to the other parts, which is the division by 0.9.
 
-Closeness counts for more late in the game. Rank and leverage fade as the result becomes certain. So a blowout between two top teams drops below a close game. Stakes multiply the whole score, so a game between two 0% teams scores near 0 and gets checked about twice a game.
+Closeness counts for more late in the game. Team quality fades as the result becomes certain. So a blowout between two top teams drops below a close game. Stakes multiply the whole score, so a game between two 0% teams scores near 0 and gets checked about twice a game.
 
 Late in a game, the score moves toward 100 by `(100 - interest) * P^2 * reach * min(1, 2Q) * S`. `reach = exp(-(max(0, |lead| - 3) / (SD * sqrt(1 - P)))^2 / 4)`, so a lead of 3 or less counts in full.
 
@@ -75,7 +74,6 @@ The table columns are:
 - score
 - status (clock and period, or tipoff time)
 - win probability
-- leverage
 
  Rows re-sort by interest after each check. Final games move below live games. Upcoming games sort by interest too. Tapping a row opens the feed's own live stats page.
 

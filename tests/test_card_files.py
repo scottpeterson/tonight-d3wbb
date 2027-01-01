@@ -21,7 +21,6 @@ FINISHED = {"id": "2026-12-04-rochester-at-hamilton", "date": "2026-12-04", "tip
             "ripple": ["Rochester"], "height_gap": {"team": "Hamilton", "inches": 2.1}, "label": None, "off": None,
             "home_roster": ["Jane Doe"], "top_lines": [{"team": "Hamilton", "name": "Jane Doe", "class": "SR", "gmsc": 20.0}],
             "sat": [], "newcomer_games": []}
-# The two leverage values have the absolute sum 18.549999999999997, which the card shows as 18.5. The sum rounded to 18.55 shows as 18.6.
 FUTURE = dict(FINISHED, id="2099-01-02-calvin-at-hope", date="2099-01-02", tip="2099-01-02T00:00:00Z", home="Hope", away="Calvin",
               home_rank=7, away_rank=71, home_lev=18.31, away_lev=-0.24, pregame_wp=0.8, pregame_margin=9.0, final=None,
               home_wl=None, away_wl=[0, 3], link="https://www.statbroadcast.com/events/x", ripple=[], height_gap=None)
@@ -89,7 +88,7 @@ def card_games(site):
 
 def page_cards(games):
     """card() of the page for each game, as the browser draws it before it reads a live score."""
-    js = "\n".join(source(n) for n in dict.fromkeys(CONSTS + FUNCS + ["leverage", "card", "line", "logo", "fieldTag", "wlTag", "rootFor", "fmtTime", "ago"])) + """
+    js = "\n".join(source(n) for n in dict.fromkeys(CONSTS + FUNCS + ["card", "line", "logo", "fieldTag", "wlTag", "rootFor", "fmtTime", "ago"])) + """
 const TEAMS=411,BOOT={},LOGOS=new Set(),stars=new Set(),focusTeam='';
 const games=JSON.parse(require('fs').readFileSync(0,'utf8'));
 console.log(JSON.stringify(games.map(g=>{g.st=initState(g);return card(g);})));"""
@@ -147,9 +146,10 @@ def test_the_scores_and_flags_are_the_ones_on_the_page(site):
     for g, card in zip(games, cards):
         assert int(g["interest"]["rating"] + 0.5) == int(re.search(r'class="int">(\d+)<', card)[1]), g["id"]
         assert g["upset"] == ('class="tag upset"' in card), g["id"]
-        lev = re.search(r"Lev ([\d.]+)<", card)
-        assert (f'{g["leverage"]:.1f}' if g["leverage"] else None) == (lev and lev[1]), g["id"]
+        assert "Lev " not in card, g["id"]
         assert (g["statsLabel"] or "") == "".join(re.findall(r'class="tag quiet">(stats on [^<]+|no live stats)<', card)), g["id"]
+    # Older versions of the phone app show it.
+    assert [g["leverage"] for g in games] == pytest.approx([23.69, 0, 18.55, 18.55, None, None, 18.55, 18.55])
     assert [g["upset"] for g in games] == [True, True, False, False, False, False, False, False]
     assert [g["winnerChance"] for g in games] == [0.332, pytest.approx(0.141), None, None, None, None, None, None]
     assert [g["statsLabel"] for g in games] == [None, None, "stats on StatBroadcast", None, None, None, "stats on StatBroadcast", "no live stats"]
@@ -273,7 +273,7 @@ def test_the_build_writes_the_files_when_node_fails(site, monkeypatch, capsys, f
     assert capsys.readouterr().out == message[fault]
     first = card_games(site)[0]
     assert set(first) == GAME_KEYS
-    assert (first["interest"], first["upset"], first["leverage"], first["winnerChance"]) == ({"rating": None, "poll": None, "npi": None}, False, None, None)
+    assert (first["interest"], first["upset"], first["leverage"], first["winnerChance"]) == ({"rating": None, "poll": None, "npi": None}, False, pytest.approx(23.69), None)
     assert (first["statsLabel"], first["home"]["logo"], first["final"]) == (None, None, [73, 65])
 
 
@@ -301,4 +301,4 @@ def test_the_build_writes_the_card_files(site, monkeypatch):
 @needs_node
 def test_the_live_file_keeps_its_interest_scores():
     # The scores that write_live() got before run_page_js() existed: one before tipoff, one from the last read.
-    assert b.interests([dict(FUTURE, snapshot=None), IN_PROGRESS]) == [61.3, 95.5]
+    assert b.interests([dict(FUTURE, snapshot=None), IN_PROGRESS]) == [59.2, 95.5]

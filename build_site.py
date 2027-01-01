@@ -67,7 +67,6 @@ ICONS = {
     "upset": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>",
     "close": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>",
     "ripple": "<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>",
-    "lev": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>",
     "height": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>",
     "watch": "<rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\"/><polyline points=\"17 2 12 7 7 2\"/>",
     # The win probability chart (Lucide chart-line) and its dialog's buttons (Lucide copy, download, check, x).
@@ -325,7 +324,7 @@ def head():
 <meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock">
 <meta name="ste-keep" content="semicolon &quot;not in 25-26&quot; = Source data">
-<meta name="ste-allow" content="AQ,LSU,SW,TX,NYU,TCNJ,UC,VTSU,leverage,SUNY,NPI,WBB,D1,D2,D3,OT,NAIA,NCAA,II,III,PTS,REB,AST,STL,BLK,FG,FGM,FGA,FTM,FTA,OREB,DREB,PF,TO,FR,SO,JR,SR,GR,ET">
+<meta name="ste-allow" content="AQ,LSU,SW,TX,NYU,TCNJ,UC,VTSU,SUNY,NPI,WBB,D1,D2,D3,OT,NAIA,NCAA,II,III,PTS,REB,AST,STL,BLK,FG,FGM,FGA,FTM,FTA,OREB,DREB,PF,TO,FR,SO,JR,SR,GR,ET">
 <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
 <title>{esc(SITE["title"])}</title>
@@ -626,7 +625,7 @@ def sections():
                   'Method and definitions has the formulas.</p><div id="hopetable"></div>', count=None, open_=False, id_="hope", hidden=True)
     sort = ('<div class="sortbar ctl"><span class="seglabel caption"><span id="lbl-sort">Sort</span><span class="checked" id="checked" aria-live="polite"></span></span>'
             '<div class="seg" role="group" aria-labelledby="lbl-sort">'
-            + "".join(seg_button("sorter", f'data-sort="{k}"', label) for k, label in (("interest", "Interest"), ("tipoff", "Tipoff"), ("progress", "Progress"), ("leverage", "Game Leverage")))
+            + "".join(seg_button("sorter", f'data-sort="{k}"', label) for k, label in (("interest", "Interest"), ("tipoff", "Tipoff"), ("progress", "Progress")))
             + '</div></div>')
     # The Final group has its own order: the Sort buttons above, or the winner with the lowest pregame chance first.
     final_sort = ('<div class="sortbar ctl"><span class="seglabel caption" id="lbl-fsort">Sort finals</span>'
@@ -674,7 +673,7 @@ HOW = f"""<dl class="terms">
 </ul>
 <p>ALWYNI is the share of simulations without the automatic bid that end with an at-large bid.</p>
 <p>A green record badge, such as <span class="wl up">6-0</span>, means the team had no losses to Division III teams before the game's date. A red record badge, such as <span class="wl down">0-5</span>, means the team had no wins against Division III teams before that date. NPI counts only games between Division III teams. It measures these two kinds of team badly. A winless team's NPI comes from one game: its loss to its weakest opponent. An undefeated team's NPI counts every win until its 15th, so each win over a weak team lowers it.</p>
-<p>The line under the teams shows the favorite's win probability and the Game Leverage (Lev).</p>
+<p>The line under the teams shows the favorite's win probability.</p>
 <p><span class="sym" aria-hidden="true">★</span>Click the star to add a game to My Watchlist at the top of the page. The game also stays in its usual group, starred in both places. This browser remembers your stars.</p>
 </dd>
 <dt>Colors</dt><dd>
@@ -714,7 +713,7 @@ HOW = f"""<dl class="terms">
 <li>Games against Division I, II, NAIA, and two-year opponents.</li>
 <li>Games against second-year provisional members or earlier.</li>
 </ul>
-<p>Sometimes the schedule pages list a game before the NPI data does, such as a tournament's second-day game. That game shows an even win probability and no Game Leverage until the next NPI update.</p>
+<p>Sometimes the schedule pages list a game before the NPI data does, such as a tournament's second-day game. That game shows an even win probability until the next NPI update.</p>
 </dd>
 <dt id="ripple">Ripple games</dt><dd>
 <p>A ripple game is a game against a team from another conference and another region. The result changes the NPI of every team on the conference schedule of each team. Regions 1 and 2 count as one region. Their teams play many of the same opponents.</p>
@@ -730,7 +729,6 @@ HOW = f"""<dl class="terms">
 <p>The interest score is on a 0 to 100 scale.</p>
 <ul>
 <li><b>Team quality</b> uses each team's season efficiency rank. The weaker team counts more, so a game needs two good teams to score high. A rank near the top counts far more than one in the middle. The gap between 13th and 39th counts about four times the gap between 213th and 239th. A game gets all of its team quality while the favorite's chance is 85% or less. From 85% to 99%, that share falls in a straight line to half.</li>
-<li><b>Game Leverage</b> is defined below.</li>
 <li><b>Closeness:</b> a 50-50 game counts in full and a 90-10 game counts a fifth as much. Late in the game, this counts more. It is weighted by the quality of the two teams, so a close game between two teams ranked near 300 adds little.</li>
 <li><b>Upset</b> measures how far an underdog's win probability is above its pregame chance, adjusted for the strength of the favorite. An upset of the 20th team counts far more than an upset of the 254th.</li>
 <li><b>Ripple:</b> for a <a href="#ripple">ripple game</a>, the change in the expected tournament bids of the ripple team's conference, from the season simulations. A change of 12 percentage points adds about 9.5 points. A game with two ripple teams adds both changes. The ripple part fades when the result becomes certain.</li>
@@ -738,14 +736,13 @@ HOW = f"""<dl class="terms">
 </ul>
 <p>Late in a game, a score within reach moves the game toward 100. Within reach means the margin is small for the time left. A lead of 3 points or less counts in full. A 6-point lead with one minute left counts about half. A 10-point lead with one minute left counts for almost nothing.</p>
 <p>This late-game boost is small before halftime and largest in the last minutes. The boost counts in full for a game between good teams. It adds little to a game between low-ranked teams or a game that is not close.</p>
-<p>Team quality is the largest part of the score. Before tipoff, an even game between two top-ten teams scores about 86, and a 60-40 game between the 5th and 12th teams about 78. Game Leverage adds up to 10 points.</p>
+<p>Team quality is the largest part of the score. Before tipoff, an even game between two top-ten teams scores 93 or more, and a 60-40 game between the 5th and 12th teams about 87.</p>
 <p>The page multiplies every part except Ripple and Unbeaten or winless by the better of the two teams' tournament chances. A game between two teams with almost no chance scores near 0 unless one of those two parts applies.</p>
-<p>A finished game gets its own score from four parts:</p>
+<p>A finished game gets its own score from three parts:</p>
 <ul>
-<li><b>Team quality (30%)</b> uses each team's season efficiency rank.</li>
-<li><b>Upset (30%)</b> measures how far the underdog beat the pregame spread. A win counts in full. A closer loss than expected counts 60%.</li>
-<li><b>Closeness (25%):</b> a one-point game counts almost in full, and a 14-point game counts a seventh as much. Overtime counts as the closest finish.</li>
-<li><b>Game Leverage (15%)</b> is defined below.</li>
+<li><b>Team quality (35%)</b> uses each team's season efficiency rank.</li>
+<li><b>Upset (35%)</b> measures how far the underdog beat the pregame spread. A win counts in full. A closer loss than expected counts 60%.</li>
+<li><b>Closeness (30%):</b> a one-point game counts almost in full, and a 14-point game counts a seventh as much. Overtime counts as the closest finish.</li>
 </ul>
 <p>The upset and closeness parts count in full between top teams. Between teams ranked near 400, they count about a third as much. A one-point upset between teams ranked in the middle scores lower than a six-point game between two top-50 teams.</p>
 <p>Tournament chances lower a finished game's score by at most half.</p>
@@ -756,7 +753,6 @@ HOW = f"""<dl class="terms">
 <li><b>During the game</b>, it adds the current lead to the expected margin for the time left. The spread around that margin shrinks as the clock runs down. At 0-0 before tipoff, the win probability is the pregame chance on the card. A 35-point favorite that leads by one after a quarter has a chance above 99%.</li>
 </ul>
 </dd>
-<dt>Game Leverage</dt><dd><p>A team's leverage is how many percentage points its NCAA Tournament chance moves between a win and a loss, from the season simulations. Game Leverage adds the leverage of both teams.</p></dd>
 <dt>How often a game is checked</dt><dd>
 <p>Hover over a card to see its last and next check.</p>
 <p>The wait between checks:</p>
@@ -779,7 +775,6 @@ HOW = f"""<dl class="terms">
 <li><span class="sym" aria-hidden="true">{icon("close")}</span>Close filter: live games past halftime, overtime included, where the trailing team has a 30% chance or better.</li>
 <li><span class="sym" aria-hidden="true">{icon("upset")}</span>Upset, or an upset alert during play: see the amber color above.</li>
 <li><span class="sym" aria-hidden="true">{icon("ripple")}</span>Ripple team: the waves after a team's name mean its result changes the NPI of every team on its conference schedule. See <a href="#ripple">Ripple games</a>.</li>
-<li><span class="sym" aria-hidden="true">{icon("lev")}</span>Game Leverage of 15 or more.</li>
 <li><span class="sym" aria-hidden="true">{icon("height")}</span>Height gap: the named team is taller by the inches shown. A team's height is the average height of its players, weighted by minutes played. The taller team gets the tag when the gap is 1.75 inches or more.</li>
 <li><span class="sym" aria-hidden="true">{icon("watch")}</span>Watch opens the video stream. It appears when the schedule page lists one.</li>
 <li><span class="sym" aria-hidden="true">★</span>The game is on My Watchlist.</li>
@@ -919,7 +914,6 @@ function recordTerm(g,wp){
   if(a&&a[0]===0&&a[1]>0)b+=1-wp;
   return RECORD_WEIGHT*Math.min(1,b);
 }
-function stakes(g){return 1-Math.exp(-(Math.abs(g.home_lev)+Math.abs(g.away_lev))/12);}
 // How far the underdog beat the pregame spread, 0 to 1. A win counts in full and a closer-than-expected loss counts 60%.
 function dogSurprise(g,score){
   if(g.division||!g.pregame_margin)return 0;
@@ -927,7 +921,7 @@ function dogSurprise(g,score){
   const z=Math.max(0,(dogMargin+Math.abs(g.pregame_margin))/SD);
   return (1-Math.exp(-z))*(dogMargin>0?1:0.6);
 }
-// A finished game scores on team quality, the upset or near upset, how close it ended, and leverage. A game
+// A finished game scores on team quality, the upset or near upset, and how close it ended. A game
 // between two long shots keeps at least half its score, so a good one still ranks above a blowout. The upset and
 // closeness terms grow with team quality. Albright, ranked 208th, beat 86th-ranked Rutgers-Camden by one point on
 // 2026-11-07. That game scored 53, level with a top-ten game. It now scores 38.
@@ -940,32 +934,32 @@ function finalInterest(g,st){
   const T=Math.max(g.home_tourn,g.away_tourn),S=T/(T+0.01),Q=quality(g);
   const ot=/OT/.test(st.status||''),C=ot?1:Math.exp(-Math.abs(st.score[0]-st.score[1])/CLOSE_MARGIN);
   const gate=QUALITY_GATE+(1-QUALITY_GATE)*Q;
-  return Math.min(100,100*(0.5+0.5*S)*(0.30*Q+(0.30*dogSurprise(g,st.score)+0.25*C)*gate+0.15*stakes(g)));
+  return Math.min(100,100*(0.5+0.5*S)*(0.35*Q+(0.35*dogSurprise(g,st.score)+0.30*C)*gate));
 }
 function interest(g,st){
   if(g.off)return 0;
   if(st.final&&st.score)return finalInterest(g,st);
-  const Q=quality(g),L=stakes(g);
+  const Q=quality(g);
   const T=Math.max(g.home_tourn,g.away_tourn),S=T/(T+0.01);
   const P=st.progress||0,wp=st.wp;
   const C=1-Math.abs(2*wp-1);
   const homeDog=g.pregame_wp<0.5;
   // A game against a Division I or II team has no pregame model. It also gets no upset term.
   const U=g.division||g.modeled===false?0:Math.max(0,homeDog?wp-g.pregame_wp:(1-wp)-(1-g.pregame_wp));
-  // Rank and leverage fade as the result becomes certain: at the final whistle of a blowout they count for little.
+  // Team quality fades as the result becomes certain: at the final whistle of a blowout it counts for little.
   const settled=1-P*(1-Math.sqrt(C));
   // A close game counts by the quality of the two teams. An upset counts by the quality of the team being upset.
   // #327 Curry led #254 Elmira by 14 in the third quarter on 2026-11-08. The upset term alone gave that game a score
   // of 9. That score was above every decided game between ranked teams.
   const favorite=teamQuality(homeDog?g.away_rank:g.home_rank);
-  // Quality is most of the score. So a game between two top teams scores high before tipoff, whatever the leverage.
-  // On 2026-11-13, #5 UW-Oshkosh vs #12 Wartburg scored 49 (quality 0.30, leverage 0.25, closeness 0.20 before
-  // tipoff). Its leverage was 2.8. It scores 84 now. Leverage is small for every team in November.
+  // Quality is most of the score. So a game between two top teams scores high before tipoff.
+  // Until 2027, the change in the two teams' tournament chances (Game Leverage) had 0.10 of the score. Its weight went
+  // to the other parts, which is the division by 0.9. Scott: "it doesn't seem to be adding information".
   // Team quality counts in full up to an 85% favorite and half for a 99% one (oddsShare). On 2026-12-20, #13
   // UW-Whitewater (99% vs #233 Whitworth) scored 37 and #28 Drew (99.9% vs #346 St. Elizabeth) 35, above #93 Chapman
   // vs #146 Lawrence (72%) at 33. Scott: overwhelming favorites "should get them a lower score".
   const QC=Q*oddsShare(wp);
-  const base=Math.min(100,100*(S*((0.60*QC+0.10*L)*settled+(0.30+0.10*P)*C*Q+0.25*U*favorite)+rippleTerm(g)*settled+recordTerm(g,wp)));
+  const base=Math.min(100,100*(S*(0.60*QC*settled+(0.30+0.10*P)*C*Q+0.25*U*favorite)/0.9+rippleTerm(g)*settled+recordTerm(g,wp)));
   // The finish: a game within reach late moves toward 100, so it outranks a good game that tipped off minutes ago.
   // "Within reach" compares the margin to the time left, with no pregame line. With the line, #159 Bethany Lutheran,
   // down 2 to #30 St. Mary's (MN) with 3:07 left, had a 23% chance, and the game scored 40 (2026-11-18). The lift
@@ -1651,7 +1645,6 @@ function snapState(g,st,snap){
   if(m){st.progress=m[5]?progressOf(+m[5],clockToSec(m[1]),3):m[4]?progressOf(+m[4],clockToSec(m[1]),2):progressOf(m[2]?+m[2]:4+(+m[3]||1),clockToSec(m[1]),4);if(modeled(g))st.wp=winProb(g,snap.home-snap.away,st.progress);}
 }
 function groupOf(st){return st.live||snapLive(st)?0:(st.final||st.ended)?2:1;}
-function leverage(g){return Math.abs(g.home_lev)+Math.abs(g.away_lev);}
 function line(g,side,i){
   const st=g.st,other=st.score?st.score[1-i]:0,mine=st.score?st.score[i]:0,won=st.final&&st.score&&mine>other,ahead=st.score&&mine>other;
   const at=side==='home'?(g.neutral?'vs':'at'):'';
@@ -1669,13 +1662,12 @@ function card(g){
   else if(st.snap)state=(snapLive(st)?icon('live'):'')+esc(st.snap.status)+' \u00b7 '+ago(Date.parse(st.snap.at));
   else state=g.tip?fmtTime(g.tip):'Time TBA';
   const teams=line(g,'away',1)+line(g,'home',0);
-  const wc=winCell(g,st),lev=leverage(g),side=['<span class="state">'+state+'</span>'],meta=[];
+  const wc=winCell(g,st),side=['<span class="state">'+state+'</span>'],meta=[];
   if(wc!=='-'){const m=/^(.*) (\S+%)$/.exec(wc);side.push('<span class="wc" title="'+wc+'"><span class="who">'+m[1]+'</span><span class="pct">'+m[2]+'</span></span>');};
   // The meta line puts the controls first, so Watch and Win probability stay in one place as tags come and go.
-  // Then Game Leverage, then the tags that depend on the game's state (2026-12-19).
+  // Then the tags that depend on the game's state (2026-12-19).
   if(g.video&&!st.final)meta.push('<a class="watch" href="'+esc(g.video)+'" target="_blank" rel="noopener">'+icon('watch')+'Watch</a>');
   if(wpChartable(g))meta.push('<button type="button" class="wpbtn">'+icon('chart')+'Win probability</button>');
-  if(!g.division&&lev>0)meta.push('<span class="lv" title="Game Leverage">'+(lev>=15?icon('lev'):'')+'Lev '+lev.toFixed(1)+'</span>');
   const w=tags(g,st);if(w)meta.push(w);
   const label=statsLabel(g,st);if(label)meta.push('<span class="tag quiet">'+esc(label)+'</span>');
   const root=st.final?null:rootFor(focusTeam,g,BOOT.results||[],BOOT.quality||{});
@@ -1693,7 +1685,6 @@ const SORTS={
   upset:(a,b)=>winnerChance(a,a.st)-winnerChance(b,b.st),
   tipoff:(a,b)=>(tipMs(a)||Infinity)-(tipMs(b)||Infinity),
   progress:(a,b)=>(b.st.progress||0)-(a.st.progress||0)||(tipMs(a)||Infinity)-(tipMs(b)||Infinity),
-  leverage:(a,b)=>(b.division?-1:leverage(b))-(a.division?-1:leverage(a)),
 };
 const plain=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 // The teams a team filter keeps, from the season's finals ([winner, loser]) and the conference map. Null shows every game.
@@ -2229,7 +2220,7 @@ tick();timer=setInterval(tick,5000);
 
 
 # The functions of LIVE_JS that work out a game's interest from its slate entry, run in Node at build time.
-INTEREST_PARTS = ["SD", "QUALITY_GATE", "ODDS_FROM", "oddsShare", "RIPPLE_WEIGHT", "rippleTerm", "recordTerm", "phi", "winProb", "teamQuality", "quality", "stakes", "dogSurprise",
+INTEREST_PARTS = ["SD", "QUALITY_GATE", "ODDS_FROM", "oddsShare", "RIPPLE_WEIGHT", "rippleTerm", "recordTerm", "phi", "winProb", "teamQuality", "quality", "dogSurprise",
                   "finalInterest", "interest", "modeled", "partSeconds", "progressOf", "clockToSec", "snapState"]
 
 
@@ -2320,10 +2311,10 @@ def copy_slates():
 
 # The functions of LIVE_JS that give a card its state, on top of the ones for the interest score.
 CARD_PARTS = INTEREST_PARTS + ["KEY", "FINAL_EARLIEST_MS", "UPSET_MAX_DOG", "tipMs", "todayET", "canBeFinal", "remembered", "liveSeen", "halfSeen", "newerSnap", "initState",
-                               "dogChance", "isUpset", "leverage", "winnerChance", "statsLabel", "logoSlug"]
+                               "dogChance", "isUpset", "winnerChance", "statsLabel", "logoSlug"]
 # The state of a game in a card file. The browser does not use it. live_card.js calls the same function with the live values.
 CARD_STATUS_JS = "const cardStatus=(final,live)=>final?'final':live?'live':'scheduled';"
-NO_CARD_VALUES = {"interest": None, "poll": None, "npi": None, "leverage": None, "upset": False, "winnerChance": None, "statsLabel": None, "away": None, "home": None}
+NO_CARD_VALUES = {"interest": None, "poll": None, "npi": None, "upset": False, "winnerChance": None, "statsLabel": None, "away": None, "home": None}
 
 
 def ranks_of(g, ranking):
@@ -2339,9 +2330,14 @@ def card_values(games):
     ranked = [{**g, "other_ranks": {r: ranks_of(g, r) for r in ("poll", "npi")}} for g in games]
     values = run_page_js(CARD_PARTS, CARD_STATUS_JS + """g.snapshot=null;const st=initState(g);
   const by=r=>r.home||r.away?interest({...g,home_rank:r.home,away_rank:r.away},st):null;
-  return {final:st.final?st.score:null,status:cardStatus(st.final,null),interest:st.interest,poll:by(g.other_ranks.poll),npi:by(g.other_ranks.npi),leverage:g.division?null:leverage(g),upset:isUpset(g,st),
+  return {final:st.final?st.score:null,status:cardStatus(st.final,null),interest:st.interest,poll:by(g.other_ranks.poll),npi:by(g.other_ranks.npi),upset:isUpset(g,st),
     winnerChance:winnerChance(g,st),statsLabel:statsLabel(g,st),away:logoSlug(g.away),home:logoSlug(g.home)};""", ranked)
     return [v or dict(NO_CARD_VALUES, final=g.get("final"), status="final" if g.get("final") else "scheduled") for g, v in zip(games, values)]
+
+
+def card_leverage(g):
+    """The change in the two teams' tournament chances, in percentage points. Only older versions of the phone app show it."""
+    return None if g.get("division") else abs(g["home_lev"]) + abs(g["away_lev"])
 
 
 def card_side(g, side, slug, logos):
@@ -2407,7 +2403,7 @@ def write_card_files():
                 "away": card_side(g, "away", v["away"], logos), "home": card_side(g, "home", v["home"], logos),
                 "status": v["status"], "final": v["final"], "off": g.get("off"), "label": g.get("label"),
                 "homeChance": None if g.get("division") else g["pregame_wp"], "winnerChance": v["winnerChance"],
-                "interest": {"rating": v["interest"], "poll": v["poll"], "npi": v["npi"]}, "leverage": v["leverage"], "upset": v["upset"],
+                "interest": {"rating": v["interest"], "poll": v["poll"], "npi": v["npi"]}, "leverage": card_leverage(g), "upset": v["upset"],
                 "ripple": g.get("ripple") or [], "heightGap": g.get("height_gap"),
                 "watch": g.get("video"), "stats": g.get("link"), "statsLabel": v["statsLabel"],
                 "chart": card_chart(g, bool((plays.get(g["id"]) or {}).get("plays")), colors),

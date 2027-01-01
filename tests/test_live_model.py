@@ -10,7 +10,7 @@ import pytest
 
 from build_site import LIVE_JS, team_colors
 
-FUNCS = ["lastLook", "logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "partSeconds", "progressOf", "clockToSec", "periodName",
+FUNCS = ["lastLook", "logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "partSeconds", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rankLimit", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "clockFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpSmooth", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpFit", "wpBoxed", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]
@@ -94,7 +94,7 @@ def test_interest_lifts_a_close_finish_between_good_teams_only():
     ripon = dict(GAME, home_rank=22, away_rank=200, pregame_wp=0.939, pregame_margin=17, home_lev=1.19, away_lev=0, home_tourn=0.999, away_tourn=0)
     got = [late(*x) for x in ((ripon, [63, 59], 89), (ripon, [63, 60], 30), (ripon, [63, 53], 60),
                               (bl, [61, 67], 60), (bl, [57, 67], 60), (low, [63, 60], 30))]
-    assert got == pytest.approx([74.3, 81.9, 1.7, 41.6, 2.0, 6.5], abs=0.1)
+    assert got == pytest.approx([74.3, 81.9, 1.7, 41.5, 1.9, 5.4], abs=0.1)
 
 
 def test_interest_rewards_an_upset_in_progress():
@@ -382,10 +382,9 @@ STORE = ("(()=>{const m={};globalThis.KEY='t';globalThis.localStorage={getItem:k
          "setItem:(k,v)=>{m[k]=String(v)}};return 0})()")
 
 
-def test_two_top_25_teams_with_high_leverage_outrank_a_closer_mid_table_game():
+def test_two_top_25_teams_outrank_a_closer_mid_table_game():
     # 2026-11-07: while quality was linear in rank, Concordia (MN) at Wartburg ranked below RIT at Rochester. Concordia
-    # at Wartburg was 22 at 13, with leverage 23.21 and 4.43 and home win probability 0.68. RIT at Rochester was 39 at
-    # 54, with leverage 10.31 and 12.93 and 0.55.
+    # at Wartburg was 22 at 13, with a home win probability of 0.68. RIT at Rochester was 39 at 54, with 0.55.
     wartburg = dict(GAME, home="Wartburg", away="Concordia (MN)", home_rank=13, away_rank=22, pregame_wp=0.68,
                     home_lev=4.43, away_lev=23.21, home_tourn=0.97, away_tourn=0.515)
     rochester = dict(GAME, home="Rochester", away="RIT", home_rank=54, away_rank=39, pregame_wp=0.55,
@@ -433,7 +432,7 @@ WJ = dict(GAME, home="Washington & Jefferson", away="Transylvania", home_rank=44
 
 def test_a_close_final_between_good_teams_scores_without_an_upset():
     # Washington & Jefferson 62, Transylvania 58 on 2026-11-06 scored 0 under the live formula.
-    assert 45 < final_score(WJ, [62, 58]) < 65
+    assert 35 < final_score(WJ, [62, 58]) < 45
     assert final_score(WJ, [62, 58]) > final_score(WJ, [80, 50]) > 0
 
 
@@ -891,13 +890,13 @@ def test_the_ripple_waves_follow_the_ripple_team_only():
 def test_interest_ranks_a_lopsided_game_below_a_fair_one_between_lesser_teams():
     # 2026-12-20: #13 UW-Whitewater at #233 Whitworth (99%) and #28 Drew vs #346 St. Elizabeth (99.9%) scored above
     # #93 Chapman vs #146 Lawrence (72%). Scott wanted the two mismatches lower.
-    def pre(home, away, wp, lev):
-        g = json.dumps({"home_rank": home, "away_rank": away, "home_lev": lev, "away_lev": 0, "home_tourn": 0.5,
+    def pre(home, away, wp):
+        g = json.dumps({"home_rank": home, "away_rank": away, "home_tourn": 0.5,
                         "away_tourn": 0.5, "pregame_wp": wp, "pregame_margin": 1})
         return run(f"interest({g},{{progress:0,wp:{wp}}})")
-    chapman = pre(93, 146, 0.725, 5.3)
-    assert chapman > pre(233, 13, 0.012, 2.6) + 5
-    assert chapman > pre(28, 346, 0.999, 8.8) + 5
+    chapman = pre(93, 146, 0.725)
+    assert chapman > pre(233, 13, 0.012) + 5
+    assert chapman > pre(28, 346, 0.999) + 5
 
 
 def test_odds_share_cuts_team_quality_only_for_big_favorites():

@@ -494,7 +494,7 @@ def test_a_mens_game_has_halves_and_the_numbers_of_its_sport(tmp_path):
     chart = line(r, 100, ranked)
     assert (chart["part"], chart["regulation"], chart["starts"], chart["end"]) == ("half", 2, [0, 1200], 2400)
     # Worked out by hand from the formula of the interest score, with 402 teams and a spread of 12.88.
-    assert half["live"]["interest"]["rating"] == pytest.approx(57.881, abs=0.01)
+    assert half["live"]["interest"]["rating"] == pytest.approx(57.444, abs=0.01)
     # The same lead decides less in a men's game: its margins have a wider spread. So the closer game is more interesting.
     (tmp_path / "women").mkdir()
     women = play(tmp_path / "women", {MEN_FEED: night}, [ranked])
@@ -547,7 +547,7 @@ def test_a_hockey_game_has_three_periods_and_an_overtime(tmp_path):
 def test_a_hockey_score_has_the_interest_of_its_sport(tmp_path):
     r = play(tmp_path, {ICE_FEED: [[0, ice_feed("overtime", 3, 359, [3, 3])]]}, [ICE_GAME], sport=ICE_NUMBERS, start=60, until=80)
     # Worked out in Python from the formula of the interest score, with 92 teams and a spread of 2.4 goals.
-    assert at(r, 80)["live"]["interest"]["rating"] == pytest.approx(93.49, abs=0.01)
+    assert at(r, 80)["live"]["interest"]["rating"] == pytest.approx(93.556, abs=0.01)
 
 
 def test_a_shootout_is_live_and_then_a_tied_final(tmp_path):

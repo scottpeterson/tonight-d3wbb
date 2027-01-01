@@ -75,7 +75,7 @@ A card file exists for each slate, and for each later day in the next 7 days wit
 | `off`, `label` | Postponed or canceled, and a label such as Exhibition |
 | `homeChance`, `winnerChance` | The chance to win before tipoff, from 0 to 1, of the home team and of the winner |
 | `interest` | The interest score, from 0 to 100, with the team quality of each ranking: `rating`, `poll`, and `npi`. The page shows `rating` |
-| `leverage`, `upset` | Game Leverage, and true for an upset |
+| `leverage`, `upset` | Game Leverage for older versions of the phone app, and true for an upset |
 | `ripple`, `heightGap` | The ripple teams, and the taller `team` with the gap in `inches` |
 | `status` | `scheduled` or `final`. A postponed or canceled game is `scheduled`, and `off` has the word. A file with live scores also has `live` |
 | `watch`, `stats`, `statsLabel` | The video link, the stats link, and the note that the page cannot read the stats |
@@ -88,7 +88,7 @@ A card file exists for each slate, and for each later day in the next 7 days wit
 
 `results.json` lists the winner and the loser of each finished game between Division III teams. It uses the `final` of the slate. In the first 45 minutes after tipoff, the page ignores a final, and a card file omits it. Thus the two files can differ during that time.
 
-The page's own functions calculate the interest score, the leverage, and the upset flag in Node. Thus a change to `LIVE_JS` also changes these files. A number that is rounded two times can differ from the one on the card. For that reason, the numbers in these files are not rounded.
+The page's own functions calculate the interest score and the upset flag in Node. Thus a change to `LIVE_JS` also changes these files. A number that is rounded two times can differ from the one on the card. For that reason, the numbers in these files are not rounded.
 
 A game in progress has the values from before tipoff, and no live score. `docs/live/` has the live scores of the games without a `feed` in the slate. It also has the scores that Chrome reads for the games with a `feed` and a StatBroadcast link, because a feed can start late. For any other game with a `feed`, the browser reads the score from the feed, and no small published file has it.
 
