@@ -701,7 +701,7 @@ HOW = f"""<dl class="terms">
 <li><b>Its conference</b> shows games with a team from the picked team's conference.</li>
 </ul>
 <p>Wins and opponents come from the final scores on this page since opening night. A game with no final score here does not count. This browser remembers your choice.</p>
-<p>While a team is picked, each card for a live or upcoming game names the team the picked team wants to win. A team's NPI averages its game values. Each game value is 80% of the opponent's NPI. A win also earns a quality bonus of two thirds of each point the opponent ends above 54.</p>
+<p>While a team is picked, each card for a live or upcoming game names the team the picked team wants to win. A team's NPI averages its game values. A game value is 80% of the opponent's NPI. A win also earns a quality bonus of two thirds of each point the opponent ends above 54.</p>
 <p>The picked team gains when a team it played wins. It gains more when it beat that team and that team ends above 54. The page takes each team's chance to end above 54 from its simulated final NPI. A team that the picked team's opponents played counts less. The NPI counts only wins and losses, so the game margin does not matter.</p>
 <p>When both teams give about the same gain, the card says how each team is connected to the picked team. The card names no team when the picked team plays in the game. It also names none when neither team played the picked team or one of its opponents.</p>
 </dd>
@@ -812,7 +812,7 @@ HOW = f"""<dl class="terms">
 </dd>
 <dt>Hope compared to its own seasons</dt><dd>
 <p>On nights Hope plays, Hope's rates in the game appear beside its season rates. The season numbers come from every Hope box score on athletics.hope.edu. Exhibitions do not count.</p>
-<p>Each season rate comes from the summed box score totals of all games. A game with more possessions therefore counts for more.</p>
+<p>Season rates come from the summed box score totals of all games. A game with more possessions therefore counts for more.</p>
 <ul>
 <li><b>Effective field goal percentage (eFG%)</b> counts a made three as 1.5 field goals.</li>
 <li><b>Possessions</b> average both teams. A team's count is its field goal attempts minus offensive rebounds, plus turnovers, plus 0.475 times free throw attempts.</li>
@@ -1697,7 +1697,7 @@ function relSet(team,rel,results,conf){
   return out;
 }
 // rootFor returns the team in a game that the picked team wants to win. A team's NPI averages its game values.
-// Each game value is 80% of the opponent's NPI. A win adds a quality bonus of 2/3 of each point the opponent ends
+// A game value is 80% of the opponent's NPI. A win adds a quality bonus of 2/3 of each point the opponent ends
 // above 54.
 //
 // So the picked team gains 0.8 per point that a team it played rises. After a win, it also gains 2/3 times that
