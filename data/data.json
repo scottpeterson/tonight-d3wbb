@@ -1,8 +1,6 @@
 {
- "fetched_at": "2027-01-01T22:00:15+00:00",
- "errors": [
-  "Texas Lutheran at Centenary (LA) box score: HTTP Error 405: Not Allowed"
- ],
+ "fetched_at": "2027-01-01T22:05:47+00:00",
+ "errors": [],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
