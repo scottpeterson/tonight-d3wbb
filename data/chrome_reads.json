@@ -5643,7 +5643,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=696255#tonight-auto&sport=mbb"
   },
   "stats.statbroadcast.com/broadcast?id=696256": {
-   "at": "2027-01-01T21:10:53+00:00",
+   "at": "2027-01-01T21:14:53+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5651,8 +5651,8 @@
      "V": []
     },
     "score": {
-     "H": 43,
-     "V": 55
+     "H": 47,
+     "V": 57
     },
     "sides": {
      "H": {
@@ -5664,7 +5664,7 @@
       "name": "JOHNS HOPKINS"
      }
     },
-    "status": "15:56 Q2"
+    "status": "14:12 Q2"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -6231,7 +6231,7 @@
   "stats.statbroadcast.com/broadcast?id=692080": "2026-12-31T02:35:25+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
   "stats.statbroadcast.com/broadcast?id=696255": "2027-01-01T19:39:27+00:00",
-  "stats.statbroadcast.com/broadcast?id=696256": "2027-01-01T21:10:53+00:00",
+  "stats.statbroadcast.com/broadcast?id=696256": "2027-01-01T21:14:53+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T21:09:56+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
