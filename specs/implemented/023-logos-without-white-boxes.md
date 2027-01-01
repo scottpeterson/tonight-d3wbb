@@ -2,7 +2,7 @@
 
 # 023: Logos without white boxes on the scoreboard
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Fixes a fault: no
@@ -59,10 +59,10 @@ No test reads the files, so no test runs.
 
 `WORK` is the worktree of the `spec/` branch, a new folder in the scratchpad. It starts from `origin/main`. Do not change the main checkout `~/projects/tonight-d3wbb`, because it is on the branch of another session.
 
-- [ ] 1. Write the files
+- [x] 1. Write the files
   - Action: in `WORK`, run `uv run --with pillow python tools/make_logos.py`. For each name of the list, run `git add docs/logos/NAME.webp`. Commit with the subject `Use logos without white boxes for 39 schools`. Then run `git restore docs/logos`. Delete each file that `git ls-files --others --exclude-standard docs/logos` prints. They are the 8 schools that the scoreboard does not have.
   - Check: the two checks of **Validation**. `git status --short` prints nothing
-- [ ] 2. Push
+- [x] 2. Push
   - Action: in `WORK`, run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main`, and push again. After 5 rejected pushes, set the status to `Blocked`. Write the output of `git rev-parse HEAD` under **Results**.
   - Check: in `WORK`, `curl -s https://www.tonightind3wbb.com/logos/wilson.webp | shasum` and `shasum < docs/logos/wilson.webp` print the same hash. The server can send an old file for 10 minutes, so repeat a failed check each 5 minutes for 15 minutes. Then delete `WORK`
 
@@ -72,4 +72,11 @@ Make a new worktree from `origin/main`. In it, run `git revert --no-edit HASH` a
 
 ## Results
 
+- Pushed as `bb9876868401ea859290d683ecc85d7482ad9064`, with the 39 files of the list
+- The six logos were drawn on `#1D2128`: each shape is complete, with no white box
+- `wilson.webp` on the live site is the same as the file of the commit
+- No CI run reads the files. The site deployed with run 53089161336
+
 ## Lessons
+
+None.
