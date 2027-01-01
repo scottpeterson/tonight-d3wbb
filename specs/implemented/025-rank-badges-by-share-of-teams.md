@@ -2,7 +2,7 @@
 
 # 025: Rank badges by share of the teams
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Fixes a fault: no
@@ -63,7 +63,7 @@ Scott, 2026-12-31: "I think that that border should be benchmarked to either a p
 
 `MAIN` is `~/projects/tonight-d3wbb`. `WORK` is the worktree of the `spec/` branch. `HASH` is the pushed commit.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`.
     2. In `WORK`, run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main`, and push again. After 5 rejected pushes, set the status to `Blocked`.
@@ -77,4 +77,11 @@ In `WORK`, run `git fetch origin`, `git reset --keep origin/main`, `git revert -
 
 ## Results
 
+- Pushed as `c25449e7fef35ff45216adb902ebb1c59094e9bf`. A second commit, `ef345af6d033272d528c34cae9f95a65815d85e4`, corrects `tests/test_card_files.py`
+- The checks of **Validation** passed: 86 and 14 tests. In Chrome, the ranks 25, 26, 105, and 106 had a filled, an outlined, an outlined, and no badge
+- Fault found after the first push: `tests/test_card_files.py` runs the functions of the page without `TEAMS`, and failed. The live page was not affected. The second commit gives the test `TEAMS=411`, and the test passes
+- Run 53097338094 of `update.yml` ended with `success`, and the live page has `Teams ranked 26 to 105`
+
 ## Lessons
+
+- [x] The search for the tests of the page script named two files and missed `tests/test_card_files.py`, which failed after the push. Goes to: `README.md`, which now says to run all tests after a change of the page script

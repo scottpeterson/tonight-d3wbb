@@ -2,7 +2,7 @@
 
 # 024: Live ice hockey scores in the feed reader
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: d3-bball-npi runs this program and reads its files
@@ -123,17 +123,28 @@ Scott, 2026-12-31: "I'd like to set up the logic and functions necessary to get 
 
 `WORK` is the worktree of the `spec/` branch, a new folder in the scratchpad. `MAIN` is `~/projects/tonight-d3wbb`. Before step 1, rename the branch of the trial, run `git worktree add WORK BRANCH`, and run `git rebase --onto origin/main 0d71a709d0bd5669570e67542f78df9b7247cc7b`. Then make one commit of its commits with `git reset --soft origin/main`.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`.
     2. In `WORK`, run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main`, and push again. After 5 rejected pushes, set the status to `Blocked`.
     3. Write the output of `git rev-parse HEAD` in `WORK` under **Results**.
     4. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`. The live program of d3-bball-npi runs the code of this folder. A program that runs keeps its old code until its night ends. Do not stop it.
   - Check: `gh run list --workflow update.yml --limit 3` shows a run that started after the push. It ends with `success`
-- [ ] 2. Check the live basketball scores
+- [x] 2. Check the live basketball scores
   - Action: in `MAIN`, run `uv run --quiet --with beautifulsoup4 python3 -c "import live_card; print(live_card.sport_line(None))"`
   - Check: it prints `const SD=11,RANK_SPAN=409,OWN_FOLDER='wbball',CLOSE_MARGIN=7,ONE_SCORE=3;`
 
 ## Rollback
 
 In `WORK`, run `git fetch origin`, `git reset --keep origin/main`, `git revert --no-edit HASH`, the check of **Validation**, and `git push origin HEAD:main`. In `MAIN`, run `git fetch origin` and `git merge --ff-only origin/main`. `HASH` is the commit of step 1.
+
+## Results
+
+- Pushed as `1d86517f5c81381eb7c8c3d3387dedf6ee6cf7ac`. `git range-diff` showed no change to the code of the trial
+- The test files of **Validation**: 172 passed, 2 skipped, 1 failed. The failed one is the logo test, which needs `pillow`, and the command of this spec has no `--with pillow`. With it, the 3 logo tests passed
+- `sport_line(None)` printed `const SD=11,RANK_SPAN=409,OWN_FOLDER='wbball',CLOSE_MARGIN=7,ONE_SCORE=3;`
+- Runs 53097319358 and 53097338094 of `update.yml` started after the push and ended with `success`
+
+## Lessons
+
+- [x] The command of **Validation** had no `--with pillow`, which the logo tests need, so one test failed for that reason. Goes to: the test command in `README.md`, which now names each package

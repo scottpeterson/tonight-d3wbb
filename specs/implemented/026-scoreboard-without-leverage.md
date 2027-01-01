@@ -3,7 +3,7 @@
 
 # 026: Scoreboard without Game Leverage
 
-Status: Ready
+Status: Done
 Repository: tonight-d3wbb
 Level: Full
 Level because: d3-bball-npi runs this code and uses the same formula, and the app reads the card files
@@ -98,7 +98,7 @@ The values come from a calculation of their own in Python, with the win probabil
 
 `MAIN` is `~/projects/tonight-d3wbb`. `WORK` is the worktree of the `spec/` branch, a new folder in the scratchpad. `HASH` is the pushed commit. Before step 1, rename the branch of the trial, run `git worktree add WORK BRANCH`, and run `git rebase --onto origin/main 9d362cf3ac3883d2263add65ea488e4b75a47d6d` in `WORK`.
 
-- [ ] 1. Push the code
+- [x] 1. Push the code
   - Action:
     1. In `MAIN`, run `git fetch origin`, then `git rev-list --left-right --count main...origin/main`. The first number must be 0. If it is not, set the status to `Blocked`.
     2. In `WORK`, run `git push origin HEAD:main`. If GitHub rejects the push, run `git fetch origin` and `git rebase origin/main`, and push again. After 5 rejected pushes, set the status to `Blocked`.
@@ -118,4 +118,11 @@ In `WORK`, run `git fetch origin`, `git reset --keep origin/main`, `git revert -
 
 ## Results
 
+- Pushed as `5eda668cb3494923186beafab778e1e92bf0e5da`
+- The rebase had one conflict, in `FUNCS`, which is the one that the spec names. `git range-diff` showed only that
+- Tests before the push: 77 passed in `tests/test_live_card.py`, and 162 in the other four files
+- Run 53097818265 of `update.yml` ended with `success`. The live page has three sort buttons: Interest, Progress, and Tipoff. The card files of 2026-12-31 and 2027-01-01 still have `leverage` for each game
+
 ## Lessons
+
+None.

@@ -130,9 +130,11 @@ A tool that publishes the card files chooses game by game. If the site's card fi
 ## Tests
 
 ```bash
-pip install pytest
+pip install pytest beautifulsoup4 pillow
 python3 -m pytest tests -q
 ```
+
+After a change of the page script (`LIVE_JS`), run all tests. Several test files run its functions with their own constants.
 
 The browser model tests need `node` on the path and skip without it.
 
