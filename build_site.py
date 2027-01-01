@@ -807,7 +807,7 @@ HOW = f"""<dl class="terms">
 <p>An honoree counts even outside her team's top 8 and even with no 2026-27 minutes. A 2025-26 honor follows a player who transferred.</p>
 <p>A returner also counts, even with no 2026-27 minutes, when her share of her team's 2025-26 minutes meets her team's threshold. The threshold starts at 50% of a starter's minutes. A team that was stronger in 2025-26 gets up to 20 points off it. A team whose adjEm fell this season gets up to 20 more points off. The threshold never drops below 10%.</p>
 <p>Smith, #6 in 2025-26 and down 16.7, has a threshold of 13%. Under her name are her 2025-26 minutes and points per game. She sorts by the larger of her 2025-26 and 2026-27 minutes per game.</p>
-<p>Under each name is her count of team games in a row with no minutes, this night included. The count goes back only through games whose box score this site read, so it can be short.</p>
+<p>Under each name is her count of team games in a row with no minutes, this night included. A player with no 2026-27 minutes has the text "No minutes in 2026-27" instead. The count goes back only through games whose box score this site read, so it can be short.</p>
 <p>A box score with fewer than 5 players on the floor for a team lists no one from that team. A box line can spell a regular's name another way. So when a line with her last name matches no roster player, she stays off the list.</p>
 </dd>
 <dt>Hope compared to its own seasons</dt><dd>
@@ -1809,7 +1809,7 @@ function renderNewcomers(){
 // The SAT_N regulars with the most minutes per game who did not play on this night, under the same rank cut.
 const SAT_N=35;
 // Games in a row with no minutes, this night included: `out` counts the earlier ones (with_streaks() in fetch_data.py).
-function satRun(x){const n=(+x.out||0)+1;return n===1?'1 game with no minutes':n+' games in a row with no minutes';}
+function satRun(x){if(!+x.mpg)return 'No minutes in 2026-27';const n=(+x.out||0)+1;return n===1?'1 game with no minutes':n+' games in a row with no minutes';}
 const SAT_HEAD='<thead><tr>'+['Player','Team','Class','Minutes','Points','Rebounds','Assists','Game'].map((h,i)=>'<th'+(i<2||i===7?' class="lead"':i===2?'':' class="num"')+' tabindex="0" aria-sort="none">'+h+'</th>').join('')+'</tr></thead>';
 // A returning 2025-26 regular sorts by the larger of her 2026-27 and 2025-26 minutes per game (`last`).
 function satMpg(x){return Math.max(+x.mpg||0,x.last?+x.last.mpg||0:0);}
@@ -1827,10 +1827,11 @@ function renderSat(){
   $('#sat').querySelector('.count').textContent=list.length;
   if(!list.length){$('#satlist').innerHTML='<p class="empty">'+empty+'</p>';return;}
   const f=v=>(+v).toFixed(1);
+  // A player with no minutes all season has no numbers. Her cells stay, because a sort reads a cell by its place.
+  const num=(x,v,c)=>+x.mpg?'<td class="'+c+' num">'+f(v)+'</td>':'<td class="n num" data-sort="0"></td>';
   const rows=list.map(x=>{const g=x.game;
-    return '<tr><td class="lead p">'+esc(x.name)+(x.honors||[]).map(h=>'<span class="reason honor">'+esc(h)+'</span>').join('')+satLast(x)+'<span class="reason">'+satRun(x)+'</span></td><td class="lead t">'+esc(x.team)+(x.class?'<span class="cls"> · '+esc(x.class)+'</span>':'')+'</td><td class="n">'+esc(x.class||'')+'</td><td class="gs num">'+f(x.mpg)+'</td>'+
-      '<td class="n num">'+f(x.ppg)+'</td><td class="n num">'+f(x.rpg)+'</td><td class="n num">'+f(x.apg)+'</td>'+
-      `<td class="m">${f(x.ppg)} PTS · ${f(x.rpg)} REB · ${f(x.apg)} AST per game</td>`+
+    return '<tr><td class="lead p">'+esc(x.name)+(x.honors||[]).map(h=>'<span class="reason honor">'+esc(h)+'</span>').join('')+satLast(x)+'<span class="reason">'+satRun(x)+'</span></td><td class="lead t">'+esc(x.team)+(x.class?'<span class="cls"> · '+esc(x.class)+'</span>':'')+'</td><td class="n">'+esc(x.class||'')+'</td>'+num(x,x.mpg,'gs')+num(x,x.ppg,'n')+num(x,x.rpg,'n')+num(x,x.apg,'n')+
+      `<td class="m">${+x.mpg?`${f(x.ppg)} PTS · ${f(x.rpg)} REB · ${f(x.apg)} AST per game`:''}</td>`+
       '<td class="lead gm">'+esc(g.away)+' at '+esc(g.home)+'<span class="reason">'+(x.when==='live'?'Live, '+esc(g.st.status||''):'Final')+'</span></td></tr>';}).join('');
   $('#satlist').innerHTML='<div class="tablewrap fit"><table class="nc sat sortable">'+SAT_HEAD+'<tbody>'+rows+'</tbody></table></div>';
   if(window.bindSort)$('#satlist').querySelectorAll('table.sortable').forEach(window.bindSort);
@@ -2373,6 +2374,26 @@ def card_parts(entry, final):
     return {"part": "half" if entry["regulation"] == 2 else "quarter", "regulation": entry["regulation"], "scores": scores}
 
 
+CARD_MINUTES = 10.0  # Scott's limit for the cards, 2027-01-01. The list on the page has none.
+
+
+def card_no_minutes(g, final):
+    """The key players of a finished game with no minutes, in the order of satOrder(). A player without honors needs
+    CARD_MINUTES minutes per game, this season or last season."""
+    def minutes(x):
+        return max(x["mpg"], (x.get("last") or {}).get("mpg", 0))
+
+    ours = {d3_team(g, side) for side in ("away", "home")}
+    players = [x for x in g.get("sat") or [] if x["team"] in ours and (x.get("honors") or minutes(x) >= CARD_MINUTES)]
+    before = f"{SEASON_START_YEAR - 1}-{SEASON_START_YEAR % 100:02d}"
+    return [{"team": x["team"], "name": x["name"], "class": x["class"],
+             "averages": {"minutes": x["mpg"], "points": x["ppg"], "rebounds": x["rpg"], "assists": x["apg"]} if x["mpg"] else None,
+             "honors": x.get("honors") or [],
+             "last": {"season": before, "minutes": x["last"]["mpg"], "points": x["last"]["ppg"]} if x.get("last") else None,
+             "gamesInRow": x["out"] + 1}
+            for x in sorted(players, key=lambda x: (not x.get("honors"), -minutes(x), -x["ppg"]))] if final else []
+
+
 def upcoming_row(card, is_modeled):
     """The row of an open card in upcoming.json. A key is absent when it has no value. A game without ratings
     (`is_modeled` false) has a placeholder as its chance, so it gets none."""
@@ -2422,7 +2443,8 @@ def write_card_files():
                 "ripple": g.get("ripple") or [], "heightGap": g.get("height_gap"),
                 "watch": g.get("video"), "stats": g.get("link"), "statsLabel": v["statsLabel"],
                 "chart": card_chart(g, bool((plays.get(g["id"]) or {}).get("plays")), colors),
-                "parts": card_parts(plays.get(g["id"]), v["final"])})
+                "parts": card_parts(plays.get(g["id"]), v["final"]),
+                "noMinutes": card_no_minutes(g, v["final"])})
             if games[-1]["status"] == "scheduled" and not games[-1]["off"]:
                 remaining.append(upcoming_row(games[-1], g.get("modeled") is not False))
         upcoming[slate["date"]] = remaining

@@ -12,6 +12,11 @@ from test_live_model import CONSTS, FUNCS, source
 
 needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
 
+
+def sat(team, name, mpg, ppg, **more):
+    return {"team": team, "name": name, "class": "JR", "mpg": mpg, "ppg": ppg, "rpg": 3.9, "apg": 1.6, "out": 0, **more}
+
+
 # Rochester at Hamilton, 2026-12-04: a win at a 33.2% chance. The interest score is 54.48. The card shows 54, and a
 # score rounded to 54.5 shows as 55.
 FINISHED = {"id": "2026-12-04-rochester-at-hamilton", "date": "2026-12-04", "tip": "2026-12-05T00:00:00Z", "neutral": False,
@@ -20,21 +25,26 @@ FINISHED = {"id": "2026-12-04-rochester-at-hamilton", "date": "2026-12-04", "tip
             "home_wl": [3, 2], "away_wl": [8, 0], "feed": None, "link": "https://example.com/box", "video": "https://example.com/watch",
             "ripple": ["Rochester"], "height_gap": {"team": "Hamilton", "inches": 2.1}, "label": None, "off": None,
             "home_roster": ["Jane Doe"], "top_lines": [{"team": "Hamilton", "name": "Jane Doe", "class": "SR", "gmsc": 20.0}],
-            "sat": [], "newcomer_games": []}
+            "sat": [sat("Hamilton", "At Limit", 10.0, 4.0), sat("Rochester", "Below Limit", 9.9, 12.0),
+                    sat("Rochester", "Honor Below", 9.9, 5.0, honors=["2025-26 All-Region, 3rd team"], out=2),
+                    sat("Hamilton", "Equal Minutes", 10.0, 6.0),
+                    dict(sat("Hamilton", "All Season", 0.0, 0.0, last={"mpg": 28.2, "ppg": 8.4}, out=1), rpg=0.0, apg=0.0)],
+            "newcomer_games": []}
 FUTURE = dict(FINISHED, id="2099-01-02-calvin-at-hope", date="2099-01-02", tip="2099-01-02T00:00:00Z", home="Hope", away="Calvin",
               home_rank=7, away_rank=71, home_lev=18.31, away_lev=-0.24, pregame_wp=0.8, pregame_margin=9.0, final=None,
-              home_wl=None, away_wl=[0, 3], link="https://www.statbroadcast.com/events/x", ripple=[], height_gap=None)
+              home_wl=None, away_wl=[0, 3], sat=[sat("Hope", "Old List", 30.0, 9.0)], link="https://www.statbroadcast.com/events/x", ripple=[], height_gap=None)
 OFF = dict(FUTURE, id="2099-01-02-trine-at-alma", home="Alma", away="Trine", off="Postponed")
 # UW-Whitewater at WashU, 2026-11-07: a win by the away team, so results.json has two entries in different orders.
 AWAY_WIN = dict(FINISHED, id="2026-11-07-uwwhitewater-at-washu", tip="2026-11-07T22:00:00Z", home="WashU", away="UW-Whitewater",
                 home_rank=4, away_rank=27, home_lev=0, away_lev=0, home_tourn=0.995, away_tourn=0.732, pregame_wp=0.859,
-                pregame_margin=11.9, final=[56, 58], home_wl=[1, 0], away_wl=[1, 0], ripple=[], height_gap=None)
+                pregame_margin=11.9, final=[56, 58], home_wl=[1, 0], away_wl=[1, 0], ripple=[], height_gap=None, sat=[])
 # Division II Union had the rank of the Division III team with the same name in the slate of 2026-10-31. The record here is
 # for the test: a slate can also give the other team a record.
 OTHER_HOME = dict(FINISHED, id="2026-10-31-lagrange-at-union", home="Union", away="LaGrange", division=2, d3="LaGrange",
                   neutral=True, label="Exhibition", home_rank=150, away_rank=237, final=[70, 60], pregame_wp=0.5,
-                  pregame_margin=0.0, home_wl=[2, 1], away_wl=[1, 2])
-OTHER_AWAY = dict(OTHER_HOME, id="2026-11-01-union-at-lagrange", home="LaGrange", away="Union", division=1, home_rank=237, away_rank=150)
+                  pregame_margin=0.0, home_wl=[2, 1], away_wl=[1, 2],
+                  sat=[sat("Union", "Division Two", 25.0, 9.0), sat("LaGrange", "Ann Lee", 20.0, 7.0)])
+OTHER_AWAY = dict(OTHER_HOME, id="2026-11-01-union-at-lagrange", home="LaGrange", away="Union", division=1, home_rank=237, away_rank=150, sat=[])
 IN_PROGRESS = dict(FUTURE, id="2099-01-02-olivet-at-adrian", home="Adrian", away="Olivet",
                    snapshot={"home": 50, "away": 49, "status": "02:00 Q4", "at": "2099-01-02T01:30:00+00:00"})
 # A game with no tipoff time and no stats link, and a home team with punctuation in its name.
@@ -44,7 +54,7 @@ NO_TIME = dict(FUTURE, id="2099-01-02-husson-at-stjosephsme", tip=None, home="St
 POLL = {"name": "D3hoops.com", "edition": "Week 4", "url": "https://example.com/week4", "ranked": 25, "voted": 44}
 GAMES = [FINISHED, AWAY_WIN, FUTURE, OFF, OTHER_HOME, OTHER_AWAY, IN_PROGRESS, NO_TIME]
 GAME_KEYS = {"id", "tip", "neutral", "away", "home", "final", "off", "label", "homeChance", "winnerChance", "interest", "leverage",
-             "upset", "ripple", "heightGap", "watch", "stats", "statsLabel", "chart", "parts", "status"}
+             "upset", "ripple", "heightGap", "watch", "stats", "statsLabel", "chart", "parts", "status", "noMinutes"}
 
 
 @pytest.fixture
@@ -219,6 +229,43 @@ def test_a_final_from_the_first_45_minutes_does_not_count(site):
     b.write_card_files()
     g = card_games(site)[0]
     assert (g["final"], g["upset"], g["winnerChance"]) == (None, False, None)
+    assert FINISHED["sat"] and g["noMinutes"] == []
+
+
+def test_a_finished_game_lists_its_key_players_with_no_minutes(site):
+    b.write_card_files()
+    games = card_games(site)
+    season = {"rebounds": 3.9, "assists": 1.6}
+    assert games[0]["noMinutes"] == [
+        {"team": "Rochester", "name": "Honor Below", "class": "JR", "averages": {"minutes": 9.9, "points": 5.0, **season},
+         "honors": ["2025-26 All-Region, 3rd team"], "last": None, "gamesInRow": 3},
+        {"team": "Hamilton", "name": "All Season", "class": "JR", "averages": None, "honors": [],
+         "last": {"season": "2025-26", "minutes": 28.2, "points": 8.4}, "gamesInRow": 2},
+        {"team": "Hamilton", "name": "Equal Minutes", "class": "JR", "averages": {"minutes": 10.0, "points": 6.0, **season},
+         "honors": [], "last": None, "gamesInRow": 1},
+        {"team": "Hamilton", "name": "At Limit", "class": "JR", "averages": {"minutes": 10.0, "points": 4.0, **season},
+         "honors": [], "last": None, "gamesInRow": 1}]
+    assert [[p["name"] for p in g["noMinutes"]] for g in games[1:]] == [[], [], [], ["Ann Lee"], [], [], []]
+
+
+@needs_node
+def test_a_player_with_no_minutes_all_season_has_no_numbers_on_the_page():
+    names = ["esc", "SAT_N", "SAT_HEAD", "satRun", "satMpg", "satLast", "satOrder", "renderSat"]
+    players = [dict(sat("Hope", "All Season", 0.0, 0.0, last={"mpg": 28.2, "ppg": 8.4}, out=1), rpg=0.0, apg=0.0), sat("Alma", "Riley Allen", 22.9, 8.9)]
+    js = "\n".join(source(n) for n in names) + """
+const part={querySelector:()=>({})},list={innerHTML:'',querySelectorAll:()=>[]},$=s=>s==='#sat'?part:list;
+const window={},rankCut=0,games=[{away:'Alma',home:'Hope',st:{sat:JSON.parse(require('fs').readFileSync(0,'utf8'))}}];
+renderSat();console.log(list.innerHTML);"""
+    out = subprocess.run(["node", "-e", js], input=json.dumps(players), capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    game = '<td class="lead gm">Alma at Hope<span class="reason">Final</span></td></tr>'
+    blank = '<td class="n num" data-sort="0"></td>'
+    assert re.findall(r"<tr>.*?</tr>", out.stdout.split("<tbody>")[1]) == [
+        '<tr><td class="lead p">All Season<span class="reason">2025-26: 28.2 minutes, 8.4 points per game</span><span class="reason">No minutes in 2026-27</span></td>'
+        '<td class="lead t">Hope<span class="cls"> · JR</span></td><td class="n">JR</td>' + blank * 4 + '<td class="m"></td>' + game,
+        '<tr><td class="lead p">Riley Allen<span class="reason">1 game with no minutes</span></td>'
+        '<td class="lead t">Alma<span class="cls"> · JR</span></td><td class="n">JR</td><td class="gs num">22.9</td><td class="n num">8.9</td>'
+        '<td class="n num">3.9</td><td class="n num">1.6</td><td class="m">8.9 PTS · 3.9 REB · 1.6 AST per game</td>' + game]
 
 
 @needs_node
