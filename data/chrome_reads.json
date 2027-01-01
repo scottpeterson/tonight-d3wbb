@@ -5642,7 +5642,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=695618"
   },
   "stats.statbroadcast.com/broadcast?id=696255": {
-   "at": "2027-01-01T18:00:27+00:00",
+   "at": "2027-01-01T18:05:27+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5650,20 +5650,20 @@
      "V": []
     },
     "score": {
-     "H": 0,
-     "V": 0
+     "H": 8,
+     "V": 4
     },
     "sides": {
      "H": {
       "id": "WHE",
-      "name": "Wheaton (IL)"
+      "name": "WHEATON (IL)"
      },
      "V": {
       "id": "WIL",
-      "name": "Williams College"
+      "name": "WILLIAMS COLLEGE"
      }
     },
-    "status": "19:33 Q1"
+    "status": "15:46 Q1"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -6236,7 +6236,7 @@
   "stats.statbroadcast.com/broadcast?id=691469": "2026-12-30T00:44:26+00:00",
   "stats.statbroadcast.com/broadcast?id=692080": "2026-12-31T02:35:25+00:00",
   "stats.statbroadcast.com/broadcast?id=695618": "2026-12-29T23:44:08+00:00",
-  "stats.statbroadcast.com/broadcast?id=696255": "2027-01-01T18:00:27+00:00",
+  "stats.statbroadcast.com/broadcast?id=696255": "2027-01-01T18:05:27+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T21:09:56+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
