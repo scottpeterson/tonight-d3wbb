@@ -32,7 +32,7 @@ READ_PARTS = [
     "BUDGET_PER_MIN", "GAME_MS", "HALF_MS", "tokens", "WAIT_CURVE", "waitMs", "SIBLING_FEEDS", "siblingFeeds", "siblingLink", "probeFeeds", "nextCheck", "lastLook",
     "teamTokens", "overlap", "initials", "codeHit", "GENERIC_WORDS", "CP1252", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf",
     "rosterHits", "namesTeam", "OUR_SHARE", "feedIsGame", "otherGame", "sideFit", "orientFit", "mdy", "feedDateOk", "periodName", "statusText", "num", "ma",
-    "sidearmLines", "sidearmTotals", "espnState", "espnLines", "CLOCK_FINAL_MS", "clockFinal", "readFeed", "norm", "words", "lineWords", "matchNewcomer",
+    "sidearmLines", "hockeyState", "sidearmTotals", "espnState", "espnLines", "CLOCK_FINAL_MS", "clockFinal", "readFeed", "norm", "words", "lineWords", "matchNewcomer",
     "rememberLive", "rememberHalf", "remember", "halfUpdate", "atHalf", "halfStart", "halfText", "SNAP_LIVE_MS", "snapLive",
     "feedMovedOn", "check", "isToday", "prevDay", "firstCheck", "SLATE_MS", "dueOrder", "LIVE_POLL", "liveTier", "liveWait", "refreshLive", "refreshSlate", "tick",
     "wpElapsed", "wpPoints"]
@@ -42,7 +42,9 @@ def sport_line(sport):
     """The const statement of LIVE_JS with the numbers of women's basketball, or the same statement for `sport`."""
     if not sport:
         return js_part("SD")
-    return f"const SD={float(sport['marginSd'])},RANK_SPAN={int(sport['teams']) - 1},OWN_FOLDER={json.dumps(sport['folder'])};"
+    numbers = {"closeMargin": 7, "oneScore": 3, **sport}
+    return (f"const SD={float(numbers['marginSd'])},RANK_SPAN={int(numbers['teams']) - 1},OWN_FOLDER={json.dumps(numbers['folder'])},"
+            f"CLOSE_MARGIN={float(numbers['closeMargin'])},ONE_SCORE={float(numbers['oneScore'])};")
 
 
 def script(options):

@@ -10,7 +10,7 @@ import pytest
 
 from build_site import LIVE_JS, team_colors
 
-FUNCS = ["lastLook", "logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "progressOf", "clockToSec", "periodName",
+FUNCS = ["lastLook", "logoSlug", "phi", "oddsShare", "rippleTerm", "recordTerm", "scoreWp", "winProb", "teamQuality", "quality", "stakes", "dogSurprise", "finalInterest", "interest", "waitMs", "tipMs", "nextCheck", "partSeconds", "progressOf", "clockToSec", "periodName",
          "statusText", "gameScore", "played", "lineName", "topLines", "lineRank", "matchNewcomer", "tags", "rippleTag", "isUpset", "isClose", "rank", "sideTag", "winCell",
          "num", "ma", "espnState", "espnLines", "teamTokens", "overlap", "initials", "codeHit", "sideFit", "orientFit", "repair", "feedJson", "unaccent", "nameWords", "lineLast", "rosterOf", "rosterHits", "namesTeam", "feedIsGame", "otherGame",
          "remembered", "remember", "newcomerLines", "initState", "canBeFinal", "clockFinal", "todayET", "siblingFeeds", "siblingLink", "probeFeeds", "modeled", "dogChance", "feedMovedOn", "groupOf", "snapLive", "snapState", "statsLabel", "newerSnap", "liveSeen", "rememberLive", "classOf", "lineWords", "newcomerOf", "winnerChance", "relSet", "satOrder", "satMpg", "heightGap", "halfUpdate", "halfText", "atHalf", "halfStart", "icon", "wpElapsed", "wpPoints", "wpSmooth", "wpCurve", "wpLum", "wpRatio", "wpLch", "wpHex", "wpColor", "wpFit", "wpBoxed", "wpChartable", "mdy", "feedDateOk", "wpFromSaved"]

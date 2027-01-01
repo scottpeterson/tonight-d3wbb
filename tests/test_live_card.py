@@ -501,6 +501,101 @@ def test_a_mens_game_has_halves_and_the_numbers_of_its_sport(tmp_path):
     assert half["live"]["interest"]["rating"] > at(women, 55)["live"]["interest"]["rating"]
 
 
+# Three finished games of ice hockey from 2026-12-12. Only the date of each feed is changed, to DAY.
+ICE = json.loads((Path(__file__).parent / "fixtures" / "sidearm_hockey.json").read_text())
+ICE_FEED = "https://sidearmstats.com/colby/mhockey/game.json"
+ICE_GAME = dict(GAME, id="2026-02-28-tufts-at-colby", home="Colby", away="Tufts", home_rank=5, away_rank=20, pregame_wp=0.7, pregame_margin=1.2586,
+                feed={"type": "sidearm", "url": ICE_FEED}, link=None)
+ICE_NUMBERS = {"marginSd": 2.4, "teams": 92, "folder": "mhockey", "closeMargin": 1.53, "oneScore": 1}
+
+
+def ice_feed(name, period=None, clock=0, score=None, done=False):
+    """The feed of a game at its end, or in `period` with `clock` in the form of the feed."""
+    j = copy.deepcopy(ICE[name])
+    j["Game"]["Date"] = "2/28/2026"
+    if period:
+        j["Plays"] = [p for p in j["Plays"] if p["Period"] <= period]
+        j["Game"].update(IsComplete=done, Period=period, ClockSeconds=clock, LastPlays=j["Plays"][-1:])
+        j["Game"]["HomeTeam"]["Score"], j["Game"]["VisitingTeam"]["Score"] = score
+    return j
+
+
+def shown(result, minute):
+    live = at(result, minute)["live"]
+    return live["score"], live["period"], live["clock"]
+
+
+def test_a_hockey_game_has_three_periods_and_an_overtime(tmp_path):
+    night = [[0, ice_feed("overtime", 1, 600, [0, 1])], [35, ice_feed("overtime", 1, 0, [2, 1])], [60, ice_feed("overtime", 2, 0, [3, 2])],
+             [75, ice_feed("overtime", 3, 359, [3, 3])], [125, ice_feed("overtime", 4, 280, [3, 3])], [135, ice_feed("overtime", 4, 268, [3, 4])]]
+    r = play(tmp_path, {ICE_FEED: night}, [ICE_GAME], sport=ICE_NUMBERS)
+    assert shown(r, 20) == ([0, 1], "1st period", "10:00")
+    assert shown(r, 48) == ([2, 1], "End of 1st period", None)
+    # The middle of the game is no halftime.
+    assert shown(r, 74) == ([3, 2], "End of 2nd period", None)
+    assert shown(r, 110) == ([3, 3], "3rd period", "5:59") and shown(r, 133) == ([3, 3], "Overtime", "4:40")
+    # Nobody closed this feed. A goal in overtime ends the game, so the score is final 4 minutes after the first read of it.
+    goal = next(m for m, f in r["files"] if f["games"][0].get("live", {}).get("score") == [3, 4])
+    final = next(m for m, f in r["files"] if f["games"][0]["status"] == "final")
+    assert goal + 4 <= final <= goal + 6.5 and at(r, 400)["final"] == [3, 4]
+    chart = line(r, 400, ICE_GAME)
+    assert (chart["part"], chart["regulation"], chart["starts"], chart["end"]) == ("period", 3, [0, 1200, 2400, 3600], 3900)
+    # The first goal was 8:21 into the game. The feed counts the seconds of a play up, and the line goes from left to right.
+    assert [p[0] for p in chart["points"]][:4] == [0, 501, 1127, 1183]
+
+
+def test_a_hockey_score_has_the_interest_of_its_sport(tmp_path):
+    r = play(tmp_path, {ICE_FEED: [[0, ice_feed("overtime", 3, 359, [3, 3])]]}, [ICE_GAME], sport=ICE_NUMBERS, start=60, until=80)
+    # Worked out in Python from the formula of the interest score, with 92 teams and a spread of 2.4 goals.
+    assert at(r, 80)["live"]["interest"]["rating"] == pytest.approx(93.49, abs=0.01)
+
+
+def test_a_shootout_is_live_and_then_a_tied_final(tmp_path):
+    game = dict(ICE_GAME, id="2026-02-28-middlebury-at-amherst", home="Amherst", away="Middlebury")
+    night = [[100, ice_feed("shootout", 4, 20, [3, 3])], [120, ice_feed("shootout", 5, 1200, [3, 3])], [140, ice_feed("shootout")]]
+    r = play(tmp_path, {ICE_FEED: night}, [game], sport=ICE_NUMBERS, start=95)
+    assert shown(r, 115) == ([3, 3], "Overtime", "0:20") and shown(r, 135) == ([3, 3], "Shootout", None)
+    assert (at(r, 400)["status"], at(r, 400)["final"], at(r, 400)["upset"]) == ("final", [3, 3], False)
+
+
+def test_a_hockey_feed_from_presto_counts_its_clock_up(tmp_path):
+    game = dict(ICE_GAME, id="2026-02-28-nazareth-at-new-england-college", home="New England College", away="Nazareth")
+    r = play(tmp_path, {ICE_FEED: [[0, ice_feed("presto", 2, 500, [2, 4])]]}, [game], sport=ICE_NUMBERS, start=30, until=60)
+    assert shown(r, 50) == ([2, 4], "2nd period", "11:40")
+
+
+def test_a_shootout_in_a_feed_from_presto_stays_in_period_four(tmp_path):
+    game = dict(ICE_GAME, id="2026-02-28-nazareth-at-new-england-college", home="New England College", away="Nazareth")
+    j = ice_feed("presto")
+    j["Game"]["IsComplete"] = False
+    assert (j["Game"]["Period"], j["Plays"][-1]["Type"]) == (4, "Shootout")
+    r = play(tmp_path, {ICE_FEED: [[0, j]]}, [game], sport=ICE_NUMBERS, start=120, until=150)
+    assert shown(r, 145) == ([4, 4], "Shootout", None)
+
+
+def test_a_playoff_overtime_has_20_minutes(tmp_path):
+    # No feed of the season has one. The feed is the real overtime game with later clocks.
+    def late(period, clock, plays):
+        j = ice_feed("overtime", 3, clock, [3, 3])
+        j["Plays"] += [{"Period": p, "ClockSeconds": up, "Type": kind, "Narrative": "", "Score": None} for p, up, kind in plays]
+        j["Game"].update(Period=period, LastPlays=j["Plays"][-1:])
+        return j
+
+    first = [(4, 0, "Period"), (4, 90, "Shot")]
+    both = [*first, (4, 700, "Shot"), (4, 1200, "Period"), (5, 0, "Period")]
+    r = play(tmp_path, {ICE_FEED: [[0, late(4, 1100, first)], [145, late(5, 1200, both)]]}, [ICE_GAME], sport=ICE_NUMBERS, start=125, until=165)
+    assert shown(r, 140) == ([3, 3], "Overtime", "18:20") and shown(r, 164) == ([3, 3], "2nd overtime", "20:00")
+    chart = line(r, 164, ICE_GAME)
+    assert (chart["starts"], chart["end"], chart["points"][-1][0]) == ([0, 1200, 2400, 3600, 4800], 6000, 4800)
+
+
+def test_a_tied_hockey_game_at_the_end_of_a_period_is_no_final(tmp_path):
+    # A feed that nobody closed after a shootout. The score stays live, because the winner is not in the feed.
+    night = [[90, ice_feed("overtime", 3, 0, [3, 3])]]
+    r = play(tmp_path, {ICE_FEED: night}, [ICE_GAME], sport=ICE_NUMBERS, start=90, until=150)
+    assert shown(r, 150) == ([3, 3], "3rd period", "0:00") and {f["games"][0]["final"] for _, f in r["files"]} == {None}
+
+
 LOW = dict(GAME, home_rank=390, away_rank=400, home_lev=0, away_lev=0, home_tourn=0, away_tourn=0)
 
 

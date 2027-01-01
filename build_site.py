@@ -845,7 +845,7 @@ function icon(n){return '<svg class="ic ic-'+n+'" viewBox="0 0 24 24" fill="none
 const HALF_MS=15*60000,HALF_SEEN_MS=3*60000,HALF_POLL_MS=30000,HALF_NEAR_SEC=120;
 // The numbers of this sport: the full-game spread of the final margin in points, the last season rank minus 1, and the
 // name of the school's own feed folder. live_card.py can give the numbers of another sport.
-const SD=11,RANK_SPAN=409,OWN_FOLDER='wbball';
+const SD=11,RANK_SPAN=409,OWN_FOLDER='wbball',CLOSE_MARGIN=7,ONE_SCORE=3;
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let night=BOOT.night,games=[],timer=null,sortKey='interest',finalKey='board',onlyMine=false,onlyRipple=false,onlyClose=false,onlyUpset=false,findText='',focusTeam='',relKey='',relTeams=null;
@@ -926,7 +926,7 @@ const ODDS_FROM=0.85,ODDS_TO=0.99,ODDS_FLOOR=0.5;
 function oddsShare(wp){const p=Math.max(wp,1-wp);return 1-(1-ODDS_FLOOR)*Math.min(1,Math.max(0,(p-ODDS_FROM)/(ODDS_TO-ODDS_FROM)));}
 function finalInterest(g,st){
   const T=Math.max(g.home_tourn,g.away_tourn),S=T/(T+0.01),Q=quality(g);
-  const ot=/OT/.test(st.status||''),C=ot?1:Math.exp(-Math.abs(st.score[0]-st.score[1])/7);
+  const ot=/OT/.test(st.status||''),C=ot?1:Math.exp(-Math.abs(st.score[0]-st.score[1])/CLOSE_MARGIN);
   const gate=QUALITY_GATE+(1-QUALITY_GATE)*Q;
   return Math.min(100,100*(0.5+0.5*S)*(0.30*Q+(0.30*dogSurprise(g,st.score)+0.25*C)*gate+0.15*stakes(g)));
 }
@@ -961,7 +961,7 @@ function interest(g,st){
   // A lead of 3 or less is one shot, so it is always within reach. Only the points above 3 count. On 2026-12-28,
   // Ripon led UW-Platteville 63-60 with 30 seconds left, and the game scored 33 (Scott).
   const lead=st.score?st.score[0]-st.score[1]:null,left=Math.max(0.02,1-P);
-  const reach=lead==null?C:Math.exp(-Math.pow(Math.max(0,Math.abs(lead)-3)/(SD*Math.sqrt(left)),2)/4);
+  const reach=lead==null?C:Math.exp(-Math.pow(Math.max(0,Math.abs(lead)-ONE_SCORE)/(SD*Math.sqrt(left)),2)/4);
   return base+(100-base)*P*P*reach*Math.min(1,2*Q)*S;
 }
 // Minutes to wait before the next check: LOW_WAIT^((1 - I/100)^WAIT_CURVE). That is 1 at interest 100 and 5 at
@@ -1138,15 +1138,17 @@ function mdy(day){const [y,m,d]=day.split('-').map(Number);return m+'/'+d+'/'+y;
 // then counts when the month and day match and both of its teams are the game's two teams.
 function feedDateOk(feedDate,day,bothTeams){const want=mdy(day);if(feedDate===want)return true;
   const md=x=>String(x||'').replace(/\/\d+$/,'');return !!bothTeams&&md(feedDate)===md(want);}
+// Seconds in a period: quarters of 10 minutes, halves of 20 minutes, and the three 20-minute periods of ice hockey.
+function partSeconds(regulation){return regulation===4?600:1200;}
 function progressOf(period,clockSec,regulation){
-  const len=regulation===2?1200:600,total=regulation*len;
+  const len=partSeconds(regulation),total=regulation*len;
   if(period<=regulation)return((period-1)*len+(len-clockSec))/total;
   return 1;                                        // overtime: the regulation clock has run out
 }
 function clockToSec(t){const m=/^(\d+):(\d+)/.exec(t||'');return m?(+m[1])*60+(+m[2]):0;}
 function periodName(period,regulation){
   if(period>regulation)return 'OT'+(period-regulation>1?period-regulation:'');
-  return regulation===2?['','1st half','2nd half'][period]:'Q'+period;
+  return regulation===2?['','1st half','2nd half'][period]:regulation===3?['','1st period','2nd period','3rd period'][period]:'Q'+period;
 }
 function statusText(period,clockSec,regulation){
   if(clockSec===0&&period===regulation/2)return 'Halftime';
@@ -1159,11 +1161,28 @@ function sidearmLines(full){
   const out={};
   [['H','HomeTeam'],['V','VisitingTeam']].forEach(([side,key])=>{
     const t=(full.Stats||{})[key]||{},people={};(t.Players||[]).forEach(p=>{people[p.PersonId||('#'+p.UniformNumber)]=p;});
-    out[side]=(((t.PlayerGroups||{}).Players||{}).Values||[]).map(v=>{const p=people[v.PersonId]||people['#'+v.Uni]||{};const fg=ma(v.Fgam),fg3=ma(v.Tpam),ft=ma(v.Ftma);
+    const groups=t.PlayerGroups||{},listed=groups.Players?groups.Players.Values||[]:['Skaters','Goalies'].flatMap(k=>(groups[k]||{}).Values||[]);
+    out[side]=listed.map(v=>{const p=people[v.PersonId]||people['#'+v.Uni]||{};const fg=ma(v.Fgam),fg3=ma(v.Tpam),ft=ma(v.Ftma);
       return {first:p.FirstName||'',last:p.LastName||'',abbr:v.Name||'',min:num(v.Minutes),pts:num(v.Points),fgm:fg[0],fga:fg[1],fg3m:fg3[0],fg3a:fg3[1],ftm:ft[0],fta:ft[1],
         oreb:num(v.OffensiveRebounds),dreb:num(v.DefensiveRebounds),reb:num(v.TotalRebounds),ast:num(v.Assists),to:num(v.Turnovers),stl:num(v.Steals),blk:num(v.Blocks),pf:num(v.PersonalFouls)};});
   });
   return out;
+}
+// Ice hockey in a Sidearm feed: {period, clock, plays, sudden, shootout, ot}, with the seconds left in the period, as in the other
+// sports. Each play has the seconds since the period began. The game clock has the seconds left, except in a feed that Sidearm
+// makes from Presto. The goal that ends an overtime can have the clock -1. It then gets the game clock. An overtime has 5 minutes,
+// and a shootout follows it. In the playoffs, each one has 20 minutes, with no shootout. The feed does not name the length, so a
+// play or a clock above 5 minutes shows it. Sidearm gives a shootout the period 5. A feed from Presto can stay in period 4, and
+// lists the attempts. A shootout changes no score.
+function hockeyState(j){
+  const G=j.Game,all=(j.Plays||[]).filter(p=>p),period=num(G.Period),presto=G.Source==='presto';
+  const ot=period===4&&num(G.ClockSeconds)>300||all.some(p=>num(p.Period)===4&&p.Type!=='Period'&&num(p.ClockSeconds)>300)?1200:300;
+  const len=p=>p>3?ot:1200,left=(p,up)=>Math.max(0,len(p)-up);
+  const shootout=all.some(p=>p.Type==='Shootout')||period>4&&ot===300&&!all.some(p=>num(p.Period)>4&&!['Period',''].includes(p.Type||''));
+  const clock=shootout?0:presto?left(period,num(G.ClockSeconds)):num(G.ClockSeconds);
+  const plays=all.filter(p=>p.Score).map(p=>{const at=num(p.Period),up=num(p.ClockSeconds);
+    return [at,up>=0?left(at,up):at===period?clock:0,num(p.Score.HomeTeam),num(p.Score.VisitingTeam)];});
+  return {period:shootout?4:period,clock,plays,shootout,ot,sudden:period>3&&num(G.HomeTeam.Score)!==num(G.VisitingTeam.Score)};
 }
 // A Sidearm full feed's team Totals, keyed 'H' and 'V', in the shape of teamTotals().
 function sidearmTotals(full){
@@ -1243,18 +1262,18 @@ async function readFeed(g,full){
     if(dated&&!ours)g.st.other=true;
     if(!G.HasStarted)return null;
     if(!dated&&!(ours&&(!G.IsComplete||g.st.live)))return null;
-    const regulation=num((G.Rules||{}).PeriodMinutes)>=20?2:4,period=num(G.Period),clock=num(G.ClockSeconds);
+    const ice=G.Type==='IceHockeyGame'?hockeyState(j):null,regulation=ice?3:num((G.Rules||{}).PeriodMinutes)>=20?2:4,period=ice?ice.period:num(G.Period),clock=ice?ice.clock:num(G.ClockSeconds);
     // A feed with another date can still have the host's last game, which nobody closed. The game clock never runs faster
-    // than time. So 40 minutes of play are not possible at tipoff. A game can start EARLY_TIP_MS early.
-    if(!dated&&tipMs(g)&&progressOf(period,clock,regulation)*40*60000>Date.now()-tipMs(g)+EARLY_TIP_MS)return null;
+    // than time. So a whole game is not possible at tipoff. A game can start EARLY_TIP_MS early.
+    if(!dated&&tipMs(g)&&progressOf(period,clock,regulation)*regulation*partSeconds(regulation)*1000>Date.now()-tipMs(g)+EARLY_TIP_MS)return null;
     // Some crews never set IsComplete (Butler, 2026-10-28). The clock at 0:00 in the last period with a leader can then be the
     // end. clockFinal() decides it. LastPlays lists the newest play first. A play of an earlier period: this one did not start.
-    const newest=(G.LastPlays||[])[0]||{},byClock=!G.IsComplete&&period>=regulation&&G.ClockSeconds===0&&(newest.Period==null||num(newest.Period)===period)&&num(G.HomeTeam.Score)!==num(G.VisitingTeam.Score);
+    const newest=(G.LastPlays||[])[0]||{},byClock=!G.IsComplete&&period>=regulation&&((ice?clock===0:G.ClockSeconds===0)||!!ice&&ice.sudden)&&(newest.Period==null||num(newest.Period)===num(G.Period))&&num(G.HomeTeam.Score)!==num(G.VisitingTeam.Score);
     const complete=!!G.IsComplete||byClock;
     s={home:num(G.HomeTeam.Score),away:num(G.VisitingTeam.Score),sides:{H:{name:G.HomeTeam.Name,id:G.HomeTeam.Id},V:{name:G.VisitingTeam.Name,id:G.VisitingTeam.Id}},complete,byClock,newest:JSON.stringify(newest),period,regulation,clock,
-       progress:complete?1:progressOf(period,clock,regulation),status:statusText(period,clock,regulation),lines:full?sidearmLines(j):null,totals:full?sidearmTotals(j):null};
+       ot:ice?ice.ot:300,progress:complete?1:progressOf(period,clock,regulation),status:ice&&ice.shootout?'Shootout':statusText(period,clock,regulation),lines:full?sidearmLines(j):null,totals:full?sidearmTotals(j):null};
     // The full feed lists every play. A scoring play gives the score after it: [period, clock seconds, home, away].
-    if(full){s.plays=(j.Plays||[]).filter(p=>p&&p.Score).map(p=>[num(p.Period),num(p.ClockSeconds),num(p.Score.HomeTeam),num(p.Score.VisitingTeam)]);}
+    if(full){s.plays=ice?ice.plays:(j.Plays||[]).filter(p=>p&&p.Score).map(p=>[num(p.Period),num(p.ClockSeconds),num(p.Score.HomeTeam),num(p.Score.VisitingTeam)]);}
   }else{
     const x=new DOMParser().parseFromString(repair(await r.text()),'application/xml');
     const venue=x.querySelector('venue'),st=x.querySelector('status'),rules=x.querySelector('rules');
@@ -1614,8 +1633,8 @@ function snapLive(st,now){return !!st.snap&&!st.final&&!st.ended&&(now||Date.now
 function snapState(g,st,snap){
   st.snap=snap;st.score=[snap.home,snap.away];
   // A sport with halves has "15:46 2nd half" (tools/read_other_sport.py).
-  const m=/^(\d+:\d+)\s+(?:Q(\d+)|OT(\d*)|([12])(?:st|nd) half)$/.exec(snap.status||'');
-  if(m){st.progress=m[4]?progressOf(+m[4],clockToSec(m[1]),2):progressOf(m[2]?+m[2]:4+(+m[3]||1),clockToSec(m[1]),4);if(modeled(g))st.wp=winProb(g,snap.home-snap.away,st.progress);}
+  const m=/^(\d+:\d+)\s+(?:Q(\d+)|OT(\d*)|([12])(?:st|nd) half|([123])(?:st|nd|rd) period)$/.exec(snap.status||'');
+  if(m){st.progress=m[5]?progressOf(+m[5],clockToSec(m[1]),3):m[4]?progressOf(+m[4],clockToSec(m[1]),2):progressOf(m[2]?+m[2]:4+(+m[3]||1),clockToSec(m[1]),4);if(modeled(g))st.wp=winProb(g,snap.home-snap.away,st.progress);}
 }
 function groupOf(st){return st.live||snapLive(st)?0:(st.final||st.ended)?2:1;}
 function leverage(g){return Math.abs(g.home_lev)+Math.abs(g.away_lev);}
@@ -1953,14 +1972,14 @@ async function wpSavedPlays(g){
   if(!wpSaved[g.date]){const r=await fetch('plays/'+g.date+'.json');if(!r.ok)return null;wpSaved[g.date]=await r.json();}
   const e=wpSaved[g.date][g.id];return e&&e.plays&&e.plays.length?wpFromSaved(g,e):null;
 }
-// Seconds from tipoff at a period and clock. Overtime periods are 5 minutes.
-function wpElapsed(period,clock,regulation){const len=regulation===2?1200:600;return period<=regulation?(period-1)*len+(len-clock):regulation*len+(period-regulation-1)*300+(300-clock);}
+// Seconds from tipoff at a period and clock. An overtime has `ot` seconds.
+function wpElapsed(period,clock,regulation,ot=300){const len=partSeconds(regulation);return period<=regulation?(period-1)*len+(len-clock):regulation*len+(period-regulation-1)*ot+(ot-clock);}
 // The points of the chart: [seconds from tipoff, home team's chance]. The first is the chance at tipoff, the last the feed's current state.
 function wpPoints(g,s){
   const pts=[[0,winProb(g,0,0)]];
-  (s.plays||[]).forEach(([p,c,h,a])=>pts.push([wpElapsed(p,c,s.regulation),winProb(g,h-a,progressOf(p,c,s.regulation))]));
+  (s.plays||[]).forEach(([p,c,h,a])=>pts.push([wpElapsed(p,c,s.regulation,s.ot),winProb(g,h-a,progressOf(p,c,s.regulation))]));
   const lead=s.home-s.away;
-  pts.push([wpElapsed(s.period,s.clock,s.regulation),s.complete?(lead>0?1:lead<0?0:0.5):winProb(g,lead,s.progress)]);
+  pts.push([wpElapsed(s.period,s.clock,s.regulation,s.ot),s.complete?(lead>0?1:lead<0?0:0.5):winProb(g,lead,s.progress)]);
   return pts;
 }
 // The line that the chart draws from the points of wpPoints. Each point is an average of the chances near it, weighted by
@@ -2067,7 +2086,7 @@ function wpPaint(c,W,g,s){
   x.font='400 13px '+font;x.fillStyle=muted;x.fillText(wpDateText(g.date),W/2,cy+(narrow?47:52));
   // Plot area
   const L=narrow?40:48,R=narrow?12:20,T=cy+(narrow?70:80),B=narrow?28:32,pw=W-L-R,ph=H-T-B;
-  const pts=wpPoints(g,s),reg=s.regulation,len=reg===2?1200:600,ot=Math.max(0,s.period-reg),end=reg*len+ot*300;
+  const pts=wpPoints(g,s),reg=s.regulation,len=partSeconds(reg),ot=Math.max(0,s.period-reg),end=reg*len+ot*300;
   const X=t=>L+pw*Math.min(1,t/end),Y=p=>T+ph*p;   // p is the home team's chance: 0 at the top, 1 at the bottom
   // A faint logo in each team's half
   [[g.away,T+ph*0.25],[g.home,T+ph*0.75]].forEach(([name,yy])=>{
@@ -2197,7 +2216,7 @@ tick();timer=setInterval(tick,5000);
 
 # The functions of LIVE_JS that work out a game's interest from its slate entry, run in Node at build time.
 INTEREST_PARTS = ["SD", "QUALITY_GATE", "ODDS_FROM", "oddsShare", "RIPPLE_WEIGHT", "rippleTerm", "recordTerm", "phi", "winProb", "teamQuality", "quality", "stakes", "dogSurprise",
-                  "finalInterest", "interest", "modeled", "progressOf", "clockToSec", "snapState"]
+                  "finalInterest", "interest", "modeled", "partSeconds", "progressOf", "clockToSec", "snapState"]
 
 
 def js_part(name):

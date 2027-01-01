@@ -70,12 +70,12 @@ function addLine(g){
     if(lines[g.id]&&String(lines[g.id].score)!==String(st.score))delete lines[g.id];
     return;
   }
-  const n=s.regulation,parts=Math.max(n,s.period),end=wpElapsed(parts,0,n),starts=[];
-  for(let p=1;p<=parts;p++)starts.push(p===1?0:wpElapsed(p-1,0,n));
+  const n=s.regulation,parts=Math.max(n,s.period),end=wpElapsed(parts,0,n,s.ot),starts=[];
+  for(let p=1;p<=parts;p++)starts.push(p===1?0:wpElapsed(p-1,0,n,s.ot));
   // The last point of wpPoints is the present state. A stat crew can correct the clock, so a play can be after it.
   const points=wpPoints(g,s),[at,chance]=points.pop(),now=s.complete?end:at;
   const all=points.filter(p=>p[0]<=now).sort((a,b)=>a[0]-b[0]).concat([[now,chance]]).map(([t,c])=>[t,Math.round(c*1000)/1000]);
-  if(all.length>1)lines[g.id]={part:n===2?'half':'quarter',regulation:n,starts,end,points:all,score:[s.home,s.away],complete:s.complete};
+  if(all.length>1)lines[g.id]={part:n===2?'half':n===3?'period':'quarter',regulation:n,starts,end,points:all,score:[s.home,s.away],complete:s.complete};
 }
 function saveLines(){
   const text=JSON.stringify(lines)+'\n';
@@ -93,7 +93,7 @@ function interests(g,st,c){
 // has a status such as "04:55 Q4". A status in another form is the period, and the clock is null.
 const ordinal=n=>n+(['th','st','nd','rd'][n]||'th');
 function periodText(status){
-  const m=/^(?:(\d+:\d+)|(End))\s+(?:Q(\d+)|OT(\d*)|(\d\w\w half))$/.exec(status);
+  const m=/^(?:(\d+:\d+)|(End))\s+(?:Q(\d+)|OT(\d*)|(\d\w\w (?:half|period)))$/.exec(status);
   if(!m)return {period:status,clock:null};
   const name=m[3]?ordinal(+m[3])+' quarter':m[5]||(m[4]?ordinal(+m[4])+' overtime':'Overtime');
   return m[2]?{period:'End of '+name,clock:null}:{period:name,clock:m[1].replace(/^0(?=\d:)/,'')};
