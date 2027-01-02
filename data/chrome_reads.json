@@ -5743,7 +5743,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=696257#tonight-auto&sport=mbb"
   },
   "stats.statbroadcast.com/broadcast?id=696258": {
-   "at": "2027-01-02T02:12:36+00:00",
+   "at": "2027-01-02T02:18:36+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5751,8 +5751,8 @@
      "V": []
     },
     "score": {
-     "H": 52,
-     "V": 36
+     "H": 54,
+     "V": 43
     },
     "sides": {
      "H": {
@@ -5764,7 +5764,7 @@
       "name": "WPI"
      }
     },
-    "status": "19:54 Q2"
+    "status": "17:21 Q2"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -6323,7 +6323,7 @@
   "stats.statbroadcast.com/broadcast?id=696255": "2027-01-01T19:39:27+00:00",
   "stats.statbroadcast.com/broadcast?id=696256": "2027-01-01T21:44:53+00:00",
   "stats.statbroadcast.com/broadcast?id=696257": "2027-01-02T00:35:35+00:00",
-  "stats.statbroadcast.com/broadcast?id=696258": "2027-01-02T02:12:36+00:00",
+  "stats.statbroadcast.com/broadcast?id=696258": "2027-01-02T02:18:36+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T21:09:56+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
