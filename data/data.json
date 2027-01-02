@@ -1,6 +1,8 @@
 {
- "fetched_at": "2027-01-02T01:54:48+00:00",
- "errors": [],
+ "fetched_at": "2027-01-02T01:56:31+00:00",
+ "errors": [
+  "Huntingdon schedule: HTTP Error 405: Not Allowed"
+ ],
  "stale": {},
  "conferences": {
   "Bowdoin": "NESCAC",
@@ -831,49 +833,49 @@
  "field": {
   "bids": 21,
   "tags": {
-   "Ripon": "AQ",
-   "Transylvania": "AQ",
-   "Denison": "AQ",
    "Fitchburg St.": "AQ",
-   "Stevens": "AQ",
-   "Piedmont": "AQ",
-   "Messiah": "AQ",
-   "Hope": "AQ",
-   "NYU": "AQ",
-   "Mt. Aloysius": "AQ",
-   "Otterbein": "AQ",
-   "Redlands": "AQ",
-   "Bowdoin": "AQ",
-   "Christopher Newport": "AQ",
-   "Babson": "AQ",
-   "St. Joseph's Long Island": "AQ",
-   "Nazareth": "AQ",
-   "Gettysburg": "AQ",
-   "UW-Oshkosh": "AQ",
-   "Washington & Jefferson": "AQ",
-   "Immaculata": "AQ",
-   "Scranton": "AQ",
-   "Hendrix": "AQ",
-   "Pfeiffer": "AQ",
-   "Husson": "AQ",
-   "SUNY Cortland": "AQ",
-   "Cedar Crest": "AQ",
-   "Emmanuel": "AQ",
-   "Johnson & Wales Providence": "AQ",
    "Wisconsin Lutheran": "AQ",
-   "Hardin-Simmons": "AQ",
-   "Bethany Lutheran": "AQ",
-   "Brooklyn": "AQ",
-   "Gustavus Adolphus": "AQ",
-   "Randolph-Macon": "AQ",
-   "Berry": "AQ",
-   "Whitman": "AQ",
-   "Wartburg": "AQ",
-   "Keene St.": "AQ",
-   "Rowan": "AQ",
-   "Rensselaer": "AQ",
-   "Webster": "AQ",
    "Illinois Wesleyan": "AQ",
+   "Pfeiffer": "AQ",
+   "Gustavus Adolphus": "AQ",
+   "NYU": "AQ",
+   "Scranton": "AQ",
+   "Christopher Newport": "AQ",
+   "Husson": "AQ",
+   "Johnson & Wales Providence": "AQ",
+   "Denison": "AQ",
+   "Berry": "AQ",
+   "Brooklyn": "AQ",
+   "Mt. Aloysius": "AQ",
+   "Bowdoin": "AQ",
+   "Hardin-Simmons": "AQ",
+   "Transylvania": "AQ",
+   "St. Joseph's Long Island": "AQ",
+   "Hope": "AQ",
+   "Whitman": "AQ",
+   "Randolph-Macon": "AQ",
+   "Webster": "AQ",
+   "Piedmont": "AQ",
+   "SUNY Cortland": "AQ",
+   "Keene St.": "AQ",
+   "Messiah": "AQ",
+   "Redlands": "AQ",
+   "Otterbein": "AQ",
+   "UW-Oshkosh": "AQ",
+   "Hendrix": "AQ",
+   "Cedar Crest": "AQ",
+   "Ripon": "AQ",
+   "Washington & Jefferson": "AQ",
+   "Gettysburg": "AQ",
+   "Emmanuel": "AQ",
+   "Bethany Lutheran": "AQ",
+   "Babson": "AQ",
+   "Wartburg": "AQ",
+   "Nazareth": "AQ",
+   "Rensselaer": "AQ",
+   "Rowan": "AQ",
+   "Immaculata": "AQ",
+   "Stevens": "AQ",
    "Amherst": "AL-01",
    "Johns Hopkins": "AL-02",
    "Chicago": "AL-03",
@@ -36325,8 +36327,8 @@
    "site": "home"
   },
   "Centenary (LA)": {
-   "date": "2027-01-01",
-   "opponent": "Texas Lutheran",
+   "date": "2027-01-02",
+   "opponent": "Concordia",
    "site": "home"
   },
   "Centenary (NJ)": {
@@ -36415,8 +36417,8 @@
    "site": "away"
   },
   "Concordia (TX)": {
-   "date": "2027-01-01",
-   "opponent": "LeTourneau",
+   "date": "2027-01-02",
+   "opponent": "Centenary (LA)",
    "site": "away"
   },
   "Concordia (WI)": {
@@ -36900,8 +36902,8 @@
    "site": "home"
   },
   "LeTourneau": {
-   "date": "2027-01-01",
-   "opponent": "Concordia (TX)",
+   "date": "2027-01-02",
+   "opponent": "Texas Lutheran",
    "site": "home"
   },
   "Lebanon Valley": {
@@ -37755,8 +37757,8 @@
    "site": "away"
   },
   "Texas Lutheran": {
-   "date": "2027-01-01",
-   "opponent": "Centenary (LA)",
+   "date": "2027-01-02",
+   "opponent": "LeTourneau",
    "site": "away"
   },
   "Thiel": {
@@ -37780,8 +37782,8 @@
    "site": "away"
   },
   "Trinity (CT)": {
-   "date": "2027-01-01",
-   "opponent": "Springfield",
+   "date": "2027-01-04",
+   "opponent": "MIT",
    "site": "away"
   },
   "Trinity (TX)": {
