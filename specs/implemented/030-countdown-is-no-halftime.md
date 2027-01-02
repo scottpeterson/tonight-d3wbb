@@ -2,8 +2,7 @@
 
 # 030: A countdown to tipoff is no halftime
 
-Status: Ready
-Final check: 2027-01-01 8:25 PM ET: the men's game WPI at Trinity (TX) shows no score before tipoff and a live score after it
+Status: Done
 Repository: tonight-d3wbb
 Level: Short
 Fixes a fault: yes
@@ -60,7 +59,7 @@ Before tipoff, StatBroadcast shows its countdown as the clock of the 1st period.
 | Push the fix to `main` of this repository | Scott said yes on 2027-01-01 | The tests pass | Step 1 | A wrong live score of a StatBroadcast game |
 
 - [x] 1. Push the fix, and confirm that the reader on the Mac starts again with it
-- [ ] 2. Watch WPI at Trinity (TX), tipoff at 8:00 PM ET
+- [x] 2. Watch WPI at Trinity (TX), tipoff at 8:00 PM ET
   - Action: read the saved live score of the game from 7:20 PM to 8:25 PM ET
   - Check: no score with `00:00` or a clock above 20:00 in the 1st half at 0 to 0, and a live score after tipoff
 
@@ -74,5 +73,7 @@ Before tipoff, StatBroadcast shows its countdown as the clock of the 1st period.
 - 237 tests passed in `tests/test_fetch_data.py`, `tests/test_read_other_sport.py`, and `tests/test_chrome_receiver.py`
 - The reader started again at 3:20:26 PM ET. At 3:26 PM ET, it saved Johns Hopkins 21, Hardin-Simmons 11, `11:41 1st half`
 - In the live code, the three rows of **Acceptance** have their expected result
+- Final check, WPI at Trinity (TX), 2027-01-01, 7:20 PM to 8:25 PM ET. No saved score had `00:00` or a clock above 20:00. The first score after the start was 3 to 0 at `18:45 1st half`, saved by 8:13 PM ET
+- In the same game, StatBroadcast showed a clock of `16:41` that did not move before the start. From 8:02 PM to 8:10 PM ET, the app showed a live 0 to 0. **Risks and limits** names this case, and this fix does not change it
 
 ## Lessons
