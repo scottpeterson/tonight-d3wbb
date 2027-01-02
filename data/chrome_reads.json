@@ -3016,7 +3016,7 @@
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml#tonight-auto"
   },
   "gocentenary.com/sports/mbkb/2026-27/boxscores/20270101_znvm.xml": {
-   "at": "2027-01-02T00:46:42+00:00",
+   "at": "2027-01-02T00:51:43+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5224,33 +5224,6 @@
    "sport": "mbb",
    "url": "https://stats.statbroadcast.com/broadcast/?id=682750#tonight-auto&sport=mbb"
   },
-  "stats.statbroadcast.com/broadcast?id=683772": {
-   "at": "2026-12-29T00:50:49+00:00",
-   "box": {
-    "complete": true,
-    "lines": {
-     "H": [],
-     "V": []
-    },
-    "score": {
-     "H": 72,
-     "V": 68
-    },
-    "sides": {
-     "H": {
-      "id": "TOW",
-      "name": "TOW"
-     },
-     "V": {
-      "id": "JHU",
-      "name": "JHU"
-     }
-    },
-    "status": "FINAL"
-   },
-   "source": "statbroadcast",
-   "url": "https://stats.statbroadcast.com/broadcast/?id=683772"
-  },
   "stats.statbroadcast.com/broadcast?id=687438": {
    "at": "2026-12-31T05:39:13+00:00",
    "box": {
@@ -6271,7 +6244,7 @@
   "eurekareddevils.com/sports/mbkb/2026-27/boxscores/20261230_vuyw.xml": "2026-12-31T03:28:18+00:00",
   "fightingmuskies.com/sports/mbkb/2026-27/boxscores/20261230_cq6g.xml": "2026-12-31T00:06:35+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": "2026-12-30T20:54:15+00:00",
-  "gocentenary.com/sports/mbkb/2026-27/boxscores/20270101_znvm.xml": "2027-01-02T00:46:42+00:00",
+  "gocentenary.com/sports/mbkb/2026-27/boxscores/20270101_znvm.xml": "2027-01-02T00:51:43+00:00",
   "gocentenary.com/sports/wbkb/2026-27/boxscores/20270101_u1m5.xml": "2027-01-01T23:49:14+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-30T16:02:13+00:00",
@@ -6282,7 +6255,6 @@
   "stats.statbroadcast.com/broadcast?id=678556": "2026-12-31T03:51:14+00:00",
   "stats.statbroadcast.com/broadcast?id=681407": "2026-12-29T01:51:49+00:00",
   "stats.statbroadcast.com/broadcast?id=682750": "2026-12-31T05:35:25+00:00",
-  "stats.statbroadcast.com/broadcast?id=683772": "2026-12-29T00:50:49+00:00",
   "stats.statbroadcast.com/broadcast?id=687438": "2026-12-31T05:39:13+00:00",
   "stats.statbroadcast.com/broadcast?id=691452": "2026-12-29T02:23:08+00:00",
   "stats.statbroadcast.com/broadcast?id=691453": "2026-12-29T04:09:01+00:00",
