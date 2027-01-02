@@ -1017,22 +1017,9 @@ def statbroadcast_box(title, text):
         pairs[0] if pairs else (v_code, h_code))
     status = sb_status(m.group(5))
     score = {"V": int(m.group(2)), "H": int(m.group(4))}
-    if sb_countdown(m.group(5), score):
-        return None
     return {"status": status, "complete": status.lower().startswith("final") or sb_horn(m.group(5), score),
             "sides": {"V": {"name": visitor, "id": m.group(1)}, "H": {"name": home, "id": m.group(3)}},
             "score": score, "lines": {"V": [], "H": []}}
-
-
-def sb_countdown(status, score):
-    """True while the clock counts down to tipoff. StatBroadcast shows that clock as the first period: "24:10 (PRD 1)",
-    then "00:00 (PRD 1)", at 0-0. The app showed it as halftime (Hardin-Simmons vs Johns Hopkins men, 2027-01-01).
-    No period is longer than 20 minutes, and no game is 0-0 at the end of the first one."""
-    m = SB_PERIOD.match(status.strip())
-    if not m or int(m.group(2)) != 1 or score["V"] or score["H"]:
-        return False
-    minutes, seconds = map(int, m.group(1).split(":"))
-    return not 0 < minutes * 60 + seconds <= 20 * 60
 
 
 def sb_horn(status, score):
@@ -2601,11 +2588,16 @@ def at_half(status):
 
 def snapshot(game, box):
     """A score read from a box score page during the game, oriented to the card, for a game the browser cannot follow.
+    None at 0-0.
 
     At halftime it has `half_at`, when halftime began, so the card can count the 15 minutes. The Chrome reader's
     time comes first. Else the time stays from the last snapshot at halftime. Else it is this read's time, which can
     be up to a finals pass (5 minutes) late, so `half_rough` is true."""
     home, away = oriented(game, box)
+    # Before tipoff, a page shows a clock in the 1st period at 0-0. It can count down, or stop at any value: 16:41
+    # before WPI at Trinity (TX), 2027-01-01. So a game has no live score until a team scores.
+    if not home and not away:
+        return None
     # A Chrome read keeps its own time. With the run's time, the read of a tab closed at 18:37 UTC looked new at 18:44,
     # and tools/open_game_tabs.py waited to open a new tab (Scranton vs Bethel, 2026-12-20).
     snap = {"home": home, "away": away, "status": box["status"], "at": box.get("read_at") or now().isoformat(timespec="seconds")}

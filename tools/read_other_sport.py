@@ -146,6 +146,8 @@ def score_of(game, entry, now):
     if now - at > f.CHROME_LIVE:
         return None
     home, away = score
+    if not home and not away:  # a clock before tipoff, as in snapshot() of fetch_data.py
+        return None
     return {"snapshot": {"home": home, "away": away, "status": in_halves(box["status"], entry.get("source") == "presto"), "at": entry["at"]}}
 
 

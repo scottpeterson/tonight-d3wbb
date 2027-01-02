@@ -2179,18 +2179,6 @@ def test_statbroadcast_box_reads_the_title_and_the_full_names():
     assert f.statbroadcast_box("Oglethorpe vs. Trinity Univ.", "") is None
 
 
-@pytest.mark.parametrize("title, started", [
-    ("JHU 0, HSU 0 - 24:10 (PRD 1)", False),  # the countdown to tipoff, 2027-01-01
-    ("JHU 0, HSU 0 - 00:00 (PRD 1)", False),
-    ("JHU 0, HSU 0 - 20:00 (PRD 1)", True),
-    ("JHU 0, HSU 0 - 0:45 (PRD 1)", True),
-    ("JHU 31, HSU 28 - 00:00 (PRD 1)", True),  # halftime of a men's game
-    ("JHU 0, HSU 2 - 00:00 (PRD 1)", True),
-])
-def test_the_countdown_to_tipoff_is_no_score(title, started):
-    assert (f.statbroadcast_box(title, "") is not None) is started
-
-
 def test_statbroadcast_box_takes_the_sides_from_the_title_codes_not_a_tournament_header():
     # Waynesburg at Marietta, 2026-12-18: the header names the home team first. Marietta won 74-48.
     box = f.statbroadcast_box("WAY 48, MAR 74 - FINAL",
@@ -2302,6 +2290,15 @@ PRIMETIME = """<div class="pt-match-scoreboard clearfix">
  <tr class="visitor"><td><span class="team-name visitor-team-name">Fitchburg St.</span></td><td>17</td></tr>
  <tr class="home"><td><span class="team-name home-team-name">Curry</span></td><td>27</td></tr>
 </tbody></table>"""
+
+
+@pytest.mark.parametrize("away, home, live", [(0, 0, False), (1, 0, True), (0, 2, True)])
+def test_a_game_has_no_live_score_until_a_team_scores(away, home, live):
+    stat = f.statbroadcast_box(f"OGLE {away}, TRIN {home} - 09:25 (PRD 1)", "Oglethorpe vs. Trinity Univ.")
+    presto = f.presto_live_box(PRIMETIME.format(v=away, h=home))
+    for game, box in ((SB_GAME, stat), ({"home": "Curry", "away": "Fitchburg St.", "neutral": False}, presto)):
+        snap = f.snapshot(game, box)
+        assert (snap and (snap["away"], snap["home"])) == ((away, home) if live else None)
 
 
 def test_presto_live_box_reads_the_rendered_scoreboard():

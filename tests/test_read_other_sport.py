@@ -45,6 +45,13 @@ def test_a_read_that_is_early_or_old_gives_nothing():
     assert score("CRN 24, DRX 78 - 15:46 (PRD 2)", late=16) is None
 
 
+def test_a_mens_game_has_no_live_score_until_a_team_scores():
+    # A stopped clock before WPI at Trinity (TX), 2027-01-01
+    assert score("CRN 0, DRX 0 - 16:41 (PRD 1)", minute=2) is None
+    assert score("CRN 0, DRX 0 - 00:00 (PRD 1)", minute=9) is None
+    assert score("CRN 0, DRX 3 - 18:45 (PRD 1)", minute=12)["snapshot"]["home"] == 3
+
+
 def test_the_sides_at_a_neutral_site_come_from_the_names():
     neutral = dict(neutral=True, home="Ramapo", away="Emmanuel")
     assert score("RAM 30, EMM 20 - 15:46 (PRD 2)", **neutral)["snapshot"]["home"] == 30
