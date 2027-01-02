@@ -3016,7 +3016,7 @@
    "url": "https://www.fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml#tonight-auto"
   },
   "gocentenary.com/sports/mbkb/2026-27/boxscores/20270101_znvm.xml": {
-   "at": "2027-01-02T01:05:48+00:00",
+   "at": "2027-01-02T01:10:54+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -3024,7 +3024,7 @@
      "V": []
     },
     "score": {
-     "H": 43,
+     "H": 45,
      "V": 33
     },
     "sides": {
@@ -3035,7 +3035,7 @@
       "name": "Texas Lutheran"
      }
     },
-    "status": "16:53 Q2"
+    "status": "15:23 Q2"
    },
    "source": "presto",
    "sport": "mbb",
@@ -5720,7 +5720,7 @@
    "url": "https://stats.statbroadcast.com/broadcast/?id=696257#tonight-auto&sport=mbb"
   },
   "stats.statbroadcast.com/broadcast?id=696258": {
-   "at": "2027-01-02T01:06:00+00:00",
+   "at": "2027-01-02T01:11:25+00:00",
    "box": {
     "complete": false,
     "lines": {
@@ -5741,7 +5741,7 @@
       "name": "WPI"
      }
     },
-    "status": "16:41 Q1"
+    "status": "19:08 Q1"
    },
    "source": "statbroadcast",
    "sport": "mbb",
@@ -6272,7 +6272,7 @@
   "eurekareddevils.com/sports/mbkb/2026-27/boxscores/20261230_vuyw.xml": "2026-12-31T03:28:18+00:00",
   "fightingmuskies.com/sports/mbkb/2026-27/boxscores/20261230_cq6g.xml": "2026-12-31T00:06:35+00:00",
   "fightingmuskies.com/sports/wbkb/2026-27/boxscores/20261230_iet0.xml": "2026-12-30T20:54:15+00:00",
-  "gocentenary.com/sports/mbkb/2026-27/boxscores/20270101_znvm.xml": "2027-01-02T01:05:48+00:00",
+  "gocentenary.com/sports/mbkb/2026-27/boxscores/20270101_znvm.xml": "2027-01-02T01:10:54+00:00",
   "gocentenary.com/sports/wbkb/2026-27/boxscores/20270101_u1m5.xml": "2027-01-01T23:49:14+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261229_gx2p.xml": "2026-12-29T18:37:33+00:00",
   "moraviansports.com/sports/wbkb/2026-27/boxscores/20261230_3a4w.xml": "2026-12-30T16:02:13+00:00",
@@ -6302,7 +6302,7 @@
   "stats.statbroadcast.com/broadcast?id=696255": "2027-01-01T19:39:27+00:00",
   "stats.statbroadcast.com/broadcast?id=696256": "2027-01-01T21:44:53+00:00",
   "stats.statbroadcast.com/broadcast?id=696257": "2027-01-02T00:35:35+00:00",
-  "stats.statbroadcast.com/broadcast?id=696258": "2027-01-02T01:06:00+00:00",
+  "stats.statbroadcast.com/broadcast?id=696258": "2027-01-02T01:11:25+00:00",
   "stats.statbroadcast.com/broadcast?id=696450": "2026-12-29T19:23:13+00:00",
   "stats.statbroadcast.com/broadcast?id=696451": "2026-12-30T21:09:56+00:00",
   "wittenbergtigers.com/sports/mbkb/2026-27/boxscores/20261229_wc68.xml": "2026-12-29T19:10:24+00:00"
